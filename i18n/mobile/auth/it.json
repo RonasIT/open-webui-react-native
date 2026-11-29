@@ -82,6 +82,12 @@
             "VALIDATION": {
                 "TEXT_REQUIRED_RECOVERY_TOKEN": "Inserisci il token di recupero"
             }
+        },
+        "ACCESS_PASS_EXPIRED_SHEET": {
+            "TEXT_TITLE": "Sessione Cloudflare Access scaduta",
+            "TEXT_DESCRIPTION": "Accedi di nuovo a Cloudflare Access per continuare. Resti connesso a Open WebUI.",
+            "BUTTON_SIGN_IN": "Accedi",
+            "BUTTON_SIGN_OUT": "Esci"
         }
     }
 }

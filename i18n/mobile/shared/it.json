@@ -124,6 +124,8 @@
             }
         },
         "MODEL_CONTROLS": {
+            "TEXT_CONTROL_NAME": "«{{control}}»",
+            "TEXT_CONTROLS_SEPARATOR": ", ",
             "TEXT_STALE_CHOICE": {
                 "one": "L'opzione selezionata per {{controls}} non è più disponibile — viene usata l'opzione predefinita",
                 "other": "Le opzioni selezionate per {{controls}} non sono più disponibili — vengono usate le opzioni predefinite"
