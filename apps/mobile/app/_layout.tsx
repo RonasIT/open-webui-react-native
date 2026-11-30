@@ -48,8 +48,6 @@ Sentry.init({
   debug: false,
   integrations: [reactNavigationIntegration],
   enabled: !__DEV__,
-  // NOTE: Half of the error events are dropped so the monthly Sentry quota is not spent on repeats
-  // from one device; an error that happens often still reaches Sentry.
   sampleRate: 0.5,
   beforeBreadcrumb,
 });
