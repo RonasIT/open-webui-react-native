@@ -1,6 +1,6 @@
 {
   "AUTH": {
-    "CONNECT": {
+    "SIGN_IN_TO_API": {
       "TEXT_TITLE": "Вход",
       "TEXT_DESCRIPTION": "Введите URL API-сервера, чтобы войти",
       "TEXT_API_URL": "API URL",

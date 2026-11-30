@@ -1,6 +1,6 @@
 {
   "AUTH": {
-    "CONNECT": {
+    "SIGN_IN_TO_API": {
       "TEXT_TITLE": "Sign In",
       "TEXT_DESCRIPTION": "Enter your API server URL to sign in to",
       "TEXT_API_URL": "API URL",

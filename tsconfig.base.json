@@ -31,7 +31,7 @@
       "@open-webui-react-native/mobile/auth/features/cloudflare-access-web-view": [
         "libs/mobile/auth/features/cloudflare-access-web-view/src/index.ts"
       ],
-      "@open-webui-react-native/mobile/auth/features/connect": ["libs/mobile/auth/features/connect/src/index.ts"],
+      "@open-webui-react-native/mobile/auth/features/sign-in-to-api": ["libs/mobile/auth/features/sign-in-to-api/src/index.ts"],
       "@open-webui-react-native/mobile/auth/features/email-sign-in-form": [
         "libs/mobile/auth/features/email-sign-in-form/src/index.ts"
       ],

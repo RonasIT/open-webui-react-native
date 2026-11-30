@@ -1,6 +1,6 @@
 {
   "AUTH": {
-    "CONNECT": {
+    "SIGN_IN_TO_API": {
       "TEXT_TITLE": "登录",
       "TEXT_DESCRIPTION": "输入 API 服务器 URL 以登录",
       "TEXT_API_URL": "API 地址",
