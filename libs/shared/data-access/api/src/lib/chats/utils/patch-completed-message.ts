@@ -1,13 +1,13 @@
 import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { ChatResponse, Message } from '../models';
 
-export function patchCompletedMessage(oldData: ChatResponse | undefined): ChatResponse | undefined {
+export function patchCompletedMessage(oldData: ChatResponse | undefined, messageId: string): ChatResponse | undefined {
   if (!oldData) {
     return oldData;
   }
 
   const { history } = oldData.chat;
-  const lastMessage = history.messages[history.currentId];
+  const lastMessage = history.messages[messageId];
 
   if (lastMessage?.role !== Role.ASSISTANT) {
     return oldData;

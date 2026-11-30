@@ -117,7 +117,6 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   } = useSuggestChange({ chat, modelId: selectedModelId });
 
   const history = chat?.chat.history;
-  // NOTE: The current branch is derived from history: Open WebUI 0.13.5+ no longer returns the legacy `chat.messages` list.
   const messages = useMemo(() => (history ? createMessagesList(history, history.currentId) : []), [history]);
   const currentMessage = history?.messages[history.currentId];
   // NOTE: Two states keep `done: false` while nothing is actually being generated, and both hang the

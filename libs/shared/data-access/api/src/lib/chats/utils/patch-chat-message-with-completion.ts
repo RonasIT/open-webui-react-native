@@ -3,6 +3,7 @@ import { ChatResponse, Message } from '../models';
 
 export function patchChatMessagesWithCompletion(
   oldData: ChatResponse | undefined,
+  messageId: string,
   newContent: string,
   sources?: Array<MessageSource>,
   output?: Message['output'],
@@ -12,8 +13,10 @@ export function patchChatMessagesWithCompletion(
   }
 
   const { history } = oldData.chat;
-  const lastMessage = history.messages[history.currentId];
+  const lastMessage = history.messages[messageId];
 
+  // NOTE: Events come for every chat of the user, including replies generated on another device that
+  // this cache does not have. Writing them into the current branch would replace the answer shown here.
   if (lastMessage?.role !== Role.ASSISTANT) {
     return oldData;
   }

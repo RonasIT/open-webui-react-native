@@ -10,6 +10,7 @@ import { ChatResponse } from '../../models';
 import { patchChatMessagesWithCompletion } from '../patch-chat-message-with-completion';
 
 interface ChatStreamBuffer {
+  messageId: string;
   content: string;
   // NOTE: Kept so the open chat's query cache shows tool calls / reasoning while streaming.
   output?: Array<ChatCompletionOutputItem>;
@@ -22,9 +23,12 @@ interface ChatStreamBuffer {
 
 const buffers: Record<string, ChatStreamBuffer> = {};
 
-export const getChatStreamBuffer = (chatId: string): ChatStreamBuffer => {
-  if (!buffers[chatId]) {
-    buffers[chatId] = { content: '', streamState: createResponseStreamState() };
+export const getChatStreamBuffer = (chatId: string, messageId: string): ChatStreamBuffer => {
+  // NOTE: A buffer left by another reply (an interrupted one, or one streamed for this chat on another
+  // device) must not be mixed into this reply.
+  if (buffers[chatId]?.messageId !== messageId) {
+    resetChatStreamBuffer(chatId);
+    buffers[chatId] = { messageId, content: '', streamState: createResponseStreamState() };
   }
 
   return buffers[chatId];
@@ -43,16 +47,17 @@ export const flushChatStreamBuffer = (chatId: string): void => {
   }
 
   queryClient.setQueryData(chatQueriesKeys.get(chatId).queryKey, (oldData: ChatResponse) =>
-    patchChatMessagesWithCompletion(oldData, buffer.content, buffer.sources, buffer.output),
+    patchChatMessagesWithCompletion(oldData, buffer.messageId, buffer.content, buffer.sources, buffer.output),
   );
 };
 
 // NOTE: Limit updates to once per frame (~16ms) because frequent streaming updates
 // can cause UI unresponsiveness on low-end Android devices.
 export const scheduleChatStreamFlush = (chatId: string): void => {
-  const buffer = getChatStreamBuffer(chatId);
+  const buffer = buffers[chatId];
 
   if (
+    !buffer ||
     buffer.frameHandle !== undefined ||
     !queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey)
   ) {
