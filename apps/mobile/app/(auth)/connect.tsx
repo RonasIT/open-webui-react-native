@@ -5,7 +5,7 @@ import { ScreenWrapper } from '@open-webui-react-native/mobile/shared/ui/screen-
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { ReactElement } from 'react';
 
-export default function ConnectScreen(): ReactElement {
+export default function SignInToApiScreen(): ReactElement {
   const isOfflineMode = useSelector(appState$.isOfflineMode);
 
   return (
