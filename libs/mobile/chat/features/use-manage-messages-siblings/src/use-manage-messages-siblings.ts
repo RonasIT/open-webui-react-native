@@ -2,7 +2,6 @@ import { get, indexOf, last, max, min, values } from 'lodash-es';
 import { useCallback } from 'react';
 import {
   History as ChatHistory,
-  createMessagesList,
   Message,
   patchChatWithSelectedMessages,
 } from '@open-webui-react-native/shared/data-access/api';
@@ -49,8 +48,7 @@ export function useManageMessageSiblings(chatId: string, history?: ChatHistory):
       if (targetId === message.id) return;
 
       const newCurrentId = findLastDescendant(targetId);
-      const newMessages = createMessagesList(history, newCurrentId);
-      patchChatWithSelectedMessages(chatId, newCurrentId, newMessages);
+      patchChatWithSelectedMessages(chatId, newCurrentId);
     },
     [history, findLastDescendant, chatId],
   );

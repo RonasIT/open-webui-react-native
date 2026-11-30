@@ -13,9 +13,9 @@ import { getChatStreamBuffer, scheduleChatStreamFlush } from './chat-stream-buff
 // replaced. The terminal `done` signal still arrives via `chat:completion`, so nothing here
 // completes the message.
 export const handleResponseCompletionEvent = (socketResponse: ChatEventBase): void => {
-  const chatId = socketResponse.chatId;
+  const { chatId, messageId } = socketResponse;
   const event = plainToInstance(ResponseStreamEvent, socketResponse.data.data);
-  const buffer = getChatStreamBuffer(chatId);
+  const buffer = getChatStreamBuffer(chatId, messageId);
 
   if (!applyResponseStreamEvent(buffer.streamState, event)) {
     return;

@@ -117,7 +117,6 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   } = useSuggestChange({ chat, modelId: selectedModelId });
 
   const history = chat?.chat.history;
-  // NOTE: chat.messages is a legacy snapshot the backend no longer maintains, so the current branch is derived from history
   const messages = useMemo(() => (history ? createMessagesList(history, history.currentId) : []), [history]);
   const currentMessage = history?.messages[history.currentId];
   // NOTE: Two states keep `done: false` while nothing is actually being generated, and both hang the

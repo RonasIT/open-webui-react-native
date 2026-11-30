@@ -50,7 +50,6 @@ const prepareChatForSave = (entity: ChatResponse): Record<string, unknown> => {
     ...entity,
     chat: {
       ...chat,
-      messages: chat.messages?.map(withSavableOutput),
       history: chat.history && {
         ...chat.history,
         messages: chat.history.messages && mapValues(chat.history.messages, withSavableOutput),

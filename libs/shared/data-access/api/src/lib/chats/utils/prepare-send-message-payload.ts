@@ -44,7 +44,6 @@ export function prepareSendMessagePayload({
     id: chatData.id,
     chat: new Chat({
       history,
-      messages,
       models: [model],
       files: getCompletionFiles(messages),
     }),
