@@ -34,7 +34,7 @@ export function MfaVerification(): ReactElement {
       const response = await mutateAsync(
         new VerifyMfaRequest({ challengeToken, code: code.trim(), recovery: isRecoveryCode }),
       );
-      completeSignIn(response.token, response.expiresAt ?? null);
+      completeSignIn(response.token, response.expiresAt);
     } catch (error) {
       handleError(error);
     }

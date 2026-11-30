@@ -1,6 +1,10 @@
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { isUndefined, omitBy } from 'lodash-es';
-import { getApiService, getRequestHeaders, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
+import {
+  getApiService,
+  getRequestHeaders,
+  RequestOptions,
+} from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { localDbService, LocalProfile } from '@open-webui-react-native/shared/data-access/local-db';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
@@ -13,7 +17,7 @@ class AuthService {
     const signInResponse = plainToInstance(SignInResponse, response);
 
     if (signInResponse.token) {
-      authState$.signIn(signInResponse.token, signInResponse.expiresAt ?? null);
+      authState$.signIn(signInResponse.token, signInResponse.expiresAt);
     }
 
     return signInResponse;

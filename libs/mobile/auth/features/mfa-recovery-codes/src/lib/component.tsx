@@ -27,7 +27,7 @@ export function MfaRecoveryCodes(): ReactElement {
 
   const handleContinue = (): void => {
     if (sessionToken) {
-      completeSignIn(sessionToken, sessionExpiresAt ?? null);
+      completeSignIn(sessionToken, sessionExpiresAt);
     }
   };
 

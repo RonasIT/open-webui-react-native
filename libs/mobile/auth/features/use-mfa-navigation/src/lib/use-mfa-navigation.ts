@@ -10,8 +10,12 @@ import { isExpiredMfaChallengeError } from './utils';
 
 interface UseMfaNavigationUsage {
   openStep: (challenge: MfaChallenge, shouldReplace?: boolean) => void;
-  openRecoveryCodes: (sessionToken: string, sessionExpiresAt: number | null, recoveryCodes: Array<string>) => void;
-  completeSignIn: (sessionToken: string, sessionExpiresAt: number | null) => void;
+  openRecoveryCodes: (
+    sessionToken: string,
+    sessionExpiresAt: number | null | undefined,
+    recoveryCodes: Array<string>,
+  ) => void;
+  completeSignIn: (sessionToken: string, sessionExpiresAt?: number | null) => void;
   backToSignIn: () => void;
   handleError: (error: unknown) => void;
 }

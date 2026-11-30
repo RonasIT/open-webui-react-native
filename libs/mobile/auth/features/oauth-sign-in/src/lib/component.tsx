@@ -36,7 +36,7 @@ export function OauthSignIn({ provider, providerName, onSuccess }: OauthSignInPr
     setTimeout(() => openStep(challenge), 300);
   };
 
-  const handleToken = async (token: string, expiresAt: number | null): Promise<void> => {
+  const handleToken = async (token: string, expiresAt?: number | null): Promise<void> => {
     handleCloseModal();
 
     // NOTE: Sign-in opens the socket, which reads the native jar once, so the WebView's cookies go first.
