@@ -19,8 +19,7 @@ export const useLogout = (): { logout: (options?: LogoutOptions) => Promise<void
 
     // Not awaited: an unreachable server would block the logout until the system request timeout.
     // The result is irrelevant — the session may already be gone and the client state is wiped anyway.
-    // An expired token has no session to end, and the request would reach a server that may need the Access pass.
-    if (token && !authState$.isTokenExpired()) {
+    if (token) {
       authService.signOut().catch(() => undefined);
     }
 

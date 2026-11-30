@@ -24,10 +24,6 @@ export class StorageItem implements StorageItemMethods {
     return this.storage.getBoolean(this.key);
   }
 
-  public getNumber(): number | undefined {
-    return this.storage.getNumber(this.key);
-  }
-
   public remove(): void {
     this.storage.delete(this.key);
   }

@@ -10,12 +10,8 @@ import { isExpiredMfaChallengeError } from './utils';
 
 interface UseMfaNavigationUsage {
   openStep: (challenge: MfaChallenge, shouldReplace?: boolean) => void;
-  openRecoveryCodes: (
-    sessionToken: string,
-    sessionExpiresAt: number | null | undefined,
-    recoveryCodes: Array<string>,
-  ) => void;
-  completeSignIn: (sessionToken: string, sessionExpiresAt?: number | null) => void;
+  openRecoveryCodes: (sessionToken: string, recoveryCodes: Array<string>) => void;
+  completeSignIn: (sessionToken: string) => void;
   backToSignIn: () => void;
   handleError: (error: unknown) => void;
 }
@@ -35,17 +31,13 @@ export function useMfaNavigation(): UseMfaNavigationUsage {
     }
   };
 
-  const openRecoveryCodes: UseMfaNavigationUsage['openRecoveryCodes'] = (
-    sessionToken,
-    sessionExpiresAt,
-    recoveryCodes,
-  ) => {
-    mfaState$.assign({ sessionToken, sessionExpiresAt, recoveryCodes });
+  const openRecoveryCodes: UseMfaNavigationUsage['openRecoveryCodes'] = (sessionToken, recoveryCodes) => {
+    mfaState$.assign({ sessionToken, recoveryCodes });
     router.replace(`/${navigationConfig.auth.mfa.recoveryCodes}`);
   };
 
-  const completeSignIn: UseMfaNavigationUsage['completeSignIn'] = (sessionToken, sessionExpiresAt) => {
-    authState$.signIn(sessionToken, sessionExpiresAt);
+  const completeSignIn: UseMfaNavigationUsage['completeSignIn'] = (sessionToken) => {
+    authState$.signIn(sessionToken);
     //NOTE The main stack is registered only after the auth state re-renders the root layout.
     setTimeout(() => {
       resetToCreateChatScreen();

@@ -1,10 +1,6 @@
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { isUndefined, omitBy } from 'lodash-es';
-import {
-  getApiService,
-  getRequestHeaders,
-  RequestOptions,
-} from '@open-webui-react-native/shared/data-access/api-client';
+import { getApiService, getRequestHeaders, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { localDbService, LocalProfile } from '@open-webui-react-native/shared/data-access/local-db';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
@@ -13,14 +9,13 @@ import { SignInResponse, SignInRequest, UpdateProfileRequest, UpdatePasswordRequ
 
 class AuthService {
   public async signInWithEmailPassword(request: SignInRequest): Promise<SignInResponse> {
-    const response: object = await getApiService().post(`${authApiConfig.route}/signin`, request);
-    const signInResponse = plainToInstance(SignInResponse, response);
+    const response: SignInResponse = await getApiService().post(`${authApiConfig.route}/signin`, request);
 
-    if (signInResponse.token) {
-      authState$.signIn(signInResponse.token, signInResponse.expiresAt);
+    if (response.token) {
+      authState$.signIn(response.token);
     }
 
-    return signInResponse;
+    return plainToInstance(SignInResponse, response);
   }
 
   // NOTE: Logout clears the token before the interceptor runs, so the header is taken here while it is still stored.

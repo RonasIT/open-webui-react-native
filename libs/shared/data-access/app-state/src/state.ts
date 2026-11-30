@@ -63,12 +63,7 @@ export const appState$: Observable<AppState> = observable<AppState>({
     // NOTE: Awaited so the socket, which starts once signed in, never takes the old cookie.
     await cookieService.clearLegacyToken(getApiUrl());
 
-    // NOTE: An expired token is a 401 that already happened: the usual forced logout follows, with no request
-    // and no Access sheet first, and keeps the Access pass. The token stays stored until that logout wipes the
-    // data, so a launch without network repeats it on the next one instead of leaving the old account's cache.
-    if (token && authState$.isTokenExpired()) {
-      authState$.isUnauthorized.set(true);
-    } else if (token) {
+    if (token) {
       authState$.isAuthenticated.set(true);
     }
 

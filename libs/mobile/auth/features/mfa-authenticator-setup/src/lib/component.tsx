@@ -47,7 +47,7 @@ export function MfaAuthenticatorSetup(): ReactElement {
   const submit = handleSubmit(async ({ code }) => {
     try {
       const response = await mutateAsync(new ConfirmMfaEnrollmentRequest({ challengeToken, code: code.trim() }));
-      openRecoveryCodes(response.token, response.expiresAt, response.recoveryCodes ?? []);
+      openRecoveryCodes(response.token, response.recoveryCodes ?? []);
     } catch (error) {
       handleError(error);
     }

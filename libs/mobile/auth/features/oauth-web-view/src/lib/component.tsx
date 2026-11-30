@@ -40,7 +40,7 @@ export type OauthWebViewProps = {
   isVisible: boolean;
   provider: Provider;
   onClose: () => void;
-  onGetToken: (token: string, expiresAt?: number | null) => void;
+  onGetToken: (token: string) => void;
   onMfaChallenge: (challenge: MfaChallenge) => void;
 };
 
@@ -146,9 +146,9 @@ export function OauthWebView({
       setIsProcessing(true);
       appStorageService.token.set(token);
       // We need to validate the token by calling getProfile.
-      const { expiresAt } = await authService.getProfile();
+      await authService.getProfile();
       setIsProcessing(false);
-      onGetToken(token, expiresAt);
+      onGetToken(token);
     } catch {
       handleFailOauthFlow();
     }
