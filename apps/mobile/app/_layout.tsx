@@ -48,6 +48,7 @@ Sentry.init({
   debug: false,
   integrations: [reactNavigationIntegration],
   enabled: !__DEV__,
+  sampleRate: 0.5,
   beforeBreadcrumb,
 });
 
