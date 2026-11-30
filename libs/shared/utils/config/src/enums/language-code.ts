@@ -8,4 +8,5 @@ export enum LanguageCode {
   CHINESE = 'zh',
   JAPANESE = 'ja',
   ROMANIAN = 'ro',
+  ITALIAN = 'it',
 }

@@ -83,7 +83,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
         'expo-localization',
         {
           supportedLocales: {
-            ios: ['en', 'de', 'es', 'fr', 'pt-BR', 'ru', 'zh-Hans', 'ja', 'ro'],
+            ios: ['en', 'de', 'es', 'fr', 'pt-BR', 'ru', 'zh-Hans', 'ja', 'ro', 'it'],
           },
         },
       ],
