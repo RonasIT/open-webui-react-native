@@ -1,7 +1,7 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { HttpStatusCode } from 'axios';
+import { AxiosError, HttpStatusCode } from 'axios';
 import { ReactElement, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { SupportLink } from '@open-webui-react-native/mobile/auth/ui/support-link';
@@ -12,8 +12,13 @@ import {
   FormFloatedLabelInput,
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
-import { appConfigurationApi, authApi, SignInResponse } from '@open-webui-react-native/shared/data-access/api';
-import { isCloudflareAccessError } from '@open-webui-react-native/shared/data-access/api-client';
+import {
+  appConfigurationApi,
+  authApi,
+  Configuration,
+  SignInResponse,
+} from '@open-webui-react-native/shared/data-access/api';
+import { ApiErrorData, isCloudflareAccessError } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { normalizeServerUrl, resolveApiUrl } from '@open-webui-react-native/shared/utils/config';
@@ -23,6 +28,12 @@ import { ConnectFormSchema } from './forms';
 import { hasSupportedSignIn } from './utils';
 
 const apiUrlPlaceholder = 'https://yoururl.com/api';
+
+interface ServerCheck {
+  apiUrl: string;
+  config?: Configuration;
+  error: AxiosError<ApiErrorData> | null;
+}
 
 export interface ConnectProps {
   onContinue: () => void;
@@ -34,8 +45,9 @@ export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
 
   const accessSheetRef = useRef<BottomSheetModal>(null);
   // NOTE: Results are shown only for the address checked by "Continue" here, not for one cached from earlier.
-  // A repeated check keeps the last result on screen until the new one comes, so the layout does not jump.
-  const [checkedApiUrl, setCheckedApiUrl] = useState<string>();
+  // Kept here, not read from the query: a refetch of a server that never answered clears the query's error,
+  // so the text under the field would vanish during a repeated check and the layout would jump.
+  const [serverCheck, setServerCheck] = useState<ServerCheck>();
 
   const {
     control,
@@ -51,18 +63,13 @@ export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
   const serverUrl = normalizeServerUrl(url);
   const apiUrl = resolveApiUrl(serverUrl);
 
-  const {
-    data: config,
-    error,
-    fetchStatus,
-    refetch,
-  } = appConfigurationApi.useGetServerConfiguration(apiUrl, { enabled: false });
+  const { fetchStatus, refetch } = appConfigurationApi.useGetServerConfiguration(apiUrl, { enabled: false });
   const { mutate: signIn, isPending: isSigningIn } = authApi.useSignInWithEmailPassword({});
 
   // NOTE: Offline the check is paused rather than failed, so the field stays locked until it ends.
   const isChecking = fetchStatus !== 'idle';
-  const isChecked = checkedApiUrl === apiUrl;
-  const isAccessRequired = isChecked && isCloudflareAccessError(error);
+  const checkResult = serverCheck?.apiUrl === apiUrl ? serverCheck : undefined;
+  const isAccessRequired = isCloudflareAccessError(checkResult?.error);
   const isContinueDisabled = !isValid || !serverUrl;
 
   const handleSignInWithoutAuth = (response: SignInResponse): void => {
@@ -81,7 +88,7 @@ export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
     }
 
     const result = await refetch();
-    setCheckedApiUrl(apiUrl);
+    setServerCheck({ apiUrl, config: result.data, error: result.error });
 
     if (normalizeServerUrl(getValues('url')) !== serverUrl) {
       return;
@@ -132,9 +139,11 @@ export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
       return errors.url.message;
     }
 
-    if (!isChecked || isAccessRequired) {
+    if (!checkResult || isAccessRequired) {
       return;
     }
+
+    const { config, error } = checkResult;
 
     if (error) {
       const responseStatus = error.response?.status;
