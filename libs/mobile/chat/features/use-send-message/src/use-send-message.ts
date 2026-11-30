@@ -4,6 +4,7 @@ import {
   ChatGenerationOption,
   ChatResponse,
   chatApi,
+  createMessagesList,
   isTemporaryChatId,
   patchChatQueryData,
   prepareCompleteChatPayload,
@@ -51,7 +52,7 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
         const completePayload = prepareCompleteChatPayload({
           chatId: data.id!,
           messageId: data.chat!.history.currentId,
-          messages: data.chat!.messages,
+          messages: createMessagesList(payload.chat!.history, payload.chat!.history.currentId),
           sessionId: socketSessionId,
           model,
           generationOptions,

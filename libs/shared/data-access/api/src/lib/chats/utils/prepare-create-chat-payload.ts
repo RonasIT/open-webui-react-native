@@ -35,7 +35,6 @@ export function prepareCreateChatPayload({
   return new CreateNewChatRequest({
     chat: new Chat({
       history,
-      messages,
       timestamp: timestampMs,
       title: i18n.t('SHARED.COMMON.TEXT_NEW_CHAT'),
       id: '',

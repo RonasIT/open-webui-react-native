@@ -5,6 +5,7 @@ import {
   chatApi,
   Chat,
   ChatResponse,
+  createMessagesList,
   isTemporaryChatId,
   patchChatQueryData,
   prepareCompleteChatPayload,
@@ -98,7 +99,7 @@ export const useEditMessage = ({ chat, modelId }: UseEditMessageProps): typeof r
       const completePayload = prepareCompleteChatPayload({
         chatId: data.id,
         messageId: data.chat!.history.currentId,
-        messages: data.chat!.messages,
+        messages: createMessagesList(preparedChat.chat!.history, preparedChat.chat!.history.currentId),
         sessionId: socketSessionId,
         model: modelId,
       });

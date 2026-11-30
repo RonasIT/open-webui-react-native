@@ -4,7 +4,6 @@ import {
   chatApi,
   chatQueriesKeys,
   ChatResponse,
-  createMessagesList,
   deleteMessageFromHistory,
   isTemporaryChatId,
 } from '@open-webui-react-native/shared/data-access/api';
@@ -27,9 +26,8 @@ export function useDeleteMessage({ chatId, onDeleted }: UseDeleteMessageArgs): t
       if (!draft) return draft;
 
       const history = deleteMessageFromHistory(draft.chat.history, messageId);
-      const messages = createMessagesList(history, history.currentId);
 
-      return new ChatResponse({ ...draft, chat: new Chat({ ...draft.chat, history, messages }) });
+      return new ChatResponse({ ...draft, chat: new Chat({ ...draft.chat, history }) });
     });
     onDeleted();
   };

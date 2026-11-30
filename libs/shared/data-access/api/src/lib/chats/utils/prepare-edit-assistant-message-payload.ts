@@ -24,9 +24,6 @@ export function prepareEditAssistantMessagePayload(
 
   messagesMap[messageId] = updatedMessage;
 
-  // NOTE: Open WebUI 0.13.5+ returns the chat without the legacy `messages` list, only `history`.
-  const updatedMessagesList = oldData.chat.messages?.map((m) => (m.id === messageId ? updatedMessage : m));
-
   const lastAssistantMessage =
     history.lastAssistantMessage?.id === messageId ? updatedMessage : history.lastAssistantMessage;
 
@@ -39,7 +36,6 @@ export function prepareEditAssistantMessagePayload(
         messages: messagesMap,
         lastAssistantMessage,
       },
-      messages: updatedMessagesList,
     },
   };
 }
