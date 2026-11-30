@@ -20,7 +20,7 @@ export interface CloudflareAccessSheetProps {
 }
 
 export function CloudflareAccessSheet({ ref, serverUrl, onClose, onAccessPass }: CloudflareAccessSheetProps): ReactElement {
-  const translate = useTranslation('AUTH.CONNECT.CLOUDFLARE_ACCESS_SHEET');
+  const translate = useTranslation('AUTH.SIGN_IN_TO_API.CLOUDFLARE_ACCESS_SHEET');
   const bottomInset = useBottomInset();
 
   const [isAccessWebViewVisible, setIsAccessWebViewVisible] = useState(false);

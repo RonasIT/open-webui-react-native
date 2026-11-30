@@ -12,6 +12,7 @@ import {
   FormFloatedLabelInput,
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { navigationConfig, useInitialNavigation } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import {
   appConfigurationApi,
   authApi,
@@ -22,9 +23,10 @@ import { ApiErrorData, isCloudflareAccessError } from '@open-webui-react-native/
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { normalizeServerUrl, resolveApiUrl } from '@open-webui-react-native/shared/utils/config';
+import { useNavigateOnce } from '@open-webui-react-native/shared/utils/navigation';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { CloudflareAccessSheet } from './components';
-import { ConnectFormSchema } from './forms';
+import { SignInToApiFormSchema } from './forms';
 import { hasSupportedSignIn } from './utils';
 
 const apiUrlPlaceholder = 'https://yoururl.com/api';
@@ -35,13 +37,10 @@ interface ServerCheck {
   error: AxiosError<ApiErrorData> | null;
 }
 
-export interface ConnectProps {
-  onContinue: () => void;
-  onSignIn: () => void;
-}
-
-export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
-  const translate = useTranslation('AUTH.CONNECT');
+export function SignInToApi(): ReactElement {
+  const translate = useTranslation('AUTH.SIGN_IN_TO_API');
+  const { resetToCreateChatScreen } = useInitialNavigation();
+  const navigateOnce = useNavigateOnce();
 
   const accessSheetRef = useRef<BottomSheetModal>(null);
   // NOTE: Results are shown only for the address checked by "Continue" here, not for one cached from earlier.
@@ -53,9 +52,9 @@ export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
     control,
     getValues,
     formState: { isValid, errors },
-  } = useForm<ConnectFormSchema>({
-    defaultValues: new ConnectFormSchema({ url: appStorageService.apiUrl.get() ?? '' }),
-    resolver: yupResolver(ConnectFormSchema.validationSchema),
+  } = useForm<SignInToApiFormSchema>({
+    defaultValues: new SignInToApiFormSchema({ url: appStorageService.apiUrl.get() ?? '' }),
+    resolver: yupResolver(SignInToApiFormSchema.validationSchema),
     mode: 'onChange',
   });
   const url = useWatch({ control, name: 'url' });
@@ -77,7 +76,7 @@ export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
       return;
     }
 
-    onSignIn();
+    resetToCreateChatScreen();
     setTimeout(() => ToastService.showSuccess(translate('TEXT_YOU_LOGGED_IN')), 250);
   };
 
@@ -125,7 +124,7 @@ export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
       return;
     }
 
-    onContinue();
+    navigateOnce(`/${navigationConfig.auth.signIn}`);
   };
 
   const handleAccessPass = (value: string): void => {
