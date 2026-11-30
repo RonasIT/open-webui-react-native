@@ -93,7 +93,12 @@ export default function ChatListScreen(): ReactElement {
           }
         />
         <View className='flex-1'>
-          <NoConnectionBanner isVisible={isOfflineMode} />
+          {isOfflineMode && (
+            // NOTE: The banner is absolute; the wrapper keeps its place so it does not cover the search field.
+            <View className='h-48'>
+              <NoConnectionBanner isVisible />
+            </View>
+          )}
           <ChatMenuList
             onSearchPress={withOfflineGuard(handleSearchPress)}
             onChatPress={handleChatPress}
