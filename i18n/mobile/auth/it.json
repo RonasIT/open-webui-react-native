@@ -1,26 +1,33 @@
 {
   "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "Accedi",
+      "TEXT_DESCRIPTION": "Inserisci l'URL del server API per accedere",
+      "TEXT_API_URL": "URL API",
+      "BUTTON_CONTINUE": "Continua",
+      "TEXT_SERVER_UNREACHABLE": "Impossibile raggiungere il server. Controlla l'indirizzo e la connessione. Per un server locale HTTP, inizia con http://.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "Il server ha risposto, ma non è un server Open WebUI. Controlla l'indirizzo.",
+      "TEXT_SSO_MISCONFIGURED": "L'accesso non è configurato su questo server. Contatta l'amministratore.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Questo metodo di accesso non è supportato dall'app. Prova un'altra opzione.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Questo server è protetto da Cloudflare Access",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Accesso a Cloudflare Access effettuato",
+      "TEXT_YOU_LOGGED_IN": "Accesso effettuato.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "Accedi con Cloudflare",
+        "TEXT_DESCRIPTION": "Sembra che il server API sia protetto da Cloudflare Access. Accedi con Cloudflare per continuare l'accesso.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Accedi con Cloudflare"
+      }
+    },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "Accedi",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · tramite Cloudflare Access",
       "TEXT_YOU_LOGGED_IN": "Accesso effettuato.",
-      "TEXT_NEED_HELP_OR_FEEDBACK": "Hai bisogno di aiuto o vuoi inviare un feedback?",
-      "TEXT_EMAIL_RONAS_IT": "Invia un email a Ronas IT",
-      "TEXT_NO_EMAIL_APP_FOUND": "Nessuna app email trovata. Scrivi a {{email}}.",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "Indirizzo email",
         "TEXT_PASSWORD": "Password",
-        "TEXT_API_URL": "URL API",
         "TEXT_ENTER_YOUR_PASSWORD": "Inserisci la tua password",
         "BUTTON_SIGN_IN": "Accedi",
-        "TEXT_SSO_MISCONFIGURED": "L'accesso non è configurato su questo server. Contatta l'amministratore.",
-        "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Questo metodo di accesso non è supportato dall'app. Prova un'altra opzione.",
-        "TEXT_SERVER_UNREACHABLE": "Impossibile raggiungere il server. Controlla l'indirizzo e la connessione. Per un server locale HTTP, inizia con http://.",
-        "TEXT_NOT_OPEN_WEBUI_SERVER": "Il server ha risposto, ma non è un server Open WebUI. Controlla l'indirizzo.",
-        "BUTTON_RETRY_SERVER_CHECK": "Controlla di nuovo il server",
-        "TEXT_ACCOUNT_PENDING_APPROVAL": "Il tuo account è in attesa di approvazione dell'amministratore.",
-        "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Questo server è protetto da Cloudflare Access",
-        "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · tramite Cloudflare Access",
-        "BUTTON_SIGN_IN_TO_CLOUDFLARE_ACCESS": "Accedi a Cloudflare Access"
+        "TEXT_ACCOUNT_PENDING_APPROVAL": "Il tuo account è in attesa di approvazione dell'amministratore."
       },
       "OAUTH_SIGN_IN": {
         "BUTTON_CONTINUE_WITH": "Continua con {{provider}}"
@@ -30,9 +37,15 @@
         "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Questo metodo di accesso non è disponibile. Usa un'altra opzione."
       },
       "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "Accedi a Cloudflare Access",
         "BUTTON_CLOSE": "Chiudi",
         "TEXT_ACCESS_PASS_NOT_RECEIVED": "Impossibile accedere a Cloudflare Access. Riprova."
       }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "Hai bisogno di aiuto o vuoi inviare un feedback?",
+      "TEXT_EMAIL_RONAS_IT": "Invia un email a Ronas IT",
+      "TEXT_NO_EMAIL_APP_FOUND": "Nessuna app email trovata. Scrivi a {{email}}."
     },
     "MFA_VERIFICATION": {
       "TEXT_TITLE": "Verifica il tuo accesso",
