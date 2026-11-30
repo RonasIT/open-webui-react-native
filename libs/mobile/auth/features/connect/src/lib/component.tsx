@@ -34,6 +34,7 @@ export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
 
   const accessSheetRef = useRef<BottomSheetModal>(null);
   // NOTE: Results are shown only for the address checked by "Continue" here, not for one cached from earlier.
+  // A repeated check keeps the last result on screen until the new one comes, so the layout does not jump.
   const [checkedApiUrl, setCheckedApiUrl] = useState<string>();
 
   const {
@@ -60,7 +61,7 @@ export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
 
   // NOTE: Offline the check is paused rather than failed, so the field stays locked until it ends.
   const isChecking = fetchStatus !== 'idle';
-  const isChecked = checkedApiUrl === apiUrl && !isChecking;
+  const isChecked = checkedApiUrl === apiUrl;
   const isAccessRequired = isChecked && isCloudflareAccessError(error);
   const isContinueDisabled = !isValid || !serverUrl;
 
@@ -79,8 +80,8 @@ export function Connect({ onContinue, onSignIn }: ConnectProps): ReactElement {
       return;
     }
 
-    setCheckedApiUrl(apiUrl);
     const result = await refetch();
+    setCheckedApiUrl(apiUrl);
 
     if (normalizeServerUrl(getValues('url')) !== serverUrl) {
       return;
