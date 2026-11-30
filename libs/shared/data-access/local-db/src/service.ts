@@ -189,12 +189,17 @@ class LocalDbService {
     });
   }
 
-  public getChats(filter: { folderId?: string; pinned?: boolean } = {}): Promise<Array<LocalChatSummary>> {
+  // NOTE: `folderId: null` selects the chats outside any folder, as the server's default chat list does.
+  public getChats(
+    filter: { folderId?: string | null; pinned?: boolean; page?: number; perPage?: number } = {},
+  ): Promise<Array<LocalChatSummary>> {
     return readLocalDb('getChats', [], async (db) => {
       const conditions: Array<string> = [];
       const params: Array<SQLiteBindValue> = [];
 
-      if (filter.folderId !== undefined) {
+      if (filter.folderId === null) {
+        conditions.push('folder_id IS NULL');
+      } else if (filter.folderId !== undefined) {
         conditions.push('folder_id = ?');
         params.push(filter.folderId);
       }
@@ -205,9 +210,16 @@ class LocalDbService {
       }
 
       const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+      const { page, perPage } = filter;
+      const limit = page && perPage ? 'LIMIT ? OFFSET ?' : '';
+
+      if (page && perPage) {
+        params.push(perPage, (page - 1) * perPage);
+      }
+
       const rows = await db.getAllAsync<Omit<LocalChatSummary, 'pinned'> & { pinned: number }>(
         `SELECT id, title, folder_id, pinned, created_at, updated_at, content_updated_at
-        FROM chats ${where} ORDER BY updated_at DESC`,
+        FROM chats ${where} ORDER BY updated_at DESC ${limit}`,
         params,
       );
 

@@ -1,5 +1,6 @@
 import { useSelector } from '@legendapp/state/react';
 import { ChatsList } from '@open-webui-react-native/mobile/folder/features/chats-list';
+import { NoConnectionBanner } from '@open-webui-react-native/mobile/shared/ui/no-connection-banner';
 import { AppHeader, AppScreen, IconButton } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { FolderScreenParams, navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { AccessPermission, foldersApi } from '@open-webui-react-native/shared/data-access/api';
@@ -51,6 +52,7 @@ export default function FolderScreen(): ReactElement {
           }
         />
       }>
+      <NoConnectionBanner isVisible={isOfflineMode} />
       <ChatsList folderId={id} onChatPress={handleChatPress} />
     </AppScreen>
   );

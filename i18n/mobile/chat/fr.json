@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "Envoyer un message",
       "TEXT_READ_ONLY": "Lecture seule",
       "TEXT_MODEL_NOT_SELECTED": "Modèle non sélectionné",
-      "TEXT_MESSAGE_QUEUED": "Message mis en file d'attente"
+      "TEXT_MESSAGE_QUEUED": "Message mis en file d'attente",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Cette discussion n'est pas encore disponible hors ligne"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {

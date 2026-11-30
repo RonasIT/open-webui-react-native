@@ -49,6 +49,8 @@ function useGetChatList(): UseInfiniteQueryResult<Array<ChatListItem>, AxiosErro
     queryFn: ({ pageParam }) => chatService.getChatList({ page: pageParam }),
     queryKey: chatServiceConfig.getChatListQueryKey,
     initialPageParam: 1,
+    // NOTE: `online` would never run the query while offline, so the local database would not be read.
+    networkMode: 'offlineFirst',
     refetchOnMount: (query) => refetchOnMountWithStaleCheck(query),
     getNextPageParam: (lastPage, result, lastPageParam) =>
       getNextPageParam({ lastPage, result, lastPageParam, itemsPerPage: chatServiceConfig.chatsPerPage }),
@@ -72,6 +74,8 @@ function useGetPinnedChatList(): UseQueryResult<Array<ChatListItem>, AxiosError<
   const result = useQuery({
     queryFn: () => chatService.getPinnedChatList(),
     queryKey: chatServiceConfig.getPinnedChatListQueryKey,
+    // NOTE: `online` would never run the query while offline, so the local database would not be read.
+    networkMode: 'offlineFirst',
   });
 
   return result as UseQueryResult<Array<ChatListItem>, AxiosError<ApiErrorData>>;

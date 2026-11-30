@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "メッセージを送信",
       "TEXT_READ_ONLY": "閲覧のみ",
       "TEXT_MODEL_NOT_SELECTED": "モデルが選択されていません",
-      "TEXT_MESSAGE_QUEUED": "メッセージをキューに追加しました"
+      "TEXT_MESSAGE_QUEUED": "メッセージをキューに追加しました",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "このチャットはまだオフラインで利用できません"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {

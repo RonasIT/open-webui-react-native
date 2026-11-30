@@ -128,6 +128,9 @@ function useGetFolders(
   return useQuery<Array<FolderListItem>, AxiosError<ApiErrorData>>({
     queryFn: () => foldersService.getFolders(),
     queryKey: foldersApiConfig.getFoldersQueryKey,
+    // NOTE: `online` would never run the query while offline, so the local database would not be read.
+    networkMode: 'offlineFirst',
+
     ...props,
   });
 }
@@ -152,6 +155,9 @@ function useGetFolderChatList(
     queryFn: ({ pageParam }) => foldersService.getFolderChatList({ folderId, page: pageParam }),
     queryKey: foldersApiConfig.getFolderChatListQueryKey(folderId),
     initialPageParam: 1,
+    // NOTE: `online` would never run the query while offline, so the local database would not be read.
+    networkMode: 'offlineFirst',
+
     getNextPageParam: (lastPage, result, lastPageParam) =>
       getNextPageParam({ lastPage, result, lastPageParam, itemsPerPage: foldersApiConfig.chatsPerPage }),
     select: (data) => data.pages.flat(),

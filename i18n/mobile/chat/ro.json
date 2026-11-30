@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "Trimite un mesaj",
       "TEXT_READ_ONLY": "Doar citire",
       "TEXT_MODEL_NOT_SELECTED": "Niciun model selectat",
-      "TEXT_MESSAGE_QUEUED": "Mesaj adăugat în coadă"
+      "TEXT_MESSAGE_QUEUED": "Mesaj adăugat în coadă",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Această conversație nu este încă disponibilă offline"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {
