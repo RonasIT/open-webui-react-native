@@ -93,7 +93,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
         {
           image: './assets/splash.png',
           backgroundColor: '#ffffff',
-          imageWidth: 100,
+          imageWidth: 140,
           dark: {
             image: './assets/splash-dark.png',
             backgroundColor: '#000000',
