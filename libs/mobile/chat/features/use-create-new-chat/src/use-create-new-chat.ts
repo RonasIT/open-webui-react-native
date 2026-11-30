@@ -130,7 +130,7 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
 
         const completePayload = prepareCompleteChatPayload({
           chatId: data.id,
-          messageId: data.chat.history.currentId,
+          messageId: payload.chat.history.currentId,
           messages: createMessagesList(payload.chat.history, payload.chat.history.currentId),
           sessionId: socketSessionId,
           model,

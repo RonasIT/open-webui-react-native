@@ -98,7 +98,7 @@ export const useEditMessage = ({ chat, modelId }: UseEditMessageProps): typeof r
 
       const completePayload = prepareCompleteChatPayload({
         chatId: data.id,
-        messageId: data.chat!.history.currentId,
+        messageId: preparedChat.chat!.history.currentId,
         messages: createMessagesList(preparedChat.chat!.history, preparedChat.chat!.history.currentId),
         sessionId: socketSessionId,
         model: modelId,
