@@ -16,6 +16,38 @@
         "TEXT_TITLE": "Iniciar sesión con Cloudflare",
         "TEXT_DESCRIPTION": "Parece que el servidor API está protegido por Cloudflare Access. Inicia sesión con Cloudflare para continuar.",
         "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Iniciar sesión con Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Ajustes de conexión adicionales",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Encabezados de solicitud personalizados",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Configúralos para conectarte a un servidor protegido por Cloudflare Access o a un proxy que requiere encabezados HTTP personalizados"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Encabezados de solicitud personalizados",
+      "TEXT_DESCRIPTION": "Configura encabezados HTTP si usas un proxy o una pasarela que solo deja pasar las solicitudes con ciertos encabezados.",
+      "TEXT_HEADERS_IN_USE": "Encabezados en uso",
+      "TEXT_NO_HEADERS": "Aún no se han añadido encabezados de solicitud personalizados",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Añade encabezados para Cloudflare Access:"
+      },
+      "CUSTOM_HEADER_ROW": {
+        "BUTTON_EDIT": "Editar",
+        "BUTTON_DELETE": "Eliminar"
+      },
+      "CUSTOM_HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Añadir encabezado personalizado",
+        "TEXT_EDIT_TITLE": "Editar encabezado personalizado",
+        "LABEL_NAME": "Nombre",
+        "PLACEHOLDER_NAME": "Introduce el nombre del encabezado",
+        "LABEL_VALUE": "Valor",
+        "PLACEHOLDER_VALUE": "Valor",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Introduce el nombre del encabezado",
+          "TEXT_NAME_RESERVED": "La aplicación define este encabezado y no se puede cambiar",
+          "TEXT_NAME_TAKEN": "Ya existe un encabezado con este nombre",
+          "TEXT_VALUE_REQUIRED": "Introduce el valor del encabezado"
+        }
       }
     },
     "SIGN_IN": {

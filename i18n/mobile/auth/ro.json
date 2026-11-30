@@ -16,6 +16,38 @@
         "TEXT_TITLE": "Conectează-te cu Cloudflare",
         "TEXT_DESCRIPTION": "Se pare că serverul API este protejat de Cloudflare Access. Conectează-te cu Cloudflare pentru a continua.",
         "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Conectează-te cu Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Setări suplimentare de conectare",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Anteturi de cerere personalizate",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Configurează-le pentru a te conecta la un server din spatele Cloudflare Access sau al unui proxy care cere anteturi HTTP personalizate"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Anteturi de cerere personalizate",
+      "TEXT_DESCRIPTION": "Configurează anteturi HTTP dacă folosești un proxy sau un gateway care lasă să treacă o cerere doar cu anumite anteturi.",
+      "TEXT_HEADERS_IN_USE": "Anteturi utilizate",
+      "TEXT_NO_HEADERS": "Nu a fost adăugat încă niciun antet de cerere personalizat",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Adaugă anteturi pentru Cloudflare Access:"
+      },
+      "CUSTOM_HEADER_ROW": {
+        "BUTTON_EDIT": "Editează",
+        "BUTTON_DELETE": "Șterge"
+      },
+      "CUSTOM_HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Adaugă un antet personalizat",
+        "TEXT_EDIT_TITLE": "Editează antetul personalizat",
+        "LABEL_NAME": "Nume",
+        "PLACEHOLDER_NAME": "Introdu numele antetului",
+        "LABEL_VALUE": "Valoare",
+        "PLACEHOLDER_VALUE": "Valoare",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Introdu numele antetului",
+          "TEXT_NAME_RESERVED": "Acest antet este setat de aplicație și nu poate fi schimbat",
+          "TEXT_NAME_TAKEN": "Există deja un antet cu acest nume",
+          "TEXT_VALUE_REQUIRED": "Introdu valoarea antetului"
+        }
       }
     },
     "SIGN_IN": {

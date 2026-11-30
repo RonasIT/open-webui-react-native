@@ -3,6 +3,7 @@ import { useQuery, UseQueryOptions, UseQueryResult } from '@tanstack/react-query
 import { AxiosError } from 'axios';
 import { useEffect } from 'react';
 import { ApiErrorData, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
+import { getServerCustomHeaders } from '@open-webui-react-native/shared/data-access/auth';
 import { refetchOnMountWithStaleCheck } from '@open-webui-react-native/shared/data-access/persist-query-helpers';
 import { appConfigurationApiConfig } from './config';
 import { Configuration } from './models';
@@ -37,7 +38,8 @@ export function useGetAppConfiguration(
 }
 
 // NOTE: The config of a server given by its URL, before or right after it is saved: the connect screen checks it,
-// the sign-in screen reads the checked result from the cache.
+// the sign-in screen reads the checked result from the cache. The check carries the custom headers entered for this
+// address, since the server is not saved yet and the shared header function does not know it.
 export function useGetServerConfiguration(
   serverUrl: string,
   options?: Omit<UseQueryOptions<Configuration, AxiosError<ApiErrorData>>, 'queryKey' | 'queryFn'>,
@@ -50,6 +52,7 @@ export function useGetServerConfiguration(
         url: configUrl,
         skipToast: true,
         skipSentryReport: true,
+        headers: Object.fromEntries(getServerCustomHeaders(serverUrl).map(({ name, value }) => [name, value])),
         timeout: appConfigurationApiConfig.urlConfigRequestTimeout,
       }),
     queryKey: appConfigurationApiConfig.getUrlConfigQueryKey(configUrl),

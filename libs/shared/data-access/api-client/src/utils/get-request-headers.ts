@@ -13,19 +13,32 @@ const readOrigin = (url: string): string | undefined => {
   }
 };
 
-// NOTE: Headers go only to our server: the saved one, or the one the Access pass was issued for before it is saved.
+// NOTE: Headers go only to our server: the saved one, or the one the Access pass or the custom headers belong to
+// before it is saved.
 export const getRequestHeaders = (requestUrl: string): Record<string, string> | undefined => {
   const requestOrigin = readOrigin(requestUrl);
   const accessPass = authState$.accessPass.get();
+  const customHeaders = authState$.customHeaders.get();
   const isSavedServer = !!requestOrigin && requestOrigin === readOrigin(getApiUrl());
   const isAccessPassServer = !!requestOrigin && !!accessPass && requestOrigin === readOrigin(accessPass.serverUrl);
+  const isCustomHeadersServer =
+    !!requestOrigin && !!customHeaders.serverUrl && requestOrigin === readOrigin(customHeaders.serverUrl);
 
-  if (!isSavedServer && !isAccessPassServer) {
+  if (!isSavedServer && !isAccessPassServer && !isCustomHeadersServer) {
     return undefined;
   }
 
+  const headers: Record<string, string> = {};
+
+  // NOTE: Set first, so a header the app sets itself is never replaced by one the person entered.
+  if (isCustomHeadersServer) {
+    customHeaders.headers.forEach(({ name, value }) => {
+      headers[name] = value;
+    });
+  }
+
   // NOTE: With this header Cloudflare Access answers 401 instead of a redirect the device follows to its login page.
-  const headers: Record<string, string> = { 'X-Requested-With': 'XMLHttpRequest' };
+  headers['X-Requested-With'] = 'XMLHttpRequest';
   const token = appStorageService.token.get();
 
   if (token && isSavedServer) {

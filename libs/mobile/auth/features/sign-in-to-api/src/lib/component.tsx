@@ -1,5 +1,6 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { AxiosError, HttpStatusCode } from 'axios';
 import { ReactElement, useRef, useState } from 'react';
@@ -20,12 +21,12 @@ import {
   SignInResponse,
 } from '@open-webui-react-native/shared/data-access/api';
 import { ApiErrorData, isCloudflareAccessError } from '@open-webui-react-native/shared/data-access/api-client';
-import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { authState$, getServerCustomHeaders } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { normalizeServerUrl, resolveApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { useNavigateOnce } from '@open-webui-react-native/shared/utils/navigation';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
-import { CloudflareAccessSheet } from './components';
+import { CloudflareAccessSheet, CustomHeadersRow } from './components';
 import { SignInToApiFormSchema } from './forms';
 import { hasSupportedSignIn } from './utils';
 
@@ -70,6 +71,7 @@ export function SignInToApi(): ReactElement {
   const checkResult = serverCheck?.apiUrl === apiUrl ? serverCheck : undefined;
   const isAccessRequired = isCloudflareAccessError(checkResult?.error);
   const isContinueDisabled = !isValid || !serverUrl;
+  const customHeadersCount = useSelector(() => getServerCustomHeaders(apiUrl).length);
 
   const handleSignInWithoutAuth = (response: SignInResponse): void => {
     if (!response.token) {
@@ -108,6 +110,8 @@ export function SignInToApi(): ReactElement {
       authState$.clearAccessPass();
     }
 
+    // NOTE: The headers entered for this address become the server's; the ones of another server are dropped.
+    authState$.bindCustomHeaders(apiUrl);
     appStorageService.apiUrl.set(serverUrl);
 
     if (!hasSupportedSignIn(result.data)) {
@@ -126,6 +130,9 @@ export function SignInToApi(): ReactElement {
 
     navigateOnce(`/${navigationConfig.auth.signIn}`);
   };
+
+  const handleCustomHeadersPress = (): void =>
+    navigateOnce(`/${navigationConfig.auth.customHeaders({ serverUrl: apiUrl })}`);
 
   const handleAccessPass = (value: string): void => {
     accessSheetRef.current?.dismiss();
@@ -194,6 +201,7 @@ export function SignInToApi(): ReactElement {
           error={getErrorText()}
           helperText={isAccessRequired ? translate('TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS') : undefined}
         />
+        <CustomHeadersRow count={customHeadersCount} onPress={handleCustomHeadersPress} />
         <AppButton
           text={translate('BUTTON_CONTINUE')}
           testID='connect-continue'

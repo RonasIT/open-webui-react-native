@@ -16,6 +16,38 @@
         "TEXT_TITLE": "Entrar com o Cloudflare",
         "TEXT_DESCRIPTION": "Parece que o servidor de API está protegido pelo Cloudflare Access. Entre com o Cloudflare para continuar.",
         "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Entrar com o Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Configurações de conexão adicionais",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Cabeçalhos de solicitação personalizados",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Configure para se conectar a um servidor protegido pelo Cloudflare Access ou a um proxy que exige cabeçalhos HTTP personalizados"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Cabeçalhos de solicitação personalizados",
+      "TEXT_DESCRIPTION": "Configure cabeçalhos HTTP se você usa um proxy ou gateway que só deixa passar solicitações com determinados cabeçalhos.",
+      "TEXT_HEADERS_IN_USE": "Cabeçalhos em uso",
+      "TEXT_NO_HEADERS": "Nenhum cabeçalho de solicitação personalizado adicionado ainda",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Adicione cabeçalhos para o Cloudflare Access:"
+      },
+      "CUSTOM_HEADER_ROW": {
+        "BUTTON_EDIT": "Editar",
+        "BUTTON_DELETE": "Excluir"
+      },
+      "CUSTOM_HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Adicionar cabeçalho personalizado",
+        "TEXT_EDIT_TITLE": "Editar cabeçalho personalizado",
+        "LABEL_NAME": "Nome",
+        "PLACEHOLDER_NAME": "Digite o nome do cabeçalho",
+        "LABEL_VALUE": "Valor",
+        "PLACEHOLDER_VALUE": "Valor",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Digite o nome do cabeçalho",
+          "TEXT_NAME_RESERVED": "Este cabeçalho é definido pelo app e não pode ser alterado",
+          "TEXT_NAME_TAKEN": "Já existe um cabeçalho com este nome",
+          "TEXT_VALUE_REQUIRED": "Digite o valor do cabeçalho"
+        }
       }
     },
     "SIGN_IN": {

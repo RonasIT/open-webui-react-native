@@ -16,6 +16,38 @@
         "TEXT_TITLE": "Se connecter avec Cloudflare",
         "TEXT_DESCRIPTION": "Il semble que le serveur API soit protégé par Cloudflare Access. Connectez-vous avec Cloudflare pour poursuivre la connexion.",
         "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Se connecter avec Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Paramètres de connexion supplémentaires",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "En-têtes de requête personnalisés",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "À configurer pour se connecter à un serveur protégé par Cloudflare Access ou à un proxy qui exige des en-têtes HTTP personnalisés"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "En-têtes de requête personnalisés",
+      "TEXT_DESCRIPTION": "Configurez des en-têtes HTTP si vous passez par un proxy ou une passerelle qui ne laisse passer une requête qu'avec certains en-têtes.",
+      "TEXT_HEADERS_IN_USE": "En-têtes utilisés",
+      "TEXT_NO_HEADERS": "Aucun en-tête de requête personnalisé ajouté pour l'instant",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Ajouter des en-têtes pour Cloudflare Access :"
+      },
+      "CUSTOM_HEADER_ROW": {
+        "BUTTON_EDIT": "Modifier",
+        "BUTTON_DELETE": "Supprimer"
+      },
+      "CUSTOM_HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Ajouter un en-tête personnalisé",
+        "TEXT_EDIT_TITLE": "Modifier l'en-tête personnalisé",
+        "LABEL_NAME": "Nom",
+        "PLACEHOLDER_NAME": "Saisissez le nom de l'en-tête",
+        "LABEL_VALUE": "Valeur",
+        "PLACEHOLDER_VALUE": "Valeur",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Saisissez le nom de l'en-tête",
+          "TEXT_NAME_RESERVED": "Cet en-tête est défini par l'application et ne peut pas être modifié",
+          "TEXT_NAME_TAKEN": "Un en-tête portant ce nom existe déjà",
+          "TEXT_VALUE_REQUIRED": "Saisissez la valeur de l'en-tête"
+        }
       }
     },
     "SIGN_IN": {

@@ -26,7 +26,7 @@ export function AccessPassExpiredSheet(): ReactElement {
 
   const handleSignOutPress = (): void => {
     setIsAccessWebViewVisible(false);
-    logout({ shouldClearAccessPass: true });
+    logout({ shouldClearProxyCredentials: true });
   };
 
   // NOTE: A pass issued to another person must not continue this person's Open WebUI session. It is saved first,

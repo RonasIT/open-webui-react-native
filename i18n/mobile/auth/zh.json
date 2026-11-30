@@ -16,6 +16,38 @@
         "TEXT_TITLE": "使用 Cloudflare 登录",
         "TEXT_DESCRIPTION": "API 服务器似乎受 Cloudflare Access 保护。请使用 Cloudflare 登录以继续。",
         "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "使用 Cloudflare 登录"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "其他连接设置",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "自定义请求头",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "用于连接位于 Cloudflare Access 之后的服务器，或需要自定义 HTTP 请求头的代理"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "自定义请求头",
+      "TEXT_DESCRIPTION": "如果您使用的代理或网关只放行带有特定请求头的请求，请在此设置 HTTP 请求头。",
+      "TEXT_HEADERS_IN_USE": "使用中的请求头",
+      "TEXT_NO_HEADERS": "尚未添加自定义请求头",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "为 Cloudflare Access 添加请求头："
+      },
+      "CUSTOM_HEADER_ROW": {
+        "BUTTON_EDIT": "编辑",
+        "BUTTON_DELETE": "删除"
+      },
+      "CUSTOM_HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "添加自定义请求头",
+        "TEXT_EDIT_TITLE": "编辑自定义请求头",
+        "LABEL_NAME": "名称",
+        "PLACEHOLDER_NAME": "输入请求头名称",
+        "LABEL_VALUE": "值",
+        "PLACEHOLDER_VALUE": "值",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "请输入请求头名称",
+          "TEXT_NAME_RESERVED": "该请求头由应用设置，无法更改",
+          "TEXT_NAME_TAKEN": "已存在同名请求头",
+          "TEXT_VALUE_REQUIRED": "请输入请求头的值"
+        }
       }
     },
     "SIGN_IN": {

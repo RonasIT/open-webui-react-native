@@ -7,14 +7,15 @@ import { queryPersister } from '@open-webui-react-native/shared/data-access/pers
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 
 interface LogoutOptions {
-  // NOTE: Only a sign-out the person chooses drops the Access pass; an expired session keeps it.
-  shouldClearAccessPass?: boolean;
+  // NOTE: Only a sign-out the person chooses drops the proxy credentials (the Access pass and the custom headers);
+  // an expired session keeps them.
+  shouldClearProxyCredentials?: boolean;
 }
 
 export const useLogout = (): { logout: (options?: LogoutOptions) => Promise<void> } => {
   const queryClient = useQueryClient();
 
-  const logout = async ({ shouldClearAccessPass }: LogoutOptions = {}): Promise<void> => {
+  const logout = async ({ shouldClearProxyCredentials }: LogoutOptions = {}): Promise<void> => {
     const token = appStorageService.token.get();
 
     // Not awaited: an unreachable server would block the logout until the system request timeout.
@@ -25,8 +26,9 @@ export const useLogout = (): { logout: (options?: LogoutOptions) => Promise<void
 
     authState$.logout();
 
-    if (shouldClearAccessPass) {
+    if (shouldClearProxyCredentials) {
       authState$.clearAccessPass();
+      authState$.clearCustomHeaders();
     }
 
     queryClient.removeQueries();

@@ -16,6 +16,38 @@
         "TEXT_TITLE": "Sign in with Cloudflare",
         "TEXT_DESCRIPTION": "It looks like the API server is protected by Cloudflare Access. Please sign in with Cloudflare to continue signing in.",
         "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Sign In with Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Additional connection settings",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Custom request headers",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Set up to connect to server behind Cloudflare Access or a proxy that requires custom HTTP headers"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Custom request headers",
+      "TEXT_DESCRIPTION": "Set up HTTP headers if you run behind a proxy or gateway that lets a request through with certain headers only.",
+      "TEXT_HEADERS_IN_USE": "Headers in use",
+      "TEXT_NO_HEADERS": "No custom request headers added yet",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Add headers for Cloudflare Access:"
+      },
+      "CUSTOM_HEADER_ROW": {
+        "BUTTON_EDIT": "Edit",
+        "BUTTON_DELETE": "Delete"
+      },
+      "CUSTOM_HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Add custom header",
+        "TEXT_EDIT_TITLE": "Edit custom header",
+        "LABEL_NAME": "Name",
+        "PLACEHOLDER_NAME": "Enter header name",
+        "LABEL_VALUE": "Value",
+        "PLACEHOLDER_VALUE": "Value",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Enter a header name",
+          "TEXT_NAME_RESERVED": "This header is set by the app and cannot be changed",
+          "TEXT_NAME_TAKEN": "A header with this name already exists",
+          "TEXT_VALUE_REQUIRED": "Enter a header value"
+        }
       }
     },
     "SIGN_IN": {
