@@ -10,7 +10,7 @@ export class SignInResponse extends Profile {
   public tokenType: string;
 
   @Expose({ name: 'expires_at' })
-  public expiresAt: number;
+  public expiresAt: number | null;
 
   @Expose({ name: 'next_step' })
   public nextStep?: MfaNextStep;

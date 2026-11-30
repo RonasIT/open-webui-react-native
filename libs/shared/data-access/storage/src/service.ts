@@ -10,6 +10,8 @@ export const storage = new MMKV({
 
 class AppStorageService {
   public token = new StorageItem('token', storage);
+  // NOTE: When the token expires, in seconds (Open WebUI's `expires_at`); empty for a token that never expires.
+  public tokenExpiresAt = new StorageItem('tokenExpiresAt', storage);
   // NOTE: The Cloudflare Access pass with its server, as JSON; `authState$.accessPass` owns it.
   public accessPass = new StorageItem('accessPass', storage);
   public apiUrl = new StorageItem('apiUrl', storage);

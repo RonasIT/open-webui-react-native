@@ -36,7 +36,7 @@ export function OauthSignIn({ provider, providerName, onSuccess }: OauthSignInPr
     setTimeout(() => openStep(challenge), 300);
   };
 
-  const handleToken = async (token: string): Promise<void> => {
+  const handleToken = async (token: string, expiresAt: number | null): Promise<void> => {
     handleCloseModal();
 
     // NOTE: Sign-in opens the socket, which reads the native jar once, so the WebView's cookies go first.
@@ -44,7 +44,7 @@ export function OauthSignIn({ provider, providerName, onSuccess }: OauthSignInPr
       await cookieService.clearOauthJar();
     }
 
-    authState$.signIn(token);
+    authState$.signIn(token, expiresAt);
     // NOTE: Lets `Stack.Protected` add the signed-in routes; a reset before that finds no `(main)` and fails.
     await new Promise<void>((resolve) => setTimeout(resolve, 100));
     onSuccess?.();

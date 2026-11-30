@@ -16,7 +16,7 @@ interface AuthState {
   // the sign-in WebView hands it over, even before the server is saved, and goes only to that server's origin.
   accessPass: AccessPass | null;
   logout: () => void;
-  signIn: (token: string) => void;
+  signIn: (token: string, expiresAt: number | null) => void;
   setAccessPass: (accessPass: AccessPass) => void;
   clearAccessPass: () => void;
 }
@@ -38,12 +38,14 @@ export const authState$: Observable<AuthState> = observable<AuthState>({
   accessPass: readSavedAccessPass(),
   logout: () => {
     appStorageService.token.set(null);
+    appStorageService.tokenExpiresAt.remove();
     authState$.isAuthenticated.set(false);
     authState$.isUnauthorized.set(false);
     authState$.isAccessPassExpired.set(false);
   },
-  signIn: (token) => {
+  signIn: (token, expiresAt) => {
     appStorageService.token.set(token);
+    appStorageService.tokenExpiresAt.set(expiresAt);
     authState$.isAuthenticated.set(true);
   },
   setAccessPass: (accessPass) => {

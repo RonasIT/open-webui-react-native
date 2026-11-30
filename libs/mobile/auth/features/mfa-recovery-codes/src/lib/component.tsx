@@ -16,6 +16,7 @@ export function MfaRecoveryCodes(): ReactElement {
 
   const recoveryCodes = useSelector(mfaState$.recoveryCodes) ?? [];
   const sessionToken = useSelector(mfaState$.sessionToken);
+  const sessionExpiresAt = useSelector(mfaState$.sessionExpiresAt);
 
   const [isSaved, setIsSaved] = useState(false);
 
@@ -26,7 +27,7 @@ export function MfaRecoveryCodes(): ReactElement {
 
   const handleContinue = (): void => {
     if (sessionToken) {
-      completeSignIn(sessionToken);
+      completeSignIn(sessionToken, sessionExpiresAt ?? null);
     }
   };
 

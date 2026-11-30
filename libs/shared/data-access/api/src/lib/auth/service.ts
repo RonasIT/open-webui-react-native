@@ -9,13 +9,14 @@ import { SignInResponse, SignInRequest, UpdateProfileRequest, UpdatePasswordRequ
 
 class AuthService {
   public async signInWithEmailPassword(request: SignInRequest): Promise<SignInResponse> {
-    const response: SignInResponse = await getApiService().post(`${authApiConfig.route}/signin`, request);
+    const response: object = await getApiService().post(`${authApiConfig.route}/signin`, request);
+    const signInResponse = plainToInstance(SignInResponse, response);
 
-    if (response.token) {
-      authState$.signIn(response.token);
+    if (signInResponse.token) {
+      authState$.signIn(signInResponse.token, signInResponse.expiresAt ?? null);
     }
 
-    return plainToInstance(SignInResponse, response);
+    return signInResponse;
   }
 
   // NOTE: Logout clears the token before the interceptor runs, so the header is taken here while it is still stored.

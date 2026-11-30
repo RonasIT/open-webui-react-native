@@ -63,7 +63,14 @@ export const appState$: Observable<AppState> = observable<AppState>({
     // NOTE: Awaited so the socket, which starts once signed in, never takes the old cookie.
     await cookieService.clearLegacyToken(getApiUrl());
 
-    if (token) {
+    const tokenExpiresAt = appStorageService.tokenExpiresAt.getNumber();
+
+    // NOTE: An expired token is a 401 that already happened: the usual forced logout follows, with no request
+    // and no Access sheet first. It keeps the Access pass, so the sign-in screen only asks for Open WebUI again.
+    if (token && tokenExpiresAt && tokenExpiresAt * 1000 <= Date.now()) {
+      authState$.logout();
+      authState$.isUnauthorized.set(true);
+    } else if (token) {
       authState$.isAuthenticated.set(true);
     }
 
