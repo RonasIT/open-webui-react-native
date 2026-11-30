@@ -110,7 +110,14 @@ export function SignInToApi(): ReactElement {
       authState$.clearAccessPass();
     }
 
-    // NOTE: The headers entered for this address become the server's; the ones of another server are dropped.
+    // NOTE: Saving another server drops the custom headers bound to the previous one, like its Access pass.
+    const boundServerUrl = authState$.customHeaders.serverUrl.get();
+
+    if (boundServerUrl && boundServerUrl !== apiUrl) {
+      authState$.clearCustomHeaders();
+    }
+
+    // NOTE: The headers entered for this address become the server's.
     authState$.bindCustomHeaders(apiUrl);
     appStorageService.apiUrl.set(serverUrl);
 

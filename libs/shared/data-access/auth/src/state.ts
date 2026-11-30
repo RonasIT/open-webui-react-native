@@ -91,14 +91,12 @@ export const authState$: Observable<AuthState> = observable<AuthState>({
     const boundServerUrl = authState$.customHeaders.serverUrl.get();
     persistCustomHeaders({ serverUrl: boundServerUrl === serverUrl ? boundServerUrl : null, headers });
   },
-  // NOTE: Called once the server check passes: the entered headers become this server's, and the ones of another
-  // server are dropped with it.
+  // NOTE: Called once the server check passes: the entered headers become this server's. A set already bound to a
+  // server is left as it is.
   bindCustomHeaders: (serverUrl) => {
     const { serverUrl: boundServerUrl, headers } = authState$.customHeaders.get();
 
-    if (boundServerUrl && boundServerUrl !== serverUrl) {
-      authState$.clearCustomHeaders();
-    } else if (!boundServerUrl && headers.length) {
+    if (!boundServerUrl && headers.length) {
       persistCustomHeaders({ serverUrl, headers });
     }
   },
