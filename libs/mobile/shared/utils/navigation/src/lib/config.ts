@@ -16,7 +16,7 @@ const groups = {
 export const navigationConfig = {
   auth: {
     root: groups.auth,
-    connect: 'connect',
+    signInToApi: 'sign-in-to-api',
     signIn: 'sign-in',
     mfa: {
       verification: 'mfa-verification',
