@@ -30,7 +30,6 @@ export function prepareCreateChatPayload({
   });
 
   const history = buildMessagesHistory({}, userMessage, assistantMessage, assistantMessageId);
-  const messages = [userMessage, assistantMessage];
 
   return new CreateNewChatRequest({
     chat: new Chat({
@@ -41,7 +40,7 @@ export function prepareCreateChatPayload({
       params: systemPrompt ? { system: systemPrompt } : {},
       tags: [],
       models: [model],
-      files: getCompletionFiles(messages),
+      files: getCompletionFiles([userMessage, assistantMessage]),
     }),
     folderId,
   });
