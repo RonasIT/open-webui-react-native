@@ -34,7 +34,7 @@ interface AuthState {
   setAccessPass: (accessPass: AccessPass) => void;
   clearAccessPass: () => void;
   saveCustomHeaders: (serverUrl: string, headers: Array<CustomHeader>) => void;
-  bindCustomHeaders: (serverUrl: string) => void;
+  selectServer: (serverUrl: string) => void;
   clearCustomHeaders: () => void;
 }
 
@@ -99,12 +99,20 @@ export const authState$: Observable<AuthState> = observable<AuthState>({
     const boundServerUrl = authState$.customHeaders.serverUrl.get();
     persistCustomHeaders({ serverUrl: boundServerUrl === serverUrl ? boundServerUrl : null, headers });
   },
-  // NOTE: Called once the server check passes: the entered headers become this server's. A set already bound to a
-  // server is left as it is.
-  bindCustomHeaders: (serverUrl) => {
+  // NOTE: Called whenever the person picks a server, once its check passes. The Access pass and the custom headers
+  // of another server are dropped, so coming back asks for them again; the headers entered for this address become
+  // this server's.
+  selectServer: (serverUrl) => {
+    const accessPass = authState$.accessPass.get();
     const { serverUrl: boundServerUrl, headers } = authState$.customHeaders.get();
 
-    if (!boundServerUrl && headers.length) {
+    if (accessPass && accessPass.serverUrl !== serverUrl) {
+      authState$.clearAccessPass();
+    }
+
+    if (boundServerUrl && boundServerUrl !== serverUrl) {
+      authState$.clearCustomHeaders();
+    } else if (!boundServerUrl && headers.length) {
       persistCustomHeaders({ serverUrl, headers });
     }
   },

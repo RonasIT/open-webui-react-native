@@ -105,20 +105,7 @@ export function SignInToApi(): ReactElement {
       return;
     }
 
-    // NOTE: Saving another server drops a pass issued for a different one, so coming back asks for Access again.
-    if (authState$.accessPass.get() && authState$.accessPass.serverUrl.get() !== apiUrl) {
-      authState$.clearAccessPass();
-    }
-
-    // NOTE: Saving another server drops the custom headers bound to the previous one, like its Access pass.
-    const boundServerUrl = authState$.customHeaders.serverUrl.get();
-
-    if (boundServerUrl && boundServerUrl !== apiUrl) {
-      authState$.clearCustomHeaders();
-    }
-
-    // NOTE: The headers entered for this address become the server's.
-    authState$.bindCustomHeaders(apiUrl);
+    authState$.selectServer(apiUrl);
     appStorageService.apiUrl.set(serverUrl);
 
     if (!hasSupportedSignIn(result.data)) {
