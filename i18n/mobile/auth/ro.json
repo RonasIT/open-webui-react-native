@@ -31,11 +31,11 @@
       "CLOUDFLARE_ACCESS_HINT": {
         "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Adaugă anteturi pentru Cloudflare Access:"
       },
-      "CUSTOM_HEADER_ROW": {
+      "HEADER_ROW": {
         "BUTTON_EDIT": "Editează",
         "BUTTON_DELETE": "Șterge"
       },
-      "CUSTOM_HEADER_SHEET": {
+      "HEADER_SHEET": {
         "TEXT_ADD_TITLE": "Adaugă un antet personalizat",
         "TEXT_EDIT_TITLE": "Editează antetul personalizat",
         "LABEL_NAME": "Nume",

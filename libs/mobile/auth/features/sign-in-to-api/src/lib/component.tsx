@@ -65,13 +65,13 @@ export function SignInToApi(): ReactElement {
 
   const { fetchStatus, refetch } = appConfigurationApi.useGetServerConfiguration(apiUrl, { enabled: false });
   const { mutate: signIn, isPending: isSigningIn } = authApi.useSignInWithEmailPassword({});
+  const customHeadersCount = useSelector(() => getServerCustomHeaders(apiUrl).length);
 
   // NOTE: Offline the check is paused rather than failed, so the field stays locked until it ends.
   const isChecking = fetchStatus !== 'idle';
   const checkResult = serverCheck?.apiUrl === apiUrl ? serverCheck : undefined;
   const isAccessRequired = isCloudflareAccessError(checkResult?.error);
   const isContinueDisabled = !isValid || !serverUrl;
-  const customHeadersCount = useSelector(() => getServerCustomHeaders(apiUrl).length);
 
   const handleSignInWithoutAuth = (response: SignInResponse): void => {
     if (!response.token) {
@@ -201,7 +201,10 @@ export function SignInToApi(): ReactElement {
           error={getErrorText()}
           helperText={isAccessRequired ? translate('TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS') : undefined}
         />
-        <CustomHeadersRow count={customHeadersCount} onPress={handleCustomHeadersPress} />
+        <CustomHeadersRow
+          count={customHeadersCount}
+          isDisabled={isChecking}
+          onPress={handleCustomHeadersPress} />
         <AppButton
           text={translate('BUTTON_CONTINUE')}
           testID='connect-continue'

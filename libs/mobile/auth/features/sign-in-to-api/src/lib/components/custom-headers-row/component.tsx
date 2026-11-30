@@ -4,10 +4,11 @@ import { AppPressable, AppText, Icon, View } from '@open-webui-react-native/mobi
 
 interface CustomHeadersRowProps {
   count: number;
+  isDisabled: boolean;
   onPress: () => void;
 }
 
-export function CustomHeadersRow({ count, onPress }: CustomHeadersRowProps): ReactElement {
+export function CustomHeadersRow({ count, isDisabled, onPress }: CustomHeadersRowProps): ReactElement {
   const translate = useTranslation('AUTH.SIGN_IN_TO_API.CUSTOM_HEADERS_ROW');
 
   return (
@@ -18,6 +19,7 @@ export function CustomHeadersRow({ count, onPress }: CustomHeadersRowProps): Rea
       <AppPressable
         testID='connect-custom-headers'
         className='flex-row items-center gap-12 rounded-xl border border-background-tertiary p-16'
+        disabled={isDisabled}
         onPress={onPress}>
         <View className='flex-1 gap-4'>
           <AppText className='text-md-sm sm:text-md font-medium'>{translate('TEXT_CUSTOM_REQUEST_HEADERS')}</AppText>

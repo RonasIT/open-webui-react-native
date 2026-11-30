@@ -9,14 +9,14 @@ import {
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { CustomHeader } from '@open-webui-react-native/shared/data-access/auth';
 
-interface CustomHeaderRowProps {
+interface HeaderRowProps {
   header: CustomHeader;
   onEditPress: (header: CustomHeader) => void;
   onDeletePress: (header: CustomHeader) => void;
 }
 
-export function CustomHeaderRow({ header, onEditPress, onDeletePress }: CustomHeaderRowProps): ReactElement {
-  const translate = useTranslation('AUTH.CUSTOM_HEADERS.CUSTOM_HEADER_ROW');
+export function HeaderRow({ header, onEditPress, onDeletePress }: HeaderRowProps): ReactElement {
+  const translate = useTranslation('AUTH.CUSTOM_HEADERS.HEADER_ROW');
 
   const actionsSheetRef = useRef<BottomSheetModal>(null);
 

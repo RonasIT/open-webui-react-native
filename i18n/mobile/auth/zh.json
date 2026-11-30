@@ -31,11 +31,11 @@
       "CLOUDFLARE_ACCESS_HINT": {
         "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "为 Cloudflare Access 添加请求头："
       },
-      "CUSTOM_HEADER_ROW": {
+      "HEADER_ROW": {
         "BUTTON_EDIT": "编辑",
         "BUTTON_DELETE": "删除"
       },
-      "CUSTOM_HEADER_SHEET": {
+      "HEADER_SHEET": {
         "TEXT_ADD_TITLE": "添加自定义请求头",
         "TEXT_EDIT_TITLE": "编辑自定义请求头",
         "LABEL_NAME": "名称",

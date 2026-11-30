@@ -16,7 +16,7 @@ import {
   CustomHeader,
   getServerCustomHeaders,
 } from '@open-webui-react-native/shared/data-access/auth';
-import { CloudflareAccessHint, CustomHeaderRow, CustomHeaderSheet, CustomHeaderSheetMethods } from './components';
+import { CloudflareAccessHint, HeaderRow, HeaderSheet, HeaderSheetMethods } from './components';
 
 interface CustomHeadersProps {
   serverUrl: string;
@@ -27,9 +27,9 @@ export function CustomHeaders({ serverUrl, onGoBack }: CustomHeadersProps): Reac
   const translate = useTranslation('AUTH.CUSTOM_HEADERS');
   const bottomInset = useBottomInset();
 
-  const sheetRef = useRef<CustomHeaderSheetMethods>(null);
-
   const headers = useSelector(() => getServerCustomHeaders(serverUrl));
+
+  const sheetRef = useRef<HeaderSheetMethods>(null);
 
   const handleSave = (header: CustomHeader, editedName?: string): void =>
     authState$.saveCustomHeaders(
@@ -46,7 +46,7 @@ export function CustomHeaders({ serverUrl, onGoBack }: CustomHeadersProps): Reac
     );
 
   const renderItem = ({ item }: { item: CustomHeader }): ReactElement => (
-    <CustomHeaderRow
+    <HeaderRow
       header={item}
       onEditPress={(header) => sheetRef.current?.edit(header)}
       onDeletePress={handleDeletePress}
@@ -87,7 +87,7 @@ export function CustomHeaders({ serverUrl, onGoBack }: CustomHeadersProps): Reac
           <ListEmptyComponent containerClassName='mt-40' description={translate('TEXT_NO_HEADERS')} />
         }
       />
-      <CustomHeaderSheet
+      <HeaderSheet
         ref={sheetRef}
         headers={headers}
         onSave={handleSave} />

@@ -15,20 +15,20 @@ import {
 import { CustomHeader } from '@open-webui-react-native/shared/data-access/auth';
 import { CustomHeaderFormSchema } from '../../forms';
 
-export type CustomHeaderSheetMethods = {
+export type HeaderSheetMethods = {
   add: (name?: string) => void;
   edit: (header: CustomHeader) => void;
 };
 
-interface CustomHeaderSheetProps {
+interface HeaderSheetProps {
   headers: Array<CustomHeader>;
   // NOTE: `editedName` is the name the header had before the edit; it is undefined for a new header.
   onSave: (header: CustomHeader, editedName?: string) => void;
-  ref?: Ref<CustomHeaderSheetMethods>;
+  ref?: Ref<HeaderSheetMethods>;
 }
 
-export function CustomHeaderSheet({ headers, onSave, ref }: CustomHeaderSheetProps): ReactElement {
-  const translate = useTranslation('AUTH.CUSTOM_HEADERS.CUSTOM_HEADER_SHEET');
+export function HeaderSheet({ headers, onSave, ref }: HeaderSheetProps): ReactElement {
+  const translate = useTranslation('AUTH.CUSTOM_HEADERS.HEADER_SHEET');
   const { bottom } = useSafeAreaInsets();
   const sheetRef = useRef<BottomSheetModal>(null);
   const nameInputRef = useRef<TextInput>(null);

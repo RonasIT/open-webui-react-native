@@ -29,20 +29,20 @@ export class CustomHeaderFormSchema implements BaseFormSchema<CustomHeaderFormSc
     return Yup.object().shape({
       name: Yup.string()
         .trim()
-        .required(i18n.t('AUTH.CUSTOM_HEADERS.CUSTOM_HEADER_SHEET.VALIDATION.TEXT_NAME_REQUIRED'))
+        .required(i18n.t('AUTH.CUSTOM_HEADERS.HEADER_SHEET.VALIDATION.TEXT_NAME_REQUIRED'))
         .test(
           'is-not-reserved',
-          i18n.t('AUTH.CUSTOM_HEADERS.CUSTOM_HEADER_SHEET.VALIDATION.TEXT_NAME_RESERVED'),
+          i18n.t('AUTH.CUSTOM_HEADERS.HEADER_SHEET.VALIDATION.TEXT_NAME_RESERVED'),
           (name) => !reservedNames.includes(name.toLowerCase()),
         )
         .test(
           'is-unique',
-          i18n.t('AUTH.CUSTOM_HEADERS.CUSTOM_HEADER_SHEET.VALIDATION.TEXT_NAME_TAKEN'),
+          i18n.t('AUTH.CUSTOM_HEADERS.HEADER_SHEET.VALIDATION.TEXT_NAME_TAKEN'),
           (name) => !lowerCaseTakenNames.includes(name.toLowerCase()),
         ),
       value: Yup.string()
         .trim()
-        .required(i18n.t('AUTH.CUSTOM_HEADERS.CUSTOM_HEADER_SHEET.VALIDATION.TEXT_VALUE_REQUIRED')),
+        .required(i18n.t('AUTH.CUSTOM_HEADERS.HEADER_SHEET.VALIDATION.TEXT_VALUE_REQUIRED')),
     });
   }
 }

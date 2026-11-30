@@ -31,11 +31,11 @@
       "CLOUDFLARE_ACCESS_HINT": {
         "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Add headers for Cloudflare Access:"
       },
-      "CUSTOM_HEADER_ROW": {
+      "HEADER_ROW": {
         "BUTTON_EDIT": "Edit",
         "BUTTON_DELETE": "Delete"
       },
-      "CUSTOM_HEADER_SHEET": {
+      "HEADER_SHEET": {
         "TEXT_ADD_TITLE": "Add custom header",
         "TEXT_EDIT_TITLE": "Edit custom header",
         "LABEL_NAME": "Name",

@@ -12,7 +12,7 @@ export interface CustomHeader {
   value: string;
 }
 
-export interface CustomHeaders {
+export interface CustomHeadersState {
   // NOTE: Null while the person is still connecting: the headers are what they entered for the address in the field,
   // and the server check binds them to the server once it passes. Only a bound set is sent with every request.
   serverUrl: string | null;
@@ -27,7 +27,7 @@ interface AuthState {
   // NOTE: The Cloudflare Access pass (`CF_Authorization`) with the server it was issued for. It is saved as soon as
   // the sign-in WebView hands it over, even before the server is saved, and goes only to that server's origin.
   accessPass: AccessPass | null;
-  customHeaders: CustomHeaders;
+  customHeaders: CustomHeadersState;
   logout: () => void;
   signIn: (token: string) => void;
   setAccessPass: (accessPass: AccessPass) => void;
@@ -47,12 +47,12 @@ const readSavedAccessPass = (): AccessPass | null => {
   }
 };
 
-const emptyCustomHeaders: CustomHeaders = { serverUrl: null, headers: [] };
+const emptyCustomHeaders: CustomHeadersState = { serverUrl: null, headers: [] };
 
 const isCustomHeader = (header: unknown): header is CustomHeader =>
   typeof (header as CustomHeader)?.name === 'string' && typeof (header as CustomHeader)?.value === 'string';
 
-const readSavedCustomHeaders = (): CustomHeaders => {
+const readSavedCustomHeaders = (): CustomHeadersState => {
   try {
     const { serverUrl, headers } = JSON.parse(appStorageService.customHeaders.get() ?? 'null') ?? {};
 
@@ -62,6 +62,18 @@ const readSavedCustomHeaders = (): CustomHeaders => {
   } catch {
     return emptyCustomHeaders;
   }
+};
+
+// NOTE: Only a set bound to a server is stored. The entered ones stay in memory, so headers typed for one address
+// are not applied to whatever address the person connects to after the app restarts.
+const persistCustomHeaders = (customHeaders: CustomHeadersState): void => {
+  if (customHeaders.serverUrl) {
+    appStorageService.customHeaders.set(JSON.stringify(customHeaders));
+  } else {
+    appStorageService.customHeaders.remove();
+  }
+
+  authState$.customHeaders.set(customHeaders);
 };
 
 export const authState$: Observable<AuthState> = observable<AuthState>({
@@ -99,13 +111,7 @@ export const authState$: Observable<AuthState> = observable<AuthState>({
     }
 
     const boundServerUrl = authState$.customHeaders.serverUrl.get();
-    const customHeaders: CustomHeaders = {
-      serverUrl: boundServerUrl === serverUrl ? boundServerUrl : null,
-      headers,
-    };
-
-    appStorageService.customHeaders.set(JSON.stringify(customHeaders));
-    authState$.customHeaders.set(customHeaders);
+    persistCustomHeaders({ serverUrl: boundServerUrl === serverUrl ? boundServerUrl : null, headers });
   },
   // NOTE: Called once the server check passes: the entered headers become this server's, and the ones of another
   // server are dropped with it.
@@ -115,14 +121,8 @@ export const authState$: Observable<AuthState> = observable<AuthState>({
     if (boundServerUrl && boundServerUrl !== serverUrl) {
       authState$.clearCustomHeaders();
     } else if (!boundServerUrl && headers.length) {
-      const customHeaders: CustomHeaders = { serverUrl, headers };
-
-      appStorageService.customHeaders.set(JSON.stringify(customHeaders));
-      authState$.customHeaders.set(customHeaders);
+      persistCustomHeaders({ serverUrl, headers });
     }
   },
-  clearCustomHeaders: () => {
-    appStorageService.customHeaders.remove();
-    authState$.customHeaders.set(emptyCustomHeaders);
-  },
+  clearCustomHeaders: () => persistCustomHeaders(emptyCustomHeaders),
 });

@@ -31,11 +31,11 @@
       "CLOUDFLARE_ACCESS_HINT": {
         "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Добавьте заголовки для Cloudflare Access:"
       },
-      "CUSTOM_HEADER_ROW": {
+      "HEADER_ROW": {
         "BUTTON_EDIT": "Изменить",
         "BUTTON_DELETE": "Удалить"
       },
-      "CUSTOM_HEADER_SHEET": {
+      "HEADER_SHEET": {
         "TEXT_ADD_TITLE": "Добавить заголовок",
         "TEXT_EDIT_TITLE": "Изменить заголовок",
         "LABEL_NAME": "Название",
