@@ -11,7 +11,7 @@ import {
   InfiniteData,
 } from '@tanstack/react-query';
 import { AxiosError, HttpStatusCode } from 'axios';
-import { merge } from 'lodash-es';
+import { merge, uniqBy } from 'lodash-es';
 import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
 import { getNextPageParam } from '@open-webui-react-native/shared/data-access/common';
 import { refetchOnMountWithStaleCheck } from '@open-webui-react-native/shared/data-access/persist-query-helpers';
@@ -54,7 +54,8 @@ function useGetChatList(): UseInfiniteQueryResult<Array<ChatListItem>, AxiosErro
     refetchOnMount: (query) => refetchOnMountWithStaleCheck(query),
     getNextPageParam: (lastPage, result, lastPageParam) =>
       getNextPageParam({ lastPage, result, lastPageParam, itemsPerPage: chatServiceConfig.chatsPerPage }),
-    select: (data) => data.pages.flat(),
+    // NOTE: Pages loaded online and offline overlap: the local database orders its rows by its own copy.
+    select: (data) => uniqBy(data.pages.flat(), 'id'),
   });
 
   // NOTE: No need to subscribe to events in useGetPinnedChatList.
