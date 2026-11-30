@@ -26,10 +26,10 @@ import {
 // event is left carrying the tool-call boundaries and the terminal `done`. Both remain authoritative,
 // which is why a snapshot also re-seeds the delta accumulator.
 export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): Promise<void> => {
-  const chatId = socketResponse.chatId;
+  const { chatId, messageId } = socketResponse;
 
   const chatCompletionData = plainToInstance(ChatCompletionChunk, socketResponse.data.data);
-  const buffer = getChatStreamBuffer(chatId);
+  const buffer = getChatStreamBuffer(chatId, messageId);
 
   if (chatCompletionData.sources) {
     buffer.sources = chatCompletionData.sources;
@@ -65,6 +65,7 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
 
     const patched = patchCompletedMessage(
       queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey),
+      messageId,
     );
 
     if (patched) {

@@ -4,6 +4,7 @@ import {
   ChatGenerationOption,
   ChatResponse,
   chatApi,
+  createMessagesList,
   isTemporaryChatId,
   patchChatQueryData,
   prepareCompleteChatPayload,
@@ -50,8 +51,8 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
       const triggerCompletion = (data: EntityPartial<ChatResponse>): void => {
         const completePayload = prepareCompleteChatPayload({
           chatId: data.id!,
-          messageId: data.chat!.history.currentId,
-          messages: data.chat!.messages,
+          messageId: payload.chat!.history.currentId,
+          messages: createMessagesList(payload.chat!.history, payload.chat!.history.currentId),
           sessionId: socketSessionId,
           model,
           generationOptions,
