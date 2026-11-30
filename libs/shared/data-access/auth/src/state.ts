@@ -2,7 +2,6 @@ import { Observable, observable } from '@legendapp/state';
 import { cookieService } from '@open-webui-react-native/shared/data-access/cookie';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { emptyCustomHeaders, readSavedCustomHeaders } from './utils/read-saved-custom-headers';
-import { storeCustomHeaders } from './utils/store-custom-headers';
 
 export interface AccessPass {
   serverUrl: string;
@@ -49,8 +48,15 @@ const readSavedAccessPass = (): AccessPass | null => {
   }
 };
 
+// NOTE: Only a set bound to a server is stored. The entered ones stay in memory, so headers typed for one address
+// are not applied to whatever address the person connects to after the app restarts.
 const persistCustomHeaders = (customHeaders: CustomHeadersState): void => {
-  storeCustomHeaders(customHeaders);
+  if (customHeaders.serverUrl) {
+    appStorageService.customHeaders.set(JSON.stringify(customHeaders));
+  } else {
+    appStorageService.customHeaders.remove();
+  }
+
   authState$.customHeaders.set(customHeaders);
 };
 
