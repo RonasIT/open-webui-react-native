@@ -46,7 +46,9 @@
           "TEXT_NAME_REQUIRED": "Enter a header name",
           "TEXT_NAME_RESERVED": "This header is set by the app and cannot be changed",
           "TEXT_NAME_TAKEN": "A header with this name already exists",
-          "TEXT_VALUE_REQUIRED": "Enter a header value"
+          "TEXT_NAME_INVALID": "Use Latin letters, digits and symbols such as - or _, without spaces",
+          "TEXT_VALUE_REQUIRED": "Enter a header value",
+          "TEXT_VALUE_INVALID": "Use Latin letters, digits and standard symbols only"
         }
       }
     },

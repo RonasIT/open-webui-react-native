@@ -46,7 +46,9 @@
           "TEXT_NAME_REQUIRED": "Introduce el nombre del encabezado",
           "TEXT_NAME_RESERVED": "La aplicación define este encabezado y no se puede cambiar",
           "TEXT_NAME_TAKEN": "Ya existe un encabezado con este nombre",
-          "TEXT_VALUE_REQUIRED": "Introduce el valor del encabezado"
+          "TEXT_NAME_INVALID": "Usa solo letras latinas, números y símbolos como - o _, sin espacios",
+          "TEXT_VALUE_REQUIRED": "Introduce el valor del encabezado",
+          "TEXT_VALUE_INVALID": "Usa solo letras latinas, números y símbolos estándar"
         }
       }
     },

@@ -10,6 +10,11 @@ interface ValidationParams {
 
 const reservedNames = Object.values(ReservedHeaderName).map((name) => name.toLowerCase());
 
+// NOTE: The characters HTTP allows (RFC 9110). Android sends a request with any other character, but its websocket
+// throws on it and the app crashes on every launch once the header is saved.
+const headerNamePattern = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
+const headerValuePattern = /^[\t\x20-\x7E]+$/;
+
 export class CustomHeaderFormSchema implements BaseFormSchema<CustomHeaderFormSchema> {
   public name: string;
   public value: string;
@@ -30,6 +35,7 @@ export class CustomHeaderFormSchema implements BaseFormSchema<CustomHeaderFormSc
       name: Yup.string()
         .trim()
         .required(i18n.t('AUTH.CUSTOM_HEADERS.HEADER_SHEET.VALIDATION.TEXT_NAME_REQUIRED'))
+        .matches(headerNamePattern, i18n.t('AUTH.CUSTOM_HEADERS.HEADER_SHEET.VALIDATION.TEXT_NAME_INVALID'))
         .test(
           'is-not-reserved',
           i18n.t('AUTH.CUSTOM_HEADERS.HEADER_SHEET.VALIDATION.TEXT_NAME_RESERVED'),
@@ -42,7 +48,8 @@ export class CustomHeaderFormSchema implements BaseFormSchema<CustomHeaderFormSc
         ),
       value: Yup.string()
         .trim()
-        .required(i18n.t('AUTH.CUSTOM_HEADERS.HEADER_SHEET.VALIDATION.TEXT_VALUE_REQUIRED')),
+        .required(i18n.t('AUTH.CUSTOM_HEADERS.HEADER_SHEET.VALIDATION.TEXT_VALUE_REQUIRED'))
+        .matches(headerValuePattern, i18n.t('AUTH.CUSTOM_HEADERS.HEADER_SHEET.VALIDATION.TEXT_VALUE_INVALID')),
     });
   }
 }

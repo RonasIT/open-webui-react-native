@@ -46,7 +46,9 @@
           "TEXT_NAME_REQUIRED": "ヘッダー名を入力してください",
           "TEXT_NAME_RESERVED": "このヘッダーはアプリが設定するため変更できません",
           "TEXT_NAME_TAKEN": "この名前のヘッダーはすでに存在します",
-          "TEXT_VALUE_REQUIRED": "ヘッダーの値を入力してください"
+          "TEXT_NAME_INVALID": "半角英数字と - や _ などの記号のみ使用でき、スペースは使えません",
+          "TEXT_VALUE_REQUIRED": "ヘッダーの値を入力してください",
+          "TEXT_VALUE_INVALID": "半角英数字と一般的な記号のみ使用できます"
         }
       }
     },

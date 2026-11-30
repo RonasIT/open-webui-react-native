@@ -46,7 +46,9 @@
           "TEXT_NAME_REQUIRED": "Introdu numele antetului",
           "TEXT_NAME_RESERVED": "Acest antet este setat de aplicație și nu poate fi schimbat",
           "TEXT_NAME_TAKEN": "Există deja un antet cu acest nume",
-          "TEXT_VALUE_REQUIRED": "Introdu valoarea antetului"
+          "TEXT_NAME_INVALID": "Folosește doar litere latine, cifre și simboluri precum - sau _, fără spații",
+          "TEXT_VALUE_REQUIRED": "Introdu valoarea antetului",
+          "TEXT_VALUE_INVALID": "Folosește doar litere latine, cifre și simboluri standard"
         }
       }
     },

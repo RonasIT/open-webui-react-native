@@ -46,7 +46,9 @@
           "TEXT_NAME_REQUIRED": "Saisissez le nom de l'en-tête",
           "TEXT_NAME_RESERVED": "Cet en-tête est défini par l'application et ne peut pas être modifié",
           "TEXT_NAME_TAKEN": "Un en-tête portant ce nom existe déjà",
-          "TEXT_VALUE_REQUIRED": "Saisissez la valeur de l'en-tête"
+          "TEXT_NAME_INVALID": "Utilisez uniquement des lettres latines, des chiffres et des symboles comme - ou _, sans espaces",
+          "TEXT_VALUE_REQUIRED": "Saisissez la valeur de l'en-tête",
+          "TEXT_VALUE_INVALID": "Utilisez uniquement des lettres latines, des chiffres et des symboles standard"
         }
       }
     },

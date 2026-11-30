@@ -46,7 +46,9 @@
           "TEXT_NAME_REQUIRED": "Digite o nome do cabeçalho",
           "TEXT_NAME_RESERVED": "Este cabeçalho é definido pelo app e não pode ser alterado",
           "TEXT_NAME_TAKEN": "Já existe um cabeçalho com este nome",
-          "TEXT_VALUE_REQUIRED": "Digite o valor do cabeçalho"
+          "TEXT_NAME_INVALID": "Use apenas letras latinas, números e símbolos como - ou _, sem espaços",
+          "TEXT_VALUE_REQUIRED": "Digite o valor do cabeçalho",
+          "TEXT_VALUE_INVALID": "Use apenas letras latinas, números e símbolos padrão"
         }
       }
     },

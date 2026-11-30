@@ -46,7 +46,9 @@
           "TEXT_NAME_REQUIRED": "Gib einen Header-Namen ein",
           "TEXT_NAME_RESERVED": "Dieser Header wird von der App gesetzt und kann nicht geändert werden",
           "TEXT_NAME_TAKEN": "Ein Header mit diesem Namen existiert bereits",
-          "TEXT_VALUE_REQUIRED": "Gib einen Header-Wert ein"
+          "TEXT_NAME_INVALID": "Nur lateinische Buchstaben, Ziffern und Zeichen wie - oder _, ohne Leerzeichen",
+          "TEXT_VALUE_REQUIRED": "Gib einen Header-Wert ein",
+          "TEXT_VALUE_INVALID": "Nur lateinische Buchstaben, Ziffern und Standardzeichen"
         }
       }
     },

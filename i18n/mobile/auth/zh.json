@@ -46,7 +46,9 @@
           "TEXT_NAME_REQUIRED": "请输入请求头名称",
           "TEXT_NAME_RESERVED": "该请求头由应用设置，无法更改",
           "TEXT_NAME_TAKEN": "已存在同名请求头",
-          "TEXT_VALUE_REQUIRED": "请输入请求头的值"
+          "TEXT_NAME_INVALID": "仅可使用拉丁字母、数字和 - 或 _ 等符号，不能包含空格",
+          "TEXT_VALUE_REQUIRED": "请输入请求头的值",
+          "TEXT_VALUE_INVALID": "仅可使用拉丁字母、数字和常用符号"
         }
       }
     },
