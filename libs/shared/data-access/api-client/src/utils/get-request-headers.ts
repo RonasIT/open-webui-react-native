@@ -1,4 +1,4 @@
-import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { authState$, toRequestHeaders } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 
@@ -28,14 +28,8 @@ export const getRequestHeaders = (requestUrl: string): Record<string, string> | 
     return undefined;
   }
 
-  const headers: Record<string, string> = {};
-
   // NOTE: Set first, so a header the app sets itself is never replaced by one the person entered.
-  if (isCustomHeadersServer) {
-    customHeaders.headers.forEach(({ name, value }) => {
-      headers[name] = value;
-    });
-  }
+  const headers: Record<string, string> = isCustomHeadersServer ? toRequestHeaders(customHeaders.headers) : {};
 
   // NOTE: With this header Cloudflare Access answers 401 instead of a redirect the device follows to its login page.
   headers['X-Requested-With'] = 'XMLHttpRequest';

@@ -3,7 +3,7 @@ import { useQuery, UseQueryOptions, UseQueryResult } from '@tanstack/react-query
 import { AxiosError } from 'axios';
 import { useEffect } from 'react';
 import { ApiErrorData, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
-import { getServerCustomHeaders } from '@open-webui-react-native/shared/data-access/auth';
+import { getServerCustomHeaders, toRequestHeaders } from '@open-webui-react-native/shared/data-access/auth';
 import { refetchOnMountWithStaleCheck } from '@open-webui-react-native/shared/data-access/persist-query-helpers';
 import { appConfigurationApiConfig } from './config';
 import { Configuration } from './models';
@@ -52,7 +52,7 @@ export function useGetServerConfiguration(
         url: configUrl,
         skipToast: true,
         skipSentryReport: true,
-        headers: Object.fromEntries(getServerCustomHeaders(serverUrl).map(({ name, value }) => [name, value])),
+        headers: toRequestHeaders(getServerCustomHeaders(serverUrl)),
         timeout: appConfigurationApiConfig.urlConfigRequestTimeout,
       }),
     queryKey: appConfigurationApiConfig.getUrlConfigQueryKey(configUrl),
