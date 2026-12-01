@@ -3,6 +3,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { AxiosError, HttpStatusCode } from 'axios';
+import { isEqual } from 'lodash-es';
 import { ReactElement, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { SupportLink } from '@open-webui-react-native/mobile/auth/ui/support-link';
@@ -21,7 +22,7 @@ import {
   SignInResponse,
 } from '@open-webui-react-native/shared/data-access/api';
 import { ApiErrorData, isCloudflareAccessError } from '@open-webui-react-native/shared/data-access/api-client';
-import { authState$, getServerCustomHeaders } from '@open-webui-react-native/shared/data-access/auth';
+import { authState$, CustomHeader, getServerCustomHeaders } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { normalizeServerUrl, resolveApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { useNavigateOnce } from '@open-webui-react-native/shared/utils/navigation';
@@ -34,6 +35,7 @@ const apiUrlPlaceholder = 'https://yoururl.com/api';
 
 interface ServerCheck {
   apiUrl: string;
+  customHeaders: Array<CustomHeader>;
   config?: Configuration;
   error: AxiosError<ApiErrorData> | null;
 }
@@ -44,7 +46,8 @@ export function SignInToApi(): ReactElement {
   const navigateOnce = useNavigateOnce();
 
   const accessSheetRef = useRef<BottomSheetModal>(null);
-  // NOTE: Results are shown only for the address checked by "Continue" here, not for one cached from earlier.
+  // NOTE: Results are shown only for the address and the custom headers checked by "Continue" here, not for ones
+  // cached from earlier: another set of headers is another check.
   // Kept here, not read from the query: a refetch of a server that never answered clears the query's error,
   // so the text under the field would vanish during a repeated check and the layout would jump.
   const [serverCheck, setServerCheck] = useState<ServerCheck>();
@@ -65,11 +68,12 @@ export function SignInToApi(): ReactElement {
 
   const { fetchStatus, refetch } = appConfigurationApi.useGetServerConfiguration(apiUrl, { enabled: false });
   const { mutate: signIn, isPending: isSigningIn } = authApi.useSignInWithEmailPassword({});
-  const customHeadersCount = useSelector(() => getServerCustomHeaders(apiUrl).length);
+  const customHeaders = useSelector(() => getServerCustomHeaders(apiUrl));
 
   // NOTE: Offline the check is paused rather than failed, so the field stays locked until it ends.
   const isChecking = fetchStatus !== 'idle';
-  const checkResult = serverCheck?.apiUrl === apiUrl ? serverCheck : undefined;
+  const checkResult =
+    serverCheck?.apiUrl === apiUrl && isEqual(serverCheck.customHeaders, customHeaders) ? serverCheck : undefined;
   const isAccessRequired = isCloudflareAccessError(checkResult?.error);
   const isContinueDisabled = !isValid || !serverUrl;
 
@@ -89,7 +93,7 @@ export function SignInToApi(): ReactElement {
     }
 
     const result = await refetch();
-    setServerCheck({ apiUrl, config: result.data, error: result.error });
+    setServerCheck({ apiUrl, customHeaders, config: result.data, error: result.error });
 
     if (normalizeServerUrl(getValues('url')) !== serverUrl) {
       return;
@@ -196,7 +200,7 @@ export function SignInToApi(): ReactElement {
           helperText={isAccessRequired ? translate('TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS') : undefined}
         />
         <CustomHeadersRow
-          count={customHeadersCount}
+          count={customHeaders.length}
           isDisabled={isChecking}
           onPress={handleCustomHeadersPress} />
         <AppButton
