@@ -24,10 +24,9 @@ import { useOauthNativeJar } from './hooks';
 import { mfaChallengeCaptureScript, mobileUserAgent, tokenCaptureScript } from './script';
 import {
   buildOauthServerUrl,
-  hasCloudflareAccessServiceToken,
-  isCloudflareAccessLoginUrl,
   isMfaOrPendingApprovalUrl,
-  readRedirectUrlFromAccessLoginPage,
+  isOauthServerRedirectTarget,
+  readRedirectUrlQueryParam,
 } from './utils';
 
 // If the token cookie doesn't appear shortly after we land back on Open WebUI,
@@ -72,14 +71,13 @@ export function OauthWebView({
     () => (customHeaders.length ? toRequestHeaders(customHeaders) : undefined),
     [customHeaders],
   );
-  const usesServiceTokenOAuth = hasCloudflareAccessServiceToken(customHeaders);
   const { isWebViewReady, isAndroidPassSet, writeAndroidPass } = useOauthNativeJar({
     isVisible,
     apiUrl,
     accessPassValue,
   });
   const loginUrl = `${apiUrl}/oauth/${provider}/login`;
-  const androidAccessRedirectHandled = useRef<string | null>(null);
+  const androidProxyRedirectHandled = useRef<string | null>(null);
 
   const buildWebViewSource = useCallback(
     (uri: string): WebViewSourceUri => ({
@@ -143,16 +141,15 @@ export function OauthWebView({
     // The Android blank page is not an IdP: the spinner stays up while the pass is written.
     setIsOnProviderPage(state.url !== 'about:blank' && host !== apiHost);
 
-    if (
-      Platform.OS === 'android' &&
-      usesServiceTokenOAuth &&
-      serverHeaders &&
-      isCloudflareAccessLoginUrl(state.url)
-    ) {
-      const redirectUrl = readRedirectUrlFromAccessLoginPage(state.url);
+    if (Platform.OS === 'android' && serverHeaders && host !== apiHost && state.url !== 'about:blank') {
+      const redirectUrl = readRedirectUrlQueryParam(state.url);
 
-      if (redirectUrl && redirectUrl !== androidAccessRedirectHandled.current) {
-        androidAccessRedirectHandled.current = redirectUrl;
+      if (
+        redirectUrl &&
+        isOauthServerRedirectTarget(redirectUrl, apiUrl) &&
+        redirectUrl !== androidProxyRedirectHandled.current
+      ) {
+        androidProxyRedirectHandled.current = redirectUrl;
         setWebViewSource({ uri: buildOauthServerUrl(apiUrl, redirectUrl), headers: serverHeaders });
       }
     }
@@ -252,7 +249,7 @@ export function OauthWebView({
   useEffect(() => {
     if (isVisible) {
       isTokenCaptured.current = false;
-      androidAccessRedirectHandled.current = null;
+      androidProxyRedirectHandled.current = null;
       setIsPageLoading(true);
       setIsProcessing(false);
       setIsOnProviderPage(false);
