@@ -1,7 +1,9 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { AxiosError, HttpStatusCode } from 'axios';
+import { isEqual } from 'lodash-es';
 import { ReactElement, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { SupportLink } from '@open-webui-react-native/mobile/auth/ui/support-link';
@@ -20,12 +22,12 @@ import {
   SignInResponse,
 } from '@open-webui-react-native/shared/data-access/api';
 import { ApiErrorData, isCloudflareAccessError } from '@open-webui-react-native/shared/data-access/api-client';
-import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { authState$, CustomHeader, getServerCustomHeaders } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { normalizeServerUrl, resolveApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { useNavigateOnce } from '@open-webui-react-native/shared/utils/navigation';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
-import { CloudflareAccessSheet } from './components';
+import { CloudflareAccessSheet, CustomHeadersRow } from './components';
 import { SignInToApiFormSchema } from './forms';
 import { hasSupportedSignIn } from './utils';
 
@@ -33,6 +35,7 @@ const apiUrlPlaceholder = 'https://yoururl.com/api';
 
 interface ServerCheck {
   apiUrl: string;
+  customHeaders: Array<CustomHeader>;
   config?: Configuration;
   error: AxiosError<ApiErrorData> | null;
 }
@@ -43,7 +46,8 @@ export function SignInToApi(): ReactElement {
   const navigateOnce = useNavigateOnce();
 
   const accessSheetRef = useRef<BottomSheetModal>(null);
-  // NOTE: Results are shown only for the address checked by "Continue" here, not for one cached from earlier.
+  // NOTE: Results are shown only for the address and the custom headers checked by "Continue" here, not for ones
+  // cached from earlier: another set of headers is another check.
   // Kept here, not read from the query: a refetch of a server that never answered clears the query's error,
   // so the text under the field would vanish during a repeated check and the layout would jump.
   const [serverCheck, setServerCheck] = useState<ServerCheck>();
@@ -64,10 +68,12 @@ export function SignInToApi(): ReactElement {
 
   const { fetchStatus, refetch } = appConfigurationApi.useGetServerConfiguration(apiUrl, { enabled: false });
   const { mutate: signIn, isPending: isSigningIn } = authApi.useSignInWithEmailPassword({});
+  const customHeaders = useSelector(() => getServerCustomHeaders(apiUrl));
 
   // NOTE: Offline the check is paused rather than failed, so the field stays locked until it ends.
   const isChecking = fetchStatus !== 'idle';
-  const checkResult = serverCheck?.apiUrl === apiUrl ? serverCheck : undefined;
+  const checkResult =
+    serverCheck?.apiUrl === apiUrl && isEqual(serverCheck.customHeaders, customHeaders) ? serverCheck : undefined;
   const isAccessRequired = isCloudflareAccessError(checkResult?.error);
   const isContinueDisabled = !isValid || !serverUrl;
 
@@ -87,7 +93,7 @@ export function SignInToApi(): ReactElement {
     }
 
     const result = await refetch();
-    setServerCheck({ apiUrl, config: result.data, error: result.error });
+    setServerCheck({ apiUrl, customHeaders, config: result.data, error: result.error });
 
     if (normalizeServerUrl(getValues('url')) !== serverUrl) {
       return;
@@ -103,11 +109,7 @@ export function SignInToApi(): ReactElement {
       return;
     }
 
-    // NOTE: Saving another server drops a pass issued for a different one, so coming back asks for Access again.
-    if (authState$.accessPass.get() && authState$.accessPass.serverUrl.get() !== apiUrl) {
-      authState$.clearAccessPass();
-    }
-
+    authState$.selectServer(apiUrl);
     appStorageService.apiUrl.set(serverUrl);
 
     if (!hasSupportedSignIn(result.data)) {
@@ -126,6 +128,9 @@ export function SignInToApi(): ReactElement {
 
     navigateOnce(`/${navigationConfig.auth.signIn}`);
   };
+
+  const handleCustomHeadersPress = (): void =>
+    navigateOnce(`/${navigationConfig.auth.customHeaders({ serverUrl: apiUrl })}`);
 
   const handleAccessPass = (value: string): void => {
     accessSheetRef.current?.dismiss();
@@ -146,6 +151,15 @@ export function SignInToApi(): ReactElement {
 
     if (error) {
       const responseStatus = error.response?.status;
+
+      // NOTE: Open WebUI answers its public config with 200, so a 401 or 403 with custom headers set is the proxy
+      // refusing them. Cloudflare Access sends no `www-authenticate` for a refused service token, which is why
+      // it is not taken for an Access page above.
+      const isRefused = responseStatus === HttpStatusCode.Unauthorized || responseStatus === HttpStatusCode.Forbidden;
+
+      if (checkResult.customHeaders.length > 0 && isRefused) {
+        return translate('TEXT_CUSTOM_HEADERS_REJECTED');
+      }
 
       return !responseStatus || responseStatus >= HttpStatusCode.InternalServerError
         ? translate('TEXT_SERVER_UNREACHABLE')
@@ -194,6 +208,10 @@ export function SignInToApi(): ReactElement {
           error={getErrorText()}
           helperText={isAccessRequired ? translate('TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS') : undefined}
         />
+        <CustomHeadersRow
+          count={customHeaders.length}
+          isDisabled={isChecking}
+          onPress={handleCustomHeadersPress} />
         <AppButton
           text={translate('BUTTON_CONTINUE')}
           testID='connect-continue'

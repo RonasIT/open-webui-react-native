@@ -7,6 +7,7 @@
       "BUTTON_CONTINUE": "続行",
       "TEXT_SERVER_UNREACHABLE": "サーバーに接続できません。アドレスと接続を確認してください。ローカル HTTP サーバーの場合は、アドレスの先頭に http:// を付けてください。",
       "TEXT_NOT_OPEN_WEBUI_SERVER": "サーバーは応答しましたが、Open WebUI サーバーではありません。アドレスを確認してください。",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "サーバーがカスタムリクエストヘッダーを拒否しました。名前と値を確認してください。",
       "TEXT_SSO_MISCONFIGURED": "このサーバーではサインインが設定されていません。管理者にお問い合わせください。",
       "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "このサインイン方法はまだアプリでサポートされていません。別のサインイン方法をお試しください。",
       "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "このサーバーは Cloudflare Access で保護されています",
@@ -16,6 +17,40 @@
         "TEXT_TITLE": "Cloudflare でサインイン",
         "TEXT_DESCRIPTION": "API サーバーは Cloudflare Access で保護されているようです。サインインを続けるには Cloudflare でサインインしてください。",
         "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Cloudflare でサインイン"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "追加の接続設定",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "カスタムリクエストヘッダー",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Cloudflare Access の背後のサーバーや、カスタム HTTP ヘッダーを必要とするプロキシに接続するために設定します"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "カスタムリクエストヘッダー",
+      "TEXT_DESCRIPTION": "特定のヘッダーがある場合のみリクエストを通すプロキシやゲートウェイの背後で運用している場合は、HTTP ヘッダーを設定してください。",
+      "TEXT_HEADERS_IN_USE": "使用中のヘッダー",
+      "TEXT_NO_HEADERS": "カスタムリクエストヘッダーはまだ追加されていません",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Cloudflare Access 用のヘッダーを追加:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "編集",
+        "BUTTON_DELETE": "削除"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "カスタムヘッダーを追加",
+        "TEXT_EDIT_TITLE": "カスタムヘッダーを編集",
+        "LABEL_NAME": "名前",
+        "PLACEHOLDER_NAME": "ヘッダー名を入力",
+        "LABEL_VALUE": "値",
+        "PLACEHOLDER_VALUE": "値",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "ヘッダー名を入力してください",
+          "TEXT_NAME_RESERVED": "このヘッダーはアプリが設定するため変更できません",
+          "TEXT_NAME_TAKEN": "この名前のヘッダーはすでに存在します",
+          "TEXT_NAME_INVALID": "半角英数字と - や _ などの記号のみ使用でき、スペースは使えません",
+          "TEXT_VALUE_REQUIRED": "ヘッダーの値を入力してください",
+          "TEXT_VALUE_INVALID": "半角英数字と一般的な記号のみ使用できます"
+        }
       }
     },
     "SIGN_IN": {

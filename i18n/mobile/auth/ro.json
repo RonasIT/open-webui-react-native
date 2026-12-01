@@ -7,6 +7,7 @@
       "BUTTON_CONTINUE": "Continuă",
       "TEXT_SERVER_UNREACHABLE": "Serverul nu poate fi accesat. Verifică adresa și conexiunea. Pentru un server HTTP local, începe adresa cu http://.",
       "TEXT_NOT_OPEN_WEBUI_SERVER": "Serverul a răspuns, dar nu este un server Open WebUI. Verifică adresa.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "Serverul a respins anteturile de cerere personalizate. Verifică numele și valorile lor.",
       "TEXT_SSO_MISCONFIGURED": "Conectarea nu este configurată pe acest server. Te rugăm să contactezi administratorul.",
       "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Această metodă de conectare nu este încă acceptată de aplicație. Te rugăm să încerci o altă opțiune de conectare.",
       "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Acest server este protejat de Cloudflare Access",
@@ -16,6 +17,40 @@
         "TEXT_TITLE": "Conectează-te cu Cloudflare",
         "TEXT_DESCRIPTION": "Se pare că serverul API este protejat de Cloudflare Access. Conectează-te cu Cloudflare pentru a continua.",
         "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Conectează-te cu Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Setări suplimentare de conectare",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Anteturi de cerere personalizate",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Configurează-le pentru a te conecta la un server din spatele Cloudflare Access sau al unui proxy care cere anteturi HTTP personalizate"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Anteturi de cerere personalizate",
+      "TEXT_DESCRIPTION": "Configurează anteturi HTTP dacă folosești un proxy sau un gateway care lasă să treacă o cerere doar cu anumite anteturi.",
+      "TEXT_HEADERS_IN_USE": "Anteturi utilizate",
+      "TEXT_NO_HEADERS": "Nu a fost adăugat încă niciun antet de cerere personalizat",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Adaugă anteturi pentru Cloudflare Access:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Editează",
+        "BUTTON_DELETE": "Șterge"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Adaugă un antet personalizat",
+        "TEXT_EDIT_TITLE": "Editează antetul personalizat",
+        "LABEL_NAME": "Nume",
+        "PLACEHOLDER_NAME": "Introdu numele antetului",
+        "LABEL_VALUE": "Valoare",
+        "PLACEHOLDER_VALUE": "Valoare",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Introdu numele antetului",
+          "TEXT_NAME_RESERVED": "Acest antet este setat de aplicație și nu poate fi schimbat",
+          "TEXT_NAME_TAKEN": "Există deja un antet cu acest nume",
+          "TEXT_NAME_INVALID": "Folosește doar litere latine, cifre și simboluri precum - sau _, fără spații",
+          "TEXT_VALUE_REQUIRED": "Introdu valoarea antetului",
+          "TEXT_VALUE_INVALID": "Folosește doar litere latine, cifre și simboluri standard"
+        }
       }
     },
     "SIGN_IN": {

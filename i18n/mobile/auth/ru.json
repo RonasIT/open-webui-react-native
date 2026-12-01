@@ -7,6 +7,7 @@
       "BUTTON_CONTINUE": "Продолжить",
       "TEXT_SERVER_UNREACHABLE": "Не удалось связаться с сервером. Проверьте адрес и подключение к сети. Для локального HTTP-сервера укажите http:// в начале адреса.",
       "TEXT_NOT_OPEN_WEBUI_SERVER": "Сервер ответил, но это не сервер Open WebUI. Проверьте адрес.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "Сервер отклонил свои заголовки запросов. Проверьте их названия и значения.",
       "TEXT_SSO_MISCONFIGURED": "Вход не настроен на этом сервере. Пожалуйста, обратитесь к администратору.",
       "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Этот способ входа пока не поддерживается приложением. Попробуйте другой способ входа.",
       "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Этот сервер защищён Cloudflare Access",
@@ -16,6 +17,40 @@
         "TEXT_TITLE": "Войти через Cloudflare",
         "TEXT_DESCRIPTION": "Похоже, API-сервер защищён Cloudflare Access. Войдите через Cloudflare, чтобы продолжить вход.",
         "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Войти через Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Дополнительные настройки подключения",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Свои заголовки запросов",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Настройте, чтобы подключиться к серверу за Cloudflare Access или за прокси, которому нужны свои HTTP-заголовки"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Свои заголовки запросов",
+      "TEXT_DESCRIPTION": "Настройте HTTP-заголовки, если вы работаете за прокси или шлюзом, который пропускает запрос только с определёнными заголовками.",
+      "TEXT_HEADERS_IN_USE": "Используемые заголовки",
+      "TEXT_NO_HEADERS": "Свои заголовки запросов ещё не добавлены",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Добавьте заголовки для Cloudflare Access:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Изменить",
+        "BUTTON_DELETE": "Удалить"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Добавить заголовок",
+        "TEXT_EDIT_TITLE": "Изменить заголовок",
+        "LABEL_NAME": "Название",
+        "PLACEHOLDER_NAME": "Введите название заголовка",
+        "LABEL_VALUE": "Значение",
+        "PLACEHOLDER_VALUE": "Значение",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Введите название заголовка",
+          "TEXT_NAME_RESERVED": "Этот заголовок задаёт приложение, его нельзя изменить",
+          "TEXT_NAME_TAKEN": "Заголовок с таким названием уже есть",
+          "TEXT_NAME_INVALID": "Только латинские буквы, цифры и символы вроде - или _, без пробелов",
+          "TEXT_VALUE_REQUIRED": "Введите значение заголовка",
+          "TEXT_VALUE_INVALID": "Только латинские буквы, цифры и обычные символы"
+        }
       }
     },
     "SIGN_IN": {

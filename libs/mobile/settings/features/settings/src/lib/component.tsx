@@ -163,7 +163,7 @@ export function Settings(): ReactElement {
 
   const handleLogoutPress = (): void => {
     hapticFeedbackService.trigger();
-    logout({ shouldClearAccessPass: true });
+    logout({ shouldClearProxyCredentials: true });
   };
 
   const handleRequestLogoutPress = (): void => {
