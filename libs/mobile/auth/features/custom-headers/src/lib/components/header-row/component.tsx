@@ -20,7 +20,7 @@ export function HeaderRow({ header, onEditPress, onDeletePress }: HeaderRowProps
 
   const actionsSheetRef = useRef<BottomSheetModal>(null);
 
-  const handleLongPress = (): void => actionsSheetRef.current?.present();
+  const handlePress = (): void => actionsSheetRef.current?.present();
 
   const handleActionPress = (action: (header: CustomHeader) => void) => (): void => {
     actionsSheetRef.current?.close();
@@ -34,7 +34,7 @@ export function HeaderRow({ header, onEditPress, onDeletePress }: HeaderRowProps
 
   return (
     <Fragment>
-      <AppPressable className='py-16' onLongPress={handleLongPress}>
+      <AppPressable className='py-16' onPress={handlePress}>
         <AppText className='text-md-sm sm:text-md'>{header.name}</AppText>
       </AppPressable>
       <ActionsBottomSheet actions={actions} ref={actionsSheetRef} />
