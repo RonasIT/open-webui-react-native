@@ -18,7 +18,7 @@ export function CustomHeadersRow({ count, isDisabled, onPress }: CustomHeadersRo
       </AppText>
       <AppPressable
         testID='connect-custom-headers'
-        className='flex-row items-center gap-12 rounded-xl border border-background-tertiary p-16'
+        className='flex-row items-start gap-12 rounded-xl border border-background-tertiary p-16'
         disabled={isDisabled}
         onPress={onPress}>
         <View className='flex-1 gap-4'>
@@ -27,14 +27,16 @@ export function CustomHeadersRow({ count, isDisabled, onPress }: CustomHeadersRo
             {translate('TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION')}
           </AppText>
         </View>
-        {count > 0 && (
-          <View className='size-24 items-center justify-center rounded-full bg-brand-primary'>
-            <AppText testID='connect-custom-headers-count' className='text-sm-sm sm:text-sm text-white font-medium'>
-              {count}
-            </AppText>
-          </View>
-        )}
-        <Icon name='chevronRight' />
+        <View className='flex-row items-center gap-12'>
+          {count > 0 && (
+            <View className='size-24 items-center justify-center rounded-full bg-brand-primary'>
+              <AppText testID='connect-custom-headers-count' className='text-sm-sm sm:text-sm text-white font-medium'>
+                {count}
+              </AppText>
+            </View>
+          )}
+          <Icon name='chevronRight' />
+        </View>
       </AppPressable>
     </View>
   );
