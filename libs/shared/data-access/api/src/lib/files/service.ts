@@ -3,7 +3,7 @@ import { getApiService } from '@open-webui-react-native/shared/data-access/api-c
 import { FileData, FileDataContent, ImageData } from '@open-webui-react-native/shared/data-access/common';
 import { getImageFormData } from '@open-webui-react-native/shared/utils/files';
 import { filesApiConfig } from './config';
-import { FileProcessStatusResponse } from './models';
+import { ProcessStatusResponse } from './models';
 
 class FilesService {
   public async uploadFile(formData: FormData): Promise<FileData> {
@@ -27,13 +27,12 @@ class FilesService {
   }
 
   // NOTE: The web app reads `?stream=true`; without it the server answers once with the current status,
-  // which a polling query reads the same way on every supported version.
-  public async getFileProcessStatus(id: string): Promise<FileProcessStatusResponse> {
-    const response = await getApiService().get<FileProcessStatusResponse>(
-      `${filesApiConfig.route}${id}/process/status`,
-    );
+  // which a polling query reads the same way on every supported version. `skipToast` because the chip
+  // itself shows the failure.
+  public async getFileProcessStatus(id: string): Promise<ProcessStatusResponse> {
+    const response = await getApiService().get<ProcessStatusResponse>(`${filesApiConfig.route}${id}/process/status`);
 
-    return plainToInstance(FileProcessStatusResponse, response);
+    return plainToInstance(ProcessStatusResponse, response);
   }
 }
 

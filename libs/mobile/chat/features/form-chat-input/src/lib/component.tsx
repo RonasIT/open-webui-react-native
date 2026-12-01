@@ -20,7 +20,6 @@ import {
   ChatGenerationOption,
   chatSelectionState$,
   ChatResponse,
-  FileProcessStatus,
   filesApi,
   getAvailableGenerationOptions,
   getChatSelectionForModel,
@@ -39,6 +38,7 @@ import {
   AttachedImage,
   AttachedListItem,
   AttachmentStatus,
+  FileProcessStatus,
   FileType,
   ImageData,
   PickedImageData,
@@ -107,9 +107,15 @@ export function FormChatInput<T extends FieldValues>({
   const isOfflineMode = useSelector(appState$.isOfflineMode);
   const items = useSelector(attachedItems);
   const images = useSelector(attachedImages);
-  const fileProcessStatuses = filesApi.useGetFilesProcessStatus(
-    items.flatMap((item) => (item?.kind === FileType.FILE && !item.isFromKnowledge ? [item.file.id] : [])),
+  // NOTE: Only a document the server is still reading carries an unsettled status in its upload response; a
+  // knowledge-base file is already processed and an image linked as a webpage is never processed.
+  const processingFileIds = items.flatMap((item) =>
+    item?.kind === FileType.FILE &&
+    (item.file.data?.status === FileProcessStatus.PENDING || item.file.data?.status === FileProcessStatus.PROCESSING)
+      ? [item.file.id]
+      : [],
   );
+  const fileProcessStatuses = filesApi.useGetFilesProcessStatus(processingFileIds);
 
   const [isMicrophonePreparing, setIsMicrophonePreparing] = useState<boolean>(false);
   const [isDictateMode, setIsDictateMode] = useState<boolean>(false);

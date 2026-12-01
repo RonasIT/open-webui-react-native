@@ -1,1 +1,1 @@
-export * from './file-process-status-response';
+export * from './process-status-response';

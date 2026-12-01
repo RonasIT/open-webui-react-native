@@ -10,10 +10,14 @@ import {
 } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
-import { FileData, FileDataContent, ImageData } from '@open-webui-react-native/shared/data-access/common';
+import {
+  FileData,
+  FileDataContent,
+  FileProcessStatus,
+  ImageData,
+} from '@open-webui-react-native/shared/data-access/common';
 import { filesApiConfig } from './config';
-import { FileProcessStatus } from './enums';
-import { FileProcessStatusResponse } from './models';
+import { ProcessStatusResponse } from './models';
 import { filesService } from './service';
 
 function useUploadFile(
@@ -49,14 +53,17 @@ function useGetFileContent(
 }
 
 // NOTE: A document is read by the server in the background after its upload; the status is polled once a
-// second, as the web app's stream does, until it settles. A failed request counts as a failed file.
+// second, as the web app's stream does, until it settles. A request that still fails after its retries
+// stops the polling and counts as a failed file, unless a settled status already came.
 function useGetFilesProcessStatus(ids: Array<string>): Record<string, FileProcessStatus> {
   return useQueries({
     queries: ids.map((id) => ({
       queryFn: () => filesService.getFileProcessStatus(id),
       queryKey: filesApiConfig.getFileProcessStatusQueryKey(id),
-      refetchInterval: ({ state }: Query<FileProcessStatusResponse, AxiosError<ApiErrorData>>) =>
-        state.data?.status === FileProcessStatus.COMPLETED || state.data?.status === FileProcessStatus.FAILED
+      refetchInterval: ({ state }: Query<ProcessStatusResponse, AxiosError<ApiErrorData>>) =>
+        state.status === 'error' ||
+        state.data?.status === FileProcessStatus.COMPLETED ||
+        state.data?.status === FileProcessStatus.FAILED
           ? false
           : 1000,
       meta: { persist: false },
