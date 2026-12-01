@@ -119,7 +119,9 @@ class FoldersService extends EntityPromiseService<FolderResponse> {
 
     const response = await getApiService().get<SharedFolderChatsResponse>(
       `${foldersApiConfig.route}/${folderId}/shared/chats`,
-      { page },
+      // NOTE: Open WebUI 0.11 puts unread chats first, which the app does not show; the local database pages
+      // offline by `updated_at`, the default before 0.11, and the pages loaded online and offline must match.
+      instanceToPlain(new GetFolderChatListRequest({ page, sortBy: 'updated_at' }), { exposeUnsetFields: false }),
     );
 
     const { chats, hasMore } = plainToInstance(SharedFolderChatsResponse, response, {
