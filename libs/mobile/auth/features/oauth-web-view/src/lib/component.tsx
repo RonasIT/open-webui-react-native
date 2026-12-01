@@ -77,6 +77,8 @@ export function OauthWebView({
     accessPassValue,
   });
   const loginUrl = `${apiUrl}/oauth/${provider}/login`;
+  // NOTE: `onNavigationStateChange` fires more than once per redirect_url; the ref avoids reloading the same URL
+  // in a loop when we set `webViewSource` with custom headers after a proxy gateway page.
   const androidProxyRedirectHandled = useRef<string | null>(null);
 
   const buildWebViewSource = useCallback(
