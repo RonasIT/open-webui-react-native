@@ -1,10 +1,9 @@
 import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { plainToInstance } from 'class-transformer';
-import { ReactElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ReactElement, useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import { WebView, WebViewMessageEvent, WebViewNavigation } from 'react-native-webview';
-import type { ShouldStartLoadRequest, WebViewSourceUri } from 'react-native-webview/lib/WebViewTypes';
 import { commonStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppPressable,
@@ -24,10 +23,12 @@ import { useOauthNativeJar } from './hooks';
 import { mfaChallengeCaptureScript, mobileUserAgent, tokenCaptureScript } from './script';
 import {
   buildOauthServerUrl,
+  buildWebViewSource,
   isMfaOrPendingApprovalUrl,
   isOauthServerRedirectTarget,
   readRedirectUrlQueryParam,
 } from './utils';
+import type { ShouldStartLoadRequest, WebViewSourceUri } from 'react-native-webview/lib/WebViewTypes';
 
 // If the token cookie doesn't appear shortly after we land back on Open WebUI,
 // fail loudly instead of leaving the user on a stuck spinner.
@@ -67,10 +68,7 @@ export function OauthWebView({
   const customHeaders = useSelector(() => getServerCustomHeaders(apiUrl));
   const accessPass = useSelector(authState$.accessPass);
   const accessPassValue = accessPass?.serverUrl === apiUrl ? accessPass.value : undefined;
-  const serverHeaders = useMemo(
-    () => (customHeaders.length ? toRequestHeaders(customHeaders) : undefined),
-    [customHeaders],
-  );
+  const serverHeaders = customHeaders.length ? toRequestHeaders(customHeaders) : undefined;
   const { isWebViewReady, isAndroidPassSet, writeAndroidPass } = useOauthNativeJar({
     isVisible,
     apiUrl,
@@ -81,17 +79,9 @@ export function OauthWebView({
   // in a loop when we set `webViewSource` with custom headers after a proxy gateway page.
   const androidProxyRedirectHandled = useRef<string | null>(null);
 
-  const buildWebViewSource = useCallback(
-    (uri: string): WebViewSourceUri => ({
-      uri,
-      headers: uri !== 'about:blank' ? serverHeaders : undefined,
-    }),
-    [serverHeaders],
-  );
-
   const startsOnAndroidBlankPage = Platform.OS === 'android' && !!accessPassValue;
   const [webViewSource, setWebViewSource] = useState<WebViewSourceUri>(() =>
-    buildWebViewSource(startsOnAndroidBlankPage ? 'about:blank' : loginUrl),
+    buildWebViewSource(startsOnAndroidBlankPage ? 'about:blank' : loginUrl, serverHeaders),
   );
 
   // Spinner is driven by the real page-load state and the token-validation step.
@@ -245,8 +235,8 @@ export function OauthWebView({
       return;
     }
 
-    setWebViewSource(buildWebViewSource(loginUrl));
-  }, [buildWebViewSource, isAndroidPassSet, loginUrl, startsOnAndroidBlankPage]);
+    setWebViewSource(buildWebViewSource(loginUrl, serverHeaders));
+  }, [customHeaders, isAndroidPassSet, loginUrl, startsOnAndroidBlankPage]);
 
   useEffect(() => {
     if (isVisible) {
@@ -255,11 +245,13 @@ export function OauthWebView({
       setIsPageLoading(true);
       setIsProcessing(false);
       setIsOnProviderPage(false);
-      setWebViewSource(buildWebViewSource(startsOnAndroidBlankPage ? 'about:blank' : loginUrl));
+      setWebViewSource(
+        buildWebViewSource(startsOnAndroidBlankPage ? 'about:blank' : loginUrl, serverHeaders),
+      );
     }
 
     return clearCaptureTimeout;
-  }, [buildWebViewSource, isVisible, loginUrl, startsOnAndroidBlankPage]);
+  }, [customHeaders, isVisible, loginUrl, startsOnAndroidBlankPage]);
 
   return (
     <FullScreenModal isVisible={isVisible}>
