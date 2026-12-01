@@ -1,0 +1,105 @@
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useSelector } from '@legendapp/state/react';
+import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
+import { useQueryClient } from '@tanstack/react-query';
+import { router } from 'expo-router';
+import { Fragment, ReactElement, useEffect, useRef } from 'react';
+import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
+import { AppBottomSheet, AppButton, AppText, Icon, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
+import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';
+import { authService } from '@open-webui-react-native/shared/data-access/api';
+import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
+
+const serializeCustomHeaders = (): string => JSON.stringify(authState$.customHeaders.get());
+
+export function CustomHeadersRejectedSheet(): ReactElement {
+  const translate = useTranslation('AUTH.CUSTOM_HEADERS_REJECTED_SHEET');
+  const queryClient = useQueryClient();
+  const { logout } = useLogout();
+  const bottomInset = useBottomInset();
+
+  const isCustomHeadersRejected = useSelector(authState$.isCustomHeadersRejected);
+  const customHeadersSignature = useSelector(() => serializeCustomHeaders());
+
+  const sheetRef = useRef<BottomSheetModal>(null);
+  const isPresented = useRef(false);
+  const headersSignatureAtOpen = useRef<string | null>(null);
+
+  const handleSignOutPress = (): void => {
+    logout({ shouldClearProxyCredentials: true });
+  };
+
+  const handleEditHeadersPress = (): void => {
+    router.push(`/${navigationConfig.auth.customHeaders({ serverUrl: getApiUrl() })}`);
+  };
+
+  const clearRejectedState = (): void => {
+    authState$.isCustomHeadersRejected.set(false);
+    queryClient.invalidateQueries();
+  };
+
+  // NOTE: The sheet follows the flag the api-client raises: concurrent 401s raise it once, any sign-out lowers it.
+  useEffect(() => {
+    if (isCustomHeadersRejected) {
+      headersSignatureAtOpen.current ??= customHeadersSignature;
+      sheetRef.current?.present();
+      isPresented.current = true;
+    } else if (isPresented.current) {
+      headersSignatureAtOpen.current = null;
+      sheetRef.current?.dismiss();
+      isPresented.current = false;
+    }
+  }, [customHeadersSignature, isCustomHeadersRejected]);
+
+  // NOTE: After Edit headers saves new values, the profile request decides whether the sheet stays up.
+  useEffect(() => {
+    if (
+      !isCustomHeadersRejected ||
+      !headersSignatureAtOpen.current ||
+      customHeadersSignature === headersSignatureAtOpen.current
+    ) {
+      return;
+    }
+
+    void authService
+      .getProfile()
+      .then(() => clearRejectedState())
+      .catch(() => undefined);
+  }, [customHeadersSignature, isCustomHeadersRejected]);
+
+  return (
+    <Fragment>
+      <AppBottomSheet
+        ref={sheetRef}
+        isDismissible={false}
+        isScrollable
+        snapPoints={['100%']}
+        content={
+          <View className='flex-1 gap-16 py-16' style={{ paddingBottom: bottomInset }}>
+            <View className='flex-1 items-center justify-center gap-32 py-40'>
+              <Icon
+                name='sadFace'
+                width={120}
+                height={120}
+                className='color-text-tertiary' />
+              <View className='w-full gap-8'>
+                <AppText className='text-h3-sm sm:text-h3 font-medium text-center'>{translate('TEXT_TITLE')}</AppText>
+                <AppText className='text-md-sm sm:text-md text-center'>{translate('TEXT_DESCRIPTION')}</AppText>
+              </View>
+            </View>
+            <AppButton
+              text={translate('BUTTON_EDIT_HEADERS')}
+              variant='outline'
+              onPress={handleEditHeadersPress} />
+            <AppButton
+              text={translate('BUTTON_SIGN_OUT')}
+              variant='outline'
+              onPress={handleSignOutPress} />
+          </View>
+        }
+      />
+    </Fragment>
+  );
+}

@@ -101,6 +101,12 @@
       "TEXT_DESCRIPTION": "Accedi di nuovo a Cloudflare Access per continuare. Resti connesso a Open WebUI.",
       "BUTTON_SIGN_IN": "Accedi",
       "BUTTON_SIGN_OUT": "Esci"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "Il server ha rifiutato la richiesta",
+      "TEXT_DESCRIPTION": "Controlla le intestazioni e riprova. Resti connesso a Open WebUI.",
+      "BUTTON_EDIT_HEADERS": "Modifica intestazioni",
+      "BUTTON_SIGN_OUT": "Esci"
     }
   }
 }

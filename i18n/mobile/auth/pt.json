@@ -136,6 +136,12 @@
       "TEXT_DESCRIPTION": "Entre novamente no Cloudflare Access para continuar. Você continua conectado ao Open WebUI.",
       "BUTTON_SIGN_IN": "Entrar",
       "BUTTON_SIGN_OUT": "Sair"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "O servidor rejeitou a solicitação",
+      "TEXT_DESCRIPTION": "Verifique seus cabeçalhos e tente novamente. Você continua conectado ao Open WebUI.",
+      "BUTTON_EDIT_HEADERS": "Editar cabeçalhos",
+      "BUTTON_SIGN_OUT": "Sair"
     }
   }
 }

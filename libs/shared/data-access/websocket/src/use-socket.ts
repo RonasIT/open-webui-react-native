@@ -13,6 +13,9 @@ interface UseSocketArgs {
 export const useSocket = ({ isAuthenticated, isOfflineMode }: UseSocketArgs): void => {
   // NOTE: The socket takes its headers at connect time, so a new Access pass needs a new connection.
   const accessPassValue = useSelector(authState$.accessPass.value);
+  const customHeadersSignature = useSelector(
+    () => JSON.stringify(authState$.customHeaders.get()),
+  );
 
   const onSocketConnectionHandler = (isConnected: boolean) => () => {
     webSocketState$.isSocketConnected.set(isConnected);
@@ -34,5 +37,5 @@ export const useSocket = ({ isAuthenticated, isOfflineMode }: UseSocketArgs): vo
 
   useEffect(() => {
     socketService.reconnectWithNewHeaders();
-  }, [accessPassValue]);
+  }, [accessPassValue, customHeadersSignature]);
 };

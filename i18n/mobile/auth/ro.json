@@ -136,6 +136,12 @@
       "TEXT_DESCRIPTION": "Conectează-te din nou la Cloudflare Access pentru a continua. Rămâi conectat la Open WebUI.",
       "BUTTON_SIGN_IN": "Conectare",
       "BUTTON_SIGN_OUT": "Deconectare"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "Serverul a respins cererea",
+      "TEXT_DESCRIPTION": "Verifică anteturile și încearcă din nou. Rămâi conectat la Open WebUI.",
+      "BUTTON_EDIT_HEADERS": "Editează anteturile",
+      "BUTTON_SIGN_OUT": "Deconectare"
     }
   }
 }

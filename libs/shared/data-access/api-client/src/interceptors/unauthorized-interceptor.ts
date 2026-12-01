@@ -1,6 +1,7 @@
 import { AxiosError, HttpStatusCode } from 'axios';
 import { ApiErrorData } from '../types';
 import { isCloudflareAccessError } from '../utils/is-cloudflare-access-error';
+import { isCurrentCustomHeadersRejection } from '../utils/is-custom-headers-rejection';
 import { isGetProfileRequest } from '../utils/is-get-profile-request';
 
 type UnauthorizedInterceptorOptions = {
@@ -10,17 +11,33 @@ type UnauthorizedInterceptorOptions = {
   checkSession: () => Promise<boolean>;
   onSessionExpired: () => void;
   onAccessPassExpired: (error: AxiosError<ApiErrorData>) => void;
+  onCustomHeadersRejected: (error: AxiosError<ApiErrorData>) => void;
   onError: (error: AxiosError<ApiErrorData>) => void;
 };
 
 // NOTE: Open WebUI also answers 401 for a valid session when a chat is missing or not owned by the user,
 // or a permission is off, so a 401 alone does not mean the session expired. Only `GET v1/auths/` is trusted.
 export const unauthorizedInterceptor =
-  ({ publicEndpoints, hasToken, checkSession, onSessionExpired, onAccessPassExpired, onError }: UnauthorizedInterceptorOptions) =>
+  ({
+    publicEndpoints,
+    hasToken,
+    checkSession,
+    onSessionExpired,
+    onAccessPassExpired,
+    onCustomHeadersRejected,
+    onError,
+  }: UnauthorizedInterceptorOptions) =>
   async (error: AxiosError<ApiErrorData>): Promise<never> => {
     // NOTE: Cloudflare Access, not Open WebUI, answered: the Open WebUI session is kept and only the pass is renewed.
     if (isCloudflareAccessError(error) && hasToken()) {
       onAccessPassExpired(error);
+
+      return Promise.reject(error);
+    }
+
+    // NOTE: The proxy refused the custom headers; the Open WebUI session is kept and only the headers are fixed.
+    if (isCurrentCustomHeadersRejection(error) && hasToken()) {
+      onCustomHeadersRejected(error);
 
       return Promise.reject(error);
     }

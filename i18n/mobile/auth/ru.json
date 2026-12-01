@@ -136,6 +136,12 @@
       "TEXT_DESCRIPTION": "Снова войдите в Cloudflare Access, чтобы продолжить. Вход в Open WebUI сохранится.",
       "BUTTON_SIGN_IN": "Войти",
       "BUTTON_SIGN_OUT": "Выйти"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "Сервер отклонил запрос",
+      "TEXT_DESCRIPTION": "Проверьте заголовки и попробуйте снова. Вход в Open WebUI сохранится.",
+      "BUTTON_EDIT_HEADERS": "Изменить заголовки",
+      "BUTTON_SIGN_OUT": "Выйти"
     }
   }
 }

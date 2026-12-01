@@ -17,6 +17,7 @@ import {
 } from './interceptors';
 import { ApiErrorData } from './types';
 import { isCloudflareAccessError } from './utils/is-cloudflare-access-error';
+import { isCurrentCustomHeadersRejection, isCustomHeadersRejection } from './utils/is-custom-headers-rejection';
 import { showProxyRejectionNotice } from './utils/proxy-rejection-notice';
 
 const apiServiceCache = new Map<string, ApiService>();
@@ -31,7 +32,9 @@ export const checkSession = (service: ApiService): Promise<boolean> => {
     .then(({ role }) => role !== UserRole.PENDING)
     .catch(
       (error: AxiosError) =>
-        isCloudflareAccessError(error) || error.response?.status !== HttpStatusCode.Unauthorized,
+        isCloudflareAccessError(error) ||
+        isCustomHeadersRejection(error) ||
+        error.response?.status !== HttpStatusCode.Unauthorized,
     )
     .finally(() => {
       sessionCheck = null;
@@ -61,6 +64,15 @@ const onAccessPassExpired = (error: AxiosError): void => {
   authState$.isAccessPassExpired.set(true);
 };
 
+// NOTE: A request sent with older headers may come back after the person saved new ones: it must not reopen the sheet.
+const onCustomHeadersRejected = (error: AxiosError): void => {
+  if (!isCurrentCustomHeadersRejection(error)) {
+    return;
+  }
+
+  authState$.isCustomHeadersRejected.set(true);
+};
+
 const setupInterceptors = (service: ApiService, apiUrl: string): void => {
   service.useInterceptors({
     request: [[requestHeadersInterceptor(apiUrl)]],
@@ -74,6 +86,7 @@ const setupInterceptors = (service: ApiService, apiUrl: string): void => {
           checkSession: () => checkSession(service),
           onSessionExpired,
           onAccessPassExpired,
+          onCustomHeadersRejected,
           onError: ({ response }: AxiosError<ApiErrorData>) => {
             ToastService.showError(getErrorMessage(response?.data, response?.status));
           },
