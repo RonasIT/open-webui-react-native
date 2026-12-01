@@ -25,9 +25,12 @@ export const queryClient = new QueryClient({
         return !(status !== undefined && nonRetryableStatuses.has(status)) && failureCount < 3;
       },
       refetchOnMount: (query) => {
-        // NOTE: Prevent refetching data on every screen mount
+        // NOTE: Prevent refetching data on every screen mount; an invalidated query refetches anyway.
         if (query.meta?.shouldThrottleRefetch) {
-          return Date.now() - query.state.dataUpdatedAt > queryClientConfig.refetchOnMountTimeout;
+          return (
+            query.state.isInvalidated ||
+            Date.now() - query.state.dataUpdatedAt > queryClientConfig.refetchOnMountTimeout
+          );
         }
 
         return onlineManager.isOnline();
