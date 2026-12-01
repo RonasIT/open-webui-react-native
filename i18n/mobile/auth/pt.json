@@ -7,6 +7,7 @@
       "BUTTON_CONTINUE": "Continuar",
       "TEXT_SERVER_UNREACHABLE": "Não foi possível acessar o servidor. Verifique o endereço e sua conexão. Para um servidor HTTP local, comece o endereço com http://.",
       "TEXT_NOT_OPEN_WEBUI_SERVER": "O servidor respondeu, mas não é um servidor Open WebUI. Verifique o endereço.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "O servidor rejeitou os cabeçalhos de solicitação personalizados. Verifique os nomes e os valores.",
       "TEXT_SSO_MISCONFIGURED": "O login não está configurado neste servidor. Entre em contato com o administrador.",
       "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Este método de login ainda não é suportado pelo aplicativo. Tente outra opção de login.",
       "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Este servidor está protegido pelo Cloudflare Access",

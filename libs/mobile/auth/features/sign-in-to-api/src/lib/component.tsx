@@ -152,6 +152,15 @@ export function SignInToApi(): ReactElement {
     if (error) {
       const responseStatus = error.response?.status;
 
+      // NOTE: Open WebUI answers its public config with 200, so a 401 or 403 with custom headers set is the proxy
+      // refusing them. Cloudflare Access sends no `www-authenticate` for a refused service token, which is why
+      // it is not taken for an Access page above.
+      const isRefused = responseStatus === HttpStatusCode.Unauthorized || responseStatus === HttpStatusCode.Forbidden;
+
+      if (checkResult.customHeaders.length > 0 && isRefused) {
+        return translate('TEXT_CUSTOM_HEADERS_REJECTED');
+      }
+
       return !responseStatus || responseStatus >= HttpStatusCode.InternalServerError
         ? translate('TEXT_SERVER_UNREACHABLE')
         : translate('TEXT_NOT_OPEN_WEBUI_SERVER');
