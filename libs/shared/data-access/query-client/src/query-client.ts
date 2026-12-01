@@ -39,3 +39,11 @@ export const queryClient = new QueryClient({
     },
   },
 });
+
+// NOTE: Offline the cache was read from the local database or kept without its launch refetch, yet looks fresh,
+// so reconnect alone would not refetch it. Active queries refetch now, the others on their next mount.
+onlineManager.subscribe((isOnline) => {
+  if (isOnline) {
+    void queryClient.invalidateQueries(undefined, { cancelRefetch: false });
+  }
+});
