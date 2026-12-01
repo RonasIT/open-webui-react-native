@@ -247,6 +247,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "文件",
+      "TEXT_UPLOAD_FAILED": "上传失败",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "集合",
         "TEXT_WEBPAGE": "网页",

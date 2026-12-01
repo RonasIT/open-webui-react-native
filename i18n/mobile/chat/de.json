@@ -251,6 +251,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "Datei",
+      "TEXT_UPLOAD_FAILED": "Upload fehlgeschlagen",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "Sammlung",
         "TEXT_WEBPAGE": "Webseite",

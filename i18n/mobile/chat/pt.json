@@ -251,6 +251,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "Arquivo",
+      "TEXT_UPLOAD_FAILED": "Falha no envio",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "Coleção",
         "TEXT_WEBPAGE": "Página da web",

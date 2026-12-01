@@ -20,6 +20,8 @@ import {
   ChatGenerationOption,
   chatSelectionState$,
   ChatResponse,
+  FileProcessStatus,
+  filesApi,
   getAvailableGenerationOptions,
   getChatSelectionForModel,
   isFeaturePermitted,
@@ -105,6 +107,9 @@ export function FormChatInput<T extends FieldValues>({
   const isOfflineMode = useSelector(appState$.isOfflineMode);
   const items = useSelector(attachedItems);
   const images = useSelector(attachedImages);
+  const fileProcessStatuses = filesApi.useGetFilesProcessStatus(
+    items.flatMap((item) => (item?.kind === FileType.FILE && !item.isFromKnowledge ? [item.file.id] : [])),
+  );
 
   const [isMicrophonePreparing, setIsMicrophonePreparing] = useState<boolean>(false);
   const [isDictateMode, setIsDictateMode] = useState<boolean>(false);
@@ -139,6 +144,11 @@ export function FormChatInput<T extends FieldValues>({
   const isInputEmpty = !field.value?.trim() && items.length === 0 && images.length === 0;
   // NOTE: The web app queues a message sent while its images upload; here sending simply waits.
   const isImageUploading = images.some((image) => image?.status === AttachmentStatus.UPLOADING);
+  // NOTE: As on the web, a document is sent only once the server has read it, and a failed one blocks
+  // sending until it is removed.
+  const hasUnprocessedFile = Object.values(fileProcessStatuses).some(
+    (status) => status !== FileProcessStatus.COMPLETED,
+  );
 
   const isKnowledgeCollectionAttached = (id: string): boolean =>
     items.some((item) => item?.kind === FileType.COLLECTION && item.collection.id === id);
@@ -246,12 +256,13 @@ export function FormChatInput<T extends FieldValues>({
                 attachedImages={attachedImages}
                 onDeleteImagePress={onDeleteImagePress}
                 onImagePress={handleImagePress}
+                fileProcessStatuses={fileProcessStatuses}
               />
             }
             accessoryBottom={
               <ChatInputBottomRow
                 onSubmit={handleSubmitPress}
-                isSubmitDisabled={(!isVoiceModePermitted && isInputEmpty) || isImageUploading}
+                isSubmitDisabled={(!isVoiceModePermitted && isInputEmpty) || isImageUploading || hasUnprocessedFile}
                 onVoiceModePress={onVoiceModePress}
                 isVoiceModeAvailable={isVoiceModePermitted && isInputEmpty}
                 onStopGenerationPress={onStopGenerationPress}
