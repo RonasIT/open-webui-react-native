@@ -25,9 +25,12 @@ export const queryClient = new QueryClient({
         return !(status !== undefined && nonRetryableStatuses.has(status)) && failureCount < 3;
       },
       refetchOnMount: (query) => {
-        // NOTE: Prevent refetching data on every screen mount
+        // NOTE: Prevent refetching data on every screen mount; an invalidated query refetches anyway.
         if (query.meta?.shouldThrottleRefetch) {
-          return Date.now() - query.state.dataUpdatedAt > queryClientConfig.refetchOnMountTimeout;
+          return (
+            query.state.isInvalidated ||
+            Date.now() - query.state.dataUpdatedAt > queryClientConfig.refetchOnMountTimeout
+          );
         }
 
         return onlineManager.isOnline();
@@ -38,4 +41,12 @@ export const queryClient = new QueryClient({
       },
     },
   },
+});
+
+// NOTE: Offline the cache was read from the local database or kept without its launch refetch, yet looks fresh,
+// so reconnect alone would not refetch it. Active queries refetch now, the others on their next mount.
+onlineManager.subscribe((isOnline) => {
+  if (isOnline) {
+    void queryClient.invalidateQueries(undefined, { cancelRefetch: false });
+  }
 });

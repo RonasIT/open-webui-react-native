@@ -1,3 +1,4 @@
+import { onlineManager } from '@tanstack/react-query';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { isUndefined, omitBy } from 'lodash-es';
 import { getApiService, getRequestHeaders, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
@@ -37,6 +38,14 @@ class AuthService {
   }
 
   public async getProfile(requestOptions?: RequestOptions): Promise<SignInResponse> {
+    if (!onlineManager.isOnline()) {
+      const stored = await localDbService.getProfile();
+
+      if (stored) {
+        return plainToInstance(SignInResponse, stored);
+      }
+    }
+
     const generation = localDbService.getGeneration();
     const response = await getApiService().get<LocalProfile>(`${authApiConfig.route}/`, undefined, requestOptions);
     void localDbService.saveProfile(response, generation);

@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "Enviar uma mensagem",
       "TEXT_READ_ONLY": "Somente leitura",
       "TEXT_MODEL_NOT_SELECTED": "Modelo não selecionado",
-      "TEXT_MESSAGE_QUEUED": "Mensagem na fila"
+      "TEXT_MESSAGE_QUEUED": "Mensagem na fila",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Este chat ainda não está disponível offline"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {

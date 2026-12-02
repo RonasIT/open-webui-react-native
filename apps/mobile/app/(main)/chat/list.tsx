@@ -13,6 +13,7 @@ import {
   UpsertFolderSheetMethods,
 } from '@open-webui-react-native/mobile/folder/features/upsert-folder-sheet';
 import { useFoldersEnabled } from '@open-webui-react-native/mobile/shared/features/use-folders-enabled';
+import { NoConnectionBanner } from '@open-webui-react-native/mobile/shared/ui/no-connection-banner';
 import { ScreenWrapper } from '@open-webui-react-native/mobile/shared/ui/screen-wrapper';
 import { AppHeader, AppPressable, Avatar, IconButton, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
@@ -91,12 +92,20 @@ export default function ChatListScreen(): ReactElement {
             </View>
           }
         />
-        <ChatMenuList
-          onSearchPress={withOfflineGuard(handleSearchPress)}
-          onChatPress={handleChatPress}
-          onFolderPress={handleFolderPress}
-          onFolderLongPress={openFolderActions}
-        />
+        <View className='flex-1'>
+          {isOfflineMode && (
+            // NOTE: The banner is absolute; the wrapper keeps its place so it does not cover the search field.
+            <View className='h-48'>
+              <NoConnectionBanner isVisible />
+            </View>
+          )}
+          <ChatMenuList
+            onSearchPress={withOfflineGuard(handleSearchPress)}
+            onChatPress={handleChatPress}
+            onFolderPress={handleFolderPress}
+            onFolderLongPress={openFolderActions}
+          />
+        </View>
         <FolderActionsSheet
           ref={folderActionsSheetRef}
           onEditPress={openEditFolderModal}

@@ -15,7 +15,13 @@ import { useSuggestChange } from '@open-webui-react-native/mobile/chat/features/
 import { speechStreamingService } from '@open-webui-react-native/mobile/shared/data-access/speech-streaming-service';
 import { useAttachedFiles } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
-import { AppKeyboardStickyView, AppSpinner, AppText, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import {
+  AppKeyboardStickyView,
+  AppSpinner,
+  AppText,
+  ListEmptyComponent,
+  View,
+} from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { FormValues } from '@open-webui-react-native/mobile/shared/utils/form';
 import {
   authApi,
@@ -89,6 +95,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     isRefetching,
     isFetchedAfterMount,
     isSuccess,
+    fetchStatus,
   } = chatApi.useGet(chatId, { enabled: !isTemporaryChat });
   const { data: profile } = authApi.useGetProfile();
   const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat });
@@ -140,6 +147,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
 
   // NOTE: Only the first fetch after mount hides the chat; foreground refetches update it in place.
   const shouldHideContent = isLoading || (isRefetching && !isFetchedAfterMount) || !isMessagesListLoaded;
+  // NOTE: A paused query has missed the local database and waits for the network.
+  const isUnavailableOffline = isOfflineMode && !chat && fetchStatus === 'paused';
 
   useSubscribeToQueryCache({
     eventType: 'removed',
@@ -311,9 +320,13 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
 
   return (
     <Fragment>
-      {shouldHideContent && (
+      {(shouldHideContent || isUnavailableOffline) && (
         <View className='absolute w-full h-full z-50 bg-background-primary items-center justify-center'>
-          <AppSpinner />
+          {isUnavailableOffline ? (
+            <ListEmptyComponent description={translate('TEXT_NOT_AVAILABLE_OFFLINE')} />
+          ) : (
+            <AppSpinner />
+          )}
         </View>
       )}
       {/* NOTE: Needs hide heavy component until navigation transition is finished, otherwise it slows down the navigation */}

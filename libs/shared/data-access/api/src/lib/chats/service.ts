@@ -119,7 +119,15 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
   }
 
   public async getChatList(params: GetChatListRequest): Promise<Array<ChatListItem>> {
-    const response = await this.fetchChatList(params);
+    const response = onlineManager.isOnline()
+      ? await this.fetchChatList(params)
+      : await localDbService.getChats({
+          // NOTE: The server's defaults: no chats from folders, no pinned chats.
+          folderId: params.includeFolders ? undefined : null,
+          pinned: params.includePinned ? undefined : false,
+          page: params.page,
+          perPage: chatServiceConfig.chatsPerPage,
+        });
 
     const data = response.map((item) =>
       plainToInstance(ChatListItem, item, {
@@ -150,7 +158,9 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
   }
 
   public async getPinnedChatList(): Promise<Array<ChatListItem>> {
-    const response = await this.fetchPinnedChatList();
+    const response = onlineManager.isOnline()
+      ? await this.fetchPinnedChatList()
+      : await localDbService.getChats({ pinned: true });
 
     const data = response.map((item) =>
       plainToInstance(ChatListItem, item, {

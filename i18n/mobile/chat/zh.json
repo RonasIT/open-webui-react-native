@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "发送消息",
       "TEXT_READ_ONLY": "只读",
       "TEXT_MODEL_NOT_SELECTED": "未选择模型",
-      "TEXT_MESSAGE_QUEUED": "消息已加入队列"
+      "TEXT_MESSAGE_QUEUED": "消息已加入队列",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "此聊天暂时无法离线查看"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {

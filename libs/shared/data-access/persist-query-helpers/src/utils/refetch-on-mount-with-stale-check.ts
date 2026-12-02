@@ -1,4 +1,4 @@
-import { Query, QueryKey } from '@tanstack/react-query';
+import { onlineManager, Query, QueryKey } from '@tanstack/react-query';
 import {
   queryClientConfig,
   queriesState$,
@@ -15,6 +15,11 @@ export const refetchOnMountWithStaleCheck = <
   query: Query<TQueryFnData, TError, TData, TQueryKey>,
   staleTime: number = queryClientConfig.refetchOnMountTimeout,
 ): boolean => {
+  // NOTE: Offline the refetch would replace the restored pages with the local database's first page.
+  if (!onlineManager.isOnline()) {
+    return false;
+  }
+
   const { queryKey, state } = query;
   const isRefetched = queriesState$.hasBeenRefetched(queryKey);
   const isStale = Date.now() - state.dataUpdatedAt > staleTime;

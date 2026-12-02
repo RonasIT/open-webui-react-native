@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "Отправить сообщение",
       "TEXT_READ_ONLY": "Только чтение",
       "TEXT_MODEL_NOT_SELECTED": "Модель не выбрана",
-      "TEXT_MESSAGE_QUEUED": "Сообщение добавлено в очередь"
+      "TEXT_MESSAGE_QUEUED": "Сообщение добавлено в очередь",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Этот чат пока недоступен офлайн"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {
