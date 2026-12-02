@@ -39,6 +39,15 @@ export function CustomHeadersRejectedSheet(): ReactElement {
     queryClient.invalidateQueries();
   };
 
+  const tryProfileAndClearIfAccepted = async (): Promise<void> => {
+    try {
+      await authService.getProfile();
+      clearRejectedState();
+    } catch {
+      // Headers still rejected: the sheet stays up.
+    }
+  };
+
   // NOTE: The sheet follows the flag the api-client raises: concurrent 401s raise it once, any sign-out lowers it.
   // NOTE: Edit headers navigates away; the modal must hide so the form is usable and show again when the person comes back.
   useEffect(() => {
@@ -73,15 +82,10 @@ export function CustomHeadersRejectedSheet(): ReactElement {
       return;
     }
 
-    const tryProfile = (): void => {
-      void authService
-        .getProfile()
-        .then(() => clearRejectedState())
-        .catch(() => undefined);
-    };
-
-    tryProfile();
-    const timer = setInterval(tryProfile, 10_000);
+    void tryProfileAndClearIfAccepted();
+    const timer = setInterval(() => {
+      void tryProfileAndClearIfAccepted();
+    }, 10_000);
 
     return () => clearInterval(timer);
   }, [isCustomHeadersRejected, isEditingCustomHeaders]);
@@ -96,14 +100,7 @@ export function CustomHeadersRejectedSheet(): ReactElement {
       return;
     }
 
-    void (async (): Promise<void> => {
-      try {
-        await authService.getProfile();
-        clearRejectedState();
-      } catch {
-        // Headers still rejected: the sheet stays up.
-      }
-    })();
+    void tryProfileAndClearIfAccepted();
   }, [customHeadersSignature, isCustomHeadersRejected]);
 
   return (
