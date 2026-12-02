@@ -2,7 +2,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { useQueryClient } from '@tanstack/react-query';
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { Fragment, ReactElement, useEffect, useRef } from 'react';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { AppBottomSheet, AppButton, AppText, Icon, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
@@ -20,6 +20,7 @@ export function CustomHeadersRejectedSheet(): ReactElement {
 
   const isCustomHeadersRejected = useSelector(authState$.isCustomHeadersRejected);
   const customHeadersSignature = useSelector(customHeadersSignature$);
+  const isEditingCustomHeaders = usePathname().includes('custom-headers');
 
   const sheetRef = useRef<BottomSheetModal>(null);
   const isPresented = useRef(false);
@@ -39,17 +40,32 @@ export function CustomHeadersRejectedSheet(): ReactElement {
   };
 
   // NOTE: The sheet follows the flag the api-client raises: concurrent 401s raise it once, any sign-out lowers it.
+  // NOTE: Edit headers navigates away; the modal must hide so the form is usable and show again when the person comes back.
   useEffect(() => {
-    if (isCustomHeadersRejected) {
-      headersSignatureAtOpen.current ??= customHeadersSignature;
-      sheetRef.current?.present();
-      isPresented.current = true;
-    } else if (isPresented.current) {
-      headersSignatureAtOpen.current = null;
-      sheetRef.current?.dismiss();
-      isPresented.current = false;
+    if (!isCustomHeadersRejected) {
+      if (isPresented.current) {
+        headersSignatureAtOpen.current = null;
+        sheetRef.current?.dismiss();
+        isPresented.current = false;
+      }
+
+      return;
     }
-  }, [customHeadersSignature, isCustomHeadersRejected]);
+
+    headersSignatureAtOpen.current ??= customHeadersSignature;
+
+    if (isEditingCustomHeaders) {
+      if (isPresented.current) {
+        sheetRef.current?.dismiss();
+        isPresented.current = false;
+      }
+
+      return;
+    }
+
+    sheetRef.current?.present();
+    isPresented.current = true;
+  }, [customHeadersSignature, isCustomHeadersRejected, isEditingCustomHeaders]);
 
   // NOTE: After Edit headers saves new values, the profile request decides whether the sheet stays up.
   useEffect(() => {
