@@ -115,7 +115,17 @@ export function FormChatInput<T extends FieldValues>({
       ? [item.file.id]
       : [],
   );
-  const fileProcessStatuses = filesApi.useGetFilesProcessStatus(processingFileIds);
+  const polledFileProcessStatuses = filesApi.useGetFilesProcessStatus(processingFileIds);
+  // NOTE: A webpage or a knowledge-base file arrives already processed, possibly failed: its own status counts
+  // until a polled one replaces it.
+  const fileProcessStatuses: Record<string, FileProcessStatus> = {
+    ...Object.fromEntries(
+      items.flatMap((item) =>
+        item?.kind === FileType.FILE && item.file.data?.status ? [[item.file.id, item.file.data.status]] : [],
+      ),
+    ),
+    ...polledFileProcessStatuses,
+  };
 
   const [isMicrophonePreparing, setIsMicrophonePreparing] = useState<boolean>(false);
   const [isDictateMode, setIsDictateMode] = useState<boolean>(false);
