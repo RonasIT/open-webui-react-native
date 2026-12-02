@@ -120,7 +120,9 @@ export function SignInToApi(): ReactElement {
       ToastService.showSuccess(translate('TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS'));
     }
 
-    if (result.data.features?.auth === false) {
+    // NOTE: Auth off and trusted-header both use empty email/password; the proxy injects the email
+    // header for the latter. The app never sets Cf-Access-Authenticated-User-Email itself.
+    if (result.data.features?.auth === false || result.data.features?.authTrustedHeader) {
       signIn({ email: '', password: '' }, { onSuccess: handleSignInWithoutAuth });
 
       return;
