@@ -108,6 +108,8 @@ export function OauthWebView({
     onClose();
   };
 
+  // NOTE: iOS only. WKWebView can cancel a top-frame load and reload the same URL with `source.headers`; Access pass
+  // uses cookies instead and does not set `serverHeaders`.
   const handleShouldStartLoadWithRequest = (request: ShouldStartLoadRequest): boolean => {
     if (Platform.OS !== 'ios' || !serverHeaders || !request.isTopFrame || request.url === 'about:blank') {
       return true;
@@ -133,6 +135,8 @@ export function OauthWebView({
     // The Android blank page is not an IdP: the spinner stays up while the pass is written.
     setIsOnProviderPage(state.url !== 'about:blank' && host !== apiHost);
 
+    // NOTE: Android only. Redirects after the IdP do not keep `source.headers`; reload via `redirect_url` on the
+    // proxy page when the target is our API host.
     if (Platform.OS === 'android' && serverHeaders && host !== apiHost && state.url !== 'about:blank') {
       const redirectUrl = readRedirectUrlQueryParam(state.url);
 
