@@ -109,11 +109,20 @@ class FoldersService extends EntityPromiseService<FolderResponse> {
     page,
   }: GetFolderChatListRequest): Promise<Array<SharedFolderChatListItem>> {
     // NOTE: Only the user's own chats are stored, so a folder shared with them is empty offline.
+    // The server leaves pinned chats out of a folder, and the offline pages must match the online ones.
     if (!onlineManager.isOnline()) {
-      const chats = await localDbService.getChats({ folderId, page, perPage: foldersApiConfig.chatsPerPage });
+      const chats = await localDbService.getChats({
+        folderId,
+        pinned: false,
+        page,
+        perPage: foldersApiConfig.chatsPerPage,
+      });
 
       return chats.map((item) =>
-        plainToInstance(SharedFolderChatListItem, item, { excludeExtraneousValues: true, enableImplicitConversion: true }),
+        plainToInstance(SharedFolderChatListItem, item, {
+          excludeExtraneousValues: true,
+          enableImplicitConversion: true,
+        }),
       );
     }
 
