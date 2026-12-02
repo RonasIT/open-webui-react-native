@@ -9,10 +9,8 @@ import { AppBottomSheet, AppButton, AppText, Icon, View } from '@open-webui-reac
 import { navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';
 import { authService } from '@open-webui-react-native/shared/data-access/api';
-import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { authState$, customHeadersSignature$ } from '@open-webui-react-native/shared/data-access/auth';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
-
-const serializeCustomHeaders = (): string => JSON.stringify(authState$.customHeaders.get());
 
 export function CustomHeadersRejectedSheet(): ReactElement {
   const translate = useTranslation('AUTH.CUSTOM_HEADERS_REJECTED_SHEET');
@@ -21,7 +19,7 @@ export function CustomHeadersRejectedSheet(): ReactElement {
   const bottomInset = useBottomInset();
 
   const isCustomHeadersRejected = useSelector(authState$.isCustomHeadersRejected);
-  const customHeadersSignature = useSelector(() => serializeCustomHeaders());
+  const customHeadersSignature = useSelector(customHeadersSignature$);
 
   const sheetRef = useRef<BottomSheetModal>(null);
   const isPresented = useRef(false);
