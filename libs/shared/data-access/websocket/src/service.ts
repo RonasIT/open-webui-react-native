@@ -4,6 +4,7 @@ import { io, Socket } from 'socket.io-client';
 
 import { checkSession, getApiService, getRequestHeaders } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { webSocketConfig } from './config';
@@ -41,6 +42,12 @@ export class SocketService {
         this._socketSessionId = this._socket.id;
         this._isSessionChecked = false;
         this.startHeartbeat();
+
+        if (authState$.isCustomHeadersRejected.get()) {
+          authState$.isCustomHeadersRejected.set(false);
+          queryClient.invalidateQueries();
+        }
+
         onConnect();
       }
     });

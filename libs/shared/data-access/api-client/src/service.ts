@@ -29,7 +29,11 @@ let sessionCheck: Promise<boolean> | null = null;
 export const checkSession = (service: ApiService): Promise<boolean> => {
   sessionCheck ??= service
     .get<{ role?: UserRole }>('v1/auths/', { skipToast: true })
-    .then(({ role }) => role !== UserRole.PENDING)
+    .then(({ role }) => {
+      authState$.isCustomHeadersRejected.set(false);
+
+      return role !== UserRole.PENDING;
+    })
     .catch(
       (error: AxiosError) =>
         isCloudflareAccessError(error) ||

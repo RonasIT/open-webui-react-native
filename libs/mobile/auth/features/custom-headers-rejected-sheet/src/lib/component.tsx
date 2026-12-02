@@ -67,6 +67,25 @@ export function CustomHeadersRejectedSheet(): ReactElement {
     isPresented.current = true;
   }, [customHeadersSignature, isCustomHeadersRejected, isEditingCustomHeaders]);
 
+  // NOTE: The admin may fix headers on the server without editing them here; retry until profile answers again.
+  useEffect(() => {
+    if (!isCustomHeadersRejected || isEditingCustomHeaders) {
+      return;
+    }
+
+    const tryProfile = (): void => {
+      void authService
+        .getProfile()
+        .then(() => clearRejectedState())
+        .catch(() => undefined);
+    };
+
+    tryProfile();
+    const timer = setInterval(tryProfile, 8_000);
+
+    return () => clearInterval(timer);
+  }, [isCustomHeadersRejected, isEditingCustomHeaders]);
+
   // NOTE: After Edit headers saves new values, the profile request decides whether the sheet stays up.
   useEffect(() => {
     if (
