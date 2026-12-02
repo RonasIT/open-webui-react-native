@@ -14,14 +14,21 @@ import {
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { authService, MfaChallenge, Provider } from '@open-webui-react-native/shared/data-access/api';
-import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { authState$, getServerCustomHeaders, toRequestHeaders } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { getApiUrl, getHost } from '@open-webui-react-native/shared/utils/config';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { WebViewMessageType } from './enums';
 import { useOauthNativeJar } from './hooks';
 import { mfaChallengeCaptureScript, mobileUserAgent, tokenCaptureScript } from './script';
-import { isMfaOrPendingApprovalUrl } from './utils';
+import {
+  buildOauthServerUrl,
+  buildWebViewSource,
+  isMfaOrPendingApprovalUrl,
+  isOauthServerRedirectTarget,
+  readRedirectUrlQueryParam,
+} from './utils';
+import type { ShouldStartLoadRequest, WebViewSourceUri } from 'react-native-webview/lib/WebViewTypes';
 
 // If the token cookie doesn't appear shortly after we land back on Open WebUI,
 // fail loudly instead of leaving the user on a stuck spinner.
@@ -58,14 +65,24 @@ export function OauthWebView({
 
   const apiUrl = getApiUrl();
   const apiHost = getHost(apiUrl);
+  const customHeaders = useSelector(() => getServerCustomHeaders(apiUrl));
   const accessPass = useSelector(authState$.accessPass);
   const accessPassValue = accessPass?.serverUrl === apiUrl ? accessPass.value : undefined;
+  const serverHeaders = customHeaders.length ? toRequestHeaders(customHeaders) : undefined;
   const { isWebViewReady, isAndroidPassSet, writeAndroidPass } = useOauthNativeJar({
     isVisible,
     apiUrl,
     accessPassValue,
   });
   const loginUrl = `${apiUrl}/oauth/${provider}/login`;
+  // NOTE: `onNavigationStateChange` fires more than once per redirect_url; the ref avoids reloading the same URL
+  // in a loop when we set `webViewSource` with custom headers after a proxy gateway page.
+  const androidProxyRedirectHandled = useRef<string | null>(null);
+
+  const startsOnAndroidBlankPage = Platform.OS === 'android' && !!accessPassValue;
+  const [webViewSource, setWebViewSource] = useState<WebViewSourceUri>(() =>
+    buildWebViewSource(startsOnAndroidBlankPage ? 'about:blank' : loginUrl, serverHeaders),
+  );
 
   // Spinner is driven by the real page-load state and the token-validation step.
   const [isPageLoading, setIsPageLoading] = useState(true);
@@ -75,7 +92,6 @@ export function OauthWebView({
   // `onLoadEnd` reliably, which would leave the loader stuck over an otherwise-usable
   // login page. This only gates the spinner — success is still detected by path below.
   const [isOnProviderPage, setIsOnProviderPage] = useState(false);
-  const sourceUri = Platform.OS === 'android' && accessPassValue && !isAndroidPassSet ? 'about:blank' : loginUrl;
 
   const clearCaptureTimeout = (): void => {
     if (captureTokenTimeout.current) {
@@ -92,12 +108,47 @@ export function OauthWebView({
     onClose();
   };
 
+  // NOTE: iOS only. WKWebView can cancel a top-frame load and reload the same URL with `source.headers`; Access pass
+  // uses cookies instead and does not set `serverHeaders`.
+  const handleShouldStartLoadWithRequest = (request: ShouldStartLoadRequest): boolean => {
+    if (Platform.OS !== 'ios' || !serverHeaders || !request.isTopFrame || request.url === 'about:blank') {
+      return true;
+    }
+
+    if (getHost(request.url) !== apiHost) {
+      return true;
+    }
+
+    if (request.url === webViewSource.uri && webViewSource.headers) {
+      return true;
+    }
+
+    setWebViewSource({ uri: request.url, headers: serverHeaders });
+
+    return false;
+  };
+
   const handleNavigationStateChange = (state: WebViewNavigation): void => {
     const host = getHost(state.url);
     // Update the provider-page flag on every navigation event (loading included),
     // so the spinner is suppressed as soon as we leave our host for the IdP.
     // The Android blank page is not an IdP: the spinner stays up while the pass is written.
     setIsOnProviderPage(state.url !== 'about:blank' && host !== apiHost);
+
+    // NOTE: Android only. Redirects after the IdP do not keep `source.headers`; reload via `redirect_url` on the
+    // proxy page when the target is our API host.
+    if (Platform.OS === 'android' && serverHeaders && host !== apiHost && state.url !== 'about:blank') {
+      const redirectUrl = readRedirectUrlQueryParam(state.url);
+
+      if (
+        redirectUrl &&
+        isOauthServerRedirectTarget(redirectUrl, apiUrl) &&
+        redirectUrl !== androidProxyRedirectHandled.current
+      ) {
+        androidProxyRedirectHandled.current = redirectUrl;
+        setWebViewSource({ uri: buildOauthServerUrl(apiUrl, redirectUrl), headers: serverHeaders });
+      }
+    }
 
     if (state.loading || isTokenCaptured.current) {
       return;
@@ -184,15 +235,27 @@ export function OauthWebView({
   };
 
   useEffect(() => {
+    if (!isAndroidPassSet || !startsOnAndroidBlankPage) {
+      return;
+    }
+
+    setWebViewSource(buildWebViewSource(loginUrl, serverHeaders));
+  }, [customHeaders, isAndroidPassSet, loginUrl, startsOnAndroidBlankPage]);
+
+  useEffect(() => {
     if (isVisible) {
       isTokenCaptured.current = false;
+      androidProxyRedirectHandled.current = null;
       setIsPageLoading(true);
       setIsProcessing(false);
       setIsOnProviderPage(false);
+      setWebViewSource(
+        buildWebViewSource(startsOnAndroidBlankPage ? 'about:blank' : loginUrl, serverHeaders),
+      );
     }
 
     return clearCaptureTimeout;
-  }, [isVisible]);
+  }, [customHeaders, isVisible, loginUrl, startsOnAndroidBlankPage]);
 
   return (
     <FullScreenModal isVisible={isVisible}>
@@ -207,7 +270,7 @@ export function OauthWebView({
           {isVisible && isWebViewReady && (
             <WebView
               ref={webViewRef}
-              source={{ uri: sourceUri }}
+              source={webViewSource}
               injectedJavaScriptBeforeContentLoaded={mfaChallengeCaptureScript}
               userAgent={mobileUserAgent}
               incognito
@@ -220,6 +283,7 @@ export function OauthWebView({
               onLoadStart={() => setIsPageLoading(true)}
               onLoadEnd={handleLoadEnd}
               onNavigationStateChange={handleNavigationStateChange}
+              onShouldStartLoadWithRequest={serverHeaders ? handleShouldStartLoadWithRequest : undefined}
             />
           )}
         </View>
