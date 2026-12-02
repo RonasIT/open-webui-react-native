@@ -66,6 +66,9 @@
         "libs/mobile/auth/features/use-mfa-navigation/src/index.ts"
       ],
       "@open-webui-react-native/mobile/auth/ui/mfa-layout": ["libs/mobile/auth/ui/mfa-layout/src/index.ts"],
+      "@open-webui-react-native/mobile/auth/ui/proxy-credentials-sheet": [
+        "libs/mobile/auth/ui/proxy-credentials-sheet/src/index.ts"
+      ],
       "@open-webui-react-native/mobile/auth/ui/support-link": ["libs/mobile/auth/ui/support-link/src/index.ts"],
       "@open-webui-react-native/mobile/chat/data-access/archived-chats-filter-state": [
         "libs/mobile/chat/data-access/archived-chats-filter-state/src/index.ts"

@@ -3,11 +3,10 @@ import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { useQueryClient } from '@tanstack/react-query';
 import { router, usePathname } from 'expo-router';
-import { Fragment, ReactElement, useEffect, useRef } from 'react';
+import { ReactElement, useEffect, useRef } from 'react';
+import { ProxyCredentialsSheet } from '@open-webui-react-native/mobile/auth/ui/proxy-credentials-sheet';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
-import { AppBottomSheet, AppButton, AppText, Icon, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
-import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';
 import { authService } from '@open-webui-react-native/shared/data-access/api';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
@@ -16,15 +15,12 @@ export function CustomHeadersRejectedSheet(): ReactElement {
   const translate = useTranslation('AUTH.CUSTOM_HEADERS_REJECTED_SHEET');
   const queryClient = useQueryClient();
   const { logout } = useLogout();
-  const bottomInset = useBottomInset();
 
   const isCustomHeadersRejected = useSelector(authState$.isCustomHeadersRejected);
-  const customHeadersSignature = useSelector(authState$.customHeadersSignature);
   const isEditingCustomHeaders = usePathname().includes('custom-headers');
 
   const sheetRef = useRef<BottomSheetModal>(null);
   const isPresented = useRef(false);
-  const headersSignatureAtOpen = useRef<string | null>(null);
 
   const handleSignOutPress = (): void => {
     logout({ shouldClearProxyCredentials: true });
@@ -53,15 +49,12 @@ export function CustomHeadersRejectedSheet(): ReactElement {
   useEffect(() => {
     if (!isCustomHeadersRejected) {
       if (isPresented.current) {
-        headersSignatureAtOpen.current = null;
         sheetRef.current?.dismiss();
         isPresented.current = false;
       }
 
       return;
     }
-
-    headersSignatureAtOpen.current ??= customHeadersSignature;
 
     if (isEditingCustomHeaders) {
       if (isPresented.current) {
@@ -74,7 +67,7 @@ export function CustomHeadersRejectedSheet(): ReactElement {
 
     sheetRef.current?.present();
     isPresented.current = true;
-  }, [customHeadersSignature, isCustomHeadersRejected, isEditingCustomHeaders]);
+  }, [isCustomHeadersRejected, isEditingCustomHeaders]);
 
   // NOTE: The admin may fix headers on the server without editing them here; retry until profile answers again.
   useEffect(() => {
@@ -90,50 +83,15 @@ export function CustomHeadersRejectedSheet(): ReactElement {
     return () => clearInterval(timer);
   }, [isCustomHeadersRejected, isEditingCustomHeaders]);
 
-  // NOTE: After Edit headers saves new values, the profile request decides whether the sheet stays up.
-  useEffect(() => {
-    if (
-      !isCustomHeadersRejected ||
-      !headersSignatureAtOpen.current ||
-      customHeadersSignature === headersSignatureAtOpen.current
-    ) {
-      return;
-    }
-
-    void tryProfileAndClearIfAccepted();
-  }, [customHeadersSignature, isCustomHeadersRejected]);
-
   return (
-    <Fragment>
-      <AppBottomSheet
-        ref={sheetRef}
-        isDismissible={false}
-        isScrollable
-        snapPoints={['100%']}
-        content={
-          <View className='flex-1 gap-16 py-16' style={{ paddingBottom: bottomInset }}>
-            <View className='flex-1 items-center justify-center gap-32 py-40'>
-              <Icon
-                name='sadFace'
-                width={120}
-                height={120}
-                className='color-text-tertiary' />
-              <View className='w-full gap-8'>
-                <AppText className='text-h3-sm sm:text-h3 font-medium text-center'>{translate('TEXT_TITLE')}</AppText>
-                <AppText className='text-md-sm sm:text-md text-center'>{translate('TEXT_DESCRIPTION')}</AppText>
-              </View>
-            </View>
-            <AppButton
-              text={translate('BUTTON_EDIT_HEADERS')}
-              variant='outline'
-              onPress={handleEditHeadersPress} />
-            <AppButton
-              text={translate('BUTTON_SIGN_OUT')}
-              variant='outline'
-              onPress={handleSignOutPress} />
-          </View>
-        }
-      />
-    </Fragment>
+    <ProxyCredentialsSheet
+      sheetRef={sheetRef}
+      title={translate('TEXT_TITLE')}
+      description={translate('TEXT_DESCRIPTION')}
+      primaryButtonText={translate('BUTTON_EDIT_HEADERS')}
+      onPrimaryPress={handleEditHeadersPress}
+      signOutButtonText={translate('BUTTON_SIGN_OUT')}
+      onSignOutPress={handleSignOutPress}
+    />
   );
 }

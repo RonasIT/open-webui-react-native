@@ -1,7 +1,7 @@
 import { AxiosError, HttpStatusCode } from 'axios';
 import { ApiErrorData } from '../types';
 import { isCloudflareAccessError } from '../utils/is-cloudflare-access-error';
-import { isCurrentCustomHeadersRejection } from '../utils/is-custom-headers-rejection';
+import { isCustomHeadersRejection } from '../utils/is-custom-headers-rejection';
 import { isGetProfileRequest } from '../utils/is-get-profile-request';
 
 type UnauthorizedInterceptorOptions = {
@@ -36,7 +36,7 @@ export const unauthorizedInterceptor =
     }
 
     // NOTE: The proxy refused the custom headers; the Open WebUI session is kept and only the headers are fixed.
-    if (isCurrentCustomHeadersRejection(error) && hasToken()) {
+    if (isCustomHeadersRejection(error) && hasToken()) {
       onCustomHeadersRejected(error);
 
       return Promise.reject(error);
