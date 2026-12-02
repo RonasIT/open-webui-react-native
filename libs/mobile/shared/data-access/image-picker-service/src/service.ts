@@ -5,8 +5,11 @@ import { ToastService } from '@open-webui-react-native/shared/utils/toast-servic
 import { ImagePickerSource } from './enums';
 
 export class ImagePickerService {
-  public getImage(source: ImagePickerSource): Promise<ImagePicker.ImagePickerResult | null> {
-    return this.pickImage(source);
+  public getImage(
+    source: ImagePickerSource,
+    allowsMultipleSelection = false,
+  ): Promise<ImagePicker.ImagePickerResult | null> {
+    return this.pickImage(source, allowsMultipleSelection);
   }
 
   private getDefaultOptions(withVideo = false): ImagePicker.ImagePickerOptions {
@@ -22,8 +25,8 @@ export class ImagePickerService {
     return ImagePicker.requestMediaLibraryPermissionsAsync();
   }
 
-  private launchGallery(withVideos = false): Promise<ImagePicker.ImagePickerResult> {
-    return ImagePicker.launchImageLibraryAsync(this.getDefaultOptions(withVideos));
+  private launchGallery(withVideos = false, allowsMultipleSelection = false): Promise<ImagePicker.ImagePickerResult> {
+    return ImagePicker.launchImageLibraryAsync({ ...this.getDefaultOptions(withVideos), allowsMultipleSelection });
   }
 
   private requestCameraAccess(): Promise<ImagePicker.PermissionResponse> {
@@ -34,7 +37,10 @@ export class ImagePickerService {
     return ImagePicker.launchCameraAsync(this.getDefaultOptions());
   }
 
-  private async pickImage(source: ImagePickerSource): Promise<ImagePicker.ImagePickerResult | null> {
+  private async pickImage(
+    source: ImagePickerSource,
+    allowsMultipleSelection: boolean,
+  ): Promise<ImagePicker.ImagePickerResult | null> {
     const isCamera = source === ImagePickerSource.CAMERA;
 
     const response = isCamera ? await this.requestCameraAccess() : await this.requestGalleryAccess();
@@ -45,7 +51,9 @@ export class ImagePickerService {
       return null;
     }
 
-    return isCamera ? this.launchCamera() : this.launchGallery(source === ImagePickerSource.GALLERY_WITH_VIDEO);
+    return isCamera
+      ? this.launchCamera()
+      : this.launchGallery(source === ImagePickerSource.GALLERY_WITH_VIDEO, allowsMultipleSelection);
   }
 }
 

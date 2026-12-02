@@ -164,7 +164,7 @@
     "nx": "20.4.6",
     "prettier": "^3.3.2",
     "react-refresh": "^0.18.0",
-    "react-test-renderer": "~19.0.0",
+    "react-test-renderer": "19.2.3",
     "reactotron-react-native": "^5.1.13",
     "syncpack": "^12.3.2",
     "ts-jest": "^29.1.0",
