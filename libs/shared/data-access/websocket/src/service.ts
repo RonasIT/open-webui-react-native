@@ -51,7 +51,7 @@ export class SocketService {
       onDisconnect();
     });
 
-  // NOTE: The socket retries on its own; a blocked proxy would spam Connection error while the headers or Access sheet is up.
+    // NOTE: The socket retries on its own; a blocked proxy would spam Connection error while the headers or Access sheet is up.
     this._socket.on(SocketState.CONNECT_ERROR, () => {
       const proxyCredentialsNeedRenewal =
         authState$.isCustomHeadersRejected.get() || authState$.isAccessPassExpired.get();
