@@ -31,6 +31,8 @@ interface AuthState {
   // the sign-in WebView hands it over, even before the server is saved, and goes only to that server's origin.
   accessPass: AccessPass | null;
   customHeaders: CustomHeadersState;
+  // NOTE: One leaf for React and the socket: any change to bound server, header names, or values. Derived, not persisted.
+  customHeadersSignature: ObservableComputed<string>;
   logout: () => void;
   signIn: (token: string) => void;
   setAccessPass: (accessPass: AccessPass) => void;
@@ -40,10 +42,7 @@ interface AuthState {
   clearCustomHeaders: () => void;
 }
 
-export type AuthState$ = Observable<AuthState> & {
-  // NOTE: One leaf for React and the socket: any change to bound server, header names, or values.
-  customHeadersSignature: ObservableComputed<string>;
-};
+export type AuthState$ = Observable<AuthState>;
 
 const readSavedAccessPass = (): AccessPass | null => {
   try {
