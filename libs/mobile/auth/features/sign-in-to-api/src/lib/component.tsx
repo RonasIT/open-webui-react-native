@@ -29,7 +29,7 @@ import { useNavigateOnce } from '@open-webui-react-native/shared/utils/navigatio
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { CloudflareAccessSheet, CustomHeadersRow } from './components';
 import { SignInToApiFormSchema } from './forms';
-import { hasSupportedSignIn } from './utils';
+import { hasSupportedSignIn, usesEmptyCredentialSignIn } from './utils';
 
 const apiUrlPlaceholder = 'https://yoururl.com/api';
 
@@ -120,9 +120,7 @@ export function SignInToApi(): ReactElement {
       ToastService.showSuccess(translate('TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS'));
     }
 
-    // NOTE: Auth off and trusted-header both use empty email/password; the proxy injects the email
-    // header for the latter. The app never sets Cf-Access-Authenticated-User-Email itself.
-    if (result.data.features?.auth === false || result.data.features?.authTrustedHeader) {
+    if (usesEmptyCredentialSignIn(result.data)) {
       signIn({ email: '', password: '' }, { onSuccess: handleSignInWithoutAuth });
 
       return;
