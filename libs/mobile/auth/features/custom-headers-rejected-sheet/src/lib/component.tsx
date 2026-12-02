@@ -81,7 +81,7 @@ export function CustomHeadersRejectedSheet(): ReactElement {
     };
 
     tryProfile();
-    const timer = setInterval(tryProfile, 8_000);
+    const timer = setInterval(tryProfile, 10_000);
 
     return () => clearInterval(timer);
   }, [isCustomHeadersRejected, isEditingCustomHeaders]);
