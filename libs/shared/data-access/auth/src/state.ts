@@ -1,4 +1,4 @@
-import { computed, Observable, ObservableComputed, observable } from '@legendapp/state';
+import { Observable, observable } from '@legendapp/state';
 import { cookieService } from '@open-webui-react-native/shared/data-access/cookie';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { readSavedCustomHeaders } from './utils/read-saved-custom-headers';
@@ -31,8 +31,6 @@ interface AuthState {
   // the sign-in WebView hands it over, even before the server is saved, and goes only to that server's origin.
   accessPass: AccessPass | null;
   customHeaders: CustomHeadersState;
-  // NOTE: One leaf for React and the socket: any change to bound server, header names, or values. Derived, not persisted.
-  customHeadersSignature: ObservableComputed<string>;
   logout: () => void;
   signIn: (token: string) => void;
   setAccessPass: (accessPass: AccessPass) => void;
@@ -41,8 +39,6 @@ interface AuthState {
   selectServer: (serverUrl: string) => void;
   clearCustomHeaders: () => void;
 }
-
-export type AuthState$ = Observable<AuthState>;
 
 const readSavedAccessPass = (): AccessPass | null => {
   try {
@@ -69,14 +65,13 @@ const persistCustomHeaders = (customHeaders: CustomHeadersState): void => {
   authState$.customHeaders.set(customHeaders);
 };
 
-export const authState$: AuthState$ = observable({
+export const authState$: Observable<AuthState> = observable<AuthState>({
   isAuthenticated: false,
   isUnauthorized: false,
   isAccessPassExpired: false,
   isCustomHeadersRejected: false,
   accessPass: readSavedAccessPass(),
   customHeaders: readSavedCustomHeaders() ?? emptyCustomHeaders,
-  customHeadersSignature: computed(() => JSON.stringify(authState$.customHeaders.get())),
   logout: () => {
     appStorageService.token.set(null);
     authState$.isAuthenticated.set(false);
@@ -127,4 +122,4 @@ export const authState$: AuthState$ = observable({
     }
   },
   clearCustomHeaders: () => persistCustomHeaders(emptyCustomHeaders),
-}) as AuthState$;
+});
