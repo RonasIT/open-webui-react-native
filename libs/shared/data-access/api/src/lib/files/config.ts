@@ -7,4 +7,5 @@ export const filesApiConfig = {
   uploadFileQueryKey: ['files', 'upload'],
   uploadImageQueryKey: ['files', 'upload-image'],
   getFileContentQueryKey: (id: string): Array<string> => ['files', 'get-content', id],
+  getFileProcessStatusQueryKey: (id: string): Array<string> => ['files', 'get-process-status', id],
 };

@@ -7,6 +7,8 @@ interface AttachedFileItemProps {
   file: FileData;
   subtitle: string;
   onDeleteFilePress?: (id: string) => void;
+  isLoading?: boolean;
+  hasError?: boolean;
   className?: AppPressableProps['className'];
 }
 
@@ -14,6 +16,8 @@ export function AttachedFileItem({
   file,
   subtitle,
   onDeleteFilePress,
+  isLoading,
+  hasError,
   className,
 }: AttachedFileItemProps): ReactElement {
   const modalRef = useRef<AppModalHandle>(null);
@@ -29,6 +33,8 @@ export function AttachedFileItem({
         subTitle={subtitle}
         iconName='file'
         className={className}
+        isLoading={isLoading}
+        hasError={hasError}
         onPress={handleFilePress}
         onDeletePress={onDeleteFilePress ? () => onDeleteFilePress(file.id) : undefined}
       />

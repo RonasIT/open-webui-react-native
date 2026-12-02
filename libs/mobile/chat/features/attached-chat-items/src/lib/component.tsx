@@ -8,6 +8,7 @@ import { View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import {
   AttachedListItem,
   AttachmentStatus,
+  FileProcessStatus,
   FileType,
   ImageData,
 } from '@open-webui-react-native/shared/data-access/common';
@@ -19,6 +20,7 @@ interface AttachedChatItemsProps {
   onImagePress: (index: number) => void;
   onDeleteImagePress: (uri: string) => void;
   attachedImages: Observable<Array<ImageData>>;
+  fileProcessStatuses: Record<string, FileProcessStatus>;
 }
 
 export function AttachedChatItems({
@@ -27,6 +29,7 @@ export function AttachedChatItems({
   onImagePress,
   onDeleteImagePress,
   attachedImages,
+  fileProcessStatuses,
 }: AttachedChatItemsProps): ReactElement | null {
   const translate = useTranslation('CHAT.ATTACHED_CHAT_ITEMS');
   const items = useSelector(attachedItems);
@@ -77,11 +80,17 @@ export function AttachedChatItems({
           );
         }
 
+        const processStatus = fileProcessStatuses[item.file.id];
+        const isProcessFailed = processStatus === FileProcessStatus.FAILED;
+        const subtitle = item.isFromKnowledge ? translate('TEXT_FILE') : formatFileSize(item.file.meta.size);
+
         return (
           <AttachedFileItem
             key={item.file.id}
             file={item.file}
-            subtitle={item.isFromKnowledge ? translate('TEXT_FILE') : formatFileSize(item.file.meta.size)}
+            subtitle={isProcessFailed ? translate('TEXT_UPLOAD_FAILED') : subtitle}
+            isLoading={processStatus === FileProcessStatus.PENDING || processStatus === FileProcessStatus.PROCESSING}
+            hasError={isProcessFailed}
             onDeleteFilePress={onDeleteItemPress}
           />
         );

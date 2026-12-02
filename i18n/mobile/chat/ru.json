@@ -256,6 +256,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "Файл",
+      "TEXT_UPLOAD_FAILED": "Не загружено",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "Коллекция",
         "TEXT_WEBPAGE": "Веб-страница",

@@ -256,6 +256,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "Fișier",
+      "TEXT_UPLOAD_FAILED": "Încărcare eșuată",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "Colecție",
         "TEXT_WEBPAGE": "Pagină web",
