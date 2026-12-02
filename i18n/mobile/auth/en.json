@@ -136,6 +136,12 @@
       "TEXT_DESCRIPTION": "Sign in to Cloudflare Access again to continue. You stay signed in to Open WebUI.",
       "BUTTON_SIGN_IN": "Sign in",
       "BUTTON_SIGN_OUT": "Sign out"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "The server rejected the request",
+      "TEXT_DESCRIPTION": "Check your headers and try again. You stay signed in to Open WebUI.",
+      "BUTTON_EDIT_HEADERS": "Edit headers",
+      "BUTTON_SIGN_OUT": "Sign out"
     }
   }
 }

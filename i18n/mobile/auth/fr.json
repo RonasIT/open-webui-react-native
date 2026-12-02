@@ -136,6 +136,12 @@
       "TEXT_DESCRIPTION": "Reconnectez-vous à Cloudflare Access pour continuer. Vous restez connecté à Open WebUI.",
       "BUTTON_SIGN_IN": "Se connecter",
       "BUTTON_SIGN_OUT": "Se déconnecter"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "Le serveur a refusé la requête",
+      "TEXT_DESCRIPTION": "Vérifiez vos en-têtes et réessayez. Vous restez connecté à Open WebUI.",
+      "BUTTON_EDIT_HEADERS": "Modifier les en-têtes",
+      "BUTTON_SIGN_OUT": "Se déconnecter"
     }
   }
 }

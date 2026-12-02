@@ -3,6 +3,8 @@ import { isEqual } from 'lodash-es';
 import { io, Socket } from 'socket.io-client';
 
 import { checkSession, getApiService, getRequestHeaders } from '@open-webui-react-native/shared/data-access/api-client';
+import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { webSocketConfig } from './config';
@@ -12,6 +14,10 @@ type SocketEventListener = {
   queryKey: string;
   callback: (...args: Array<any>) => void;
 };
+
+const CONNECT_ERROR_TOAST_INTERVAL_MS = 15_000;
+
+let lastConnectErrorToastAt = 0;
 
 export class SocketService {
   private _socket: Socket | null = null;
@@ -36,6 +42,12 @@ export class SocketService {
         this._socketSessionId = this._socket.id;
         this._isSessionChecked = false;
         this.startHeartbeat();
+
+        if (authState$.isCustomHeadersRejected.get()) {
+          authState$.isCustomHeadersRejected.set(false);
+          queryClient.invalidateQueries();
+        }
+
         onConnect();
       }
     });
@@ -46,8 +58,19 @@ export class SocketService {
       onDisconnect();
     });
 
+    // NOTE: The socket retries on its own; a blocked proxy would spam Connection error while the headers or Access sheet is up.
     this._socket.on(SocketState.CONNECT_ERROR, () => {
-      ToastService.showError(i18n.t('SHARED.SOCKET_SERVICE.TEXT_CONNECTION_ERROR'));
+      const proxyCredentialsNeedRenewal =
+        authState$.isCustomHeadersRejected.get() || authState$.isAccessPassExpired.get();
+
+      if (
+        !proxyCredentialsNeedRenewal &&
+        Date.now() - lastConnectErrorToastAt >= CONNECT_ERROR_TOAST_INTERVAL_MS
+      ) {
+        lastConnectErrorToastAt = Date.now();
+        ToastService.showError(i18n.t('SHARED.SOCKET_SERVICE.TEXT_CONNECTION_ERROR'));
+      }
+
       this.checkSessionOnce();
     });
 

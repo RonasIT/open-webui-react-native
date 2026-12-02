@@ -136,6 +136,12 @@
       "TEXT_DESCRIPTION": "Melde dich erneut bei Cloudflare Access an, um fortzufahren. Du bleibst bei Open WebUI angemeldet.",
       "BUTTON_SIGN_IN": "Anmelden",
       "BUTTON_SIGN_OUT": "Abmelden"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "Der Server hat die Anfrage abgelehnt",
+      "TEXT_DESCRIPTION": "Prüfe deine Header und versuche es erneut. Du bleibst bei Open WebUI angemeldet.",
+      "BUTTON_EDIT_HEADERS": "Header bearbeiten",
+      "BUTTON_SIGN_OUT": "Abmelden"
     }
   }
 }

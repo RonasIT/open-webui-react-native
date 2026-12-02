@@ -136,6 +136,12 @@
       "TEXT_DESCRIPTION": "Vuelve a iniciar sesión en Cloudflare Access para continuar. Tu sesión de Open WebUI se mantiene.",
       "BUTTON_SIGN_IN": "Iniciar sesión",
       "BUTTON_SIGN_OUT": "Cerrar sesión"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "El servidor rechazó la solicitud",
+      "TEXT_DESCRIPTION": "Revisa tus encabezados e inténtalo de nuevo. Tu sesión de Open WebUI se mantiene.",
+      "BUTTON_EDIT_HEADERS": "Editar encabezados",
+      "BUTTON_SIGN_OUT": "Cerrar sesión"
     }
   }
 }

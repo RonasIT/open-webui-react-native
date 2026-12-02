@@ -136,6 +136,12 @@
       "TEXT_DESCRIPTION": "続けるには Cloudflare Access に再度サインインしてください。Open WebUI へのサインインは維持されます。",
       "BUTTON_SIGN_IN": "サインイン",
       "BUTTON_SIGN_OUT": "サインアウト"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "サーバーがリクエストを拒否しました",
+      "TEXT_DESCRIPTION": "ヘッダーを確認してもう一度お試しください。Open WebUI へのサインインは維持されます。",
+      "BUTTON_EDIT_HEADERS": "ヘッダーを編集",
+      "BUTTON_SIGN_OUT": "サインアウト"
     }
   }
 }
