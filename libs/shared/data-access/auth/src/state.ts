@@ -1,4 +1,4 @@
-import { Observable, observable } from '@legendapp/state';
+import { computed, Observable, ObservableComputed, observable } from '@legendapp/state';
 import { cookieService } from '@open-webui-react-native/shared/data-access/cookie';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { readSavedCustomHeaders } from './utils/read-saved-custom-headers';
@@ -40,6 +40,11 @@ interface AuthState {
   clearCustomHeaders: () => void;
 }
 
+export type AuthState$ = Observable<AuthState> & {
+  // NOTE: One leaf for React and the socket: any change to bound server, header names, or values.
+  customHeadersSignature: ObservableComputed<string>;
+};
+
 const readSavedAccessPass = (): AccessPass | null => {
   try {
     const accessPass = JSON.parse(appStorageService.accessPass.get() ?? 'null');
@@ -50,6 +55,7 @@ const readSavedAccessPass = (): AccessPass | null => {
   }
 };
 
+// NOTE: Default and cleared custom headers: not bound to a server yet, none to send on the wire.
 const emptyCustomHeaders: CustomHeadersState = { serverUrl: null, headers: [] };
 
 // NOTE: Only a set bound to a server is stored. The entered ones stay in memory, so headers typed for one address
@@ -64,13 +70,14 @@ const persistCustomHeaders = (customHeaders: CustomHeadersState): void => {
   authState$.customHeaders.set(customHeaders);
 };
 
-export const authState$: Observable<AuthState> = observable<AuthState>({
+export const authState$: AuthState$ = observable({
   isAuthenticated: false,
   isUnauthorized: false,
   isAccessPassExpired: false,
   isCustomHeadersRejected: false,
   accessPass: readSavedAccessPass(),
   customHeaders: readSavedCustomHeaders() ?? emptyCustomHeaders,
+  customHeadersSignature: computed(() => JSON.stringify(authState$.customHeaders.get())),
   logout: () => {
     appStorageService.token.set(null);
     authState$.isAuthenticated.set(false);
@@ -121,4 +128,4 @@ export const authState$: Observable<AuthState> = observable<AuthState>({
     }
   },
   clearCustomHeaders: () => persistCustomHeaders(emptyCustomHeaders),
-});
+}) as AuthState$;

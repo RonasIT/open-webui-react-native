@@ -9,7 +9,7 @@ import { AppBottomSheet, AppButton, AppText, Icon, View } from '@open-webui-reac
 import { navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';
 import { authService } from '@open-webui-react-native/shared/data-access/api';
-import { authState$, customHeadersSignature$ } from '@open-webui-react-native/shared/data-access/auth';
+import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 
 export function CustomHeadersRejectedSheet(): ReactElement {
@@ -19,7 +19,7 @@ export function CustomHeadersRejectedSheet(): ReactElement {
   const bottomInset = useBottomInset();
 
   const isCustomHeadersRejected = useSelector(authState$.isCustomHeadersRejected);
-  const customHeadersSignature = useSelector(customHeadersSignature$);
+  const customHeadersSignature = useSelector(authState$.customHeadersSignature);
   const isEditingCustomHeaders = usePathname().includes('custom-headers');
 
   const sheetRef = useRef<BottomSheetModal>(null);
