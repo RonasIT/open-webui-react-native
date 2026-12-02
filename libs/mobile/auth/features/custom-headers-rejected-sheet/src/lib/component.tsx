@@ -61,10 +61,14 @@ export function CustomHeadersRejectedSheet(): ReactElement {
       return;
     }
 
-    void authService
-      .getProfile()
-      .then(() => clearRejectedState())
-      .catch(() => undefined);
+    void (async (): Promise<void> => {
+      try {
+        await authService.getProfile();
+        clearRejectedState();
+      } catch {
+        // Headers still rejected: the sheet stays up.
+      }
+    })();
   }, [customHeadersSignature, isCustomHeadersRejected]);
 
   return (
