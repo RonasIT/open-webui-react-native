@@ -77,7 +77,9 @@ export function AttachmentsMenuSheet({
     closeModal();
 
     for (const asset of image.assets) {
-      onImageUploaded?.({ uri: asset.uri, base64: asset.base64 ?? undefined, mimeType: asset.mimeType });
+      if (asset.base64) {
+        onImageUploaded?.({ uri: asset.uri, base64: asset.base64, mimeType: asset.mimeType });
+      }
     }
   });
 
