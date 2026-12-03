@@ -7,6 +7,7 @@ import { CloudflareAccessWebView } from '@open-webui-react-native/mobile/auth/fe
 import { ProxyCredentialsSheet } from '@open-webui-react-native/mobile/auth/ui/proxy-credentials-sheet';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { cookieService } from '@open-webui-react-native/shared/data-access/cookie';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { getAccessPassEmail } from './utils/get-access-pass-email';
 
@@ -25,6 +26,13 @@ export function AccessPassExpiredSheet(): ReactElement {
   const handleSignOutPress = (): void => {
     setIsAccessWebViewVisible(false);
     logout({ shouldClearProxyCredentials: true });
+  };
+
+  // NOTE: A stale WebKit session can open the Open WebUI page without a new `CF_Authorization`, so the renewal WebView
+  // would close before Cloudflare Access runs.
+  const handleSignInPress = async (): Promise<void> => {
+    await cookieService.clearWebViewSession();
+    setIsAccessWebViewVisible(true);
   };
 
   // NOTE: A pass issued to another person must not continue this person's Open WebUI session. It is saved first,
@@ -65,7 +73,7 @@ export function AccessPassExpiredSheet(): ReactElement {
         title={translate('TEXT_TITLE')}
         description={translate('TEXT_DESCRIPTION')}
         primaryButtonText={translate('BUTTON_SIGN_IN')}
-        onPrimaryPress={() => setIsAccessWebViewVisible(true)}
+        onPrimaryPress={handleSignInPress}
         signOutButtonText={translate('BUTTON_SIGN_OUT')}
         onSignOutPress={handleSignOutPress}
       />
