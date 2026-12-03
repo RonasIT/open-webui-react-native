@@ -55,6 +55,7 @@
     },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "登录",
+      "TEXT_TITLE_LDAP": "使用 LDAP 登录",
       "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · 通过 Cloudflare Access",
       "TEXT_YOU_LOGGED_IN": "您已成功登录。",
       "EMAIL_FORM": {

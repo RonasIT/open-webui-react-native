@@ -1,7 +1,11 @@
 import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { ReactElement } from 'react';
-import { EmailSignInForm } from '@open-webui-react-native/mobile/auth/features/email-sign-in-form';
+import { ReactElement, useState } from 'react';
+import {
+  EmailSignInForm,
+  getInitialSignInMode,
+  SignInMode,
+} from '@open-webui-react-native/mobile/auth/features/email-sign-in-form';
 import { OauthSignIn } from '@open-webui-react-native/mobile/auth/features/oauth-sign-in';
 import { SupportLink } from '@open-webui-react-native/mobile/auth/ui/support-link';
 import { AppSafeAreaView, AppText, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
@@ -31,7 +35,11 @@ export function SignIn({ onSuccess }: SignInProps): ReactElement {
     : supportedOauthProviders.filter((provider) => provider in providers);
   const isLoginFormEnabled = config?.features?.enableLoginForm !== false;
   const isLdapEnabled = Boolean(config?.features?.enableLdap);
+  const [signInMode, setSignInMode] = useState(() =>
+    getInitialSignInMode(apiUrl, isLdapEnabled, isLoginFormEnabled),
+  );
 
+  const title = signInMode === SignInMode.LDAP ? translate('TEXT_TITLE_LDAP') : translate('TEXT_TITLE_EXTERNAL');
   const server = config ? `${getHost(serverUrl)} · ${config.name} ${config.version}` : getHost(serverUrl);
   const subtitle =
     accessPassServerUrl === apiUrl ? translate('TEXT_SERVER_VIA_CLOUDFLARE_ACCESS', { server }) : server;
@@ -49,7 +57,7 @@ export function SignIn({ onSuccess }: SignInProps): ReactElement {
       edges={['bottom']}
       className='flex-1 pt-32'>
       <View className='mb-12 gap-8'>
-        <AppText className='text-h2-sm sm:text-h2 font-medium'>{translate('TEXT_TITLE_EXTERNAL')}</AppText>
+        <AppText className='text-h2-sm sm:text-h2 font-medium'>{title}</AppText>
         <AppText testID='sign-in-server' className='text-sm-sm sm:text-sm text-text-secondary mb-24'>
           {subtitle}
         </AppText>
@@ -57,8 +65,9 @@ export function SignIn({ onSuccess }: SignInProps): ReactElement {
       {(isLoginFormEnabled || isLdapEnabled) && (
         <EmailSignInForm
           apiUrl={apiUrl}
-          isEmailEnabled={isLoginFormEnabled}
-          isLdapEnabled={isLdapEnabled}
+          mode={signInMode}
+          canSwitchMode={isLdapEnabled && isLoginFormEnabled}
+          onModeChange={setSignInMode}
           onSuccess={handleSuccess} />
       )}
       {oauthProviders.map((provider) => (

@@ -55,6 +55,7 @@
     },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "サインイン",
+      "TEXT_TITLE_LDAP": "LDAPでサインイン",
       "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · Cloudflare Access 経由",
       "TEXT_YOU_LOGGED_IN": "ログインしました。",
       "EMAIL_FORM": {

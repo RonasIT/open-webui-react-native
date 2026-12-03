@@ -55,6 +55,7 @@
     },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "Iniciar sesión",
+      "TEXT_TITLE_LDAP": "Iniciar sesión con LDAP",
       "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · a través de Cloudflare Access",
       "TEXT_YOU_LOGGED_IN": "Has iniciado sesión.",
       "EMAIL_FORM": {

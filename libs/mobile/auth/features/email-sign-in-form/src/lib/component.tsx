@@ -1,6 +1,6 @@
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { ReactElement, useRef, useState } from 'react';
+import { ReactElement, useRef } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { TextInput } from 'react-native';
 import { useMfaNavigation } from '@open-webui-react-native/mobile/auth/features/use-mfa-navigation';
@@ -17,25 +17,26 @@ import { ToastService } from '@open-webui-react-native/shared/utils/toast-servic
 import { emailFormConfig } from './config';
 import { SignInMode } from './enums';
 import { SignInFormSchema } from './forms';
-import { getInitialSignInMode, rememberSignInMode } from './utils';
+import { rememberSignInMode } from './utils';
 
 interface EmailSignInFormProps {
   apiUrl: string;
-  isEmailEnabled: boolean;
-  isLdapEnabled: boolean;
+  mode: SignInMode;
+  canSwitchMode: boolean;
+  onModeChange: (mode: SignInMode) => void;
   onSuccess: () => void;
 }
 
 export function EmailSignInForm({
   apiUrl,
-  isEmailEnabled,
-  isLdapEnabled,
+  mode,
+  canSwitchMode,
+  onModeChange,
   onSuccess,
 }: EmailSignInFormProps): ReactElement {
   const translate = useTranslation('AUTH.SIGN_IN.EMAIL_FORM');
   const { openStep } = useMfaNavigation();
   const passwordRef = useRef<TextInput>(null);
-  const [mode, setMode] = useState(() => getInitialSignInMode(apiUrl, isLdapEnabled, isEmailEnabled));
 
   const isLdap = mode === SignInMode.LDAP;
   const validationSchema = SignInFormSchema.validationSchema({ isLdap });
@@ -48,7 +49,6 @@ export function EmailSignInForm({
   });
   const values = useWatch({ control });
   const isValid = validationSchema.isValidSync(values);
-  const canSwitchMode = isLdapEnabled && isEmailEnabled;
 
   const handleSignInSuccess = (response: SignInResponse): void => {
     rememberSignInMode(apiUrl, mode);
@@ -86,8 +86,6 @@ export function EmailSignInForm({
       emailSignIn.mutate({ email: form.email, password: form.password });
     }
   };
-
-  const handleSwitchMode = (): void => setMode(isLdap ? SignInMode.EMAIL : SignInMode.LDAP);
 
   return (
     <View className='w-full gap-8'>
@@ -146,7 +144,7 @@ export function EmailSignInForm({
         <AppPressable
           testID='sign-in-switch-mode'
           className='self-center pt-16'
-          onPress={handleSwitchMode}
+          onPress={() => onModeChange(isLdap ? SignInMode.EMAIL : SignInMode.LDAP)}
           disabled={isPending}
           hitSlop={12}>
           <AppText className='text-sm-sm sm:text-sm text-brand-primary text-center'>

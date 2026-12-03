@@ -20,6 +20,7 @@
     },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "Accedi",
+      "TEXT_TITLE_LDAP": "Accedi con LDAP",
       "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · tramite Cloudflare Access",
       "TEXT_YOU_LOGGED_IN": "Accesso effettuato.",
       "EMAIL_FORM": {
