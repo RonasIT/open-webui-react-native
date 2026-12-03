@@ -42,8 +42,8 @@ export function EmailSignInForm({
 
   // NOTE: The resolver follows the mode on every render, but `formState.isValid` is not recomputed on a mode
   // switch, so the button checks the current values against the current mode's schema itself.
-  const { control, handleSubmit } = useForm<SignInFormSchema>({
-    defaultValues: new SignInFormSchema(),
+  const { control, handleSubmit } = useForm<FormValues<SignInFormSchema>>({
+    defaultValues: new SignInFormSchema().formValues,
     resolver: yupResolver(validationSchema),
   });
   const values = useWatch({ control });
@@ -77,6 +77,7 @@ export function EmailSignInForm({
 
   const emailSignIn = authApi.useSignInWithEmailPassword({ onSuccess: handleSignInSuccess });
   const ldapSignIn = authApi.useSignInWithLdap({ onSuccess: handleSignInSuccess });
+  const isPending = emailSignIn.isPending || ldapSignIn.isPending;
 
   const onSubmit = (form: FormValues<SignInFormSchema>): void => {
     if (isLdap) {
@@ -137,7 +138,7 @@ export function EmailSignInForm({
         text={translate('BUTTON_SIGN_IN')}
         testID='sign-in-submit'
         disabled={!isValid}
-        isLoading={emailSignIn.isPending || ldapSignIn.isPending}
+        isLoading={isPending}
         className='mt-16'
         onPress={handleSubmit(onSubmit)}
       />
@@ -146,6 +147,7 @@ export function EmailSignInForm({
           testID='sign-in-switch-mode'
           className='self-center pt-16'
           onPress={handleSwitchMode}
+          disabled={isPending}
           hitSlop={12}>
           <AppText className='text-sm-sm sm:text-sm text-brand-primary text-center'>
             {translate(isLdap ? 'BUTTON_CONTINUE_WITH_EMAIL' : 'BUTTON_CONTINUE_WITH_LDAP')}
