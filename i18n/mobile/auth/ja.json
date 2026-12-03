@@ -59,9 +59,12 @@
       "TEXT_YOU_LOGGED_IN": "ログインしました。",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "メールアドレス",
+        "TEXT_USERNAME": "ユーザー名",
         "TEXT_PASSWORD": "パスワード",
         "TEXT_ENTER_YOUR_PASSWORD": "パスワードを入力",
         "BUTTON_SIGN_IN": "サインイン",
+        "BUTTON_CONTINUE_WITH_EMAIL": "メールで続行",
+        "BUTTON_CONTINUE_WITH_LDAP": "LDAPで続行",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "アカウントは管理者の承認待ちです。"
       },
       "OAUTH_SIGN_IN": {

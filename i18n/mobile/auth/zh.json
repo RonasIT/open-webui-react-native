@@ -59,9 +59,12 @@
       "TEXT_YOU_LOGGED_IN": "您已成功登录。",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "电子邮箱",
+        "TEXT_USERNAME": "用户名",
         "TEXT_PASSWORD": "密码",
         "TEXT_ENTER_YOUR_PASSWORD": "请输入密码",
         "BUTTON_SIGN_IN": "登录",
+        "BUTTON_CONTINUE_WITH_EMAIL": "使用邮箱继续",
+        "BUTTON_CONTINUE_WITH_LDAP": "使用 LDAP 继续",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "您的账户正在等待管理员审批。"
       },
       "OAUTH_SIGN_IN": {

@@ -24,9 +24,12 @@
       "TEXT_YOU_LOGGED_IN": "Accesso effettuato.",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "Indirizzo email",
+        "TEXT_USERNAME": "Nome utente",
         "TEXT_PASSWORD": "Password",
         "TEXT_ENTER_YOUR_PASSWORD": "Inserisci la tua password",
         "BUTTON_SIGN_IN": "Accedi",
+        "BUTTON_CONTINUE_WITH_EMAIL": "Continua con email",
+        "BUTTON_CONTINUE_WITH_LDAP": "Continua con LDAP",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Il tuo account è in attesa di approvazione dell'amministratore."
       },
       "OAUTH_SIGN_IN": {

@@ -59,9 +59,12 @@
       "TEXT_YOU_LOGGED_IN": "Ești conectat acum.",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "Adresă de email",
+        "TEXT_USERNAME": "Nume de utilizator",
         "TEXT_PASSWORD": "Parolă",
         "TEXT_ENTER_YOUR_PASSWORD": "Introdu parola",
         "BUTTON_SIGN_IN": "Conectare",
+        "BUTTON_CONTINUE_WITH_EMAIL": "Continuă cu e-mail",
+        "BUTTON_CONTINUE_WITH_LDAP": "Continuă cu LDAP",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Contul dvs. așteaptă aprobarea administratorului."
       },
       "OAUTH_SIGN_IN": {

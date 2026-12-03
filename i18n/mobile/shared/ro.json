@@ -3,6 +3,7 @@
     "VALIDATION": {
       "TEXT_INVALID_EMAIL": "Te rugăm să introduci o adresă de email validă",
       "TEXT_REQUIRED_EMAIL": "Te rugăm să introduci adresa de email",
+      "TEXT_REQUIRED_USERNAME": "Introdu numele de utilizator",
       "TEXT_REQUIRED_PASSWORD": "Te rugăm să introduci parola",
       "TEXT_INVALID_URL": "Te rugăm să introduci un URL de server valid, ex. https://your.domain sau http://192.168.1.10:3000",
       "TEXT_REQUIRED_FOLDER_NAME": "Te rugăm să introduci un nume de folder",

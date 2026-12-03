@@ -15,6 +15,8 @@ class AppStorageService {
   // NOTE: The custom request headers with their server, as JSON; `authState$.customHeaders` owns it.
   public customHeaders = new StorageItem('customHeaders', storage);
   public apiUrl = new StorageItem('apiUrl', storage);
+  // NOTE: The sign-in mode last used on each server, as JSON keyed by the API URL; kept across sign-outs.
+  public signInModes = new StorageItem('signInModes', storage);
   public locale = new StorageItem('locale', storage);
   public markdownRenderer = new StorageItem('markdownRenderer', storage);
   public hapticFeedback = new StorageItem('hapticFeedback', storage);

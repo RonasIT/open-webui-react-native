@@ -3,7 +3,7 @@ import { AxiosError } from 'axios';
 import { ApiErrorData, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { authApiConfig } from './config';
-import { SignInRequest, UpdatePasswordRequest, UpdateProfileRequest } from './models';
+import { SignInRequest, SignInWithLdapRequest, UpdatePasswordRequest, UpdateProfileRequest } from './models';
 import { SignInResponse } from './models/sign-in-response';
 import { authService } from './service';
 
@@ -12,6 +12,15 @@ function useSignInWithEmailPassword(
 ): UseMutationResult<SignInResponse, AxiosError<ApiErrorData>, SignInRequest> {
   return useMutation<SignInResponse, AxiosError<ApiErrorData>, SignInRequest>({
     mutationFn: authService.signInWithEmailPassword,
+    ...props,
+  });
+}
+
+function useSignInWithLdap(
+  props: UseMutationOptions<SignInResponse, AxiosError<ApiErrorData>, SignInWithLdapRequest>,
+): UseMutationResult<SignInResponse, AxiosError<ApiErrorData>, SignInWithLdapRequest> {
+  return useMutation<SignInResponse, AxiosError<ApiErrorData>, SignInWithLdapRequest>({
+    mutationFn: authService.signInWithLdap,
     ...props,
   });
 }
@@ -53,6 +62,7 @@ function useUpdatePassword(
 
 export const authApi = {
   useSignInWithEmailPassword,
+  useSignInWithLdap,
   useGetProfile,
   useUpdateProfile,
   useUpdatePassword,

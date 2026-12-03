@@ -3,6 +3,7 @@
     "VALIDATION": {
       "TEXT_INVALID_EMAIL": "Inserisci un indirizzo email valido",
       "TEXT_REQUIRED_EMAIL": "Inserisci la tua email",
+      "TEXT_REQUIRED_USERNAME": "Inserisci il tuo nome utente",
       "TEXT_REQUIRED_PASSWORD": "Inserisci la tua password",
       "TEXT_INVALID_URL": "Inserisci un URL API valido, es. https://tuo.dominio o http://192.168.1.10:3000",
       "TEXT_REQUIRED_FOLDER_NAME": "Inserisci un nome cartella",

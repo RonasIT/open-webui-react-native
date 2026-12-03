@@ -59,9 +59,12 @@
       "TEXT_YOU_LOGGED_IN": "Вы вошли в систему.",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "Адрес электронной почты",
+        "TEXT_USERNAME": "Имя пользователя",
         "TEXT_PASSWORD": "Пароль",
         "TEXT_ENTER_YOUR_PASSWORD": "Введите пароль",
         "BUTTON_SIGN_IN": "Войти",
+        "BUTTON_CONTINUE_WITH_EMAIL": "Продолжить с email",
+        "BUTTON_CONTINUE_WITH_LDAP": "Продолжить с LDAP",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Ваш аккаунт ожидает одобрения администратором."
       },
       "OAUTH_SIGN_IN": {

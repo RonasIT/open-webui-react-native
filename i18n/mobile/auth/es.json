@@ -59,9 +59,12 @@
       "TEXT_YOU_LOGGED_IN": "Has iniciado sesión.",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "Correo electrónico",
+        "TEXT_USERNAME": "Nombre de usuario",
         "TEXT_PASSWORD": "Contraseña",
         "TEXT_ENTER_YOUR_PASSWORD": "Introduce tu contraseña",
         "BUTTON_SIGN_IN": "Iniciar sesión",
+        "BUTTON_CONTINUE_WITH_EMAIL": "Continuar con correo electrónico",
+        "BUTTON_CONTINUE_WITH_LDAP": "Continuar con LDAP",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Tu cuenta está pendiente de aprobación por un administrador."
       },
       "OAUTH_SIGN_IN": {

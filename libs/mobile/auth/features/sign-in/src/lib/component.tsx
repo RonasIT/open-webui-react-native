@@ -30,6 +30,7 @@ export function SignIn({ onSuccess }: SignInProps): ReactElement {
     ? []
     : supportedOauthProviders.filter((provider) => provider in providers);
   const isLoginFormEnabled = config?.features?.enableLoginForm !== false;
+  const isLdapEnabled = Boolean(config?.features?.enableLdap);
 
   const server = config ? `${getHost(serverUrl)} · ${config.name} ${config.version}` : getHost(serverUrl);
   const subtitle =
@@ -53,7 +54,13 @@ export function SignIn({ onSuccess }: SignInProps): ReactElement {
           {subtitle}
         </AppText>
       </View>
-      {isLoginFormEnabled && <EmailSignInForm onSuccess={handleSuccess} />}
+      {(isLoginFormEnabled || isLdapEnabled) && (
+        <EmailSignInForm
+          apiUrl={apiUrl}
+          isEmailEnabled={isLoginFormEnabled}
+          isLdapEnabled={isLdapEnabled}
+          onSuccess={handleSuccess} />
+      )}
       {oauthProviders.map((provider) => (
         <View key={provider} className='pt-40'>
           <OauthSignIn
