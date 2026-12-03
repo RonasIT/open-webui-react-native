@@ -68,15 +68,17 @@ export function AttachmentsMenuSheet({
 
   // NOTE: Every item uploads or searches on the server, and the network may drop while the menu is open.
   const handlePickImage = withOfflineGuard(async (source: ImagePickerSource): Promise<void> => {
-    const image = await imagePickerService.getImage(source);
-    const asset = image?.assets?.[0];
+    const image = await imagePickerService.getImage(source, source === ImagePickerSource.GALLERY);
 
-    if (!asset || !asset.base64) {
+    if (!image?.assets?.length) {
       return;
     }
 
     closeModal();
-    onImageUploaded?.({ uri: asset.uri, base64: asset.base64, mimeType: asset.mimeType });
+
+    for (const asset of image.assets) {
+      onImageUploaded?.({ uri: asset.uri, base64: asset.base64 ?? undefined, mimeType: asset.mimeType });
+    }
   });
 
   // TODO: Move into hook when attach to message will be implemented
