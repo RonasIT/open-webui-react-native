@@ -24,8 +24,6 @@ export function prepareEditAssistantMessagePayload(
 
   messagesMap[messageId] = updatedMessage;
 
-  const updatedMessagesList = oldData.chat.messages.map((m) => (m.id === messageId ? updatedMessage : m));
-
   const lastAssistantMessage =
     history.lastAssistantMessage?.id === messageId ? updatedMessage : history.lastAssistantMessage;
 
@@ -38,7 +36,6 @@ export function prepareEditAssistantMessagePayload(
         messages: messagesMap,
         lastAssistantMessage,
       },
-      messages: updatedMessagesList,
     },
   };
 }

@@ -13,10 +13,11 @@ import {
   UpsertFolderSheetMethods,
 } from '@open-webui-react-native/mobile/folder/features/upsert-folder-sheet';
 import { useFoldersEnabled } from '@open-webui-react-native/mobile/shared/features/use-folders-enabled';
+import { NoConnectionBanner } from '@open-webui-react-native/mobile/shared/ui/no-connection-banner';
 import { ScreenWrapper } from '@open-webui-react-native/mobile/shared/ui/screen-wrapper';
 import { AppHeader, AppPressable, Avatar, IconButton, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
-import { authApi, FolderListItem } from '@open-webui-react-native/shared/data-access/api';
+import { authApi, FolderListItem, getServerImageSource } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { withOfflineGuard } from '@open-webui-react-native/shared/features/network';
 import { useNavigateOnce } from '@open-webui-react-native/shared/utils/navigation';
@@ -63,7 +64,7 @@ export default function ChatListScreen(): ReactElement {
           accessoryLeft={
             <AppPressable onPress={handleSettingsPress}>
               <Avatar
-                source={profile?.profileImageUrl ? { uri: profile.profileImageUrl } : undefined}
+                source={profile?.profileImageUrl ? getServerImageSource(profile.profileImageUrl) : undefined}
                 name={profile?.name}
               />
             </AppPressable>
@@ -91,12 +92,20 @@ export default function ChatListScreen(): ReactElement {
             </View>
           }
         />
-        <ChatMenuList
-          onSearchPress={withOfflineGuard(handleSearchPress)}
-          onChatPress={handleChatPress}
-          onFolderPress={handleFolderPress}
-          onFolderLongPress={openFolderActions}
-        />
+        <View className='flex-1'>
+          {isOfflineMode && (
+            // NOTE: The banner is absolute; the wrapper keeps its place so it does not cover the search field.
+            <View className='h-48'>
+              <NoConnectionBanner isVisible />
+            </View>
+          )}
+          <ChatMenuList
+            onSearchPress={withOfflineGuard(handleSearchPress)}
+            onChatPress={handleChatPress}
+            onFolderPress={handleFolderPress}
+            onFolderLongPress={openFolderActions}
+          />
+        </View>
         <FolderActionsSheet
           ref={folderActionsSheetRef}
           onEditPress={openEditFolderModal}

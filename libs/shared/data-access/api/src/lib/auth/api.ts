@@ -20,6 +20,8 @@ function useGetProfile(requestOptions?: RequestOptions): UseQueryResult<SignInRe
   return useQuery<SignInResponse, AxiosError>({
     queryFn: () => authService.getProfile(requestOptions),
     queryKey: authApiConfig.getProfileQueryKey,
+    // NOTE: `online` would never run the query while offline, so the local database would not be read.
+    networkMode: 'offlineFirst',
     staleTime: 5 * 60 * 1000, // 5 minutes
   });
 }

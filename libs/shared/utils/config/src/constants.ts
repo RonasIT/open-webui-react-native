@@ -16,6 +16,7 @@ export const availableLanguages = [
   { code: LanguageCode.CHINESE, label: '中文' },
   { code: LanguageCode.JAPANESE, label: '日本語' },
   { code: LanguageCode.ROMANIAN, label: 'Română' },
+  { code: LanguageCode.ITALIAN, label: 'Italiano' },
 ] as const;
 
 export const availableMarkdownRenderers = [

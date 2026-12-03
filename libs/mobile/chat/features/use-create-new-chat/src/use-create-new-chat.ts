@@ -7,6 +7,7 @@ import {
   ChatResponse,
   chatSelectionState$,
   chatSystemPromptState$,
+  createMessagesList,
   createTemporaryChatId,
   isTemporaryChatEnforced,
   NEW_CHAT_SELECTION_KEY,
@@ -95,7 +96,7 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
         prepareCompleteChatPayload({
           chatId: id,
           messageId: chatResponse.chat.history.currentId,
-          messages: chatResponse.chat.messages,
+          messages: createMessagesList(chatResponse.chat.history, chatResponse.chat.history.currentId),
           sessionId: socketSessionId,
           model,
           generationOptions,
@@ -129,8 +130,8 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
 
         const completePayload = prepareCompleteChatPayload({
           chatId: data.id,
-          messageId: data.chat.history.currentId,
-          messages: data.chat.messages,
+          messageId: payload.chat.history.currentId,
+          messages: createMessagesList(payload.chat.history, payload.chat.history.currentId),
           sessionId: socketSessionId,
           model,
           generationOptions,

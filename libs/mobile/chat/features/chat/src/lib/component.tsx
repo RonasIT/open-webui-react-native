@@ -1,8 +1,9 @@
 import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import dayjs from 'dayjs';
+import { useFocusEffect, useIsFocused } from 'expo-router';
 import { delay } from 'lodash-es';
-import React, { Fragment, ReactElement, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Fragment, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { InteractionManager } from 'react-native';
 import { EditMessageInput } from '@open-webui-react-native/mobile/chat/features/edit-message-input';
@@ -11,9 +12,16 @@ import { SuggestChangeInput } from '@open-webui-react-native/mobile/chat/feature
 import { useEditMessage } from '@open-webui-react-native/mobile/chat/features/use-edit-message';
 import { useSendMessage } from '@open-webui-react-native/mobile/chat/features/use-send-message';
 import { useSuggestChange } from '@open-webui-react-native/mobile/chat/features/use-suggest-change';
+import { speechStreamingService } from '@open-webui-react-native/mobile/shared/data-access/speech-streaming-service';
 import { useAttachedFiles } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
-import { AppKeyboardStickyView, AppSpinner, AppText, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import {
+  AppKeyboardStickyView,
+  AppSpinner,
+  AppText,
+  ListEmptyComponent,
+  View,
+} from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { FormValues } from '@open-webui-react-native/mobile/shared/utils/form';
 import {
   authApi,
@@ -50,6 +58,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
 
   const [isInputFocusing, setIsInputFocusing] = useState(false); //NOTE: Needs to avoid ChatBottomButton jumping when auto-scrolling after focus
 
+  const isFocused = useIsFocused();
+  const speakingMessageId = useSelector(speechStreamingService.speakingMessageId$);
   const isSocketConnected = useSelector(webSocketState$.isSocketConnected);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
   const { data: userSettings } = usersApi.useGetUserSettings();
@@ -85,6 +95,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     isRefetching,
     isFetchedAfterMount,
     isSuccess,
+    fetchStatus,
   } = chatApi.useGet(chatId, { enabled: !isTemporaryChat });
   const { data: profile } = authApi.useGetProfile();
   const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat });
@@ -113,7 +124,6 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   } = useSuggestChange({ chat, modelId: selectedModelId });
 
   const history = chat?.chat.history;
-  // NOTE: chat.messages is a legacy snapshot the backend no longer maintains, so the current branch is derived from history
   const messages = useMemo(() => (history ? createMessagesList(history, history.currentId) : []), [history]);
   const currentMessage = history?.messages[history.currentId];
   // NOTE: Two states keep `done: false` while nothing is actually being generated, and both hang the
@@ -136,8 +146,9 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const firstMessageGeneratedRef = useRef(false);
 
   // NOTE: Only the first fetch after mount hides the chat; foreground refetches update it in place.
-  const shouldHideContent =
-    isLoading || (isRefetching && !isFetchedAfterMount) || !isMessagesListLoaded || !selectedModelId;
+  const shouldHideContent = isLoading || (isRefetching && !isFetchedAfterMount) || !isMessagesListLoaded;
+  // NOTE: A paused query has missed the local database and waits for the network.
+  const isUnavailableOffline = isOfflineMode && !chat && fetchStatus === 'paused';
 
   useSubscribeToQueryCache({
     eventType: 'removed',
@@ -156,6 +167,19 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       }
     },
   });
+
+  // NOTE: Voice mode speaks over this screen and stops itself
+  useAppStateChange({
+    status: 'background',
+    onChange: () => {
+      if (speechStreamingService.speakingMessageId$.peek()) {
+        void speechStreamingService.stopContentSpeaking();
+      }
+    },
+  });
+
+  // NOTE: Pushed screens keep the chat mounted, so reading aloud stops on blur too
+  useFocusEffect(useCallback(() => () => void speechStreamingService.stopContentSpeaking(), [chatId]));
 
   const { control, handleSubmit, reset } = useForm<FormValues<FormChatInputSchema>>({
     defaultValues: {
@@ -280,6 +304,13 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     }
   }, [isResponseGenerating, isOfflineMode, queuedMessage, selectedModelId, sendMessage]);
 
+  // NOTE: Deleting, regenerating or switching a branch removes the message being read
+  useEffect(() => {
+    if (isFocused && speakingMessageId && !messages.some(({ id }) => id === speakingMessageId)) {
+      void speechStreamingService.stopContentSpeaking();
+    }
+  }, [isFocused, speakingMessageId, messages]);
+
   useEffect(() => {
     if (isNewChat && !firstMessageGeneratedRef.current && isAssistantMessage && currentMessage.done) {
       firstMessageGeneratedRef.current = true;
@@ -289,9 +320,13 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
 
   return (
     <Fragment>
-      {shouldHideContent && (
+      {(shouldHideContent || isUnavailableOffline) && (
         <View className='absolute w-full h-full z-50 bg-background-primary items-center justify-center'>
-          <AppSpinner />
+          {isUnavailableOffline ? (
+            <ListEmptyComponent description={translate('TEXT_NOT_AVAILABLE_OFFLINE')} />
+          ) : (
+            <AppSpinner />
+          )}
         </View>
       )}
       {/* NOTE: Needs hide heavy component until navigation transition is finished, otherwise it slows down the navigation */}

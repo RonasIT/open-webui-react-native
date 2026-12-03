@@ -1,22 +1,67 @@
 {
   "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "Connexion",
+      "TEXT_DESCRIPTION": "Saisissez l'URL de votre serveur API pour vous connecter",
+      "TEXT_API_URL": "URL de l’API",
+      "BUTTON_CONTINUE": "Continuer",
+      "TEXT_SERVER_UNREACHABLE": "Impossible de joindre le serveur. Vérifiez l’adresse et votre connexion. Pour un serveur HTTP local, commencez l’adresse par http://.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "Le serveur a répondu, mais ce n’est pas un serveur Open WebUI. Vérifiez l’adresse.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "Le serveur a refusé les en-têtes de requête personnalisés. Vérifiez leurs noms et leurs valeurs.",
+      "TEXT_SSO_MISCONFIGURED": "La connexion n’est pas configurée sur ce serveur. Veuillez contacter votre administrateur.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Cette méthode de connexion n’est pas encore prise en charge par l’application. Veuillez essayer une autre option de connexion.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Ce serveur est protégé par Cloudflare Access",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Connecté à Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "Vous êtes maintenant connecté.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "Se connecter avec Cloudflare",
+        "TEXT_DESCRIPTION": "Il semble que le serveur API soit protégé par Cloudflare Access. Connectez-vous avec Cloudflare pour poursuivre la connexion.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Se connecter avec Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Paramètres de connexion supplémentaires",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "En-têtes de requête personnalisés",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "À configurer pour se connecter à un serveur protégé par Cloudflare Access ou à un proxy qui exige des en-têtes HTTP personnalisés"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "En-têtes de requête personnalisés",
+      "TEXT_DESCRIPTION": "Configurez des en-têtes HTTP si vous passez par un proxy ou une passerelle qui ne laisse passer une requête qu'avec certains en-têtes.",
+      "TEXT_HEADERS_IN_USE": "En-têtes utilisés",
+      "TEXT_NO_HEADERS": "Aucun en-tête de requête personnalisé ajouté pour l'instant",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Ajouter des en-têtes pour Cloudflare Access :"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Modifier",
+        "BUTTON_DELETE": "Supprimer"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Ajouter un en-tête personnalisé",
+        "TEXT_EDIT_TITLE": "Modifier l'en-tête personnalisé",
+        "LABEL_NAME": "Nom",
+        "PLACEHOLDER_NAME": "Saisissez le nom de l'en-tête",
+        "LABEL_VALUE": "Valeur",
+        "PLACEHOLDER_VALUE": "Valeur",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Saisissez le nom de l'en-tête",
+          "TEXT_NAME_RESERVED": "Cet en-tête est défini par l'application et ne peut pas être modifié",
+          "TEXT_NAME_TAKEN": "Un en-tête portant ce nom existe déjà",
+          "TEXT_NAME_INVALID": "Utilisez uniquement des lettres latines, des chiffres et des symboles comme - ou _, sans espaces",
+          "TEXT_VALUE_REQUIRED": "Saisissez la valeur de l'en-tête",
+          "TEXT_VALUE_INVALID": "Utilisez uniquement des lettres latines, des chiffres et des symboles standard"
+        }
+      }
+    },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "Connexion",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · via Cloudflare Access",
       "TEXT_YOU_LOGGED_IN": "Vous êtes maintenant connecté.",
-      "TEXT_NEED_HELP_OR_FEEDBACK": "Besoin d’aide ou un commentaire ?",
-      "TEXT_EMAIL_RONAS_IT": "Écrire à Ronas IT",
-      "TEXT_NO_EMAIL_APP_FOUND": "Aucune application de messagerie n’a été trouvée. Veuillez nous écrire à {{email}}.",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "Adresse e-mail",
         "TEXT_PASSWORD": "Mot de passe",
-        "TEXT_API_URL": "URL de l’API",
         "TEXT_ENTER_YOUR_PASSWORD": "Entrez votre mot de passe",
         "BUTTON_SIGN_IN": "Se connecter",
-        "TEXT_SSO_MISCONFIGURED": "La connexion n’est pas configurée sur ce serveur. Veuillez contacter votre administrateur.",
-        "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Cette méthode de connexion n’est pas encore prise en charge par l’application. Veuillez essayer une autre option de connexion.",
-        "TEXT_SERVER_UNREACHABLE": "Impossible de joindre le serveur. Vérifiez l’adresse et votre connexion. Pour un serveur HTTP local, commencez l’adresse par http://.",
-        "TEXT_NOT_OPEN_WEBUI_SERVER": "Le serveur a répondu, mais ce n’est pas un serveur Open WebUI. Vérifiez l’adresse.",
-        "BUTTON_RETRY_SERVER_CHECK": "Vérifier à nouveau le serveur",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Votre compte est en attente d'approbation par un administrateur."
       },
       "OAUTH_SIGN_IN": {
@@ -25,7 +70,17 @@
       "OAUTH_WEB_VIEW_MODAL": {
         "BUTTON_CLOSE": "Fermer",
         "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Cette méthode de connexion est indisponible. Veuillez utiliser une autre option."
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "Se connecter à Cloudflare Access",
+        "BUTTON_CLOSE": "Fermer",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Impossible de se connecter à Cloudflare Access. Veuillez réessayer."
       }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "Besoin d’aide ou un commentaire ?",
+      "TEXT_EMAIL_RONAS_IT": "Écrire à Ronas IT",
+      "TEXT_NO_EMAIL_APP_FOUND": "Aucune application de messagerie n’a été trouvée. Veuillez nous écrire à {{email}}."
     },
     "MFA_VERIFICATION": {
       "TEXT_TITLE": "Vérifiez votre connexion",
@@ -75,6 +130,18 @@
       "VALIDATION": {
         "TEXT_REQUIRED_RECOVERY_TOKEN": "Veuillez saisir le jeton de récupération"
       }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "Session Cloudflare Access expirée",
+      "TEXT_DESCRIPTION": "Reconnectez-vous à Cloudflare Access pour continuer. Vous restez connecté à Open WebUI.",
+      "BUTTON_SIGN_IN": "Se connecter",
+      "BUTTON_SIGN_OUT": "Se déconnecter"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "Le serveur a refusé la requête",
+      "TEXT_DESCRIPTION": "Vérifiez vos en-têtes et réessayez. Vous restez connecté à Open WebUI.",
+      "BUTTON_EDIT_HEADERS": "Modifier les en-têtes",
+      "BUTTON_SIGN_OUT": "Se déconnecter"
     }
   }
 }

@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "Enviar un mensaje",
       "TEXT_READ_ONLY": "Solo lectura",
       "TEXT_MODEL_NOT_SELECTED": "Modelo no seleccionado",
-      "TEXT_MESSAGE_QUEUED": "Mensaje en cola"
+      "TEXT_MESSAGE_QUEUED": "Mensaje en cola",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Este chat aún no está disponible sin conexión"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {
@@ -133,6 +134,8 @@
     "AI_MESSAGE_ACTIONS": {
       "TEXT_EDIT": "Editar",
       "TEXT_COPY": "Copiar",
+      "TEXT_READ_ALOUD": "Leer en voz alta",
+      "TEXT_STOP_READING_ALOUD": "Detener",
       "TEXT_CONTINUE_RESPONSE": "Continuar respuesta",
       "TEXT_REGENERATE": "Regenerar",
       "TEXT_DELETE": "Eliminar",
@@ -249,6 +252,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "Archivo",
+      "TEXT_UPLOAD_FAILED": "Error al subir",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "Colección",
         "TEXT_WEBPAGE": "Página web",

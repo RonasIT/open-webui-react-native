@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "メッセージを送信",
       "TEXT_READ_ONLY": "閲覧のみ",
       "TEXT_MODEL_NOT_SELECTED": "モデルが選択されていません",
-      "TEXT_MESSAGE_QUEUED": "メッセージをキューに追加しました"
+      "TEXT_MESSAGE_QUEUED": "メッセージをキューに追加しました",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "このチャットはまだオフラインで利用できません"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {
@@ -132,6 +133,8 @@
     "AI_MESSAGE_ACTIONS": {
       "TEXT_EDIT": "編集",
       "TEXT_COPY": "コピー",
+      "TEXT_READ_ALOUD": "読み上げ",
+      "TEXT_STOP_READING_ALOUD": "停止",
       "TEXT_CONTINUE_RESPONSE": "回答を続ける",
       "TEXT_REGENERATE": "再生成",
       "TEXT_DELETE": "削除",
@@ -245,6 +248,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "ファイル",
+      "TEXT_UPLOAD_FAILED": "アップロード失敗",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "コレクション",
         "TEXT_WEBPAGE": "Webページ",

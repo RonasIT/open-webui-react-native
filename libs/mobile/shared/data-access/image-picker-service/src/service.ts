@@ -25,7 +25,7 @@ export class ImagePickerService {
     return ImagePicker.requestMediaLibraryPermissionsAsync();
   }
 
-  private launchGallery(withVideos = false, allowsMultipleSelection = false): Promise<ImagePicker.ImagePickerResult> {
+  private launchGallery(withVideos: boolean, allowsMultipleSelection: boolean): Promise<ImagePicker.ImagePickerResult> {
     return ImagePicker.launchImageLibraryAsync({ ...this.getDefaultOptions(withVideos), allowsMultipleSelection });
   }
 

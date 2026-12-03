@@ -1,22 +1,67 @@
 {
   "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "Entrar",
+      "TEXT_DESCRIPTION": "Insira a URL do seu servidor de API para entrar",
+      "TEXT_API_URL": "URL da API",
+      "BUTTON_CONTINUE": "Continuar",
+      "TEXT_SERVER_UNREACHABLE": "Não foi possível acessar o servidor. Verifique o endereço e sua conexão. Para um servidor HTTP local, comece o endereço com http://.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "O servidor respondeu, mas não é um servidor Open WebUI. Verifique o endereço.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "O servidor rejeitou os cabeçalhos de solicitação personalizados. Verifique os nomes e os valores.",
+      "TEXT_SSO_MISCONFIGURED": "O login não está configurado neste servidor. Entre em contato com o administrador.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Este método de login ainda não é suportado pelo aplicativo. Tente outra opção de login.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Este servidor está protegido pelo Cloudflare Access",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Você entrou no Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "Você entrou na sua conta.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "Entrar com o Cloudflare",
+        "TEXT_DESCRIPTION": "Parece que o servidor de API está protegido pelo Cloudflare Access. Entre com o Cloudflare para continuar.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Entrar com o Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Configurações de conexão adicionais",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Cabeçalhos de solicitação personalizados",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Configure para se conectar a um servidor protegido pelo Cloudflare Access ou a um proxy que exige cabeçalhos HTTP personalizados"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Cabeçalhos de solicitação personalizados",
+      "TEXT_DESCRIPTION": "Configure cabeçalhos HTTP se você usa um proxy ou gateway que só deixa passar solicitações com determinados cabeçalhos.",
+      "TEXT_HEADERS_IN_USE": "Cabeçalhos em uso",
+      "TEXT_NO_HEADERS": "Nenhum cabeçalho de solicitação personalizado adicionado ainda",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Adicione cabeçalhos para o Cloudflare Access:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Editar",
+        "BUTTON_DELETE": "Excluir"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Adicionar cabeçalho personalizado",
+        "TEXT_EDIT_TITLE": "Editar cabeçalho personalizado",
+        "LABEL_NAME": "Nome",
+        "PLACEHOLDER_NAME": "Digite o nome do cabeçalho",
+        "LABEL_VALUE": "Valor",
+        "PLACEHOLDER_VALUE": "Valor",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Digite o nome do cabeçalho",
+          "TEXT_NAME_RESERVED": "Este cabeçalho é definido pelo app e não pode ser alterado",
+          "TEXT_NAME_TAKEN": "Já existe um cabeçalho com este nome",
+          "TEXT_NAME_INVALID": "Use apenas letras latinas, números e símbolos como - ou _, sem espaços",
+          "TEXT_VALUE_REQUIRED": "Digite o valor do cabeçalho",
+          "TEXT_VALUE_INVALID": "Use apenas letras latinas, números e símbolos padrão"
+        }
+      }
+    },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "Entrar",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · via Cloudflare Access",
       "TEXT_YOU_LOGGED_IN": "Você entrou na sua conta.",
-      "TEXT_NEED_HELP_OR_FEEDBACK": "Precisa de ajuda ou quer enviar feedback?",
-      "TEXT_EMAIL_RONAS_IT": "Escrever para a Ronas IT",
-      "TEXT_NO_EMAIL_APP_FOUND": "Nenhum aplicativo de e-mail encontrado. Escreva para {{email}}.",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "Endereço de e-mail",
         "TEXT_PASSWORD": "Senha",
-        "TEXT_API_URL": "URL da API",
         "TEXT_ENTER_YOUR_PASSWORD": "Digite sua senha",
         "BUTTON_SIGN_IN": "Entrar",
-        "TEXT_SSO_MISCONFIGURED": "O login não está configurado neste servidor. Entre em contato com o administrador.",
-        "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Este método de login ainda não é suportado pelo aplicativo. Tente outra opção de login.",
-        "TEXT_SERVER_UNREACHABLE": "Não foi possível acessar o servidor. Verifique o endereço e sua conexão. Para um servidor HTTP local, comece o endereço com http://.",
-        "TEXT_NOT_OPEN_WEBUI_SERVER": "O servidor respondeu, mas não é um servidor Open WebUI. Verifique o endereço.",
-        "BUTTON_RETRY_SERVER_CHECK": "Verificar o servidor novamente",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Sua conta está aguardando aprovação do administrador."
       },
       "OAUTH_SIGN_IN": {
@@ -25,7 +70,17 @@
       "OAUTH_WEB_VIEW_MODAL": {
         "BUTTON_CLOSE": "Fechar",
         "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Este método de login não está disponível. Use outra opção para continuar."
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "Entrar no Cloudflare Access",
+        "BUTTON_CLOSE": "Fechar",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Não foi possível entrar no Cloudflare Access. Tente novamente."
       }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "Precisa de ajuda ou quer enviar feedback?",
+      "TEXT_EMAIL_RONAS_IT": "Escrever para a Ronas IT",
+      "TEXT_NO_EMAIL_APP_FOUND": "Nenhum aplicativo de e-mail encontrado. Escreva para {{email}}."
     },
     "MFA_VERIFICATION": {
       "TEXT_TITLE": "Verifique seu login",
@@ -75,6 +130,18 @@
       "VALIDATION": {
         "TEXT_REQUIRED_RECOVERY_TOKEN": "Digite o token de recuperação"
       }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "A sessão do Cloudflare Access expirou",
+      "TEXT_DESCRIPTION": "Entre novamente no Cloudflare Access para continuar. Você continua conectado ao Open WebUI.",
+      "BUTTON_SIGN_IN": "Entrar",
+      "BUTTON_SIGN_OUT": "Sair"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "O servidor rejeitou a solicitação",
+      "TEXT_DESCRIPTION": "Verifique seus cabeçalhos e tente novamente. Você continua conectado ao Open WebUI.",
+      "BUTTON_EDIT_HEADERS": "Editar cabeçalhos",
+      "BUTTON_SIGN_OUT": "Sair"
     }
   }
 }

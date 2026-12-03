@@ -77,8 +77,7 @@ export const useSuggestChange = ({ chat, modelId }: UseSuggestChangeProps): UseS
     history.messages[parentUserId].childrenIds?.push(newAssistantId);
     history.currentId = newAssistantId;
 
-    const newMessagesList = createMessagesList(history, newAssistantId);
-    patchChatWithSelectedMessages(chat.id, newAssistantId, newMessagesList);
+    patchChatWithSelectedMessages(chat.id, newAssistantId);
 
     // NOTE: Mirrors the web client. With an instruction the branch includes the answer being replaced,
     // and the instruction goes as `regeneration_prompt`, which the backend appends after it itself.

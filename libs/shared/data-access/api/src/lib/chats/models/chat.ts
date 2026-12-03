@@ -8,7 +8,6 @@ import {
   FileType,
 } from '@open-webui-react-native/shared/data-access/common';
 import { History } from './history';
-import { Message } from './message';
 
 export class Chat extends BaseEntity<string> {
   @Expose()
@@ -20,10 +19,6 @@ export class Chat extends BaseEntity<string> {
   @Expose()
   @Type(() => History)
   public history: History;
-
-  @Expose()
-  @Type(() => Message)
-  public messages: Array<Message>;
 
   @Expose()
   public timestamp: number;

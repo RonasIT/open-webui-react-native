@@ -1,22 +1,67 @@
 {
   "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "登录",
+      "TEXT_DESCRIPTION": "输入 API 服务器 URL 以登录",
+      "TEXT_API_URL": "API 地址",
+      "BUTTON_CONTINUE": "继续",
+      "TEXT_SERVER_UNREACHABLE": "无法连接到服务器。请检查地址和网络连接。如果是本地 HTTP 服务器，请在地址开头添加 http://。",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "服务器已响应，但它不是 Open WebUI 服务器。请检查地址。",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "服务器拒绝了自定义请求头。请检查它们的名称和值。",
+      "TEXT_SSO_MISCONFIGURED": "此服务器未配置登录方式。请联系管理员。",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "该登录方式暂不受应用支持，请尝试其他登录方式。",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "此服务器受 Cloudflare Access 保护",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "已登录 Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "您已成功登录。",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "使用 Cloudflare 登录",
+        "TEXT_DESCRIPTION": "API 服务器似乎受 Cloudflare Access 保护。请使用 Cloudflare 登录以继续。",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "使用 Cloudflare 登录"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "其他连接设置",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "自定义请求头",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "用于连接位于 Cloudflare Access 之后的服务器，或需要自定义 HTTP 请求头的代理"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "自定义请求头",
+      "TEXT_DESCRIPTION": "如果您使用的代理或网关只放行带有特定请求头的请求，请在此设置 HTTP 请求头。",
+      "TEXT_HEADERS_IN_USE": "使用中的请求头",
+      "TEXT_NO_HEADERS": "尚未添加自定义请求头",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "为 Cloudflare Access 添加请求头："
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "编辑",
+        "BUTTON_DELETE": "删除"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "添加自定义请求头",
+        "TEXT_EDIT_TITLE": "编辑自定义请求头",
+        "LABEL_NAME": "名称",
+        "PLACEHOLDER_NAME": "输入请求头名称",
+        "LABEL_VALUE": "值",
+        "PLACEHOLDER_VALUE": "值",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "请输入请求头名称",
+          "TEXT_NAME_RESERVED": "该请求头由应用设置，无法更改",
+          "TEXT_NAME_TAKEN": "已存在同名请求头",
+          "TEXT_NAME_INVALID": "仅可使用拉丁字母、数字和 - 或 _ 等符号，不能包含空格",
+          "TEXT_VALUE_REQUIRED": "请输入请求头的值",
+          "TEXT_VALUE_INVALID": "仅可使用拉丁字母、数字和常用符号"
+        }
+      }
+    },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "登录",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · 通过 Cloudflare Access",
       "TEXT_YOU_LOGGED_IN": "您已成功登录。",
-      "TEXT_NEED_HELP_OR_FEEDBACK": "需要帮助或想提供反馈？",
-      "TEXT_EMAIL_RONAS_IT": "发邮件给 Ronas IT",
-      "TEXT_NO_EMAIL_APP_FOUND": "未找到邮件应用。请写信至 {{email}}。",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "电子邮箱",
         "TEXT_PASSWORD": "密码",
-        "TEXT_API_URL": "API 地址",
         "TEXT_ENTER_YOUR_PASSWORD": "请输入密码",
         "BUTTON_SIGN_IN": "登录",
-        "TEXT_SSO_MISCONFIGURED": "此服务器未配置登录方式。请联系管理员。",
-        "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "该登录方式暂不受应用支持，请尝试其他登录方式。",
-        "TEXT_SERVER_UNREACHABLE": "无法连接到服务器。请检查地址和网络连接。如果是本地 HTTP 服务器，请在地址开头添加 http://。",
-        "TEXT_NOT_OPEN_WEBUI_SERVER": "服务器已响应，但它不是 Open WebUI 服务器。请检查地址。",
-        "BUTTON_RETRY_SERVER_CHECK": "重新检查服务器",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "您的账户正在等待管理员审批。"
       },
       "OAUTH_SIGN_IN": {
@@ -25,7 +70,17 @@
       "OAUTH_WEB_VIEW_MODAL": {
         "BUTTON_CLOSE": "关闭",
         "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "此登录方式不可用。请使用其他方式继续。"
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "登录 Cloudflare Access",
+        "BUTTON_CLOSE": "关闭",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "无法登录 Cloudflare Access，请重试。"
       }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "需要帮助或想提供反馈？",
+      "TEXT_EMAIL_RONAS_IT": "发邮件给 Ronas IT",
+      "TEXT_NO_EMAIL_APP_FOUND": "未找到邮件应用。请写信至 {{email}}。"
     },
     "MFA_VERIFICATION": {
       "TEXT_TITLE": "验证您的登录",
@@ -75,6 +130,18 @@
       "VALIDATION": {
         "TEXT_REQUIRED_RECOVERY_TOKEN": "请输入恢复令牌"
       }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "Cloudflare Access 会话已过期",
+      "TEXT_DESCRIPTION": "请重新登录 Cloudflare Access 以继续。你在 Open WebUI 中的登录状态会保留。",
+      "BUTTON_SIGN_IN": "登录",
+      "BUTTON_SIGN_OUT": "退出登录"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "服务器拒绝了请求",
+      "TEXT_DESCRIPTION": "请检查你的请求头后重试。你在 Open WebUI 中的登录状态会保留。",
+      "BUTTON_EDIT_HEADERS": "编辑请求头",
+      "BUTTON_SIGN_OUT": "退出登录"
     }
   }
 }

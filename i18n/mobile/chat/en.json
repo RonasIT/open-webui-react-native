@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "Send a message",
       "TEXT_READ_ONLY": "Read only",
       "TEXT_MODEL_NOT_SELECTED": "Model not selected",
-      "TEXT_MESSAGE_QUEUED": "Message queued"
+      "TEXT_MESSAGE_QUEUED": "Message queued",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "This chat is not available offline yet"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {
@@ -133,6 +134,8 @@
     "AI_MESSAGE_ACTIONS": {
       "TEXT_EDIT": "Edit",
       "TEXT_COPY": "Copy",
+      "TEXT_READ_ALOUD": "Read aloud",
+      "TEXT_STOP_READING_ALOUD": "Stop",
       "TEXT_CONTINUE_RESPONSE": "Continue response",
       "TEXT_REGENERATE": "Regenerate",
       "TEXT_DELETE": "Delete",
@@ -249,6 +252,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "File",
+      "TEXT_UPLOAD_FAILED": "Upload failed",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "Collection",
         "TEXT_WEBPAGE": "Webpage",

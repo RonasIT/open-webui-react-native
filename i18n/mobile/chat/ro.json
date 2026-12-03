@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "Trimite un mesaj",
       "TEXT_READ_ONLY": "Doar citire",
       "TEXT_MODEL_NOT_SELECTED": "Niciun model selectat",
-      "TEXT_MESSAGE_QUEUED": "Mesaj adăugat în coadă"
+      "TEXT_MESSAGE_QUEUED": "Mesaj adăugat în coadă",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Această conversație nu este încă disponibilă offline"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {
@@ -134,6 +135,8 @@
     "AI_MESSAGE_ACTIONS": {
       "TEXT_EDIT": "Editează",
       "TEXT_COPY": "Copiază",
+      "TEXT_READ_ALOUD": "Citește cu voce tare",
+      "TEXT_STOP_READING_ALOUD": "Oprește",
       "TEXT_CONTINUE_RESPONSE": "Continuă răspunsul",
       "TEXT_REGENERATE": "Regenerează",
       "TEXT_DELETE": "Șterge",
@@ -253,6 +256,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "Fișier",
+      "TEXT_UPLOAD_FAILED": "Încărcare eșuată",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "Colecție",
         "TEXT_WEBPAGE": "Pagină web",

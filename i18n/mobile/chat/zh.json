@@ -9,7 +9,8 @@
       "TEXT_INPUT_PLACEHOLDER": "发送消息",
       "TEXT_READ_ONLY": "只读",
       "TEXT_MODEL_NOT_SELECTED": "未选择模型",
-      "TEXT_MESSAGE_QUEUED": "消息已加入队列"
+      "TEXT_MESSAGE_QUEUED": "消息已加入队列",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "此聊天暂时无法离线查看"
     },
     "CHAT_MENU_LIST": {
       "PINNED_CHAT_LIST": {
@@ -132,6 +133,8 @@
     "AI_MESSAGE_ACTIONS": {
       "TEXT_EDIT": "编辑",
       "TEXT_COPY": "复制",
+      "TEXT_READ_ALOUD": "朗读",
+      "TEXT_STOP_READING_ALOUD": "停止",
       "TEXT_CONTINUE_RESPONSE": "继续回复",
       "TEXT_REGENERATE": "重新生成",
       "TEXT_DELETE": "删除",
@@ -245,6 +248,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "文件",
+      "TEXT_UPLOAD_FAILED": "上传失败",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "集合",
         "TEXT_WEBPAGE": "网页",

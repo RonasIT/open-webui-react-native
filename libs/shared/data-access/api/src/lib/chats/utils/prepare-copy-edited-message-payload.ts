@@ -1,7 +1,6 @@
 import uuid from 'react-native-uuid';
 import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { ChatResponse, History, Message } from '../models';
-import { createMessagesList } from './create-messages-list';
 import { restoreDetailsFromMarkers } from './details-edit-markers';
 import { replaceOutputText } from './replace-output-text';
 
@@ -53,7 +52,6 @@ export function prepareCopyEditedMessagePayload(
     chat: {
       ...oldData.chat,
       history: updatedHistory,
-      messages: createMessagesList(updatedHistory, newAssistantMessageId),
     },
   };
 }

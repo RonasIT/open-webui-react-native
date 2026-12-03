@@ -1,5 +1,5 @@
 import { getLinkWithParamsGenerator } from '@open-webui-react-native/shared/utils/navigation';
-import { ChatScreenParams, FolderScreenParams } from './types';
+import { ChatScreenParams, CustomHeadersScreenParams, FolderScreenParams } from './types';
 
 const slug = '[id]';
 
@@ -16,7 +16,9 @@ const groups = {
 export const navigationConfig = {
   auth: {
     root: groups.auth,
+    signInToApi: 'sign-in-to-api',
     signIn: 'sign-in',
+    customHeaders: getLinkWithParamsGenerator<CustomHeadersScreenParams>('custom-headers'),
     mfa: {
       verification: 'mfa-verification',
       authenticatorSetup: 'mfa-authenticator-setup',

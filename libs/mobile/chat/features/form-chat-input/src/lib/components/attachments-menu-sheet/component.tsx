@@ -68,16 +68,15 @@ export function AttachmentsMenuSheet({
 
   // NOTE: Every item uploads or searches on the server, and the network may drop while the menu is open.
   const handlePickImage = withOfflineGuard(async (source: ImagePickerSource): Promise<void> => {
-    const image = await imagePickerService.getImage(source, source !== ImagePickerSource.CAMERA);
-    const assets = image?.assets?.filter((asset) => asset.base64);
+    const image = await imagePickerService.getImage(source, source === ImagePickerSource.GALLERY);
 
-    if (!assets?.length) {
+    if (!image?.assets?.length) {
       return;
     }
 
     closeModal();
 
-    for (const asset of assets) {
+    for (const asset of image.assets) {
       if (asset.base64) {
         onImageUploaded?.({ uri: asset.uri, base64: asset.base64, mimeType: asset.mimeType });
       }

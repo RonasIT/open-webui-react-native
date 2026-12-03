@@ -1,7 +1,6 @@
 import { ChatResponse, History } from '../models';
 import { buildMessagesHistory } from './build-messages-history';
 import { createMessagePair } from './create-message-pair';
-import { createMessagesList } from './create-messages-list';
 
 export function prepareUpdateMessageToSendPayload(
   oldChat: ChatResponse,
@@ -27,14 +26,11 @@ export function prepareUpdateMessageToSendPayload(
   }
 
   const updatedHistory = buildMessagesHistory(patchedMessages, userMessage, assistantMessage, assistantMessageId);
-  const updatedMessagesList = createMessagesList(updatedHistory, assistantMessageId);
-
   const newChatData: ChatResponse = {
     ...oldChat,
     chat: {
       ...oldChat.chat,
       history: updatedHistory,
-      messages: updatedMessagesList,
     },
   };
 

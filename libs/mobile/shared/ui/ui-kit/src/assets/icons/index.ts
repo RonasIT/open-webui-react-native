@@ -12,6 +12,7 @@ import chevronLeft from './chevron-left.svg';
 import chevronRight from './chevron-right.svg';
 import closeSM from './close-sm.svg';
 import close from './close.svg';
+import cloudflare from './cloudflare.svg';
 import console from './console.svg';
 import copy from './copy.svg';
 import database from './database.svg';
@@ -51,11 +52,13 @@ import moreDotsInCircle from './more-dots-in-circle.svg';
 import moreDots from './more-dots.svg';
 import moreText from './more-text.svg';
 import noWifi from './no-wifi.svg';
+import pause from './pause.svg';
 import pin from './pin.svg';
 import play from './play.svg';
 import plusInCircle from './plus-in-circle.svg';
 import plus from './plus.svg';
 import refresh from './refresh.svg';
+import sadFace from './sad-face.svg';
 import search from './search.svg';
 import settings from './settings.svg';
 import shieldTick from './shield-tick.svg';
@@ -69,6 +72,7 @@ import unarchive from './unarchive.svg';
 import unpin from './unpin.svg';
 import uploadFile from './upload-file.svg';
 import users from './users.svg';
+import volume from './volume.svg';
 import web from './web.svg';
 
 export const Icons = {
@@ -103,6 +107,7 @@ export const Icons = {
   plus,
   file,
   close,
+  cloudflare,
   console,
   headphones,
   history,
@@ -136,7 +141,9 @@ export const Icons = {
   star,
   stop,
   play,
+  pause,
   refresh,
+  sadFace,
   keyboard,
   lessText,
   moreText,
@@ -144,4 +151,5 @@ export const Icons = {
   key,
   knobs,
   lock,
+  volume,
 };

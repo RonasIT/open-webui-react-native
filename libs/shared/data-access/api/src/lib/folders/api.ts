@@ -9,7 +9,7 @@ import {
   UseQueryResult,
 } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
-import { merge } from 'lodash-es';
+import { merge, uniqBy } from 'lodash-es';
 import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
 import { getNextPageParam } from '@open-webui-react-native/shared/data-access/common';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
@@ -128,6 +128,8 @@ function useGetFolders(
   return useQuery<Array<FolderListItem>, AxiosError<ApiErrorData>>({
     queryFn: () => foldersService.getFolders(),
     queryKey: foldersApiConfig.getFoldersQueryKey,
+    // NOTE: `online` would never run the query while offline, so the local database would not be read.
+    networkMode: 'offlineFirst',
     ...props,
   });
 }
@@ -152,9 +154,12 @@ function useGetFolderChatList(
     queryFn: ({ pageParam }) => foldersService.getFolderChatList({ folderId, page: pageParam }),
     queryKey: foldersApiConfig.getFolderChatListQueryKey(folderId),
     initialPageParam: 1,
+    // NOTE: `online` would never run the query while offline, so the local database would not be read.
+    networkMode: 'offlineFirst',
     getNextPageParam: (lastPage, result, lastPageParam) =>
       getNextPageParam({ lastPage, result, lastPageParam, itemsPerPage: foldersApiConfig.chatsPerPage }),
-    select: (data) => data.pages.flat(),
+    // NOTE: Pages loaded online and offline overlap: the local database orders its rows by its own copy.
+    select: (data) => uniqBy(data.pages.flat(), 'id'),
     meta: {
       shouldThrottleRefetch: true,
     },

@@ -1,22 +1,67 @@
 {
   "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "Sign In",
+      "TEXT_DESCRIPTION": "Enter your API server URL to sign in to",
+      "TEXT_API_URL": "API URL",
+      "BUTTON_CONTINUE": "Continue",
+      "TEXT_SERVER_UNREACHABLE": "Can't reach the server. Check the address and your connection. For a local HTTP server, start the address with http://.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "The server responded, but it is not an Open WebUI server. Check the address.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "The server rejected the custom request headers. Check their names and values.",
+      "TEXT_SSO_MISCONFIGURED": "Sign-in is not configured on this server. Please contact your administrator.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "This sign-in method isn't supported by the app yet. Please try a different sign-in option.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "This server is protected by Cloudflare Access",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Signed in to Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "You`re now logged in.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "Sign in with Cloudflare",
+        "TEXT_DESCRIPTION": "It looks like the API server is protected by Cloudflare Access. Please sign in with Cloudflare to continue signing in.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Sign In with Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Additional connection settings",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Custom request headers",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Set up to connect to server behind Cloudflare Access or a proxy that requires custom HTTP headers"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Custom request headers",
+      "TEXT_DESCRIPTION": "Set up HTTP headers if you run behind a proxy or gateway that lets a request through with certain headers only.",
+      "TEXT_HEADERS_IN_USE": "Headers in use",
+      "TEXT_NO_HEADERS": "No custom request headers added yet",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Add headers for Cloudflare Access:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Edit",
+        "BUTTON_DELETE": "Delete"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Add custom header",
+        "TEXT_EDIT_TITLE": "Edit custom header",
+        "LABEL_NAME": "Name",
+        "PLACEHOLDER_NAME": "Enter header name",
+        "LABEL_VALUE": "Value",
+        "PLACEHOLDER_VALUE": "Value",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Enter a header name",
+          "TEXT_NAME_RESERVED": "This header is set by the app and cannot be changed",
+          "TEXT_NAME_TAKEN": "A header with this name already exists",
+          "TEXT_NAME_INVALID": "Use Latin letters, digits and symbols such as - or _, without spaces",
+          "TEXT_VALUE_REQUIRED": "Enter a header value",
+          "TEXT_VALUE_INVALID": "Use Latin letters, digits and standard symbols only"
+        }
+      }
+    },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "Sign In",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · via Cloudflare Access",
       "TEXT_YOU_LOGGED_IN": "You`re now logged in.",
-      "TEXT_NEED_HELP_OR_FEEDBACK": "Need help or have feedback?",
-      "TEXT_EMAIL_RONAS_IT": "Email Ronas IT",
-      "TEXT_NO_EMAIL_APP_FOUND": "No email app found. Please write to {{email}}.",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "Email Address",
         "TEXT_PASSWORD": "Password",
-        "TEXT_API_URL": "API URL",
         "TEXT_ENTER_YOUR_PASSWORD": "Enter Your Password",
         "BUTTON_SIGN_IN": "Sign In",
-        "TEXT_SSO_MISCONFIGURED": "Sign-in is not configured on this server. Please contact your administrator.",
-        "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "This sign-in method isn't supported by the app yet. Please try a different sign-in option.",
-        "TEXT_SERVER_UNREACHABLE": "Can't reach the server. Check the address and your connection. For a local HTTP server, start the address with http://.",
-        "TEXT_NOT_OPEN_WEBUI_SERVER": "The server responded, but it is not an Open WebUI server. Check the address.",
-        "BUTTON_RETRY_SERVER_CHECK": "Check the server again",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Your account is awaiting administrator approval."
       },
       "OAUTH_SIGN_IN": {
@@ -25,7 +70,17 @@
       "OAUTH_WEB_VIEW_MODAL": {
         "BUTTON_CLOSE": "Close",
         "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "This sign-in method is unavailable. Please use another option to continue."
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "Sign in to Cloudflare Access",
+        "BUTTON_CLOSE": "Close",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Couldn't sign in to Cloudflare Access. Please try again."
       }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "Need help or have feedback?",
+      "TEXT_EMAIL_RONAS_IT": "Email Ronas IT",
+      "TEXT_NO_EMAIL_APP_FOUND": "No email app found. Please write to {{email}}."
     },
     "MFA_VERIFICATION": {
       "TEXT_TITLE": "Verify your sign-in",
@@ -75,6 +130,18 @@
       "VALIDATION": {
         "TEXT_REQUIRED_RECOVERY_TOKEN": "Please enter the recovery token"
       }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "Cloudflare Access session expired",
+      "TEXT_DESCRIPTION": "Sign in to Cloudflare Access again to continue. You stay signed in to Open WebUI.",
+      "BUTTON_SIGN_IN": "Sign in",
+      "BUTTON_SIGN_OUT": "Sign out"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "The server rejected the request",
+      "TEXT_DESCRIPTION": "Check your headers and try again. You stay signed in to Open WebUI.",
+      "BUTTON_EDIT_HEADERS": "Edit headers",
+      "BUTTON_SIGN_OUT": "Sign out"
     }
   }
 }

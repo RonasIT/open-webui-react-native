@@ -37,6 +37,16 @@ export interface LocalFolder {
   [key: string]: unknown;
 }
 
-export const localProfileKeys = ['id', 'email', 'name', 'role', 'profile_image_url', 'permissions'] as const;
+export const localProfileKeys = [
+  'id',
+  'email',
+  'name',
+  'role',
+  'profile_image_url',
+  'bio',
+  'gender',
+  'date_of_birth',
+  'permissions',
+] as const;
 
 export type LocalProfile = { id: string } & Partial<Record<(typeof localProfileKeys)[number], unknown>>;

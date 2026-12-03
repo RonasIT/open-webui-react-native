@@ -10,6 +10,10 @@ export const storage = new MMKV({
 
 class AppStorageService {
   public token = new StorageItem('token', storage);
+  // NOTE: The Cloudflare Access pass with its server, as JSON; `authState$.accessPass` owns it.
+  public accessPass = new StorageItem('accessPass', storage);
+  // NOTE: The custom request headers with their server, as JSON; `authState$.customHeaders` owns it.
+  public customHeaders = new StorageItem('customHeaders', storage);
   public apiUrl = new StorageItem('apiUrl', storage);
   public locale = new StorageItem('locale', storage);
   public markdownRenderer = new StorageItem('markdownRenderer', storage);
