@@ -14,7 +14,8 @@ const REDACTED_SECRET_KEYS = new Set([
   'reset_token',
   'recovery_codes',
 ]);
-const REDACTED_PERSONAL_KEYS = new Set(['email', 'name', 'bio', 'gender', 'date_of_birth', 'profile_image_url']);
+// NOTE: `user` is the LDAP sign-in username, often an email.
+const REDACTED_PERSONAL_KEYS = new Set(['email', 'user', 'name', 'bio', 'gender', 'date_of_birth', 'profile_image_url']);
 
 const redactText = (value: string): string => `[redacted:${value.length} chars]`;
 

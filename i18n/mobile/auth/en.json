@@ -55,13 +55,17 @@
     },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "Sign In",
+      "TEXT_TITLE_LDAP": "Sign In with LDAP",
       "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · via Cloudflare Access",
       "TEXT_YOU_LOGGED_IN": "You're now logged in.",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "Email Address",
+        "TEXT_USERNAME": "Username",
         "TEXT_PASSWORD": "Password",
         "TEXT_ENTER_YOUR_PASSWORD": "Enter Your Password",
         "BUTTON_SIGN_IN": "Sign In",
+        "BUTTON_CONTINUE_WITH_EMAIL": "Continue with Email",
+        "BUTTON_CONTINUE_WITH_LDAP": "Continue with LDAP",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Your account is awaiting administrator approval."
       },
       "OAUTH_SIGN_IN": {

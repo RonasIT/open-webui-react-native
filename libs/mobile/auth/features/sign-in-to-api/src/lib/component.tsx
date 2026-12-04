@@ -178,7 +178,7 @@ export function SignInToApi(): ReactElement {
       return;
     }
 
-    const hasOtherSignIn = Boolean(config.features?.enableLdap) || Object.keys(config.oauth?.providers ?? {}).length > 0;
+    const hasOtherSignIn = Object.keys(config.oauth?.providers ?? {}).length > 0;
 
     return hasOtherSignIn ? translate('TEXT_SSO_PROVIDER_NOT_SUPPORTED') : translate('TEXT_SSO_MISCONFIGURED');
   };

@@ -8,4 +8,5 @@ export const usesEmptyCredentialSignIn = (config: Configuration): boolean =>
 export const hasSupportedSignIn = (config: Configuration): boolean =>
   usesEmptyCredentialSignIn(config) ||
   config.features?.enableLoginForm !== false ||
+  Boolean(config.features?.enableLdap) ||
   supportedOauthProviders.some((provider) => provider in (config.oauth?.providers ?? {}));

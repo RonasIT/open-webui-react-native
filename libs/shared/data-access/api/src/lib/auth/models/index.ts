@@ -1,4 +1,5 @@
 export * from './sign-in-request';
+export * from './sign-in-with-ldap-request';
 export * from './sign-in-response';
 export * from './profile';
 export {

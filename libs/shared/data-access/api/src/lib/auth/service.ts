@@ -6,17 +6,26 @@ import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { localDbService, LocalProfile } from '@open-webui-react-native/shared/data-access/local-db';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { authApiConfig } from './config';
-import { SignInResponse, SignInRequest, UpdateProfileRequest, UpdatePasswordRequest } from './models';
+import { SignInResponse, SignInRequest, SignInWithLdapRequest, UpdateProfileRequest, UpdatePasswordRequest } from './models';
+
+async function signIn(path: string, body: object): Promise<SignInResponse> {
+  const response: SignInResponse = await getApiService().post(`${authApiConfig.route}/${path}`, body);
+
+  if (response.token) {
+    authState$.signIn(response.token);
+  }
+
+  return plainToInstance(SignInResponse, response);
+}
 
 class AuthService {
   public async signInWithEmailPassword(request: SignInRequest): Promise<SignInResponse> {
-    const response: SignInResponse = await getApiService().post(`${authApiConfig.route}/signin`, request);
+    return signIn('signin', request);
+  }
 
-    if (response.token) {
-      authState$.signIn(response.token);
-    }
-
-    return plainToInstance(SignInResponse, response);
+  // NOTE: Open WebUI answers LDAP sign-in with the same shapes as email sign-in, MFA and pending included.
+  public async signInWithLdap(request: SignInWithLdapRequest): Promise<SignInResponse> {
+    return signIn('ldap', instanceToPlain(new SignInWithLdapRequest(request)));
   }
 
   // NOTE: Logout clears the token before the interceptor runs, so the header is taken here while it is still stored.

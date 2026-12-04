@@ -3,6 +3,7 @@
     "VALIDATION": {
       "TEXT_INVALID_EMAIL": "Digite um endereço de e-mail válido",
       "TEXT_REQUIRED_EMAIL": "Digite seu e-mail",
+      "TEXT_REQUIRED_USERNAME": "Digite seu nome de usuário",
       "TEXT_REQUIRED_PASSWORD": "Digite sua senha",
       "TEXT_INVALID_URL": "Digite uma URL de servidor válida, ex.: https://your.domain ou http://192.168.1.10:3000",
       "TEXT_REQUIRED_FOLDER_NAME": "Digite um nome de pasta",
