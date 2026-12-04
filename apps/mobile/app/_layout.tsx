@@ -1,11 +1,14 @@
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useSelector } from '@legendapp/state/react';
+import { AccessPassExpiredSheet } from '@open-webui-react-native/mobile/auth/features/access-pass-expired-sheet';
+import { CustomHeadersRejectedSheet } from '@open-webui-react-native/mobile/auth/features/custom-headers-rejected-sheet';
 import { DiagramRenderer } from '@open-webui-react-native/mobile/shared/features/markdown-view';
 import { ToastProvider } from '@open-webui-react-native/mobile/shared/features/toast';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { colors, fonts, useColorScheme } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { StatusBar, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
+import { isChatByIdQuery } from '@open-webui-react-native/shared/data-access/api';
 import { beforeBreadcrumb } from '@open-webui-react-native/shared/data-access/api-client';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
@@ -26,7 +29,7 @@ import Constants from 'expo-constants';
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider, useNavigationContainerRef } from 'expo-router';
 import { useMakePlural } from 'i18n-js';
-import { de, en, es, fr, ja, pt, ro, ru, zh } from 'make-plural';
+import { de, en, es, fr, it, ja, pt, ro, ru, zh } from 'make-plural';
 import { ReactElement, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -46,6 +49,7 @@ Sentry.init({
   debug: false,
   integrations: [reactNavigationIntegration],
   enabled: !__DEV__,
+  sampleRate: 0.5,
   beforeBreadcrumb,
 });
 
@@ -113,9 +117,16 @@ const translations = {
     ...require('i18n/mobile/chat/ro.json'),
     ...require('i18n/mobile/folder/ro.json'),
   },
+  [LanguageCode.ITALIAN]: {
+    ...require('i18n/mobile/app/it.json'),
+    ...require('i18n/mobile/shared/it.json'),
+    ...require('i18n/mobile/auth/it.json'),
+    ...require('i18n/mobile/chat/it.json'),
+    ...require('i18n/mobile/folder/it.json'),
+  },
 };
 
-Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro }).forEach(([locale, pluralizer]) => {
+Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro, it }).forEach(([locale, pluralizer]) => {
   i18n.pluralization.register(locale, useMakePlural({ pluralizer }));
 });
 
@@ -164,7 +175,11 @@ function App(): ReactElement | null {
   return (
     <ThemeProvider value={navigationTheme}>
       <View className='bg-background-primary flex-1'>
-        <StatusBar className='bg-background-primary' translucent />
+        <StatusBar
+          className='bg-background-primary'
+          barStyle={isDarkColorScheme ? 'light-content' : 'dark-content'}
+          translucent
+        />
         <Stack>
           <Stack.Screen
             name='index'
@@ -176,6 +191,8 @@ function App(): ReactElement | null {
           </Stack.Protected>
         </Stack>
         <DiagramRenderer />
+        <AccessPassExpiredSheet />
+        <CustomHeadersRejectedSheet />
       </View>
     </ThemeProvider>
   );
@@ -213,7 +230,8 @@ function RootLayout(): ReactElement | null {
               persister: queryPersister,
               maxAge: persistStorageConfig.maxAge,
               dehydrateOptions: {
-                shouldDehydrateQuery: (query) => query.meta?.persist !== false,
+                // NOTE: Restored chat queries still carry the old meta, so the key drops them on the next save.
+                shouldDehydrateQuery: (query) => query.meta?.persist !== false && !isChatByIdQuery(query.queryKey),
               },
             }}>
             <ToastProvider>

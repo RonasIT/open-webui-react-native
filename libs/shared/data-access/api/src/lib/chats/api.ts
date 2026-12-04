@@ -10,13 +10,14 @@ import {
   UseQueryOptions,
   InfiniteData,
 } from '@tanstack/react-query';
-import { AxiosError } from 'axios';
-import { merge } from 'lodash-es';
+import { AxiosError, HttpStatusCode } from 'axios';
+import { merge, uniqBy } from 'lodash-es';
 import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
 import { getNextPageParam } from '@open-webui-react-native/shared/data-access/common';
 import { refetchOnMountWithStaleCheck } from '@open-webui-react-native/shared/data-access/persist-query-helpers';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { useSubscribeToEvent, WebSocketEventName } from '@open-webui-react-native/shared/data-access/websocket';
+import { modelsApiConfig } from '../ai-models/config';
 import { foldersApiConfig } from '../folders';
 import { archivedChatListQueryKey } from './archived-chat-list-query-keys';
 import { chatQueriesKeys } from './chat-queries-keys';
@@ -48,10 +49,13 @@ function useGetChatList(): UseInfiniteQueryResult<Array<ChatListItem>, AxiosErro
     queryFn: ({ pageParam }) => chatService.getChatList({ page: pageParam }),
     queryKey: chatServiceConfig.getChatListQueryKey,
     initialPageParam: 1,
+    // NOTE: `online` would never run the query while offline, so the local database would not be read.
+    networkMode: 'offlineFirst',
     refetchOnMount: (query) => refetchOnMountWithStaleCheck(query),
     getNextPageParam: (lastPage, result, lastPageParam) =>
       getNextPageParam({ lastPage, result, lastPageParam, itemsPerPage: chatServiceConfig.chatsPerPage }),
-    select: (data) => data.pages.flat(),
+    // NOTE: Pages loaded online and offline overlap: the local database orders its rows by its own copy.
+    select: (data) => uniqBy(data.pages.flat(), 'id'),
   });
 
   // NOTE: No need to subscribe to events in useGetPinnedChatList.
@@ -71,6 +75,8 @@ function useGetPinnedChatList(): UseQueryResult<Array<ChatListItem>, AxiosError<
   const result = useQuery({
     queryFn: () => chatService.getPinnedChatList(),
     queryKey: chatServiceConfig.getPinnedChatListQueryKey,
+    // NOTE: `online` would never run the query while offline, so the local database would not be read.
+    networkMode: 'offlineFirst',
   });
 
   return result as UseQueryResult<Array<ChatListItem>, AxiosError<ApiErrorData>>;
@@ -108,11 +114,15 @@ function useSearchInfinite(
 export const getChatQueryOptions = (
   id: string,
   options?: Omit<UseQueryOptions<ChatResponse, AxiosError<ApiErrorData>>, 'queryKey' | 'queryFn'>,
-) => ({
+): UseQueryOptions<ChatResponse, AxiosError<ApiErrorData>> => ({
   queryKey: chatQueriesKeys.get(id).queryKey,
   queryFn: async (): Promise<ChatResponse> => normalizeChatResponse(await chatService.get(id)),
   staleTime: 5000,
   ...options,
+  // NOTE: `online` would never run the query while offline, so the local database would not be read.
+  networkMode: options?.networkMode ?? 'offlineFirst',
+  refetchOnReconnect: options?.refetchOnReconnect ?? 'always',
+  meta: { ...options?.meta, persist: false },
 });
 
 function useGet(
@@ -553,9 +563,14 @@ function useCreateNewChat(
   });
 }
 
-function useCompleteChat(
-  options?: UseMutationOptions<CompleteChatResponse, AxiosError, CompleteChatRequest>,
-): UseMutationResult<CompleteChatResponse, AxiosError, CompleteChatRequest> {
+function useCompleteChat({
+  onError,
+  ...options
+}: UseMutationOptions<CompleteChatResponse, AxiosError, CompleteChatRequest> = {}): UseMutationResult<
+  CompleteChatResponse,
+  AxiosError,
+  CompleteChatRequest
+> {
   return useMutation({
     // NOTE: Drop any streaming state left over from a previous (possibly interrupted) response
     // before a new one starts, otherwise its trailing text would prefix the next answer.
@@ -565,6 +580,15 @@ function useCompleteChat(
       return chatService.completeChat(params);
     },
     ...options,
+    onError: (error, variables, onMutateResult, context) => {
+      // NOTE: Open WebUI answers 400 when the completion model is missing. Refresh the cached
+      // list so the header can drop that id. Other statuses leave the list alone.
+      if (error.response?.status === HttpStatusCode.BadRequest) {
+        queryClient.invalidateQueries({ queryKey: modelsApiConfig.getModelsQueryKey });
+      }
+
+      onError?.(error, variables, onMutateResult, context);
+    },
   });
 }
 

@@ -1,22 +1,71 @@
 {
   "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "Anmelden",
+      "TEXT_DESCRIPTION": "Geben Sie die URL Ihres API-Servers ein, um sich anzumelden",
+      "TEXT_API_URL": "API-URL",
+      "BUTTON_CONTINUE": "Weiter",
+      "TEXT_SERVER_UNREACHABLE": "Der Server ist nicht erreichbar. Überprüfen Sie die Adresse und Ihre Verbindung. Beginnen Sie die Adresse eines lokalen HTTP-Servers mit http://.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "Der Server hat geantwortet, ist aber kein Open WebUI-Server. Überprüfen Sie die Adresse.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "Der Server hat die benutzerdefinierten Anfrage-Header abgelehnt. Prüfe ihre Namen und Werte.",
+      "TEXT_SSO_MISCONFIGURED": "Die Anmeldung ist auf diesem Server nicht konfiguriert. Bitte wenden Sie sich an Ihren Administrator.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Diese Anmeldemethode wird von der App noch nicht unterstützt. Bitte versuchen Sie eine andere Anmeldeoption.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Dieser Server ist durch Cloudflare Access geschützt",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Bei Cloudflare Access angemeldet",
+      "TEXT_YOU_LOGGED_IN": "Sie sind jetzt angemeldet.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "Mit Cloudflare anmelden",
+        "TEXT_DESCRIPTION": "Der API-Server ist offenbar durch Cloudflare Access geschützt. Melden Sie sich bei Cloudflare an, um mit der Anmeldung fortzufahren.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Mit Cloudflare anmelden"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Weitere Verbindungseinstellungen",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Benutzerdefinierte Anfrage-Header",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Einrichten, um sich mit einem Server hinter Cloudflare Access oder einem Proxy zu verbinden, der benutzerdefinierte HTTP-Header verlangt"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Benutzerdefinierte Anfrage-Header",
+      "TEXT_DESCRIPTION": "Richte HTTP-Header ein, wenn du hinter einem Proxy oder Gateway arbeitest, das Anfragen nur mit bestimmten Headern durchlässt.",
+      "TEXT_HEADERS_IN_USE": "Verwendete Header",
+      "TEXT_NO_HEADERS": "Noch keine benutzerdefinierten Anfrage-Header hinzugefügt",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Header für Cloudflare Access hinzufügen:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Bearbeiten",
+        "BUTTON_DELETE": "Löschen"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Benutzerdefinierten Header hinzufügen",
+        "TEXT_EDIT_TITLE": "Benutzerdefinierten Header bearbeiten",
+        "LABEL_NAME": "Name",
+        "PLACEHOLDER_NAME": "Header-Namen eingeben",
+        "LABEL_VALUE": "Wert",
+        "PLACEHOLDER_VALUE": "Wert",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Gib einen Header-Namen ein",
+          "TEXT_NAME_RESERVED": "Dieser Header wird von der App gesetzt und kann nicht geändert werden",
+          "TEXT_NAME_TAKEN": "Ein Header mit diesem Namen existiert bereits",
+          "TEXT_NAME_INVALID": "Nur lateinische Buchstaben, Ziffern und Zeichen wie - oder _, ohne Leerzeichen",
+          "TEXT_VALUE_REQUIRED": "Gib einen Header-Wert ein",
+          "TEXT_VALUE_INVALID": "Nur lateinische Buchstaben, Ziffern und Standardzeichen"
+        }
+      }
+    },
     "SIGN_IN": {
       "TEXT_TITLE_EXTERNAL": "Anmelden",
+      "TEXT_TITLE_LDAP": "Mit LDAP anmelden",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · über Cloudflare Access",
       "TEXT_YOU_LOGGED_IN": "Sie sind jetzt angemeldet.",
-      "TEXT_NEED_HELP_OR_FEEDBACK": "Brauchen Sie Hilfe oder haben Sie Feedback?",
-      "TEXT_EMAIL_RONAS_IT": "E-Mail an Ronas IT senden",
-      "TEXT_NO_EMAIL_APP_FOUND": "Keine E-Mail-App gefunden. Bitte schreiben Sie an {{email}}.",
       "EMAIL_FORM": {
         "TEXT_EMAIL_ADDRESS": "E-Mail-Adresse",
+        "TEXT_USERNAME": "Benutzername",
         "TEXT_PASSWORD": "Passwort",
-        "TEXT_API_URL": "API-URL",
         "TEXT_ENTER_YOUR_PASSWORD": "Passwort eingeben",
         "BUTTON_SIGN_IN": "Anmelden",
-        "TEXT_SSO_MISCONFIGURED": "Die Anmeldung ist auf diesem Server nicht konfiguriert. Bitte wenden Sie sich an Ihren Administrator.",
-        "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Diese Anmeldemethode wird von der App noch nicht unterstützt. Bitte versuchen Sie eine andere Anmeldeoption.",
-        "TEXT_SERVER_UNREACHABLE": "Der Server ist nicht erreichbar. Überprüfen Sie die Adresse und Ihre Verbindung. Beginnen Sie die Adresse eines lokalen HTTP-Servers mit http://.",
-        "TEXT_NOT_OPEN_WEBUI_SERVER": "Der Server hat geantwortet, ist aber kein Open WebUI-Server. Überprüfen Sie die Adresse.",
-        "BUTTON_RETRY_SERVER_CHECK": "Server erneut prüfen",
+        "BUTTON_CONTINUE_WITH_EMAIL": "Mit E-Mail fortfahren",
+        "BUTTON_CONTINUE_WITH_LDAP": "Mit LDAP fortfahren",
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Ihr Konto wartet auf die Freigabe durch einen Administrator."
       },
       "OAUTH_SIGN_IN": {
@@ -25,7 +74,17 @@
       "OAUTH_WEB_VIEW_MODAL": {
         "BUTTON_CLOSE": "Schließen",
         "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Diese Anmeldemethode ist nicht verfügbar. Bitte wählen Sie eine andere Option."
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "Bei Cloudflare Access anmelden",
+        "BUTTON_CLOSE": "Schließen",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Anmeldung bei Cloudflare Access fehlgeschlagen. Bitte versuche es erneut."
       }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "Brauchen Sie Hilfe oder haben Sie Feedback?",
+      "TEXT_EMAIL_RONAS_IT": "E-Mail an Ronas IT senden",
+      "TEXT_NO_EMAIL_APP_FOUND": "Keine E-Mail-App gefunden. Bitte schreiben Sie an {{email}}."
     },
     "MFA_VERIFICATION": {
       "TEXT_TITLE": "Anmeldung bestätigen",
@@ -75,6 +134,18 @@
       "VALIDATION": {
         "TEXT_REQUIRED_RECOVERY_TOKEN": "Bitte gib das Wiederherstellungstoken ein"
       }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "Cloudflare-Access-Sitzung abgelaufen",
+      "TEXT_DESCRIPTION": "Melde dich erneut bei Cloudflare Access an, um fortzufahren. Du bleibst bei Open WebUI angemeldet.",
+      "BUTTON_SIGN_IN": "Anmelden",
+      "BUTTON_SIGN_OUT": "Abmelden"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "Der Server hat die Anfrage abgelehnt",
+      "TEXT_DESCRIPTION": "Prüfe deine Header und versuche es erneut. Du bleibst bei Open WebUI angemeldet.",
+      "BUTTON_EDIT_HEADERS": "Header bearbeiten",
+      "BUTTON_SIGN_OUT": "Abmelden"
     }
   }
 }

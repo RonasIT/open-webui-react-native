@@ -3,7 +3,7 @@ import { AxiosError } from 'axios';
 import { ApiErrorData, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { authApiConfig } from './config';
-import { SignInRequest, UpdatePasswordRequest, UpdateProfileRequest } from './models';
+import { SignInRequest, SignInWithLdapRequest, UpdatePasswordRequest, UpdateProfileRequest } from './models';
 import { SignInResponse } from './models/sign-in-response';
 import { authService } from './service';
 
@@ -16,10 +16,21 @@ function useSignInWithEmailPassword(
   });
 }
 
+function useSignInWithLdap(
+  props: UseMutationOptions<SignInResponse, AxiosError<ApiErrorData>, SignInWithLdapRequest>,
+): UseMutationResult<SignInResponse, AxiosError<ApiErrorData>, SignInWithLdapRequest> {
+  return useMutation<SignInResponse, AxiosError<ApiErrorData>, SignInWithLdapRequest>({
+    mutationFn: authService.signInWithLdap,
+    ...props,
+  });
+}
+
 function useGetProfile(requestOptions?: RequestOptions): UseQueryResult<SignInResponse, AxiosError> {
   return useQuery<SignInResponse, AxiosError>({
     queryFn: () => authService.getProfile(requestOptions),
     queryKey: authApiConfig.getProfileQueryKey,
+    // NOTE: `online` would never run the query while offline, so the local database would not be read.
+    networkMode: 'offlineFirst',
     staleTime: 5 * 60 * 1000, // 5 minutes
   });
 }
@@ -51,6 +62,7 @@ function useUpdatePassword(
 
 export const authApi = {
   useSignInWithEmailPassword,
+  useSignInWithLdap,
   useGetProfile,
   useUpdateProfile,
   useUpdatePassword,

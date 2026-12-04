@@ -9,7 +9,7 @@ import { normalizeMetering } from './normalize-metering';
 import { getSpeechFormData } from './utils';
 
 export interface UseDictateModeArgs {
-  onCompleteRecording?: (text: string, language: string) => void;
+  onCompleteRecording?: (text: string) => void;
   onStartRecording?: () => void;
   onStopRecording?: () => void;
   updateIntervalMillis?: number;
@@ -21,7 +21,7 @@ export interface UseDictateModeResult {
   durationMillis: number;
   isRecording: boolean;
   isTranscribing: boolean;
-  startSpeechRecording: () => Promise<void>;
+  startSpeechRecording: () => Promise<boolean>;
   completeSpeechRecording: () => Promise<void>;
   pauseSpeechRecording: () => Promise<void>;
   stopSpeechRecording: () => Promise<void>;
@@ -92,7 +92,7 @@ export const useDictateMode = ({
     }
 
     try {
-      onCompleteRecording?.(joinString([await pausedSpeech, text]), speechLanguage);
+      onCompleteRecording?.(joinString([await pausedSpeech, text]));
     } finally {
       if (pausedSpeech) {
         setIsFinishingPausedSpeech(false);
@@ -122,11 +122,18 @@ export const useDictateMode = ({
     }
   };
 
-  const startSpeechRecording = async (): Promise<void> => {
-    await startRecording();
+  const startSpeechRecording = async (): Promise<boolean> => {
+    const hasStarted = await startRecording();
+
+    if (!hasStarted) {
+      return false;
+    }
+
     hasSpeechRef.current = false;
     setIsRecording(true);
     onStartRecording?.();
+
+    return true;
   };
 
   const completeSpeechRecording = async (): Promise<void> => {

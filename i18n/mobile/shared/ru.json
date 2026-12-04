@@ -3,6 +3,7 @@
     "VALIDATION": {
       "TEXT_INVALID_EMAIL": "Введите корректный адрес электронной почты",
       "TEXT_REQUIRED_EMAIL": "Введите адрес электронной почты",
+      "TEXT_REQUIRED_USERNAME": "Введите имя пользователя",
       "TEXT_REQUIRED_PASSWORD": "Введите пароль",
       "TEXT_INVALID_URL": "Введите корректный URL сервера, напр. https://your.domain или http://192.168.1.10:3000",
       "TEXT_REQUIRED_FOLDER_NAME": "Введите название папки",
@@ -33,6 +34,7 @@
       "TEXT_SOMETHING_WENT_WRONG": "Что-то пошло не так",
       "TEXT_YOUR_SESSION_HAS_EXPIRED": "Сеанс истёк. Войдите снова",
       "TEXT_FORBIDDEN_ERROR": "У вас нет доступа к этому действию",
+      "TEXT_PROXY_REJECTION": "Прокси перед сервером заблокировал это устройство. Проверьте сеть или VPN либо обратитесь к администратору сервера",
       "TEXT_INTERNAL_SERVER_ERROR": "Ошибка загрузки данных",
       "TEXT_NOT_FOUND_ERROR": "Данные не найдены"
     },

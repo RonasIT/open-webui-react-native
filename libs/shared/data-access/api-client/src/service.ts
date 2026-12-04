@@ -1,6 +1,6 @@
-import { ApiService, tokenInterceptor } from '@ronas-it/axios-api-client';
+import { ApiService } from '@ronas-it/axios-api-client';
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
-import { AxiosError, HttpStatusCode } from 'axios';
+import { AxiosError, AxiosHeaders, HttpStatusCode } from 'axios';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { UserRole } from '@open-webui-react-native/shared/data-access/common';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
@@ -11,21 +11,35 @@ import {
   errorCatcherInterceptor,
   getErrorMessage,
   profileNotFoundInterceptor,
+  requestHeadersInterceptor,
   sentryErrorCatcherInterceptor,
   unauthorizedInterceptor,
 } from './interceptors';
 import { ApiErrorData } from './types';
+import { isCloudflareAccessError } from './utils/is-cloudflare-access-error';
+import { isCurrentCustomHeadersRejection, isCustomHeadersRejection } from './utils/is-custom-headers-rejection';
+import { showProxyRejectionNotice } from './utils/proxy-rejection-notice';
 
 const apiServiceCache = new Map<string, ApiService>();
 
 let sessionCheck: Promise<boolean> | null = null;
 
-// NOTE: Concurrent 401s share one profile request. A 401 from it logs out on its own; on a network error the session is kept.
-const checkSession = (service: ApiService): Promise<boolean> => {
+// NOTE: Concurrent 401s share one profile request. A 401 from it logs out on its own; on a network error or an
+// expired Access pass the session is kept.
+export const checkSession = (service: ApiService): Promise<boolean> => {
   sessionCheck ??= service
     .get<{ role?: UserRole }>('v1/auths/', { skipToast: true })
-    .then(({ role }) => role !== UserRole.PENDING)
-    .catch((error: AxiosError) => error.response?.status !== HttpStatusCode.Unauthorized)
+    .then(({ role }) => {
+      authState$.isCustomHeadersRejected.set(false);
+
+      return role !== UserRole.PENDING;
+    })
+    .catch(
+      (error: AxiosError) =>
+        isCloudflareAccessError(error) ||
+        isCustomHeadersRejection(error) ||
+        error.response?.status !== HttpStatusCode.Unauthorized,
+    )
     .finally(() => {
       sessionCheck = null;
     });
@@ -42,15 +56,30 @@ const onSessionExpired = (): void => {
   ToastService.showError(i18n.t('SHARED.API_ERRORS.TEXT_YOUR_SESSION_HAS_EXPIRED'));
 };
 
-const setupInterceptors = (service: ApiService): void => {
+// NOTE: A request sent with an older pass may come back after the person passed Access again: it must not reopen the sheet.
+const onAccessPassExpired = (error: AxiosError): void => {
+  const accessPass = authState$.accessPass.get();
+  const sentCookie = AxiosHeaders.from(error.config?.headers).get('Cookie');
+
+  if (accessPass && sentCookie !== `CF_Authorization=${accessPass.value}`) {
+    return;
+  }
+
+  authState$.isAccessPassExpired.set(true);
+};
+
+// NOTE: A request sent with older headers may come back after the person saved new ones: it must not reopen the sheet.
+const onCustomHeadersRejected = (error: AxiosError): void => {
+  if (!isCurrentCustomHeadersRejection(error)) {
+    return;
+  }
+
+  authState$.isCustomHeadersRejected.set(true);
+};
+
+const setupInterceptors = (service: ApiService, apiUrl: string): void => {
   service.useInterceptors({
-    request: [
-      [
-        tokenInterceptor({
-          getToken: () => appStorageService.token.get() ?? '',
-        }),
-      ],
-    ],
+    request: [[requestHeadersInterceptor(apiUrl)]],
     response: [
       [null, sentryErrorCatcherInterceptor()],
       [
@@ -60,6 +89,8 @@ const setupInterceptors = (service: ApiService): void => {
           hasToken: () => Boolean(appStorageService.token.get()),
           checkSession: () => checkSession(service),
           onSessionExpired,
+          onAccessPassExpired,
+          onCustomHeadersRejected,
           onError: ({ response }: AxiosError<ApiErrorData>) => {
             ToastService.showError(getErrorMessage(response?.data, response?.status));
           },
@@ -72,6 +103,7 @@ const setupInterceptors = (service: ApiService): void => {
           onError: (error: string) => {
             ToastService.showError(error);
           },
+          onProxyRejection: showProxyRejectionNotice,
         }),
       ],
     ],
@@ -85,8 +117,13 @@ export const getApiService = (url?: string): ApiService => {
     return apiServiceCache.get(apiUrl)!;
   }
 
-  const service = new ApiService(apiUrl);
-  setupInterceptors(service);
+  // NOTE: Without `withCredentials: false` React Native adds the native jar's cookies, and a stale `CF_Authorization`
+  // there breaks Access. `X-Requested-With` is set here too, since a URL check reaches a server that is not saved yet.
+  const service = new ApiService(apiUrl, {
+    withCredentials: false,
+    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+  });
+  setupInterceptors(service, apiUrl);
   apiServiceCache.set(apiUrl, service);
 
   return service;

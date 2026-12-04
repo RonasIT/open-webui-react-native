@@ -1,5 +1,10 @@
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
+import { isEqual } from 'lodash-es';
 import { io, Socket } from 'socket.io-client';
+
+import { checkSession, getApiService, getRequestHeaders } from '@open-webui-react-native/shared/data-access/api-client';
+import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { webSocketConfig } from './config';
@@ -10,30 +15,39 @@ type SocketEventListener = {
   callback: (...args: Array<any>) => void;
 };
 
+const CONNECT_ERROR_TOAST_INTERVAL_MS = 15_000;
+
+let lastConnectErrorToastAt = 0;
+
 export class SocketService {
   private _socket: Socket | null = null;
   private _listeners: Record<string, Array<SocketEventListener>> = {};
   private _socketSessionId = '';
   private _heartbeatTimer: ReturnType<typeof setInterval> | null = null;
+  private _isSessionChecked = false;
 
   public init(token: string, onConnect: () => void, onDisconnect: () => void): void {
     if (this._socket) return;
-    const apiUrl = getApiUrl();
 
     this._socket = io(getApiUrl(), {
       path: webSocketConfig.path,
       transports: webSocketConfig.transports,
+      tryAllTransports: webSocketConfig.tryAllTransports,
       auth: { token },
-      // NOTE: Workaround required for the socket to connect to the backend, which rejects WS connections without this header.
-      extraHeaders: {
-        Origin: apiUrl,
-      },
+      extraHeaders: this.getHeaders(),
     });
 
     this._socket.on(SocketState.CONNECT, () => {
       if (this._socket?.id) {
         this._socketSessionId = this._socket.id;
+        this._isSessionChecked = false;
         this.startHeartbeat();
+
+        if (authState$.isCustomHeadersRejected.get()) {
+          authState$.isCustomHeadersRejected.set(false);
+          queryClient.invalidateQueries();
+        }
+
         onConnect();
       }
     });
@@ -44,8 +58,20 @@ export class SocketService {
       onDisconnect();
     });
 
+    // NOTE: The socket retries on its own; a blocked proxy would spam Connection error while the headers or Access sheet is up.
     this._socket.on(SocketState.CONNECT_ERROR, () => {
-      ToastService.showError(i18n.t('SHARED.SOCKET_SERVICE.TEXT_CONNECTION_ERROR'));
+      const proxyCredentialsNeedRenewal =
+        authState$.isCustomHeadersRejected.get() || authState$.isAccessPassExpired.get();
+
+      if (
+        !proxyCredentialsNeedRenewal &&
+        Date.now() - lastConnectErrorToastAt >= CONNECT_ERROR_TOAST_INTERVAL_MS
+      ) {
+        lastConnectErrorToastAt = Date.now();
+        ToastService.showError(i18n.t('SHARED.SOCKET_SERVICE.TEXT_CONNECTION_ERROR'));
+      }
+
+      this.checkSessionOnce();
     });
 
     this._socket.on(SocketState.RECONNECT, () => {
@@ -59,12 +85,30 @@ export class SocketService {
     });
   }
 
+  // NOTE: Headers are taken at connect time. A live connection keeps streaming as it is and takes them on its next
+  // connect; a failing one connects again at once. The same socket keeps its event listeners.
+  public reconnectWithNewHeaders(): void {
+    const headers = this.getHeaders();
+
+    if (!this._socket || isEqual(this._socket.io.opts.extraHeaders, headers)) {
+      return;
+    }
+
+    this._socket.io.opts.extraHeaders = headers;
+    this._isSessionChecked = false;
+
+    if (!this._socket.connected) {
+      this._socket.disconnect().connect();
+    }
+  }
+
   public disconnect(): void {
     this.stopHeartbeat();
     this._socket?.disconnect();
     this._socket = null;
     this._socketSessionId = '';
     this._listeners = {};
+    this._isSessionChecked = false;
   }
 
   public subscribeToEvent(event: WebSocketEventName, listener: SocketEventListener): void {
@@ -90,6 +134,25 @@ export class SocketService {
 
   public get socketSessionId(): string {
     return this._socketSessionId;
+  }
+
+  private getHeaders(): Record<string, string> {
+    const apiUrl = getApiUrl();
+
+    // NOTE: Workaround required for the socket to connect to the backend, which rejects WS connections without this header.
+    return { Origin: apiUrl, ...getRequestHeaders(apiUrl) };
+  }
+
+  // NOTE: Only REST tells why the server refused: an expired Access pass or Open WebUI session goes through the
+  // api-client's 401 handling. One request per run of failed connects, since the socket retries on its own.
+  private checkSessionOnce(): void {
+    if (this._isSessionChecked) {
+      return;
+    }
+
+    this._isSessionChecked = true;
+    // NOTE: The result is not needed: the api-client interceptors act on the response.
+    void checkSession(getApiService());
   }
 
   private startHeartbeat(): void {

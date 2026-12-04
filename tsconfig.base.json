@@ -25,6 +25,18 @@
     "baseUrl": ".",
     "paths": {
       "@expo/ui": ["node_modules/@expo/ui/build/universal/index.d.ts"],
+      "@open-webui-react-native/mobile/auth/features/access-pass-expired-sheet": [
+        "libs/mobile/auth/features/access-pass-expired-sheet/src/index.ts"
+      ],
+      "@open-webui-react-native/mobile/auth/features/cloudflare-access-web-view": [
+        "libs/mobile/auth/features/cloudflare-access-web-view/src/index.ts"
+      ],
+      "@open-webui-react-native/mobile/auth/features/custom-headers": [
+        "libs/mobile/auth/features/custom-headers/src/index.ts"
+      ],
+      "@open-webui-react-native/mobile/auth/features/custom-headers-rejected-sheet": [
+        "libs/mobile/auth/features/custom-headers-rejected-sheet/src/index.ts"
+      ],
       "@open-webui-react-native/mobile/auth/features/email-sign-in-form": [
         "libs/mobile/auth/features/email-sign-in-form/src/index.ts"
       ],
@@ -47,10 +59,17 @@
         "libs/mobile/auth/features/oauth-web-view/src/index.ts"
       ],
       "@open-webui-react-native/mobile/auth/features/sign-in": ["libs/mobile/auth/features/sign-in/src/index.ts"],
+      "@open-webui-react-native/mobile/auth/features/sign-in-to-api": [
+        "libs/mobile/auth/features/sign-in-to-api/src/index.ts"
+      ],
       "@open-webui-react-native/mobile/auth/features/use-mfa-navigation": [
         "libs/mobile/auth/features/use-mfa-navigation/src/index.ts"
       ],
       "@open-webui-react-native/mobile/auth/ui/mfa-layout": ["libs/mobile/auth/ui/mfa-layout/src/index.ts"],
+      "@open-webui-react-native/mobile/auth/ui/proxy-credentials-sheet": [
+        "libs/mobile/auth/ui/proxy-credentials-sheet/src/index.ts"
+      ],
+      "@open-webui-react-native/mobile/auth/ui/support-link": ["libs/mobile/auth/ui/support-link/src/index.ts"],
       "@open-webui-react-native/mobile/chat/data-access/archived-chats-filter-state": [
         "libs/mobile/chat/data-access/archived-chats-filter-state/src/index.ts"
       ],

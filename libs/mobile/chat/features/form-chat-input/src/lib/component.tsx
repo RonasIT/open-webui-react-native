@@ -9,6 +9,7 @@ import { AttachedChatItems } from '@open-webui-react-native/mobile/chat/features
 import { SoundWaveRecorder } from '@open-webui-react-native/mobile/chat/features/sound-wave-recorder';
 import { SuggestionsList } from '@open-webui-react-native/mobile/chat/features/suggestions-list';
 import { useVoiceModeModal } from '@open-webui-react-native/mobile/chat/features/voice-mode-modal';
+import { speechStreamingService } from '@open-webui-react-native/mobile/shared/data-access/speech-streaming-service';
 import {
   ImagePreviewModal,
   useImagePreview,
@@ -19,6 +20,7 @@ import {
   ChatGenerationOption,
   chatSelectionState$,
   ChatResponse,
+  filesApi,
   getAvailableGenerationOptions,
   getChatSelectionForModel,
   isFeaturePermitted,
@@ -36,6 +38,7 @@ import {
   AttachedImage,
   AttachedListItem,
   AttachmentStatus,
+  FileProcessStatus,
   FileType,
   ImageData,
   PickedImageData,
@@ -104,6 +107,25 @@ export function FormChatInput<T extends FieldValues>({
   const isOfflineMode = useSelector(appState$.isOfflineMode);
   const items = useSelector(attachedItems);
   const images = useSelector(attachedImages);
+  // NOTE: Only a document the server is still reading carries an unsettled status in its upload response; a
+  // knowledge-base file is already processed and an image linked as a webpage is never processed.
+  const processingFileIds = items.flatMap((item) =>
+    item?.kind === FileType.FILE &&
+    (item.file.data?.status === FileProcessStatus.PENDING || item.file.data?.status === FileProcessStatus.PROCESSING)
+      ? [item.file.id]
+      : [],
+  );
+  const polledFileProcessStatuses = filesApi.useGetFilesProcessStatus(processingFileIds);
+  // NOTE: A webpage or a knowledge-base file arrives already processed, possibly failed: its own status counts
+  // until a polled one replaces it.
+  const fileProcessStatuses: Record<string, FileProcessStatus> = {
+    ...Object.fromEntries(
+      items.flatMap((item) =>
+        item?.kind === FileType.FILE && item.file.data?.status ? [[item.file.id, item.file.data.status]] : [],
+      ),
+    ),
+    ...polledFileProcessStatuses,
+  };
 
   const [isMicrophonePreparing, setIsMicrophonePreparing] = useState<boolean>(false);
   const [isDictateMode, setIsDictateMode] = useState<boolean>(false);
@@ -138,6 +160,11 @@ export function FormChatInput<T extends FieldValues>({
   const isInputEmpty = !field.value?.trim() && items.length === 0 && images.length === 0;
   // NOTE: The web app queues a message sent while its images upload; here sending simply waits.
   const isImageUploading = images.some((image) => image?.status === AttachmentStatus.UPLOADING);
+  // NOTE: As on the web, a document is sent only once the server has read it, and a failed one blocks
+  // sending until it is removed.
+  const hasUnprocessedFile = Object.values(fileProcessStatuses).some(
+    (status) => status !== FileProcessStatus.COMPLETED,
+  );
 
   const isKnowledgeCollectionAttached = (id: string): boolean =>
     items.some((item) => item?.kind === FileType.COLLECTION && item.collection.id === id);
@@ -181,7 +208,10 @@ export function FormChatInput<T extends FieldValues>({
     updateChatSelection(selectionKey, modelId, { toolIds });
   };
 
-  const handleDictateModePress = withOfflineGuard(() => setIsDictateMode(true));
+  const handleDictateModePress = withOfflineGuard(() => {
+    void speechStreamingService.stopContentSpeaking();
+    setIsDictateMode(true);
+  });
 
   const onStartRecording = (): void => {
     setIsDictateMode(true);
@@ -242,12 +272,13 @@ export function FormChatInput<T extends FieldValues>({
                 attachedImages={attachedImages}
                 onDeleteImagePress={onDeleteImagePress}
                 onImagePress={handleImagePress}
+                fileProcessStatuses={fileProcessStatuses}
               />
             }
             accessoryBottom={
               <ChatInputBottomRow
                 onSubmit={handleSubmitPress}
-                isSubmitDisabled={(!isVoiceModePermitted && isInputEmpty) || isImageUploading}
+                isSubmitDisabled={(!isVoiceModePermitted && isInputEmpty) || isImageUploading || hasUnprocessedFile}
                 onVoiceModePress={onVoiceModePress}
                 isVoiceModeAvailable={isVoiceModePermitted && isInputEmpty}
                 onStopGenerationPress={onStopGenerationPress}

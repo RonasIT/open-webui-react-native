@@ -105,7 +105,7 @@ export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalP
   } = useDictateMode({
     updateIntervalMillis: 100,
     speechThreshold: meteringSilenceThreshold,
-    onCompleteRecording: (text: string, language: string) => {
+    onCompleteRecording: (text: string) => {
       if (text.trim().length) {
         const attachedImages = pendingImageRef.current ? [pendingImageRef.current] : undefined;
         pendingImageRef.current = null;
@@ -113,7 +113,7 @@ export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalP
         const send = chatIdRef.current ? sendMessageRef.current : startChatCreationRef.current;
         send(text, modelIdRef.current, [ChatGenerationOption.VOICE], undefined, attachedImages);
 
-        speechStreamingService.resumeContentSpeaking(language);
+        speechStreamingService.resumeContentSpeaking();
         setIsWaitingNewMessage(true);
       } else if (isVisibleRef.current) {
         startSpeechRecording();
@@ -157,7 +157,16 @@ export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalP
         // NOTE: If chat exists, we get its ID
         setChatId(chatId);
         setModelId(modelId);
-        await startSpeechRecording();
+        // NOTE: A message may be read aloud from its actions, the mic must not pick it up
+        await speechStreamingService.stopContentSpeaking();
+        const hasStarted = await startSpeechRecording();
+
+        if (!hasStarted) {
+          isVisibleRef.current = false;
+
+          return;
+        }
+
         setIsVisible(true);
       },
       close,
@@ -176,7 +185,11 @@ export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalP
   // NOTE: The camera can keep the audio session. A failed restart still sends the cut-off phrase with the photo
   const resumeListening = async (): Promise<void> => {
     try {
-      await startSpeechRecording();
+      const hasStarted = await startSpeechRecording();
+
+      if (!hasStarted) {
+        await completeSpeechRecording();
+      }
     } catch {
       await completeSpeechRecording();
     }
@@ -255,8 +268,12 @@ export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalP
         setIsAiSpeaking(true);
       });
       speechStreamingService.onSpeakingEnd(async () => {
-        await startSpeechRecording();
-        setIsAiSpeaking(false);
+        const hasStarted = await startSpeechRecording();
+
+        // NOTE: A rejection used to skip this. Clearing it anyway left the screen saying it was listening.
+        if (hasStarted) {
+          setIsAiSpeaking(false);
+        }
       });
     } else {
       speechStreamingService.clearListeners();

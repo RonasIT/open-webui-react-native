@@ -13,10 +13,6 @@ export function prepareUpdateMessageInChatPayload(
     content: newContent,
   };
 
-  const messagesArray = oldData.chat.messages.map((msg) =>
-    msg.id === messageId ? { ...messagesMap[messageId] } : msg,
-  );
-
   const lastAssistantMessage = oldData.chat.history.lastAssistantMessage;
 
   const newChatData: ChatResponse = {
@@ -28,7 +24,6 @@ export function prepareUpdateMessageInChatPayload(
         messages: messagesMap,
         lastAssistantMessage,
       },
-      messages: messagesArray,
     },
   };
 

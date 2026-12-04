@@ -15,11 +15,9 @@ export const handleChatMessageFollowUpsEvent = async (socketResponse: ChatEventB
 
     // NOTE: Events come for every chat of the user, including replies generated on another device that
     // this cache does not have yet. Patching would add a stub message that the next save sends to the server.
-    if (!draft.chat.messages || !draft.chat.history.messages[messageId]) {
+    if (!draft.chat.history.messages[messageId]) {
       return draft;
     }
-
-    const messageIndex = draft.chat.messages.findIndex((message) => message.id === messageId);
 
     return {
       ...draft,
@@ -35,17 +33,6 @@ export const handleChatMessageFollowUpsEvent = async (socketResponse: ChatEventB
             },
           },
         },
-        messages:
-          messageIndex === -1
-            ? draft.chat.messages
-            : [
-                ...draft.chat.messages.slice(0, messageIndex),
-                {
-                  ...draft.chat.messages[messageIndex],
-                  followUps: socketData.followUps,
-                },
-                ...draft.chat.messages.slice(messageIndex + 1),
-              ],
       },
     };
   });

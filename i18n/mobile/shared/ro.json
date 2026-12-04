@@ -3,6 +3,7 @@
     "VALIDATION": {
       "TEXT_INVALID_EMAIL": "Te rugăm să introduci o adresă de email validă",
       "TEXT_REQUIRED_EMAIL": "Te rugăm să introduci adresa de email",
+      "TEXT_REQUIRED_USERNAME": "Introdu numele de utilizator",
       "TEXT_REQUIRED_PASSWORD": "Te rugăm să introduci parola",
       "TEXT_INVALID_URL": "Te rugăm să introduci un URL de server valid, ex. https://your.domain sau http://192.168.1.10:3000",
       "TEXT_REQUIRED_FOLDER_NAME": "Te rugăm să introduci un nume de folder",
@@ -33,6 +34,7 @@
       "TEXT_SOMETHING_WENT_WRONG": "Ceva nu a mers bine",
       "TEXT_YOUR_SESSION_HAS_EXPIRED": "Sesiunea ta a expirat. Te rugăm să te conectezi din nou",
       "TEXT_FORBIDDEN_ERROR": "Nu ai acces la această acțiune",
+      "TEXT_PROXY_REJECTION": "Un proxy din fața serverului a blocat acest dispozitiv. Verifică rețeaua sau VPN-ul ori contactează administratorul serverului",
       "TEXT_INTERNAL_SERVER_ERROR": "Eroare la încărcarea datelor",
       "TEXT_NOT_FOUND_ERROR": "Datele nu au fost găsite"
     },

@@ -1,26 +1,36 @@
+import { onlineManager } from '@tanstack/react-query';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { isUndefined, omitBy } from 'lodash-es';
-import { getApiService, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
+import { getApiService, getRequestHeaders, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { localDbService, LocalProfile } from '@open-webui-react-native/shared/data-access/local-db';
+import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { authApiConfig } from './config';
-import { SignInResponse, SignInRequest, UpdateProfileRequest, UpdatePasswordRequest } from './models';
+import { SignInResponse, SignInRequest, SignInWithLdapRequest, UpdateProfileRequest, UpdatePasswordRequest } from './models';
+
+async function signIn(path: string, body: object): Promise<SignInResponse> {
+  const response: SignInResponse = await getApiService().post(`${authApiConfig.route}/${path}`, body);
+
+  if (response.token) {
+    authState$.signIn(response.token);
+  }
+
+  return plainToInstance(SignInResponse, response);
+}
 
 class AuthService {
   public async signInWithEmailPassword(request: SignInRequest): Promise<SignInResponse> {
-    const response: SignInResponse = await getApiService().post(`${authApiConfig.route}/signin`, request);
-
-    if (response.token) {
-      authState$.signIn(response.token);
-    }
-
-    return plainToInstance(SignInResponse, response);
+    return signIn('signin', request);
   }
 
-  // The token is passed explicitly because logout wipes it from storage right after firing this request,
-  // before tokenInterceptor reads it on dispatch.
-  public async signOut(token: string): Promise<void> {
-    const headers = { Authorization: `Bearer ${token}` };
+  // NOTE: Open WebUI answers LDAP sign-in with the same shapes as email sign-in, MFA and pending included.
+  public async signInWithLdap(request: SignInWithLdapRequest): Promise<SignInResponse> {
+    return signIn('ldap', instanceToPlain(new SignInWithLdapRequest(request)));
+  }
+
+  // NOTE: Logout clears the token before the interceptor runs, so the header is taken here while it is still stored.
+  public async signOut(): Promise<void> {
+    const headers = getRequestHeaders(`${getApiUrl()}/api/${authApiConfig.route}/signout`);
     const params = { skipToast: true };
 
     try {
@@ -37,6 +47,14 @@ class AuthService {
   }
 
   public async getProfile(requestOptions?: RequestOptions): Promise<SignInResponse> {
+    if (!onlineManager.isOnline()) {
+      const stored = await localDbService.getProfile();
+
+      if (stored) {
+        return plainToInstance(SignInResponse, stored);
+      }
+    }
+
     const generation = localDbService.getGeneration();
     const response = await getApiService().get<LocalProfile>(`${authApiConfig.route}/`, undefined, requestOptions);
     void localDbService.saveProfile(response, generation);

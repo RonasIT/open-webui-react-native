@@ -1,64 +1,58 @@
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { HttpStatusCode } from 'axios';
-import { Fragment, ReactElement, useEffect, useRef } from 'react';
-import { useForm } from 'react-hook-form';
+import { ReactElement, useRef } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 import { TextInput } from 'react-native';
 import { useMfaNavigation } from '@open-webui-react-native/mobile/auth/features/use-mfa-navigation';
-import { AppButton, AppText, View, FormFloatedLabelInput } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
-import { FormValues } from '@open-webui-react-native/mobile/shared/utils/form';
 import {
-  appConfigurationApi,
-  authApi,
-  MfaChallenge,
-  MfaNextStep,
-  Provider,
-  SignInResponse,
-  supportedOauthProviders,
-} from '@open-webui-react-native/shared/data-access/api';
-import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
-import { normalizeServerUrl, resolveApiUrl } from '@open-webui-react-native/shared/utils/config';
+  AppButton,
+  AppPressable,
+  AppText,
+  View,
+  FormFloatedLabelInput,
+} from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { FormValues } from '@open-webui-react-native/mobile/shared/utils/form';
+import { authApi, MfaChallenge, MfaNextStep, SignInResponse } from '@open-webui-react-native/shared/data-access/api';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
-import { useDebouncedQuery } from '@open-webui-react-native/shared/utils/use-debounced-query';
-import { UrlInputLoader } from './components';
 import { emailFormConfig } from './config';
-import { EmailFormSchema } from './forms';
+import { SignInMode } from './enums';
+import { SignInFormSchema } from './forms';
+import { rememberSignInMode } from './utils';
 
 interface EmailSignInFormProps {
+  apiUrl: string;
+  mode: SignInMode;
+  canSwitchMode: boolean;
+  onModeChange: (mode: SignInMode) => void;
   onSuccess: () => void;
-  onApiUrlChange?: (url: string) => void;
-  setOauthProviders: (providers: Partial<Record<Provider, string>>) => void;
 }
 
-export function EmailSignInForm({ onSuccess, onApiUrlChange, setOauthProviders }: EmailSignInFormProps): ReactElement {
+export function EmailSignInForm({
+  apiUrl,
+  mode,
+  canSwitchMode,
+  onModeChange,
+  onSuccess,
+}: EmailSignInFormProps): ReactElement {
   const translate = useTranslation('AUTH.SIGN_IN.EMAIL_FORM');
   const { openStep } = useMfaNavigation();
-  const emailRef = useRef<TextInput>(null);
   const passwordRef = useRef<TextInput>(null);
 
-  const { query, setQuery, debouncedQuery } = useDebouncedQuery({ initialValue: appStorageService.apiUrl.get() });
-  const queryRef = useRef(query);
+  const isLdap = mode === SignInMode.LDAP;
+  const validationSchema = SignInFormSchema.validationSchema({ isLdap });
 
-  const {
-    control,
-    handleSubmit,
-    setValue,
-    formState: { isValid, errors },
-  } = useForm<EmailFormSchema>({
-    defaultValues: new EmailFormSchema(),
-    resolver: yupResolver(EmailFormSchema.validationSchema),
+  // NOTE: The resolver follows the mode on every render, but `formState.isValid` is not recomputed on a mode
+  // switch, so the button checks the current values against the current mode's schema itself.
+  const { control, handleSubmit } = useForm<FormValues<SignInFormSchema>>({
+    defaultValues: new SignInFormSchema().formValues,
+    resolver: yupResolver(validationSchema),
   });
-
-  const {
-    fetchWithUrlResult: config,
-    fetchWithUrl,
-    isFetchWithUrlLoading,
-    isFetchWithUrlSuccess,
-    isFetchWithUrlError,
-    fetchWithUrlError,
-  } = appConfigurationApi.useGetAppConfiguration({ enabled: false });
+  const values = useWatch({ control });
+  const isValid = validationSchema.isValidSync(values);
 
   const handleSignInSuccess = (response: SignInResponse): void => {
+    rememberSignInMode(apiUrl, mode);
+
     if (response.nextStep === MfaNextStep.PENDING) {
       ToastService.showError(translate('TEXT_ACCOUNT_PENDING_APPROVAL'));
 
@@ -81,174 +75,82 @@ export function EmailSignInForm({ onSuccess, onApiUrlChange, setOauthProviders }
     }
   };
 
-  const { mutate, isPending } = authApi.useSignInWithEmailPassword({ onSuccess: handleSignInSuccess });
+  const emailSignIn = authApi.useSignInWithEmailPassword({ onSuccess: handleSignInSuccess });
+  const ldapSignIn = authApi.useSignInWithLdap({ onSuccess: handleSignInSuccess });
+  const isPending = emailSignIn.isPending || ldapSignIn.isPending;
 
-  const serverUrl = normalizeServerUrl(debouncedQuery);
-  const isUrlValid = !errors.url && !!serverUrl && normalizeServerUrl(query) === serverUrl;
-
-  const isUrlWithConfig = isFetchWithUrlSuccess && !!(config?.name && config?.version);
-  const isUrlWithoutConfig = isFetchWithUrlSuccess && !(config?.name && config?.version);
-
-  const isAuthEnabled = config?.features?.auth !== false;
-  const isLdapEnabled = !!config?.features?.enableLdap;
-  const isLoginFormEnabled = config?.features?.enableLoginForm !== false;
-  const isLoginFormRequired = isAuthEnabled && isLoginFormEnabled;
-  const hasOauthProviders = Object.keys(config?.oauth?.providers || {}).length > 0;
-  const hasSupportedOauthProviders = supportedOauthProviders.some(
-    (provider) => provider in (config?.oauth?.providers || {}),
-  );
-
-  const showSignInButton = !isAuthEnabled || isLoginFormEnabled;
-  const showMisconfigurationMessage =
-    isUrlWithConfig && isAuthEnabled && !isLoginFormEnabled && !hasOauthProviders && !isLdapEnabled;
-  const showUnsupportedProviderMessage =
-    isUrlWithConfig &&
-    isAuthEnabled &&
-    !isLoginFormEnabled &&
-    !hasSupportedOauthProviders &&
-    (hasOauthProviders || isLdapEnabled);
-
-  const isFormValid = (!isLoginFormRequired || isValid) && isUrlValid && isUrlWithConfig;
-
-  const onSubmit = (form: FormValues<EmailFormSchema>): void => {
-    mutate({ email: form.email, password: form.password });
-  };
-
-  const signInWithoutAuth = (): void => {
-    mutate({ email: '', password: '' });
-  };
-
-  const checkServerUrl = async (): Promise<void> => {
-    if (!isUrlValid) {
-      return;
-    }
-
-    setOauthProviders({});
-
-    const checkedConfig = await fetchWithUrl(resolveApiUrl(serverUrl));
-    const isInputStillChecked = normalizeServerUrl(queryRef.current) === serverUrl;
-
-    if (!isInputStillChecked || !checkedConfig?.name || !checkedConfig?.version) {
-      return;
-    }
-
-    appStorageService.apiUrl.set(serverUrl);
-    setOauthProviders(checkedConfig.oauth?.providers ?? {});
-  };
-
-  const getUrlCheckErrorText = (): string | undefined => {
-    if (!isUrlValid || isFetchWithUrlLoading) {
-      return;
-    }
-
-    const responseStatus = fetchWithUrlError?.response?.status;
-
-    if (isFetchWithUrlError && (!responseStatus || responseStatus >= HttpStatusCode.InternalServerError)) {
-      return translate('TEXT_SERVER_UNREACHABLE');
-    }
-
-    if (isFetchWithUrlError || isUrlWithoutConfig) {
-      return translate('TEXT_NOT_OPEN_WEBUI_SERVER');
+  const onSubmit = (form: FormValues<SignInFormSchema>): void => {
+    if (isLdap) {
+      ldapSignIn.mutate({ user: form.username.trim(), password: form.password });
+    } else {
+      emailSignIn.mutate({ email: form.email, password: form.password });
     }
   };
-
-  useEffect(() => {
-    queryRef.current = query;
-    setValue('url', query, { shouldValidate: true });
-    onApiUrlChange?.(query);
-
-    if (normalizeServerUrl(query) !== serverUrl) {
-      setOauthProviders({});
-    }
-  }, [query]);
-
-  useEffect(() => {
-    checkServerUrl();
-  }, [serverUrl, isUrlValid]);
 
   return (
     <View className='w-full gap-8'>
+      {isLdap ? (
+        <FormFloatedLabelInput
+          key='username'
+          name='username'
+          testID='sign-in-username'
+          control={control}
+          autoCapitalize='none'
+          autoCorrect={false}
+          secureTextEntry={false}
+          returnKeyType='next'
+          label={translate('TEXT_USERNAME')}
+          onSubmitEditing={() => passwordRef.current?.focus()}
+          enablesReturnKeyAutomatically={true}
+        />
+      ) : (
+        <FormFloatedLabelInput
+          key='email'
+          name='email'
+          testID='sign-in-email'
+          control={control}
+          autoCapitalize='none'
+          autoCorrect={false}
+          secureTextEntry={false}
+          returnKeyType='next'
+          keyboardType='email-address'
+          placeholder={emailFormConfig.emailPlaceholder}
+          label={translate('TEXT_EMAIL_ADDRESS')}
+          onSubmitEditing={() => passwordRef.current?.focus()}
+          enablesReturnKeyAutomatically={true}
+        />
+      )}
       <FormFloatedLabelInput
-        name='url'
-        testID='sign-in-api-url'
+        name='password'
+        testID='sign-in-password'
         control={control}
-        value={query}
-        onChangeText={setQuery}
+        inputRef={passwordRef}
         autoCapitalize='none'
         autoCorrect={false}
-        secureTextEntry={false}
-        returnKeyType='next'
-        keyboardType='url'
-        placeholder={emailFormConfig.apiUrlPlaceholder}
-        label={translate('TEXT_API_URL')}
-        onSubmitEditing={() => emailRef.current?.focus()}
-        enablesReturnKeyAutomatically={true}
-        accessoryRight={
-          isUrlValid ? (
-            <UrlInputLoader
-              isLoading={isFetchWithUrlLoading}
-              isSuccess={isUrlWithConfig}
-              isError={isFetchWithUrlError || isUrlWithoutConfig}
-              retryLabel={translate('BUTTON_RETRY_SERVER_CHECK')}
-              onRetry={checkServerUrl}
-            />
-          ) : undefined
-        }
-        error={errors.url?.message ?? getUrlCheckErrorText()}
-        helperText={
-          isUrlValid && isUrlWithConfig && !isFetchWithUrlLoading ? `${config?.name} ${config?.version}` : undefined
-        }
+        returnKeyType='done'
+        placeholder={translate('TEXT_ENTER_YOUR_PASSWORD')}
+        label={translate('TEXT_PASSWORD')}
+        isPassword
       />
-      {isLoginFormRequired && (
-        <Fragment>
-          <FormFloatedLabelInput
-            inputRef={emailRef}
-            name='email'
-            testID='sign-in-email'
-            control={control}
-            autoCapitalize='none'
-            autoCorrect={false}
-            secureTextEntry={false}
-            returnKeyType='next'
-            keyboardType='email-address'
-            placeholder={emailFormConfig.emailPlaceholder}
-            label={translate('TEXT_EMAIL_ADDRESS')}
-            onSubmitEditing={() => passwordRef.current?.focus()}
-            enablesReturnKeyAutomatically={true}
-          />
-          <FormFloatedLabelInput
-            name='password'
-            testID='sign-in-password'
-            control={control}
-            inputRef={passwordRef}
-            autoCapitalize='none'
-            autoCorrect={false}
-            returnKeyType='done'
-            placeholder={translate('TEXT_ENTER_YOUR_PASSWORD')}
-            label={translate('TEXT_PASSWORD')}
-            isPassword
-          />
-        </Fragment>
-      )}
-      {showMisconfigurationMessage && (
-        <AppText className='text-sm-sm sm:text-sm text-status-danger text-center'>
-          {translate('TEXT_SSO_MISCONFIGURED')}
-        </AppText>
-      )}
-      {showUnsupportedProviderMessage && (
-        <AppText className='text-sm-sm sm:text-sm text-status-danger text-center'>
-          {translate('TEXT_SSO_PROVIDER_NOT_SUPPORTED')}
-        </AppText>
-      )}
-      {showSignInButton && (
-        <AppButton
-          text={translate('BUTTON_SIGN_IN')}
-          testID='sign-in-submit'
-          disabled={!isFormValid}
-          isLoading={isPending}
-          className='mt-16'
-          onPress={isLoginFormRequired ? handleSubmit(onSubmit) : signInWithoutAuth}
-        />
+      <AppButton
+        text={translate('BUTTON_SIGN_IN')}
+        testID='sign-in-submit'
+        disabled={!isValid}
+        isLoading={isPending}
+        className='mt-16'
+        onPress={handleSubmit(onSubmit)}
+      />
+      {canSwitchMode && (
+        <AppPressable
+          testID='sign-in-switch-mode'
+          className='self-center pt-16'
+          onPress={() => onModeChange(isLdap ? SignInMode.EMAIL : SignInMode.LDAP)}
+          disabled={isPending}
+          hitSlop={12}>
+          <AppText className='text-sm-sm sm:text-sm text-brand-primary text-center'>
+            {translate(isLdap ? 'BUTTON_CONTINUE_WITH_EMAIL' : 'BUTTON_CONTINUE_WITH_LDAP')}
+          </AppText>
+        </AppPressable>
       )}
     </View>
   );

@@ -6,19 +6,31 @@ import { localDbService } from '@open-webui-react-native/shared/data-access/loca
 import { queryPersister } from '@open-webui-react-native/shared/data-access/persist-query-storage';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 
-export const useLogout = (): { logout: () => Promise<void> } => {
+interface LogoutOptions {
+  // NOTE: Only a sign-out the person chooses drops the proxy credentials (the Access pass and the custom headers);
+  // an expired session keeps them.
+  shouldClearProxyCredentials?: boolean;
+}
+
+export const useLogout = (): { logout: (options?: LogoutOptions) => Promise<void> } => {
   const queryClient = useQueryClient();
 
-  const logout = async (): Promise<void> => {
+  const logout = async ({ shouldClearProxyCredentials }: LogoutOptions = {}): Promise<void> => {
     const token = appStorageService.token.get();
 
     // Not awaited: an unreachable server would block the logout until the system request timeout.
     // The result is irrelevant — the session may already be gone and the client state is wiped anyway.
     if (token) {
-      authService.signOut(token).catch(() => undefined);
+      authService.signOut().catch(() => undefined);
     }
 
     authState$.logout();
+
+    if (shouldClearProxyCredentials) {
+      authState$.clearAccessPass();
+      authState$.clearCustomHeaders();
+    }
+
     queryClient.removeQueries();
     resetChatSessionState();
     cookieService.clearAll();

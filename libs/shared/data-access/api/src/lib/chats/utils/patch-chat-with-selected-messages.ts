@@ -1,8 +1,8 @@
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { chatQueriesKeys } from '../chat-queries-keys';
-import { ChatResponse, Message } from '../models';
+import { ChatResponse } from '../models';
 
-export const patchChatWithSelectedMessages = (chatId: string, currentId: string, messages: Array<Message>): void => {
+export const patchChatWithSelectedMessages = (chatId: string, currentId: string): void => {
   queryClient.setQueryData(chatQueriesKeys.get(chatId).queryKey, (draft: ChatResponse) => {
     if (!draft) return;
 
@@ -14,7 +14,6 @@ export const patchChatWithSelectedMessages = (chatId: string, currentId: string,
           ...draft.chat.history,
           currentId,
         },
-        messages,
       },
     };
   });

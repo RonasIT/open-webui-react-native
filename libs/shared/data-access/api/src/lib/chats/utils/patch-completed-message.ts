@@ -1,51 +1,29 @@
 import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { ChatResponse, Message } from '../models';
 
-export function patchCompletedMessage(oldData: ChatResponse | undefined): ChatResponse | undefined {
-  if (
-    !oldData ||
-    !oldData.chat.messages?.length ||
-    oldData.chat.messages[oldData.chat.messages.length - 1].role !== Role.ASSISTANT
-  ) {
+export function patchCompletedMessage(oldData: ChatResponse | undefined, messageId: string): ChatResponse | undefined {
+  if (!oldData) {
     return oldData;
   }
 
-  const { chat } = oldData;
-  const { messages, history } = chat;
+  const { history } = oldData.chat;
+  const lastMessage = history.messages[messageId];
 
-  const lastMessage = messages[messages.length - 1];
-  if (lastMessage.role !== Role.ASSISTANT) return oldData;
+  if (lastMessage?.role !== Role.ASSISTANT) {
+    return oldData;
+  }
 
-  const updatedLastMessage: Message = {
-    ...lastMessage,
-    done: true,
-    socketStatusData: history.messages[lastMessage.id]?.socketStatusData,
-  };
-
-  const updatedMessages = [...messages];
-  updatedMessages[updatedMessages.length - 1] = updatedLastMessage;
-
-  const updatedHistoryMessages = history?.messages
-    ? {
-        ...history.messages,
-        [updatedLastMessage.id]: updatedLastMessage,
-      }
-    : undefined;
-
-  const updatedHistory = updatedHistoryMessages
-    ? {
-        ...history,
-        messages: updatedHistoryMessages,
-        lastAssistantMessage: history?.lastAssistantMessage ?? updatedLastMessage,
-      }
-    : history;
+  const updatedLastMessage: Message = { ...lastMessage, done: true };
 
   return {
     ...oldData,
     chat: {
-      ...chat,
-      messages: updatedMessages,
-      history: updatedHistory,
+      ...oldData.chat,
+      history: {
+        ...history,
+        messages: { ...history.messages, [updatedLastMessage.id]: updatedLastMessage },
+        lastAssistantMessage: history.lastAssistantMessage ?? updatedLastMessage,
+      },
     },
   };
 }

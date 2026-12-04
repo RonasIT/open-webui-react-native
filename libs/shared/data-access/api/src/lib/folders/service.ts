@@ -1,3 +1,4 @@
+import { onlineManager } from '@tanstack/react-query';
 import { HttpStatusCode } from 'axios';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { getApiService } from '@open-webui-react-native/shared/data-access/api-client';
@@ -61,7 +62,7 @@ class FoldersService extends EntityPromiseService<FolderResponse> {
   }
 
   public async getFolders(): Promise<Array<FolderListItem>> {
-    const response = await this.fetchFolders();
+    const response = onlineManager.isOnline() ? await this.fetchFolders() : await localDbService.getFolders();
 
     return response.map((item) => plainToInstance(FolderListItem, item));
   }
@@ -107,9 +108,29 @@ class FoldersService extends EntityPromiseService<FolderResponse> {
     folderId,
     page,
   }: GetFolderChatListRequest): Promise<Array<SharedFolderChatListItem>> {
+    // NOTE: Only the user's own chats are stored, so a folder shared with them is empty offline.
+    // The server leaves pinned chats out of a folder, and the offline pages must match the online ones.
+    if (!onlineManager.isOnline()) {
+      const chats = await localDbService.getChats({
+        folderId,
+        pinned: false,
+        page,
+        perPage: foldersApiConfig.chatsPerPage,
+      });
+
+      return chats.map((item) =>
+        plainToInstance(SharedFolderChatListItem, item, {
+          excludeExtraneousValues: true,
+          enableImplicitConversion: true,
+        }),
+      );
+    }
+
     const response = await getApiService().get<SharedFolderChatsResponse>(
       `${foldersApiConfig.route}/${folderId}/shared/chats`,
-      { page },
+      // NOTE: Open WebUI 0.11 puts unread chats first, which the app does not show; the local database pages
+      // offline by `updated_at`, the default before 0.11, and the pages loaded online and offline must match.
+      instanceToPlain(new GetFolderChatListRequest({ page, sortBy: 'updated_at' }), { exposeUnsetFields: false }),
     );
 
     const { chats, hasMore } = plainToInstance(SharedFolderChatsResponse, response, {
