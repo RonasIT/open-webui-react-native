@@ -50,9 +50,6 @@
       "TEXT_COPIED_TO_CLIPBOARD": "Скопировано в буфер обмена",
       "TEXT_COPY": "Копировать"
     },
-    "SOCKET_SERVICE": {
-      "TEXT_CONNECTION_ERROR": "Ошибка соединения"
-    },
     "IMAGE_PICKER_SERVICE": {
       "TEXT_ACCESS_DENIED": "Доступ запрещён"
     },
