@@ -1,4 +1,4 @@
-import { i18n } from '@ronas-it/react-native-common-modules/i18n';
+import * as Sentry from '@sentry/react-native';
 import { isEqual } from 'lodash-es';
 import { io, Socket } from 'socket.io-client';
 
@@ -6,7 +6,6 @@ import { checkSession, getApiService, getRequestHeaders } from '@open-webui-reac
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
-import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { webSocketConfig } from './config';
 import { SocketState, WebSocketEventName } from './enums';
 
@@ -15,9 +14,8 @@ type SocketEventListener = {
   callback: (...args: Array<any>) => void;
 };
 
-const CONNECT_ERROR_TOAST_INTERVAL_MS = 15_000;
-
-let lastConnectErrorToastAt = 0;
+// NOTE: `description` is the HTTP status for a failed polling request, otherwise an event or an error object.
+type SocketConnectError = Error & { description?: unknown };
 
 export class SocketService {
   private _socket: Socket | null = null;
@@ -25,6 +23,7 @@ export class SocketService {
   private _socketSessionId = '';
   private _heartbeatTimer: ReturnType<typeof setInterval> | null = null;
   private _isSessionChecked = false;
+  private _isConnectErrorReported = false;
 
   public init(token: string, onConnect: () => void, onDisconnect: () => void): void {
     if (this._socket) return;
@@ -41,6 +40,7 @@ export class SocketService {
       if (this._socket?.id) {
         this._socketSessionId = this._socket.id;
         this._isSessionChecked = false;
+        this._isConnectErrorReported = false;
         this.startHeartbeat();
 
         if (authState$.isCustomHeadersRejected.get()) {
@@ -58,17 +58,14 @@ export class SocketService {
       onDisconnect();
     });
 
-    // NOTE: The socket retries on its own; a blocked proxy would spam Connection error while the headers or Access sheet is up.
-    this._socket.on(SocketState.CONNECT_ERROR, () => {
+    // NOTE: The socket retries on its own, so no toast: a toast every few seconds is noise, and a server that
+    // answers REST but drops the live connection (e.g. behind Cloudflare Access) still works.
+    this._socket.on(SocketState.CONNECT_ERROR, (error: SocketConnectError) => {
       const proxyCredentialsNeedRenewal =
         authState$.isCustomHeadersRejected.get() || authState$.isAccessPassExpired.get();
 
-      if (
-        !proxyCredentialsNeedRenewal &&
-        Date.now() - lastConnectErrorToastAt >= CONNECT_ERROR_TOAST_INTERVAL_MS
-      ) {
-        lastConnectErrorToastAt = Date.now();
-        ToastService.showError(i18n.t('SHARED.SOCKET_SERVICE.TEXT_CONNECTION_ERROR'));
+      if (!proxyCredentialsNeedRenewal) {
+        this.reportConnectError(error);
       }
 
       this.checkSessionOnce();
@@ -141,6 +138,30 @@ export class SocketService {
 
     // NOTE: Workaround required for the socket to connect to the backend, which rejects WS connections without this header.
     return { Origin: apiUrl, ...getRequestHeaders(apiUrl) };
+  }
+
+  // NOTE: One report per run of failed connects, since the socket retries on its own. Only the status and flags are
+  // sent: the headers, the Access pass and the server address stay out (ADR 0003).
+  private reportConnectError(error: SocketConnectError): void {
+    if (this._isConnectErrorReported) {
+      return;
+    }
+
+    this._isConnectErrorReported = true;
+    const { description } = error;
+    const status = typeof description === 'number' ? description : undefined;
+
+    Sentry.withScope((scope) => {
+      scope.setTag('error.category', 'socket');
+      scope.setTag('socket.transport', this._socket?.io.engine?.transport?.name ?? 'unknown');
+      scope.setTag('http.status_code', String(status ?? 'unknown'));
+      scope.setContext('socket', {
+        hasAccessPass: !!authState$.accessPass.get(),
+        hasCustomHeaders: authState$.customHeaders.get().headers.length > 0,
+      });
+      scope.setFingerprint(['socket-connect-error', error.message, String(status ?? 'unknown')]);
+      Sentry.captureException(error);
+    });
   }
 
   // NOTE: Only REST tells why the server refused: an expired Access pass or Open WebUI session goes through the

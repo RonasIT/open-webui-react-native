@@ -50,9 +50,6 @@
       "TEXT_COPIED_TO_CLIPBOARD": "Copiat în clipboard",
       "TEXT_COPY": "Copiază"
     },
-    "SOCKET_SERVICE": {
-      "TEXT_CONNECTION_ERROR": "Eroare de conexiune"
-    },
     "IMAGE_PICKER_SERVICE": {
       "TEXT_ACCESS_DENIED": "Acces refuzat"
     },
