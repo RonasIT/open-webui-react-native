@@ -1,9 +1,9 @@
-import { AndroidConfig, ConfigPlugin, withAndroidManifest } from 'expo/config-plugins';
+const { AndroidConfig, withAndroidManifest } = require('@expo/config-plugins');
 
 // NOTE: Without fontScale in configChanges, Android recreates MainActivity when the system font size changes,
 // and the app stays on the splash screen.
-// Expo loads a config plugin from its default export, so this must stay `export default`.
-const withFontScaleConfigChange: ConfigPlugin = (config) =>
+// Expo loads a config plugin from its default export, so this must stay `module.exports`.
+const withFontScaleConfigChange = (config) =>
   withAndroidManifest(config, (manifestConfig) => {
     const mainActivity = AndroidConfig.Manifest.getMainActivityOrThrow(manifestConfig.modResults);
     const configChanges = mainActivity.$['android:configChanges']?.split('|') ?? [];
@@ -13,4 +13,4 @@ const withFontScaleConfigChange: ConfigPlugin = (config) =>
     return manifestConfig;
   });
 
-export default withFontScaleConfigChange;
+module.exports = withFontScaleConfigChange;
