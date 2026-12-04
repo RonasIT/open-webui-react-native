@@ -1,8 +1,21 @@
 import { ExpoConfig } from '@expo/config';
+import { AndroidConfig, ConfigPlugin, withAndroidManifest } from 'expo/config-plugins';
 import { EASConfig } from 'expo-manifests';
 import { AppEnv } from '../../libs/shared/utils/app-env/src/env';
 import { AppEnvName } from '../../libs/shared/utils/app-env/src/app-env';
 import { compact } from 'lodash-es';
+
+// NOTE: Without fontScale in configChanges, Android recreates MainActivity when the system font size changes,
+// and the app stays on the splash screen.
+const withFontScaleConfigChange: ConfigPlugin = (config) =>
+  withAndroidManifest(config, (manifestConfig) => {
+    const mainActivity = AndroidConfig.Manifest.getMainActivityOrThrow(manifestConfig.modResults);
+    const configChanges = mainActivity.$['android:configChanges']?.split('|') ?? [];
+
+    mainActivity.$['android:configChanges'] = [...new Set([...configChanges, 'fontScale'])].join('|');
+
+    return manifestConfig;
+  });
 
 const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig } & typeof extra } => {
   const projectId = process.env.EXPO_PUBLIC_PROJECT_ID;
@@ -79,6 +92,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
     },
     plugins: compact([
       'expo-router',
+      withFontScaleConfigChange,
       [
         'expo-localization',
         {
