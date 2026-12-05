@@ -9,7 +9,9 @@ export const webSocketConfig = {
   // NOTE: Open WebUI drops a socket from its session pool after 120 s or more without `heartbeat`,
   // and temporary chats need that session to send and stop. The web app sends it every 30 s.
   heartbeatInterval: 30 * 1000,
-  // NOTE: The socket connects again this long after a failed connect or a dropped connection. Socket.IO's own
-  // retries are off: they would connect before the native cookie jar is cleared (`SocketService.connect`).
-  reconnectDelay: 2 * 1000,
+  // NOTE: Socket.IO's own retries are off: they would connect before the native cookie jar is cleared
+  // (`SocketService.connect`). The service retries with the same backoff as Socket.IO's defaults.
+  reconnectDelay: 1000,
+  reconnectDelayMax: 5000,
+  reconnectRandomization: 0.5,
 };

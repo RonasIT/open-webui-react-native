@@ -8,7 +8,7 @@ import { cookieService } from '@open-webui-react-native/shared/data-access/cooki
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { webSocketConfig } from './config';
-import { SocketDisconnectReason, SocketState, WebSocketEventName } from './enums';
+import { SocketState, WebSocketEventName } from './enums';
 
 type SocketEventListener = {
   queryKey: string;
@@ -41,7 +41,9 @@ export class SocketService {
   private _heartbeatTimer: ReturnType<typeof setInterval> | null = null;
   private _isSessionChecked = false;
   private _isConnectErrorReported = false;
-  private _reconnectTimer: ReturnType<typeof setTimeout> | undefined;
+  private _reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  private _reconnectAttempts = 0;
+  private _isWaitingForAccessPass = false;
 
   public init(token: string, onConnect: () => void, onDisconnect: () => void): void {
     if (this._socket) return;
@@ -61,6 +63,7 @@ export class SocketService {
         this._socketSessionId = this._socket.id;
         this._isSessionChecked = false;
         this._isConnectErrorReported = false;
+        this._reconnectAttempts = 0;
         this.startHeartbeat();
 
         if (authState$.isCustomHeadersRejected.get()) {
@@ -72,22 +75,19 @@ export class SocketService {
       }
     });
 
-    this._socket.on(SocketState.DISCONNECT, (reason: string) => {
+    this._socket.on(SocketState.DISCONNECT, (reason: Socket.DisconnectReason) => {
       this._socketSessionId = '';
       this.stopHeartbeat();
       onDisconnect();
 
       // NOTE: As Socket.IO does: a close by this app or by the server's own choice is not retried.
-      if (
-        reason !== SocketDisconnectReason.IO_CLIENT_DISCONNECT &&
-        reason !== SocketDisconnectReason.IO_SERVER_DISCONNECT
-      ) {
+      if (reason !== 'io client disconnect' && reason !== 'io server disconnect') {
         this.scheduleReconnect();
       }
     });
 
-    // NOTE: The socket retries on its own, so no toast: a toast every few seconds is noise, and a server that
-    // answers REST but drops the live connection (e.g. behind Cloudflare Access) still works.
+    // NOTE: The service connects again on its own, so no toast: a toast every few seconds is noise, and a server
+    // that answers REST but drops the live connection (e.g. behind Cloudflare Access) still works.
     this._socket.on(SocketState.CONNECT_ERROR, (error: SocketConnectError) => {
       const proxyCredentialsNeedRenewal =
         authState$.isCustomHeadersRejected.get() || authState$.isAccessPassExpired.get();
@@ -121,6 +121,13 @@ export class SocketService {
     }
   }
 
+  // NOTE: A connect skipped while the Access pass was expired (`connect`) runs once the pass is renewed.
+  public resumeAfterAccessPassRenewal(): void {
+    if (this._isWaitingForAccessPass) {
+      void this.connect();
+    }
+  }
+
   public disconnect(): void {
     this.stopHeartbeat();
     this.cancelReconnect();
@@ -129,6 +136,8 @@ export class SocketService {
     this._socketSessionId = '';
     this._listeners = {};
     this._isSessionChecked = false;
+    this._reconnectAttempts = 0;
+    this._isWaitingForAccessPass = false;
   }
 
   public subscribeToEvent(event: WebSocketEventName, listener: SocketEventListener): void {
@@ -156,13 +165,19 @@ export class SocketService {
     return this._socketSessionId;
   }
 
-  // NOTE: The native cookie jar is cleared before every connect, the first one, the retries and a new-headers one alike.
-  // React Native's WebSocket adds the jar's cookies to the handshake, and one stray cookie hides the Access pass from
-  // Cloudflare. The connect waits for the clear.
+  // NOTE: React Native's WebSocket adds the native jar's cookies to the handshake, and one stray cookie hides the
+  // Access pass from Cloudflare, so the jar is cleared first and the connect waits for it.
+  // While the pass is expired nothing connects: no socket passes Access then, and on Android the jar is also the
+  // store of the renewal WebView, whose sign-in a clear would wipe. `resumeAfterAccessPassRenewal` connects after it.
   private async connect(): Promise<void> {
     const socket = this._socket;
 
     this.cancelReconnect();
+    this._isWaitingForAccessPass = authState$.isAccessPassExpired.get();
+
+    if (this._isWaitingForAccessPass) {
+      return;
+    }
 
     await cookieService.clearNativeJar();
 
@@ -172,15 +187,24 @@ export class SocketService {
     }
   }
 
+  // NOTE: Socket.IO's own backoff: the delay doubles from `reconnectDelay` up to `reconnectDelayMax`, spread by
+  // `reconnectRandomization` so that clients do not retry in step.
   private scheduleReconnect(): void {
     if (this._reconnectTimer) return;
 
-    this._reconnectTimer = setTimeout(() => void this.connect(), webSocketConfig.reconnectDelay);
+    const { reconnectDelay, reconnectDelayMax, reconnectRandomization } = webSocketConfig;
+    const delay = Math.min(reconnectDelay * 2 ** this._reconnectAttempts, reconnectDelayMax);
+    const spread = delay * reconnectRandomization * (Math.random() * 2 - 1);
+
+    this._reconnectAttempts += 1;
+    this._reconnectTimer = setTimeout(() => void this.connect(), Math.round(delay + spread));
   }
 
   private cancelReconnect(): void {
-    clearTimeout(this._reconnectTimer);
-    this._reconnectTimer = undefined;
+    if (this._reconnectTimer) {
+      clearTimeout(this._reconnectTimer);
+      this._reconnectTimer = null;
+    }
   }
 
   private getHeaders(): Record<string, string> {

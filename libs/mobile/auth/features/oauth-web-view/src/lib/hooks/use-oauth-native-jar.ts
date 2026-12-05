@@ -99,7 +99,7 @@ export function useOauthNativeJar({
       void cookieService.clearNativeJar();
 
       // NOTE: iOS copies the WebView jar back into the native one from an async callback that can
-      // land after the first clear. Repeat so a later socket reconnect finds the jar empty.
+      // land after the first clear, even between the socket's own clear and its handshake. Repeat for a while.
       const clearTimer = setInterval(() => void cookieService.clearNativeJar(), 100);
       const stopTimer = setTimeout(() => clearInterval(clearTimer), 500);
 
