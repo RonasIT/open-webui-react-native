@@ -14,6 +14,7 @@ export const useSocket = ({ isAuthenticated, isOfflineMode }: UseSocketArgs): vo
   // NOTE: The socket takes its headers at connect time, so a new Access pass needs a new connection.
   const accessPassValue = useSelector(authState$.accessPass.value);
   const customHeaders = useSelector(authState$.customHeaders);
+  const isAccessPassExpired = useSelector(authState$.isAccessPassExpired);
 
   const onSocketConnectionHandler = (isConnected: boolean) => () => {
     webSocketState$.isSocketConnected.set(isConnected);
@@ -36,4 +37,10 @@ export const useSocket = ({ isAuthenticated, isOfflineMode }: UseSocketArgs): vo
   useEffect(() => {
     socketService.reconnectWithNewHeaders();
   }, [accessPassValue, customHeaders]);
+
+  useEffect(() => {
+    if (!isAccessPassExpired) {
+      socketService.resumeAfterAccessPassRenewal();
+    }
+  }, [isAccessPassExpired]);
 };

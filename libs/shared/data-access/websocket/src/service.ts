@@ -4,6 +4,7 @@ import { io, Socket } from 'socket.io-client';
 
 import { checkSession, getApiService, getRequestHeaders } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { cookieService } from '@open-webui-react-native/shared/data-access/cookie';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { webSocketConfig } from './config';
@@ -40,6 +41,9 @@ export class SocketService {
   private _heartbeatTimer: ReturnType<typeof setInterval> | null = null;
   private _isSessionChecked = false;
   private _isConnectErrorReported = false;
+  private _reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  private _reconnectAttempts = 0;
+  private _isWaitingForAccessPass = false;
 
   public init(token: string, onConnect: () => void, onDisconnect: () => void): void {
     if (this._socket) return;
@@ -50,6 +54,8 @@ export class SocketService {
       tryAllTransports: webSocketConfig.tryAllTransports,
       auth: { token },
       extraHeaders: this.getHeaders(),
+      autoConnect: false,
+      reconnection: false,
     });
 
     this._socket.on(SocketState.CONNECT, () => {
@@ -57,6 +63,7 @@ export class SocketService {
         this._socketSessionId = this._socket.id;
         this._isSessionChecked = false;
         this._isConnectErrorReported = false;
+        this._reconnectAttempts = 0;
         this.startHeartbeat();
 
         if (authState$.isCustomHeadersRejected.get()) {
@@ -68,14 +75,19 @@ export class SocketService {
       }
     });
 
-    this._socket.on(SocketState.DISCONNECT, () => {
+    this._socket.on(SocketState.DISCONNECT, (reason: Socket.DisconnectReason) => {
       this._socketSessionId = '';
       this.stopHeartbeat();
       onDisconnect();
+
+      // NOTE: As Socket.IO does: a close by this app or by the server's own choice is not retried.
+      if (reason !== 'io client disconnect' && reason !== 'io server disconnect') {
+        this.scheduleReconnect();
+      }
     });
 
-    // NOTE: The socket retries on its own, so no toast: a toast every few seconds is noise, and a server that
-    // answers REST but drops the live connection (e.g. behind Cloudflare Access) still works.
+    // NOTE: The service connects again on its own, so no toast: a toast every few seconds is noise, and a server
+    // that answers REST but drops the live connection (e.g. behind Cloudflare Access) still works.
     this._socket.on(SocketState.CONNECT_ERROR, (error: SocketConnectError) => {
       const proxyCredentialsNeedRenewal =
         authState$.isCustomHeadersRejected.get() || authState$.isAccessPassExpired.get();
@@ -85,17 +97,10 @@ export class SocketService {
       }
 
       this.checkSessionOnce();
+      this.scheduleReconnect();
     });
 
-    this._socket.on(SocketState.RECONNECT, () => {
-      onConnect();
-
-      for (const [event, listeners] of Object.entries(this._listeners)) {
-        listeners.forEach((listener) => {
-          this._socket?.on(event, listener.callback);
-        });
-      }
-    });
+    void this.connect();
   }
 
   // NOTE: Headers are taken at connect time. A live connection keeps streaming as it is and takes them on its next
@@ -111,17 +116,28 @@ export class SocketService {
     this._isSessionChecked = false;
 
     if (!this._socket.connected) {
-      this._socket.disconnect().connect();
+      this._socket.disconnect();
+      void this.connect();
+    }
+  }
+
+  // NOTE: A connect skipped while the Access pass was expired (`connect`) runs once the pass is renewed.
+  public resumeAfterAccessPassRenewal(): void {
+    if (this._isWaitingForAccessPass) {
+      void this.connect();
     }
   }
 
   public disconnect(): void {
     this.stopHeartbeat();
+    this.cancelReconnect();
     this._socket?.disconnect();
     this._socket = null;
     this._socketSessionId = '';
     this._listeners = {};
     this._isSessionChecked = false;
+    this._reconnectAttempts = 0;
+    this._isWaitingForAccessPass = false;
   }
 
   public subscribeToEvent(event: WebSocketEventName, listener: SocketEventListener): void {
@@ -147,6 +163,48 @@ export class SocketService {
 
   public get socketSessionId(): string {
     return this._socketSessionId;
+  }
+
+  // NOTE: React Native's WebSocket adds the native jar's cookies to the handshake, and one stray cookie hides the
+  // Access pass from Cloudflare, so the jar is cleared first and the connect waits for it.
+  // While the pass is expired nothing connects: no socket passes Access then, and on Android the jar is also the
+  // store of the renewal WebView, whose sign-in a clear would wipe. `resumeAfterAccessPassRenewal` connects after it.
+  private async connect(): Promise<void> {
+    const socket = this._socket;
+
+    this.cancelReconnect();
+    this._isWaitingForAccessPass = authState$.isAccessPassExpired.get();
+
+    if (this._isWaitingForAccessPass) {
+      return;
+    }
+
+    await cookieService.clearNativeJar();
+
+    // NOTE: Nothing connects if the socket was disconnected or replaced while the jar was being cleared.
+    if (socket && this._socket === socket && !socket.connected) {
+      socket.connect();
+    }
+  }
+
+  // NOTE: Socket.IO's own backoff: the delay doubles from `reconnectDelay` up to `reconnectDelayMax`, spread by
+  // `reconnectRandomization` so that clients do not retry in step.
+  private scheduleReconnect(): void {
+    if (this._reconnectTimer) return;
+
+    const { reconnectDelay, reconnectDelayMax, reconnectRandomization } = webSocketConfig;
+    const delay = Math.min(reconnectDelay * 2 ** this._reconnectAttempts, reconnectDelayMax);
+    const spread = delay * reconnectRandomization * (Math.random() * 2 - 1);
+
+    this._reconnectAttempts += 1;
+    this._reconnectTimer = setTimeout(() => void this.connect(), Math.round(delay + spread));
+  }
+
+  private cancelReconnect(): void {
+    if (this._reconnectTimer) {
+      clearTimeout(this._reconnectTimer);
+      this._reconnectTimer = null;
+    }
   }
 
   private getHeaders(): Record<string, string> {
