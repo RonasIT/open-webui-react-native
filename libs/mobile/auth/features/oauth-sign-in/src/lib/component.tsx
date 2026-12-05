@@ -41,7 +41,7 @@ export function OauthSignIn({ provider, providerName, onSuccess }: OauthSignInPr
 
     // NOTE: Sign-in opens the socket, which reads the native jar once, so the WebView's cookies go first.
     if (authState$.accessPass.get()) {
-      await cookieService.clearOauthJar();
+      await cookieService.clearNativeJar();
     }
 
     authState$.signIn(token);
