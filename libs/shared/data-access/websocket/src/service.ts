@@ -15,7 +15,23 @@ type SocketEventListener = {
 };
 
 // NOTE: `description` is the HTTP status for a failed polling request, otherwise an event or an error object.
-type SocketConnectError = Error & { description?: unknown };
+type SocketConnectError = Error & { description?: unknown; context?: unknown };
+
+const MAX_RESPONSE_BODY_LENGTH = 200;
+
+// NOTE: What the server said to the failed polling request: socket.io answers 400 with a short JSON body that
+// tells why (e.g. an unknown session id). Any other body (a proxy's or Cloudflare's HTML page) may carry the
+// server address, so only its length and content type are kept (ADR 0003).
+const getFailedResponseDetails = (context: unknown): Record<string, unknown> => {
+  const { responseText, getResponseHeader } = (context ?? {}) as Partial<XMLHttpRequest>;
+  const body = typeof responseText === 'string' ? responseText : '';
+
+  return {
+    responseContentType: getResponseHeader?.call(context, 'content-type') ?? undefined,
+    responseLength: body.length,
+    responseBody: body.startsWith('{') ? body.slice(0, MAX_RESPONSE_BODY_LENGTH) : undefined,
+  };
+};
 
 export class SocketService {
   private _socket: Socket | null = null;
@@ -156,6 +172,7 @@ export class SocketService {
       scope.setTag('socket.transport', this._socket?.io.engine?.transport?.name ?? 'unknown');
       scope.setTag('http.status_code', String(status ?? 'unknown'));
       scope.setContext('socket', {
+        ...getFailedResponseDetails(error.context),
         hasAccessPass: !!authState$.accessPass.get(),
         hasCustomHeaders: authState$.customHeaders.get().headers.length > 0,
       });
