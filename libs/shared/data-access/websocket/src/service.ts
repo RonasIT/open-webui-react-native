@@ -8,7 +8,7 @@ import { cookieService } from '@open-webui-react-native/shared/data-access/cooki
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { webSocketConfig } from './config';
-import { SocketState, WebSocketEventName } from './enums';
+import { SocketDisconnectReason, SocketState, WebSocketEventName } from './enums';
 
 type SocketEventListener = {
   queryKey: string;
@@ -78,7 +78,10 @@ export class SocketService {
       onDisconnect();
 
       // NOTE: As Socket.IO does: a close by this app or by the server's own choice is not retried.
-      if (reason !== 'io client disconnect' && reason !== 'io server disconnect') {
+      if (
+        reason !== SocketDisconnectReason.IO_CLIENT_DISCONNECT &&
+        reason !== SocketDisconnectReason.IO_SERVER_DISCONNECT
+      ) {
         this.scheduleReconnect();
       }
     });
@@ -95,16 +98,6 @@ export class SocketService {
 
       this.checkSessionOnce();
       this.scheduleReconnect();
-    });
-
-    this._socket.on(SocketState.RECONNECT, () => {
-      onConnect();
-
-      for (const [event, listeners] of Object.entries(this._listeners)) {
-        listeners.forEach((listener) => {
-          this._socket?.on(event, listener.callback);
-        });
-      }
     });
 
     void this.connect();
@@ -130,8 +123,7 @@ export class SocketService {
 
   public disconnect(): void {
     this.stopHeartbeat();
-    clearTimeout(this._reconnectTimer);
-    this._reconnectTimer = undefined;
+    this.cancelReconnect();
     this._socket?.disconnect();
     this._socket = null;
     this._socketSessionId = '';
@@ -170,8 +162,7 @@ export class SocketService {
   private async connect(): Promise<void> {
     const socket = this._socket;
 
-    clearTimeout(this._reconnectTimer);
-    this._reconnectTimer = undefined;
+    this.cancelReconnect();
 
     await cookieService.clearNativeJar();
 
@@ -185,6 +176,11 @@ export class SocketService {
     if (this._reconnectTimer) return;
 
     this._reconnectTimer = setTimeout(() => void this.connect(), webSocketConfig.reconnectDelay);
+  }
+
+  private cancelReconnect(): void {
+    clearTimeout(this._reconnectTimer);
+    this._reconnectTimer = undefined;
   }
 
   private getHeaders(): Record<string, string> {
