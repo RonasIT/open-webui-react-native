@@ -81,6 +81,7 @@
       "MARKDOWN_RENDERER_SHEET": {
         "TEXT_TITLE": "Renderizador de Markdown"
       },
+      "TEXT_PRIVACY_POLICY": "Política de privacidad",
       "TEXT_DELETE_ACCOUNT": "Eliminar cuenta",
       "TEXT_DELETE_ACCOUNT_TITLE": "¿Seguro que quieres eliminar tu cuenta?",
       "TEXT_DELETE_ACCOUNT_MESSAGE": "Esta acción provocará la pérdida permanente de datos si no tenemos noticias tuyas en los próximos 30 días.",

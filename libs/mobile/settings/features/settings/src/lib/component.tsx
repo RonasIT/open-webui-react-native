@@ -16,7 +16,7 @@ import {
   FullScreenSearchModalMethods,
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
-import { navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
+import { navigationConfig, openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import {
   authApi,
   chatApi,
@@ -36,6 +36,7 @@ import { alertService } from '@open-webui-react-native/shared/utils/alert-servic
 import {
   availableLanguages,
   availableMarkdownRenderers,
+  constants,
   LanguageCode,
   MarkdownRenderer,
 } from '@open-webui-react-native/shared/utils/config';
@@ -279,8 +280,13 @@ export function Settings(): ReactElement {
     },
   ];
 
-  // NOTE: Kept apart from Logout so the two are not mistaken for each other.
-  const deleteAccountOptions: Array<SettingsSectionOption> = [
+  // NOTE: Kept apart from Logout so Delete Account is not mistaken for sign-out.
+  const accountOptions: Array<SettingsSectionOption> = [
+    {
+      label: translate('TEXT_PRIVACY_POLICY'),
+      iconName: 'shieldTick',
+      onPress: () => openLink(constants.privacyPolicyUrl),
+    },
     {
       type: 'action',
       label: translate('TEXT_DELETE_ACCOUNT'),
@@ -397,7 +403,7 @@ export function Settings(): ReactElement {
       <SettingsSection title={translate('TEXT_SECTION_FEEDBACK')} options={feedbackOptions} />
       <SettingsSection title={translate('TEXT_SECTION_CHATS')} options={chatsOptions} />
       <SettingsSection options={preferenceOptions} />
-      <SettingsSection options={deleteAccountOptions} />
+      <SettingsSection options={accountOptions} />
       <AppVersionFooter />
       <ProfileAvatarSheet
         ref={profileAvatarSheetRef}
