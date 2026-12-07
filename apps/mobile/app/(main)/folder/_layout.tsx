@@ -3,7 +3,7 @@ import { ReactElement } from 'react';
 
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export const unstable_settings = {
-  initialRouteName: '[id]',
+  anchor: '[id]',
 };
 
 export default function FolderLayout(): ReactElement {

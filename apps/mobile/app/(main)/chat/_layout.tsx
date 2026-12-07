@@ -11,7 +11,7 @@ import { ReactElement, useRef } from 'react';
 
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export const unstable_settings = {
-  initialRouteName: 'create',
+  anchor: navigationConfig.main.chat.create,
 };
 
 export default function ChatLayout(): ReactElement {
