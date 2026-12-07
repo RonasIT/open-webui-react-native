@@ -5,7 +5,6 @@ import { useFocusEffect, useIsFocused } from 'expo-router';
 import { delay } from 'lodash-es';
 import React, { Fragment, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { InteractionManager } from 'react-native';
 import { EditMessageInput } from '@open-webui-react-native/mobile/chat/features/edit-message-input';
 import { FormChatInput, FormChatInputSchema } from '@open-webui-react-native/mobile/chat/features/form-chat-input';
 import { SuggestChangeInput } from '@open-webui-react-native/mobile/chat/features/suggest-change-input';
@@ -278,7 +277,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   };
 
   useEffect(() => {
-    InteractionManager.runAfterInteractions(() => {
+    requestIdleCallback(() => {
       delay(() => {
         setIsChatVisible(true);
       }, 150);

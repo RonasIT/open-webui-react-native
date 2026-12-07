@@ -11,7 +11,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { InteractionManager, RefreshControlProps } from 'react-native';
+import { RefreshControlProps } from 'react-native';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';
 // eslint-disable-next-line @nx/enforce-module-boundaries
@@ -75,7 +75,7 @@ export function FullScreenSearchModal<Item extends FullScreenSearchListItem>({
   const combinedData = unfilteredData ? [...unfilteredData, ...filteredData] : filteredData;
 
   const toggleAnimationCompleted = (): void => {
-    InteractionManager.runAfterInteractions(() => setIsAnimationCompleted((prev) => !prev));
+    requestIdleCallback(() => setIsAnimationCompleted((prev) => !prev));
   };
 
   //NOTE Needs to scroll to selected item after bottom sheet opens

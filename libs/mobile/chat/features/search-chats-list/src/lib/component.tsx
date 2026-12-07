@@ -1,6 +1,5 @@
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ReactElement, useCallback, useEffect, useState } from 'react';
-import { InteractionManager } from 'react-native';
 import { ChatListRow } from '@open-webui-react-native/mobile/shared/ui/chat-list-row';
 import { AppKeyboardAvoidingView } from '@open-webui-react-native/mobile/shared/ui/keyboard-avoiding-view';
 import {
@@ -27,7 +26,7 @@ export function SearchChatsList({ onChatPress, onCancelPress }: SearchChatsListP
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
   useEffect(() => {
-    InteractionManager.runAfterInteractions(() => {
+    requestIdleCallback(() => {
       setIsSearchFocused(true);
     });
   }, []);

@@ -1,6 +1,5 @@
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ReactElement, useEffect, useState } from 'react';
-import { InteractionManager } from 'react-native';
 import { FadeIn } from 'react-native-reanimated';
 import { ArchivedChatItem } from '@open-webui-react-native/mobile/chat/features/archived-chat-item';
 import {
@@ -55,7 +54,7 @@ export function SearchArchivedChats({ onArchivedChatPress, onGoBack }: SearchArc
   );
 
   useEffect(() => {
-    InteractionManager.runAfterInteractions(() => {
+    requestIdleCallback(() => {
       setIsFocused(true);
     });
   }, []);
