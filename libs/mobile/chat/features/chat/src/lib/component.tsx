@@ -277,11 +277,13 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   };
 
   useEffect(() => {
-    requestIdleCallback(() => {
+    const id = requestIdleCallback(() => {
       delay(() => {
         setIsChatVisible(true);
       }, 150);
     });
+
+    return () => cancelIdleCallback(id);
   }, []);
 
   useEffect(() => {

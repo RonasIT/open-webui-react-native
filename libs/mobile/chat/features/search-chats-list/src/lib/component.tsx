@@ -26,9 +26,11 @@ export function SearchChatsList({ onChatPress, onCancelPress }: SearchChatsListP
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
   useEffect(() => {
-    requestIdleCallback(() => {
+    const id = requestIdleCallback(() => {
       setIsSearchFocused(true);
     });
+
+    return () => cancelIdleCallback(id);
   }, []);
 
   const { data: chats, isLoading, isFetchingNextPage, fetchNextPage } = chatApi.useSearchInfinite(debouncedQuery);

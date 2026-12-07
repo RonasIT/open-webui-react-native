@@ -54,9 +54,11 @@ export function SearchArchivedChats({ onArchivedChatPress, onGoBack }: SearchArc
   );
 
   useEffect(() => {
-    requestIdleCallback(() => {
+    const id = requestIdleCallback(() => {
       setIsFocused(true);
     });
+
+    return () => cancelIdleCallback(id);
   }, []);
 
   return (
