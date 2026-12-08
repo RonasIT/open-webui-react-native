@@ -37,12 +37,18 @@ export function useScrollToElicitation({
     () => elicitationState$.pending.get().find((elicitation) => elicitation.chatId === chatId)?.interactionId,
   );
   const scrolledInteractionIdRef = useRef<string | undefined>(undefined);
+  const correctionTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // NOTE: Kept in a ref so that the returned function stays the same while the keyboard opens and closes.
   const keyboardHeightRef = useRef(0);
   keyboardHeightRef.current = useKeyboardState((state) => state.height);
 
+  // NOTE: The second scroll must not touch a card that is gone or a list the person is leaving.
+  useEffect(() => () => clearTimeout(correctionTimeoutRef.current), []);
+
   // NOTE: Runs only when another question takes the first place, not when the messages change.
   useEffect(() => {
+    clearTimeout(correctionTimeoutRef.current);
+
     const messageId = elicitationState$.pending.peek().find((elicitation) => elicitation.chatId === chatId)?.messageId;
     const index = messages.findIndex((message) => message.id === messageId);
 
@@ -96,7 +102,8 @@ export function useScrollToElicitation({
 
       scrolledInteractionIdRef.current = cardInteractionId;
       scrollToCard(card, Infinity);
-      setTimeout(() => scrollToCard(card, CORRECTION_LIMIT), CORRECTION_DELAY);
+      clearTimeout(correctionTimeoutRef.current);
+      correctionTimeoutRef.current = setTimeout(() => scrollToCard(card, CORRECTION_LIMIT), CORRECTION_DELAY);
     },
     [scrollToCard],
   );
