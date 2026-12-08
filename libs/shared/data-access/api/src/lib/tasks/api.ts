@@ -16,9 +16,6 @@ function useStopChatTasks(
   return useMutation({
     mutationFn: ({ chatId }) => tasksService.stopChatTasks(chatId),
 
-    // NOTE: A question the server is waiting on would otherwise stay open after the person stopped the reply.
-    onMutate: ({ chatId }) => cancelElicitationsForChat(chatId),
-
     // NOTE: Generation must stop in the UI even when the request fails, otherwise the loader
     // hangs with no way out. The web app does the same in `stopResponse()`.
     onSettled: (_data, _error, { chatId, lastMessageId }) => {
@@ -36,6 +33,14 @@ function useStopChatTasks(
     },
 
     ...props,
+
+    // NOTE: After `...props`, so a caller's own `onMutate` cannot switch the cancel off: a question the
+    // server is waiting on would otherwise stay open after the person stopped the reply.
+    onMutate: (variables, context) => {
+      cancelElicitationsForChat(variables.chatId);
+
+      return props?.onMutate?.(variables, context);
+    },
   });
 }
 
