@@ -181,6 +181,9 @@
     "MESSAGE_FOLLOW_UPS": {
       "TEXT_FOLLOW_UP": "追问"
     },
+    "ELICITATION_INVALID_FIELDS": {
+      "TEXT_INVALID_VALUE": "{{name}}：值无效"
+    },
     "AI_MESSAGE": {
       "TOOL_OUTPUT_SHEET": {
         "TEXT_INPUT": "输入",

@@ -181,6 +181,9 @@
     "MESSAGE_FOLLOW_UPS": {
       "TEXT_FOLLOW_UP": "フォローアップ"
     },
+    "ELICITATION_INVALID_FIELDS": {
+      "TEXT_INVALID_VALUE": "{{name}}: 無効な値です"
+    },
     "AI_MESSAGE": {
       "TOOL_OUTPUT_SHEET": {
         "TEXT_INPUT": "入力",

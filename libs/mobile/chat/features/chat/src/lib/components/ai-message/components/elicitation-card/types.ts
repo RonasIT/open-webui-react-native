@@ -9,7 +9,7 @@ import {
 // NOTE: The values go in an array indexed like the fields: a property name with a dot would be read
 // by React Hook Form as a path into a nested object.
 export interface ElicitationFormValues {
-  values: Array<ElicitationValue>;
+  values: Array<ElicitationValue | undefined>;
 }
 
 export interface ElicitationCardContentProps {

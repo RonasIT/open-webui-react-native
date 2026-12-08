@@ -182,6 +182,9 @@
     "MESSAGE_FOLLOW_UPS": {
       "TEXT_FOLLOW_UP": "Nachfrage"
     },
+    "ELICITATION_INVALID_FIELDS": {
+      "TEXT_INVALID_VALUE": "{{name}}: Ungültiger Wert"
+    },
     "AI_MESSAGE": {
       "TOOL_OUTPUT_SHEET": {
         "TEXT_INPUT": "Eingabe",
