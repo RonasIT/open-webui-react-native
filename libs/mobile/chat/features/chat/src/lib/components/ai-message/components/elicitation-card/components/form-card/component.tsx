@@ -10,6 +10,7 @@ import {
 } from '@open-webui-react-native/shared/data-access/api';
 import { ElicitationCardContentProps, ElicitationFieldProps, ElicitationFormValues } from '../../types';
 import { CardLayout } from '../card-layout';
+import { InvalidFields } from '../invalid-fields';
 import { elicitationFieldComponentByKind } from './config';
 
 export function FormCard({ elicitation }: ElicitationCardContentProps): ReactElement {
@@ -19,7 +20,11 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
   // NOTE: `undefined` means the form has a field the app cannot show: no fields, so nothing to submit.
   const fields = elicitation.fields ?? [];
 
-  const { control, handleSubmit } = useForm<ElicitationFormValues>({
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ElicitationFormValues>({
     defaultValues: { values: getElicitationDefaultValues(fields) },
   });
 
@@ -29,6 +34,12 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
       content: buildElicitationContent(fields, values),
     }),
   );
+
+  // NOTE: Only a failed `validate` rule (the number of choices) is told under the form; a missing choice
+  // of a required field is shown on the field itself.
+  const invalidTitles = fields
+    .filter((_, index) => errors.values?.[index]?.type === 'validate')
+    .map((field) => field.title);
 
   return (
     <CardLayout elicitation={elicitation} onSubmitPress={fields.length ? handleSubmitPress : undefined}>
@@ -47,6 +58,7 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
           name={`values.${index}`}
           control={control} />;
       })}
+      {!!invalidTitles.length && <InvalidFields titles={invalidTitles} />}
     </CardLayout>
   );
 }

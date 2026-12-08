@@ -2,7 +2,7 @@ import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ReactElement, useState } from 'react';
 import { AppButton, AppText, AppTextInput, Icon, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { AskUserDraftAnswers, AskUserPrompt } from '@open-webui-react-native/shared/data-access/api';
-import { AskUserOption } from './components';
+import { AskUserOption } from '../ask-user-option';
 
 export interface AskUserCardProps {
   prompt: AskUserPrompt;

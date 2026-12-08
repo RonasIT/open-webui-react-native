@@ -183,6 +183,9 @@
     "MESSAGE_FOLLOW_UPS": {
       "TEXT_FOLLOW_UP": "Уточнение"
     },
+    "ELICITATION_INVALID_FIELDS": {
+      "TEXT_INVALID_VALUE": "{{name}}: Недопустимое значение"
+    },
     "AI_MESSAGE": {
       "TOOL_OUTPUT_SHEET": {
         "TEXT_INPUT": "Ввод",

@@ -14,9 +14,25 @@ export interface ElicitationBooleanField extends ElicitationFieldBase {
   defaultValue: boolean;
 }
 
-export type ElicitationField = ElicitationBooleanField;
+export interface ElicitationChoiceOption {
+  value: string;
+  label: string;
+}
 
-export type ElicitationValue = boolean;
+export interface ElicitationChoiceField extends ElicitationFieldBase {
+  kind: ElicitationFieldKind.CHOICE;
+  options: Array<ElicitationChoiceOption>;
+  // One choice (a string) or several (an array of strings).
+  isMultiple: boolean;
+  minItems?: number;
+  maxItems?: number;
+  // `undefined`: nothing is chosen until the person chooses, and the field is left out of the answer.
+  defaultValue?: string | Array<string>;
+}
+
+export type ElicitationField = ElicitationBooleanField | ElicitationChoiceField;
+
+export type ElicitationValue = boolean | string | Array<string>;
 
 export type ElicitationFieldClassifier = (
   base: ElicitationFieldBase,
