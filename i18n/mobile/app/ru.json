@@ -81,6 +81,7 @@
       "MARKDOWN_RENDERER_SHEET": {
         "TEXT_TITLE": "Обработчик Markdown"
       },
+      "TEXT_PRIVACY_POLICY": "Политика конфиденциальности",
       "TEXT_DELETE_ACCOUNT": "Удалить аккаунт",
       "TEXT_DELETE_ACCOUNT_TITLE": "Вы уверены, что хотите удалить аккаунт?",
       "TEXT_DELETE_ACCOUNT_MESSAGE": "Это действие приведёт к безвозвратной потере данных, если мы не получим от вас ответа в течение следующих 30 дней.",
