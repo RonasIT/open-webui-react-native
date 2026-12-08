@@ -182,9 +182,6 @@
     "MESSAGE_FOLLOW_UPS": {
       "TEXT_FOLLOW_UP": "Seguimiento"
     },
-    "ELICITATION_INVALID_FIELDS": {
-      "TEXT_INVALID_VALUE": "{{name}}: Valor no válido"
-    },
     "AI_MESSAGE": {
       "TOOL_OUTPUT_SHEET": {
         "TEXT_INPUT": "Entrada",
@@ -236,6 +233,19 @@
       },
       "ELICITATION_URL_CARD": {
         "TEXT_OPEN_LINK": "Abre este enlace para continuar:"
+      },
+      "ELICITATION_FIELD_ERROR": {
+        "ERROR_REQUIRED": "Este campo es obligatorio",
+        "ERROR_TOO_SHORT": {
+          "one": "Al menos {{count}} carácter",
+          "other": "Al menos {{count}} caracteres"
+        },
+        "ERROR_BELOW_MINIMUM": "Debe ser como mínimo {{value}}",
+        "ERROR_ABOVE_MAXIMUM": "Debe ser como máximo {{value}}",
+        "ERROR_NOT_A_NUMBER": "Introduce un número",
+        "ERROR_NOT_A_WHOLE_NUMBER": "Introduce un número entero",
+        "ERROR_TOO_FEW_CHOICES": "Elige al menos {{count}}",
+        "ERROR_TOO_MANY_CHOICES": "Elige como máximo {{count}}"
       }
     },
     "MODEL_CONTROLS_SHEET": {

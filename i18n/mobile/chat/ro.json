@@ -183,9 +183,6 @@
     "MESSAGE_FOLLOW_UPS": {
       "TEXT_FOLLOW_UP": "Continuare"
     },
-    "ELICITATION_INVALID_FIELDS": {
-      "TEXT_INVALID_VALUE": "{{name}}: Valoare nevalidă"
-    },
     "AI_MESSAGE": {
       "TOOL_OUTPUT_SHEET": {
         "TEXT_INPUT": "Intrare",
@@ -240,6 +237,20 @@
       },
       "ELICITATION_URL_CARD": {
         "TEXT_OPEN_LINK": "Deschide acest link pentru a continua:"
+      },
+      "ELICITATION_FIELD_ERROR": {
+        "ERROR_REQUIRED": "Acest câmp este obligatoriu",
+        "ERROR_TOO_SHORT": {
+          "one": "Cel puțin {{count}} caracter",
+          "few": "Cel puțin {{count}} caractere",
+          "other": "Cel puțin {{count}} de caractere"
+        },
+        "ERROR_BELOW_MINIMUM": "Trebuie să fie cel puțin {{value}}",
+        "ERROR_ABOVE_MAXIMUM": "Trebuie să fie cel mult {{value}}",
+        "ERROR_NOT_A_NUMBER": "Introduceți un număr",
+        "ERROR_NOT_A_WHOLE_NUMBER": "Introduceți un număr întreg",
+        "ERROR_TOO_FEW_CHOICES": "Alegeți cel puțin {{count}}",
+        "ERROR_TOO_MANY_CHOICES": "Alegeți cel mult {{count}}"
       }
     },
     "MODEL_CONTROLS_SHEET": {

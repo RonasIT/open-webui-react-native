@@ -182,9 +182,6 @@
     "MESSAGE_FOLLOW_UPS": {
       "TEXT_FOLLOW_UP": "Suite"
     },
-    "ELICITATION_INVALID_FIELDS": {
-      "TEXT_INVALID_VALUE": "{{name}} : valeur non valide"
-    },
     "AI_MESSAGE": {
       "TOOL_OUTPUT_SHEET": {
         "TEXT_INPUT": "Entrée",
@@ -236,6 +233,19 @@
       },
       "ELICITATION_URL_CARD": {
         "TEXT_OPEN_LINK": "Ouvrez ce lien pour continuer :"
+      },
+      "ELICITATION_FIELD_ERROR": {
+        "ERROR_REQUIRED": "Ce champ est obligatoire",
+        "ERROR_TOO_SHORT": {
+          "one": "Au moins {{count}} caractère",
+          "other": "Au moins {{count}} caractères"
+        },
+        "ERROR_BELOW_MINIMUM": "Doit être supérieur ou égal à {{value}}",
+        "ERROR_ABOVE_MAXIMUM": "Doit être inférieur ou égal à {{value}}",
+        "ERROR_NOT_A_NUMBER": "Saisissez un nombre",
+        "ERROR_NOT_A_WHOLE_NUMBER": "Saisissez un nombre entier",
+        "ERROR_TOO_FEW_CHOICES": "Choisissez au moins {{count}}",
+        "ERROR_TOO_MANY_CHOICES": "Choisissez au plus {{count}}"
       }
     },
     "MODEL_CONTROLS_SHEET": {
