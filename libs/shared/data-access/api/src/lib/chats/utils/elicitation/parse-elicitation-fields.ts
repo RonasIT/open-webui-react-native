@@ -1,15 +1,12 @@
 import { ElicitationField, ElicitationFieldBase } from '../../types';
 import { elicitationFieldClassifiers } from './config';
-
-type RawRecord = Record<string, unknown>;
-
-const isRecord = (value: unknown): value is RawRecord => typeof value === 'object' && value !== null;
+import { isRecord, RawRecord } from './is-record';
 
 const getNonEmptyString = (value: unknown): string | undefined =>
   typeof value === 'string' && value ? value : undefined;
 
 const classifyProperty = (base: ElicitationFieldBase, property: RawRecord): ElicitationField | undefined => {
-  for (const classify of Object.values(elicitationFieldClassifiers)) {
+  for (const classify of elicitationFieldClassifiers) {
     const field = classify(base, property);
 
     if (field) {

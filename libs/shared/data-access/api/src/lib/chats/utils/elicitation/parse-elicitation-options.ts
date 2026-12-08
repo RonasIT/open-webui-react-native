@@ -1,17 +1,20 @@
+import { ElicitationOptionKey } from '../../enums';
 import { ElicitationChoiceOption } from '../../types';
-
-type RawRecord = Record<string, unknown>;
-
-const isRecord = (value: unknown): value is RawRecord => typeof value === 'object' && value !== null;
+import { isRecord, RawRecord } from './is-record';
 
 const getOptionList = (schema: RawRecord): Array<{ value: unknown; label: unknown }> | undefined => {
-  if (Array.isArray(schema.enum)) {
+  if (Array.isArray(schema[ElicitationOptionKey.ENUM])) {
     const labels: Array<unknown> = Array.isArray(schema.enumNames) ? schema.enumNames : [];
 
-    return schema.enum.map((value, index) => ({ value, label: labels[index] }));
+    return (schema[ElicitationOptionKey.ENUM] as Array<unknown>).map((value, index) => ({
+      value,
+      label: labels[index],
+    }));
   }
 
-  const variants = Array.isArray(schema.oneOf) ? schema.oneOf : schema.anyOf;
+  const variants = Array.isArray(schema[ElicitationOptionKey.ONE_OF])
+    ? schema[ElicitationOptionKey.ONE_OF]
+    : schema[ElicitationOptionKey.ANY_OF];
 
   return Array.isArray(variants)
     ? variants.map((variant) => ({ value: variant?.const, label: variant?.title }))

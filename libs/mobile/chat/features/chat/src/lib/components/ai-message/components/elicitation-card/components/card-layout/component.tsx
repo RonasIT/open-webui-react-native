@@ -5,7 +5,6 @@ import { answerElicitation, ElicitationAction } from '@open-webui-react-native/s
 import { ElicitationCardContentProps } from '../../types';
 
 interface CardLayoutProps extends ElicitationCardContentProps {
-  // "Submit" is shown only when the card has something to submit.
   onSubmitPress?: () => void;
   children?: ReactNode;
 }
