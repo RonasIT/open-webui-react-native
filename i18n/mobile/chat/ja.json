@@ -219,6 +219,13 @@
         "BUTTON_NEXT": "次へ",
         "BUTTON_SUBMIT": "送信",
         "BUTTON_DENY": "スキップ"
+      },
+      "ELICITATION_CARD": {
+        "TEXT_REQUIRED": "必須",
+        "TEXT_UNSUPPORTED_INPUT_FORMAT": "サポートされていない入力形式",
+        "BUTTON_SUBMIT": "送信",
+        "BUTTON_DECLINE": "拒否",
+        "BUTTON_CANCEL": "キャンセル"
       }
     },
     "MODEL_CONTROLS_SHEET": {
