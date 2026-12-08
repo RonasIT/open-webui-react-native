@@ -1,61 +1,17 @@
-import { useNavigationContainerRef } from 'expo-router';
+import { router } from 'expo-router';
 import { navigationConfig } from '../config';
 
+const chatsListPath = `/${navigationConfig.main.chat.index}/${navigationConfig.main.chat.list}`;
+const createChatPath = `/${navigationConfig.main.chat.index}/${navigationConfig.main.chat.create}`;
+
+// NOTE: expo-router 58 no longer accepts a partial state in `reset`, so the stacks are built with router calls.
 export const useInitialNavigation = (): { resetToCreateChatScreen: () => void; resetToChatsListScreen: () => void } => {
-  const rootNavigation = useNavigationContainerRef();
-
   const resetToCreateChatScreen = (): void => {
-    rootNavigation.reset({
-      index: 0,
-      routes: [
-        {
-          name: navigationConfig.main.root,
-          state: {
-            routes: [
-              {
-                name: navigationConfig.main.chat.index,
-                state: {
-                  routes: [
-                    {
-                      name: navigationConfig.main.chat.list,
-                    },
-                    {
-                      name: navigationConfig.main.chat.create,
-                    },
-                  ],
-                },
-              },
-            ],
-          },
-        },
-      ],
-    });
+    router.replace(chatsListPath);
+    router.push(createChatPath);
   };
 
-  const resetToChatsListScreen = (): void => {
-    rootNavigation.reset({
-      index: 0,
-      routes: [
-        {
-          name: navigationConfig.main.root,
-          state: {
-            routes: [
-              {
-                name: navigationConfig.main.chat.index,
-                state: {
-                  routes: [
-                    {
-                      name: navigationConfig.main.chat.list,
-                    },
-                  ],
-                },
-              },
-            ],
-          },
-        },
-      ],
-    });
-  };
+  const resetToChatsListScreen = (): void => router.dismissTo(chatsListPath);
 
   return {
     resetToCreateChatScreen,
