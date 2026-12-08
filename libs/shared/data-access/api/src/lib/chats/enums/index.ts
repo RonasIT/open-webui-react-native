@@ -8,3 +8,4 @@ export * from './tool-call-state';
 export * from './built-in-tool-name';
 export * from './elicitation-action';
 export * from './elicitation-field-kind';
+export * from './elicitation-text-format';

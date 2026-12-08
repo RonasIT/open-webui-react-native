@@ -26,6 +26,8 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
     formState: { errors },
   } = useForm<ElicitationFormValues>({
     defaultValues: { values: getElicitationDefaultValues(fields) },
+    // NOTE: A form that cannot be sent only marks the fields it stops at; it does not open the keyboard.
+    shouldFocusError: false,
   });
 
   const handleSubmitPress = handleSubmit(({ values }) =>
