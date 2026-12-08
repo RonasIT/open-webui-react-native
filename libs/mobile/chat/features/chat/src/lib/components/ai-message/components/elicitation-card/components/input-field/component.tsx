@@ -1,5 +1,5 @@
 import { ReactElement } from 'react';
-import { get, useFormState } from 'react-hook-form';
+import { useFormState } from 'react-hook-form';
 import { FormTextInput, FormTextInputProps, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import {
   ElicitationField,
@@ -15,7 +15,12 @@ interface InputFieldProps extends Omit<FormTextInputProps<ElicitationFormValues,
 }
 
 export function InputField({ field, ...inputProps }: InputFieldProps): ReactElement {
-  const { errors } = useFormState({ control: inputProps.control, name: inputProps.name });
+  const formState = useFormState({ control: inputProps.control, name: inputProps.name });
+
+  // NOTE: Not read as `formState.errors`: React Hook Form changes that object in place, so React Compiler
+  // would keep the first caption it computed. Passing `formState` itself, a new object on every change, makes
+  // the caption follow the error.
+  const error = inputProps.control.getFieldState(inputProps.name, formState).error;
 
   return (
     <View className='gap-6'>
@@ -33,7 +38,7 @@ export function InputField({ field, ...inputProps }: InputFieldProps): ReactElem
         rules={{ validate: (value: ElicitationValue | undefined) => getElicitationValueError(field, value) }}
         {...inputProps}
       />
-      <FieldError field={field} message={get(errors, inputProps.name)?.message} />
+      <FieldError field={field} message={error?.message} />
     </View>
   );
 }
