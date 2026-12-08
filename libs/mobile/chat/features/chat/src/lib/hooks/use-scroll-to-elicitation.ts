@@ -10,11 +10,17 @@ interface UseScrollToElicitationParams {
   bottomInset: number;
 }
 
+interface AwaitedCard {
+  messageHeightBeforeCard?: number;
+}
+
 // NOTE: A person who scrolled up stopped the list from following new content, and a question waits
-// only so long for an answer, so its card has to be brought into view. One scroll when the question
-// arrives, which also mounts the message when it is far off screen, and one more when the content size
-// changes after that: only then the card has its height, and a scroll made before it lands short, with
-// the card's buttons under the composer. The returned function is for the list's `onContentSizeChange`.
+// only so long for an answer, so its card has to be brought into view, in two steps. When the question
+// arrives, the scroll view itself jumps to the end of its content: from far above, the list's own
+// `scrollToEnd` and `scrollToIndex` did not move the list on a device, and the jump mounts the message.
+// Then the returned function, meant for the list's
+// `onContentSizeChange`, scrolls once more as soon as the message has been measured again with its card:
+// a scroll made before that lands short, with the card's buttons under the composer.
 export function useScrollToElicitation({
   chatId,
   messages,
@@ -24,37 +30,57 @@ export function useScrollToElicitation({
   const interactionId = useSelector(
     () => elicitationState$.pending.get().find((elicitation) => elicitation.chatId === chatId)?.interactionId,
   );
-  const isAwaitingCardLayoutRef = useRef(false);
+  const awaitedCardRef = useRef<AwaitedCard | undefined>(undefined);
 
   // NOTE: Reads the messages of the latest render: the effect and the returned function are made on every render.
-  const scrollToCard = (): boolean => {
+  const getCardMessageIndex = (): number => {
     const messageId = elicitationState$.pending.peek().find((elicitation) => elicitation.chatId === chatId)?.messageId;
-    const index = messages.findIndex((message) => message.id === messageId);
 
-    if (index === -1) {
-      return false;
-    }
+    return messages.findIndex((message) => message.id === messageId);
+  };
 
-    // NOTE: The card is at the bottom of its message, so the message is aligned by its bottom edge, not
-    // by its top: a message taller than the screen would keep the card below the fold.
+  // NOTE: The card is at the bottom of its message, so a message that is not the last one is aligned by its
+  // bottom edge, not by its top: a message taller than the screen would keep the card below the fold.
+  const scrollToMessageBottom = (index: number): void => {
     if (index === messages.length - 1) {
       listRef.current?.scrollToEnd({ animated: true });
     } else {
       listRef.current?.scrollToIndex({ index, viewPosition: 1, viewOffset: bottomInset, animated: true });
     }
-
-    return true;
   };
 
   // NOTE: Runs only when another question takes the first place, not when the messages change.
   useEffect(() => {
-    isAwaitingCardLayoutRef.current = interactionId !== undefined;
-    scrollToCard();
+    const index = getCardMessageIndex();
+
+    if (interactionId === undefined) {
+      awaitedCardRef.current = undefined;
+
+      return;
+    }
+
+    awaitedCardRef.current = { messageHeightBeforeCard: listRef.current?.getLayout(index)?.height };
+
+    if (index === messages.length - 1) {
+      listRef.current?.getNativeScrollRef()?.scrollToEnd({ animated: false });
+    } else if (index !== -1) {
+      scrollToMessageBottom(index);
+    }
   }, [interactionId]);
 
   return (): void => {
-    if (isAwaitingCardLayoutRef.current && scrollToCard()) {
-      isAwaitingCardLayoutRef.current = false;
+    const index = getCardMessageIndex();
+    const awaitedCard = awaitedCardRef.current;
+
+    if (
+      !awaitedCard ||
+      index === -1 ||
+      listRef.current?.getLayout(index)?.height === awaitedCard.messageHeightBeforeCard
+    ) {
+      return;
     }
+
+    awaitedCardRef.current = undefined;
+    scrollToMessageBottom(index);
   };
 }
