@@ -226,6 +226,9 @@
         "BUTTON_SUBMIT": "送信",
         "BUTTON_DECLINE": "拒否",
         "BUTTON_CANCEL": "キャンセル"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "続行するには、このリンクを開いてください:"
       }
     },
     "MODEL_CONTROLS_SHEET": {

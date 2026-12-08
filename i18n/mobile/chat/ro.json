@@ -234,6 +234,9 @@
         "BUTTON_SUBMIT": "Trimite",
         "BUTTON_DECLINE": "Refuză",
         "BUTTON_CANCEL": "Anulează"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "Deschide acest link pentru a continua:"
       }
     },
     "MODEL_CONTROLS_SHEET": {

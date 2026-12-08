@@ -226,6 +226,9 @@
         "BUTTON_SUBMIT": "提交",
         "BUTTON_DECLINE": "拒绝",
         "BUTTON_CANCEL": "取消"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "请打开此链接以继续："
       }
     },
     "MODEL_CONTROLS_SHEET": {
