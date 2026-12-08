@@ -12,6 +12,7 @@ import {
   isTemporaryChatEnforced,
   NEW_CHAT_SELECTION_KEY,
   NEW_CHAT_SYSTEM_PROMPT_KEY,
+  openElicitationChat,
   patchChatList,
   prepareCompleteChatPayload,
   prepareCreateChatPayload,
@@ -91,6 +92,7 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
       adoptChatSelection(id);
       clearPendingSystemPrompt();
       onSuccess?.(id);
+      openElicitationChat(id);
 
       completeChat(
         prepareCompleteChatPayload({
@@ -120,6 +122,7 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
         adoptChatSelection(data.id);
         clearPendingSystemPrompt();
         onSuccess?.(data.id);
+        openElicitationChat(data.id);
         patchChatList({
           id: data.id,
           title: data.title,
