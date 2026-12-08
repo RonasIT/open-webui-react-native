@@ -1,11 +1,13 @@
 import { ReactElement } from 'react';
+import { get, useFormState } from 'react-hook-form';
 import { FormTextInput, FormTextInputProps, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import {
   ElicitationField,
   ElicitationValue,
-  isElicitationValueValid,
+  getElicitationValueError,
 } from '@open-webui-react-native/shared/data-access/api';
 import { ElicitationFormValues } from '../../types';
+import { FieldError } from '../field-error';
 import { FieldLabel } from '../field-label';
 
 interface InputFieldProps extends Omit<FormTextInputProps<ElicitationFormValues, `values.${number}`>, 'rules'> {
@@ -13,6 +15,8 @@ interface InputFieldProps extends Omit<FormTextInputProps<ElicitationFormValues,
 }
 
 export function InputField({ field, ...inputProps }: InputFieldProps): ReactElement {
+  const { errors } = useFormState({ control: inputProps.control, name: inputProps.name });
+
   return (
     <View className='gap-6'>
       {/* NOTE: The label fills the width of a row; in a column it would have no height to fill. */}
@@ -21,9 +25,15 @@ export function InputField({ field, ...inputProps }: InputFieldProps): ReactElem
       </View>
       <FormTextInput
         className='bg-background-primary'
-        rules={{ validate: (value: ElicitationValue | undefined) => isElicitationValueValid(field, value) }}
+        // NOTE: A form of an MCP server is not a login: without these Android offers the saved password of the
+        // device on an email field, and iOS suggests its saved values.
+        autoComplete='off'
+        importantForAutofill='no'
+        textContentType='none'
+        rules={{ validate: (value: ElicitationValue | undefined) => getElicitationValueError(field, value) }}
         {...inputProps}
       />
+      <FieldError field={field} message={get(errors, inputProps.name)?.message} />
     </View>
   );
 }

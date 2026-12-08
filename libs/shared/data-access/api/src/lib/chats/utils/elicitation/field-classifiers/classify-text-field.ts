@@ -1,12 +1,10 @@
-import { ElicitationFieldKind, ElicitationTextFormat } from '../../../enums';
+import { ElicitationFieldKind, ElicitationOptionKey, ElicitationTextFormat } from '../../../enums';
 import { ElicitationFieldClassifier } from '../../../types';
 import { getFiniteNumber } from './get-finite-number';
 
-const optionKeys = ['enum', 'oneOf', 'anyOf'];
-
 export const classifyTextField: ElicitationFieldClassifier = (base, property) => {
   // NOTE: A string with options is a choice, which another classifier takes.
-  if (property.type !== 'string' || optionKeys.some((key) => property[key] !== undefined)) {
+  if (property.type !== 'string' || Object.values(ElicitationOptionKey).some((key) => property[key] !== undefined)) {
     return undefined;
   }
 

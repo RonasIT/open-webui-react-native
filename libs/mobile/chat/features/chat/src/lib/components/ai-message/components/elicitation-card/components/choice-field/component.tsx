@@ -2,17 +2,30 @@ import { ReactElement } from 'react';
 import { useController } from 'react-hook-form';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
-import { ElicitationFieldKind } from '@open-webui-react-native/shared/data-access/api';
+import {
+  ElicitationFieldKind,
+  ElicitationValue,
+  getElicitationValueError,
+} from '@open-webui-react-native/shared/data-access/api';
 import { AskUserOption } from '../../../ask-user-option';
 import { ElicitationFieldProps } from '../../types';
+import { FieldError } from '../field-error';
 import { FieldLabel } from '../field-label';
+
+const getChosenValues = (value: ElicitationValue | undefined): Array<string> => {
+  if (Array.isArray(value)) {
+    return value;
+  }
+
+  return typeof value === 'string' ? [value] : [];
+};
 
 export function ChoiceField({
   field,
   name,
   control,
 }: ElicitationFieldProps<ElicitationFieldKind.CHOICE>): ReactElement {
-  const { options, isMultiple, isRequired, minItems = 0, maxItems = Infinity } = field;
+  const { options, isMultiple } = field;
 
   const {
     field: { value, onChange },
@@ -20,18 +33,10 @@ export function ChoiceField({
   } = useController({
     control,
     name,
-    rules: {
-      required: isRequired,
-      // NOTE: A field with nothing chosen is checked too, so that `minItems` holds for a field left alone.
-      validate: (currentValue) => {
-        const count = Array.isArray(currentValue) ? currentValue.length : 0;
-
-        return !isMultiple || (count >= minItems && count <= maxItems);
-      },
-    },
+    rules: { validate: (currentValue: ElicitationValue | undefined) => getElicitationValueError(field, currentValue) },
   });
 
-  const chosenValues = Array.isArray(value) ? value : typeof value === 'string' ? [value] : [];
+  const chosenValues = getChosenValues(value);
 
   const handleOptionPress = (optionValue: string): void => {
     const isChosen = chosenValues.includes(optionValue);
@@ -61,6 +66,7 @@ export function ChoiceField({
           />
         ))}
       </View>
+      <FieldError field={field} message={fieldState.error?.message} />
     </View>
   );
 }

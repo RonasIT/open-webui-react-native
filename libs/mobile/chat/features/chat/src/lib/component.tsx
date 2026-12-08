@@ -27,10 +27,12 @@ import {
   chatApi,
   ChatGenerationOption,
   chatQueriesKeys,
+  closeElicitationChat,
   createMessagesList,
   getPendingToolCall,
   isFeaturePermitted,
   isTemporaryChatId,
+  openElicitationChat,
   usersApi,
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
@@ -40,7 +42,6 @@ import { webSocketConfig, webSocketState$ } from '@open-webui-react-native/share
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { useAppStateChange } from '@open-webui-react-native/shared/utils/use-app-state-change';
 import { ActiveInputMode } from './enums';
-import { useRegisterOpenChat } from './hooks';
 import { patchNewChat, requestStoreReview } from './utils';
 
 const LazyChatMessagesList = React.lazy(() => import('./components/messages-list/component'));
@@ -178,7 +179,16 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     },
   });
 
-  useRegisterOpenChat(chatId);
+  // NOTE: Pushed screens keep the chat mounted, so this runs on focus, not on mount: the open chat is the
+  // one the person sees. The cleanup runs on blur and on unmount, so a question the person can no longer
+  // see is cancelled.
+  useFocusEffect(
+    useCallback(() => {
+      openElicitationChat(chatId);
+
+      return () => closeElicitationChat(chatId);
+    }, [chatId]),
+  );
 
   // NOTE: Pushed screens keep the chat mounted, so reading aloud stops on blur too
   useFocusEffect(useCallback(() => () => void speechStreamingService.stopContentSpeaking(), [chatId]));

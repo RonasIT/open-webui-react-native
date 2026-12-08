@@ -8,11 +8,10 @@ export class ElicitationRequestData {
   @Expose()
   public message: string;
 
-  // Form mode only: a flat JSON Schema object, camelCase on the wire.
+  // NOTE: A flat JSON Schema object, camelCase on the wire unlike the fields around it.
   @Expose()
   public requestedSchema?: Record<string, unknown>;
 
-  // Url mode only.
   @Expose()
   public url?: string;
 

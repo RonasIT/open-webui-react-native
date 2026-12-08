@@ -182,9 +182,6 @@
     "MESSAGE_FOLLOW_UPS": {
       "TEXT_FOLLOW_UP": "Nachfrage"
     },
-    "ELICITATION_INVALID_FIELDS": {
-      "TEXT_INVALID_VALUE": "{{name}}: Ungültiger Wert"
-    },
     "AI_MESSAGE": {
       "TOOL_OUTPUT_SHEET": {
         "TEXT_INPUT": "Eingabe",
@@ -236,6 +233,19 @@
       },
       "ELICITATION_URL_CARD": {
         "TEXT_OPEN_LINK": "Öffne diesen Link, um fortzufahren:"
+      },
+      "ELICITATION_FIELD_ERROR": {
+        "ERROR_REQUIRED": "Dieses Feld ist erforderlich",
+        "ERROR_TOO_SHORT": {
+          "one": "Mindestens {{count}} Zeichen",
+          "other": "Mindestens {{count}} Zeichen"
+        },
+        "ERROR_BELOW_MINIMUM": "Muss mindestens {{value}} sein",
+        "ERROR_ABOVE_MAXIMUM": "Darf höchstens {{value}} sein",
+        "ERROR_NOT_A_NUMBER": "Geben Sie eine Zahl ein",
+        "ERROR_NOT_A_WHOLE_NUMBER": "Geben Sie eine ganze Zahl ein",
+        "ERROR_TOO_FEW_CHOICES": "Wählen Sie mindestens {{count}}",
+        "ERROR_TOO_MANY_CHOICES": "Wählen Sie höchstens {{count}}"
       }
     },
     "MODEL_CONTROLS_SHEET": {

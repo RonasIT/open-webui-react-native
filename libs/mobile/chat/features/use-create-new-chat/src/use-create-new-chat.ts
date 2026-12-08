@@ -56,13 +56,16 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
     // existed, so the selection is parked under a placeholder key. Move it onto the real id —
     // otherwise the chat screen falls back to the defaults and every later message in the chat
     // silently drops the user's choice.
-    const adoptChatSelection = (chatId: string): void => {
+    const adoptNewChat = (chatId: string): void => {
       const pendingSelection = chatSelectionState$[NEW_CHAT_SELECTION_KEY].peek();
 
       if (pendingSelection) {
         chatSelectionState$[chatId].set(pendingSelection);
         chatSelectionState$[NEW_CHAT_SELECTION_KEY].delete();
       }
+
+      // NOTE: The reply's questions can arrive before the chat screen takes focus and marks itself open.
+      openElicitationChat(chatId);
     };
 
     // NOTE: The system prompt (if any) is already baked into `payload.chat.params.system` above —
@@ -89,10 +92,9 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
       });
 
       queryClient.setQueryData<ChatResponse>(chatQueriesKeys.get(id).queryKey, chatResponse);
-      adoptChatSelection(id);
+      adoptNewChat(id);
       clearPendingSystemPrompt();
       onSuccess?.(id);
-      openElicitationChat(id);
 
       completeChat(
         prepareCompleteChatPayload({
@@ -119,10 +121,9 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
 
         queryClient.setQueryData<ChatResponse>(chatQueriesKeys.get(data.id).queryKey, data);
 
-        adoptChatSelection(data.id);
+        adoptNewChat(data.id);
         clearPendingSystemPrompt();
         onSuccess?.(data.id);
-        openElicitationChat(data.id);
         patchChatList({
           id: data.id,
           title: data.title,

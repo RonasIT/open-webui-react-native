@@ -1,16 +1,9 @@
 import { ElicitationFieldKind } from '../../enums';
 import { ElicitationContentValue, ElicitationField, ElicitationValue } from '../../types';
+import { parseElicitationNumber } from './parse-elicitation-number';
 
-// NOTE: A decimal pad types the decimal separator of the phone's language, a comma in some of them.
-const parseNumber = (text: string, isInteger: boolean): number | undefined => {
-  const trimmedText = text.trim().replace(',', '.');
-  const number = trimmedText ? Number(trimmedText) : NaN;
-
-  return Number.isFinite(number) && (!isInteger || Number.isInteger(number)) ? number : undefined;
-};
-
-// NOTE: `undefined` is an empty field: nothing chosen, nothing typed or an unparseable number. The answer
-// leaves an empty field out.
+// NOTE: `undefined` is an empty field: nothing chosen or nothing typed. The answer leaves an empty
+// field out; a number that does not parse never gets here, the form does not submit with it.
 export function getElicitationContentValue(
   field: ElicitationField,
   value: ElicitationValue | undefined,
@@ -25,6 +18,6 @@ export function getElicitationContentValue(
     case ElicitationFieldKind.TEXT:
       return text || undefined;
     case ElicitationFieldKind.NUMBER:
-      return parseNumber(text, field.isInteger);
+      return parseElicitationNumber(text, field.isInteger);
   }
 }

@@ -73,6 +73,7 @@ export default function ChatMessagesList({
   const previousTouchY = useRef(0);
 
   const { bottom } = useSafeAreaInsets();
+  const listBottomInset = bottom + 120;
   const isOfflineMode = useSelector(appState$.isOfflineMode);
 
   const { showPreviousSibling, showNextSibling, getSiblingsInfo } = useManageMessageSiblings(chatId, history);
@@ -80,11 +81,13 @@ export default function ChatMessagesList({
   const { id }: ChatScreenParams = useLocalSearchParams();
   const { modelId } = useSetSelectedModel(id);
 
-  useScrollToElicitation({ chatId, messages, listRef });
+  const scrollToElicitation = useScrollToElicitation({ chatId, messages, listRef, bottomInset: listBottomInset });
 
   const renderScrollComponent = useCallback((props: ScrollViewProps) => <AppKeyboardChatScrollView {...props} />, []);
 
   const handleContentSizeChange = (): void => {
+    scrollToElicitation();
+
     //NOTE: Needs to wait until the initial scroll to the bottom or content generation finished and not show the ChatBottomButton before
     isScrollToBottomAvailable.current = false;
 
@@ -300,7 +303,7 @@ export default function ChatMessagesList({
       <AppFlashList<Message>
         ref={listRef}
         contentContainerClassName='px-16'
-        contentContainerStyle={{ paddingBottom: bottom + 120 }}
+        contentContainerStyle={{ paddingBottom: listBottomInset }}
         showsVerticalScrollIndicator={false}
         // NOTE: Without it the first tap on a button of a card, such as "Submit", only closes the keyboard.
         keyboardShouldPersistTaps='handled'

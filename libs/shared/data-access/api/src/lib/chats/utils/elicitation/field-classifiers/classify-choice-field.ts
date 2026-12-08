@@ -1,8 +1,19 @@
 import { ElicitationFieldKind } from '../../../enums';
 import { ElicitationFieldClassifier } from '../../../types';
 import { parseElicitationOptions } from '../parse-elicitation-options';
+import { getFiniteNumber } from './get-finite-number';
 
-const getNumber = (value: unknown): number | undefined => (typeof value === 'number' ? value : undefined);
+const getDefaultValue = (
+  defaultValue: unknown,
+  isMultiple: boolean,
+  isOption: (value: unknown) => value is string,
+): string | Array<string> | undefined => {
+  if (isMultiple) {
+    return Array.isArray(defaultValue) ? defaultValue.filter(isOption) : undefined;
+  }
+
+  return isOption(defaultValue) ? defaultValue : undefined;
+};
 
 // NOTE: A property with no `type` but `enum` is not a choice: Open WebUI shows it as unsupported too.
 export const classifyChoiceField: ElicitationFieldClassifier = (base, property) => {
@@ -19,21 +30,14 @@ export const classifyChoiceField: ElicitationFieldClassifier = (base, property) 
   }
 
   const isOption = (value: unknown): value is string => options.some((option) => option.value === value);
-  const defaultValue = isMultiple
-    ? Array.isArray(property.default)
-      ? property.default.filter(isOption)
-      : undefined
-    : isOption(property.default)
-      ? property.default
-      : undefined;
 
   return {
     ...base,
     kind: ElicitationFieldKind.CHOICE,
     options,
     isMultiple,
-    minItems: isMultiple ? getNumber(property.minItems) : undefined,
-    maxItems: isMultiple ? getNumber(property.maxItems) : undefined,
-    defaultValue,
+    minItems: isMultiple ? getFiniteNumber(property.minItems) : undefined,
+    maxItems: isMultiple ? getFiniteNumber(property.maxItems) : undefined,
+    defaultValue: getDefaultValue(property.default, isMultiple, isOption),
   };
 };

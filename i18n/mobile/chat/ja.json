@@ -181,9 +181,6 @@
     "MESSAGE_FOLLOW_UPS": {
       "TEXT_FOLLOW_UP": "フォローアップ"
     },
-    "ELICITATION_INVALID_FIELDS": {
-      "TEXT_INVALID_VALUE": "{{name}}: 無効な値です"
-    },
     "AI_MESSAGE": {
       "TOOL_OUTPUT_SHEET": {
         "TEXT_INPUT": "入力",
@@ -232,6 +229,18 @@
       },
       "ELICITATION_URL_CARD": {
         "TEXT_OPEN_LINK": "続行するには、このリンクを開いてください:"
+      },
+      "ELICITATION_FIELD_ERROR": {
+        "ERROR_REQUIRED": "この項目は必須です",
+        "ERROR_TOO_SHORT": {
+          "other": "{{count}}文字以上で入力してください"
+        },
+        "ERROR_BELOW_MINIMUM": "{{value}}以上にしてください",
+        "ERROR_ABOVE_MAXIMUM": "{{value}}以下にしてください",
+        "ERROR_NOT_A_NUMBER": "数値を入力してください",
+        "ERROR_NOT_A_WHOLE_NUMBER": "整数を入力してください",
+        "ERROR_TOO_FEW_CHOICES": "{{count}}個以上選択してください",
+        "ERROR_TOO_MANY_CHOICES": "{{count}}個まで選択してください"
       }
     },
     "MODEL_CONTROLS_SHEET": {

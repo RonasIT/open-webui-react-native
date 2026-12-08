@@ -4,9 +4,8 @@ import { ElicitationAction } from '../enums';
 import { ElicitationAck, ElicitationAnswer, PendingElicitation } from '../types';
 
 interface ElicitationState {
-  // Questions in the order they arrived: the first one of a message is the one its card shows.
+  // NOTE: In the order the questions arrived: the first one of a message is the one its card shows.
   pending: Array<PendingElicitation>;
-  // The chat on screen; `undefined` until a chat is opened.
   openChatId?: string;
 }
 
@@ -28,7 +27,7 @@ export function getActiveElicitation(messageId: string): PendingElicitation | un
   return elicitationState$.pending.get().find((elicitation) => elicitation.messageId === messageId);
 }
 
-// Forgets a question without answering it: the backend already closed it.
+// NOTE: Forgets a question without answering it, for a question the backend already closed.
 export function dropElicitation(interactionId: string): void {
   acksByInteractionId.delete(interactionId);
   elicitationState$.pending.set((pending) =>
@@ -44,11 +43,17 @@ export function answerElicitation(interactionId: string, answer: ElicitationAnsw
   ack?.(answer);
 }
 
+function cancelElicitations(interactionIds: Array<string>): void {
+  interactionIds.forEach((interactionId) => answerElicitation(interactionId, { action: ElicitationAction.CANCEL }));
+}
+
 export function cancelElicitationsForChat(chatId: string): void {
-  elicitationState$.pending
-    .peek()
-    .filter((elicitation) => elicitation.chatId === chatId)
-    .forEach(({ interactionId }) => answerElicitation(interactionId, { action: ElicitationAction.CANCEL }));
+  cancelElicitations(
+    elicitationState$.pending
+      .peek()
+      .filter((elicitation) => elicitation.chatId === chatId)
+      .map(({ interactionId }) => interactionId),
+  );
 }
 
 export function openElicitationChat(chatId: string): void {
@@ -71,9 +76,7 @@ function dropAllElicitations(): void {
 }
 
 export function cancelAllElicitations(): void {
-  const interactionIds = [...acksByInteractionId.keys()];
-
-  interactionIds.forEach((interactionId) => answerElicitation(interactionId, { action: ElicitationAction.CANCEL }));
+  cancelElicitations([...acksByInteractionId.keys()]);
 }
 
 // NOTE: A dropped socket takes the questions with it, so nothing is acknowledged: the map is empty
