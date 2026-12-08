@@ -25,6 +25,11 @@ export function InputField({ field, ...inputProps }: InputFieldProps): ReactElem
       </View>
       <FormTextInput
         className='bg-background-primary'
+        // NOTE: A form of an MCP server is not a login: without these Android offers the saved password of the
+        // device on an email field, and iOS suggests its saved values.
+        autoComplete='off'
+        importantForAutofill='no'
+        textContentType='none'
         rules={{ validate: (value: ElicitationValue | undefined) => getElicitationValueError(field, value) }}
         {...inputProps}
       />
