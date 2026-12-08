@@ -219,6 +219,13 @@
         "BUTTON_NEXT": "下一步",
         "BUTTON_SUBMIT": "发送",
         "BUTTON_DENY": "跳过"
+      },
+      "ELICITATION_CARD": {
+        "TEXT_REQUIRED": "必填",
+        "TEXT_UNSUPPORTED_INPUT_FORMAT": "不支持的输入格式",
+        "BUTTON_SUBMIT": "提交",
+        "BUTTON_DECLINE": "拒绝",
+        "BUTTON_CANCEL": "取消"
       }
     },
     "MODEL_CONTROLS_SHEET": {

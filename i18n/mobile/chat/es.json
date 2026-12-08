@@ -223,6 +223,13 @@
         "BUTTON_NEXT": "Siguiente",
         "BUTTON_SUBMIT": "Enviar",
         "BUTTON_DENY": "Omitir"
+      },
+      "ELICITATION_CARD": {
+        "TEXT_REQUIRED": "obligatorio",
+        "TEXT_UNSUPPORTED_INPUT_FORMAT": "Formato de entrada no compatible",
+        "BUTTON_SUBMIT": "Enviar",
+        "BUTTON_DECLINE": "Rechazar",
+        "BUTTON_CANCEL": "Cancelar"
       }
     },
     "MODEL_CONTROLS_SHEET": {

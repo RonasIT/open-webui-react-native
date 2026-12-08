@@ -227,6 +227,13 @@
         "BUTTON_NEXT": "Далее",
         "BUTTON_SUBMIT": "Отправить",
         "BUTTON_DENY": "Пропустить"
+      },
+      "ELICITATION_CARD": {
+        "TEXT_REQUIRED": "обязательно",
+        "TEXT_UNSUPPORTED_INPUT_FORMAT": "Неподдерживаемый формат ввода",
+        "BUTTON_SUBMIT": "Отправить",
+        "BUTTON_DECLINE": "Отклонить",
+        "BUTTON_CANCEL": "Отмена"
       }
     },
     "MODEL_CONTROLS_SHEET": {

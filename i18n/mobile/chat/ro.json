@@ -227,6 +227,13 @@
         "BUTTON_NEXT": "Următorul",
         "BUTTON_SUBMIT": "Trimite",
         "BUTTON_DENY": "Omite"
+      },
+      "ELICITATION_CARD": {
+        "TEXT_REQUIRED": "obligatoriu",
+        "TEXT_UNSUPPORTED_INPUT_FORMAT": "Format de intrare neacceptat",
+        "BUTTON_SUBMIT": "Trimite",
+        "BUTTON_DECLINE": "Refuză",
+        "BUTTON_CANCEL": "Anulează"
       }
     },
     "MODEL_CONTROLS_SHEET": {

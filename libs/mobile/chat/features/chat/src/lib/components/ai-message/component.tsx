@@ -36,7 +36,7 @@ import { ChatImagesGroup } from '../images';
 import { ReasoningCard } from '../reasoning-card';
 import { SkeletonMessage } from '../skeleton-message';
 import { ToolCallCard } from '../tool-call-card';
-import { AskUserCard, ToolApprovalCard } from './components';
+import { AskUserCard, ElicitationCard, ToolApprovalCard } from './components';
 
 interface ChatAiMessageProps {
   message: Message;
@@ -181,6 +181,7 @@ export function ChatAiMessage({
           />
         </View>
       )}
+      <ElicitationCard messageId={message.id} />
       {rows.length > 0 && (
         <View className='mt-8 gap-8'>
           {rows.map((row) =>

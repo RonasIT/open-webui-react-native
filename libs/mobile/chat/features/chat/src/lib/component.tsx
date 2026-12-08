@@ -40,6 +40,7 @@ import { webSocketConfig, webSocketState$ } from '@open-webui-react-native/share
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { useAppStateChange } from '@open-webui-react-native/shared/utils/use-app-state-change';
 import { ActiveInputMode } from './enums';
+import { useRegisterOpenChat } from './hooks';
 import { patchNewChat, requestStoreReview } from './utils';
 
 const LazyChatMessagesList = React.lazy(() => import('./components/messages-list/component'));
@@ -176,6 +177,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       }
     },
   });
+
+  useRegisterOpenChat(chatId);
 
   // NOTE: Pushed screens keep the chat mounted, so reading aloud stops on blur too
   useFocusEffect(useCallback(() => () => void speechStreamingService.stopContentSpeaking(), [chatId]));
