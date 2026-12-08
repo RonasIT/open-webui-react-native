@@ -1,7 +1,11 @@
-// NOTE: The values double as the `message` of a React Hook Form error, which is how the form card
-// tells the number of choices (the only error it prints under the form) from the other errors.
+// NOTE: The values are the `message` of a React Hook Form error: the caption under a field reads it.
 export enum ElicitationValueError {
   REQUIRED = 'required',
-  INVALID = 'invalid',
-  CHOICE_COUNT = 'choice_count',
+  TOO_SHORT = 'too_short',
+  BELOW_MINIMUM = 'below_minimum',
+  ABOVE_MAXIMUM = 'above_maximum',
+  NOT_A_NUMBER = 'not_a_number',
+  NOT_A_WHOLE_NUMBER = 'not_a_whole_number',
+  TOO_FEW_CHOICES = 'too_few_choices',
+  TOO_MANY_CHOICES = 'too_many_choices',
 }

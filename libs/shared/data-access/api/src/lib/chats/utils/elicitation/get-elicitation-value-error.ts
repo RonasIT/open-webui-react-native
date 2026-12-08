@@ -16,9 +16,11 @@ const getChoiceError = (
     return missingError;
   }
 
-  const isCountValid = value.length >= (field.minItems ?? 0) && value.length <= (field.maxItems ?? Infinity);
+  if (value.length < (field.minItems ?? 0)) {
+    return ElicitationValueError.TOO_FEW_CHOICES;
+  }
 
-  return isCountValid ? undefined : ElicitationValueError.CHOICE_COUNT;
+  return value.length > (field.maxItems ?? Infinity) ? ElicitationValueError.TOO_MANY_CHOICES : undefined;
 };
 
 const getNumberError = (
@@ -33,10 +35,16 @@ const getNumberError = (
   }
 
   const number = parseElicitationNumber(text, field.isInteger);
-  const isNumberValid =
-    number !== undefined && number >= (field.minimum ?? -Infinity) && number <= (field.maximum ?? Infinity);
 
-  return isNumberValid ? undefined : ElicitationValueError.INVALID;
+  if (number === undefined) {
+    return field.isInteger ? ElicitationValueError.NOT_A_WHOLE_NUMBER : ElicitationValueError.NOT_A_NUMBER;
+  }
+
+  if (number < (field.minimum ?? -Infinity)) {
+    return ElicitationValueError.BELOW_MINIMUM;
+  }
+
+  return number > (field.maximum ?? Infinity) ? ElicitationValueError.ABOVE_MAXIMUM : undefined;
 };
 
 // NOTE: The one owner of what a valid value is, like the web where the limits are HTML attributes
@@ -63,7 +71,7 @@ export function getElicitationValueError(
         return missingError;
       }
 
-      return text.length >= (field.minLength ?? 0) ? undefined : ElicitationValueError.INVALID;
+      return text.length >= (field.minLength ?? 0) ? undefined : ElicitationValueError.TOO_SHORT;
     }
   }
 }

@@ -6,12 +6,10 @@ import {
   answerElicitation,
   buildElicitationContent,
   ElicitationAction,
-  ElicitationValueError,
   getElicitationDefaultValues,
 } from '@open-webui-react-native/shared/data-access/api';
 import { ElicitationCardContentProps, ElicitationFieldProps, ElicitationFormValues } from '../../types';
 import { CardLayout } from '../card-layout';
-import { InvalidFields } from '../invalid-fields';
 import { elicitationFieldComponentByKind } from './config';
 
 export function FormCard({ elicitation }: ElicitationCardContentProps): ReactElement {
@@ -23,13 +21,9 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
   const isSupported = elicitation.fields !== undefined;
   const fields = elicitation.fields ?? [];
 
-  const {
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<ElicitationFormValues>({
+  const { control, handleSubmit } = useForm<ElicitationFormValues>({
     defaultValues: { values: getElicitationDefaultValues(fields) },
-    // NOTE: A form that cannot be sent only marks the fields it stops at; it does not open the keyboard.
+    // NOTE: A form that cannot be sent shows the reason under the fields it stops at; it does not open the keyboard.
     shouldFocusError: false,
   });
 
@@ -38,11 +32,6 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
       action: ElicitationAction.ACCEPT,
       content: buildElicitationContent(fields, values),
     }),
-  );
-
-  // NOTE: Only a wrong number of choices is told under the form; every other error is shown on the field itself.
-  const invalidChoiceFields = fields.filter(
-    (_, index) => errors.values?.[index]?.message === ElicitationValueError.CHOICE_COUNT,
   );
 
   return (
@@ -62,7 +51,6 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
           name={`values.${index}`}
           control={control} />;
       })}
-      {!!invalidChoiceFields.length && <InvalidFields fields={invalidChoiceFields} />}
     </CardLayout>
   );
 }
