@@ -21,12 +21,15 @@ export function ElicitationCard({ messageId, onLayout }: ElicitationCardProps): 
   const Card = elicitationCardByMode[elicitation.mode];
 
   return (
+    // NOTE: Keyed by question so the wrapper mounts again for the next one and reports its layout, even when the
+    // next card has the same size; `collapsable={false}` keeps the view measurable on Android.
     <View
+      key={elicitation.interactionId}
       ref={cardRef}
+      collapsable={false}
       className='mt-8'
       onLayout={() => onLayout?.(elicitation.interactionId, cardRef.current)}>
-      {/* NOTE: Keyed by question so the form starts over when the next one takes the card's place. */}
-      <Card key={elicitation.interactionId} elicitation={elicitation} />
+      <Card elicitation={elicitation} />
     </View>
   );
 }
