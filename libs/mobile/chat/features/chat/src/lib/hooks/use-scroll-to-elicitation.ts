@@ -15,6 +15,9 @@ interface UseScrollToElicitationParams {
 }
 
 const CARD_TOP_MARGIN = 8;
+const MIN_CORRECTION = 2;
+const CORRECTION_LIMIT = 120;
+const CORRECTION_DELAY = 700;
 
 // NOTE: A question waits only so long for an answer, so its card has to be brought into view even when the
 // person scrolled away. It takes two steps. When the question arrives, the scroll view itself jumps to the end
@@ -58,6 +61,33 @@ export function useScrollToElicitation({
   // which does not depend on where the list is scrolled and so needs no scroll offset: the offset the list reports
   // is late right after a jump. A card that fits above the composer is brought in with its bottom edge above the
   // composer; a taller one is aligned by its top, so the title shows and the fields are reached by scrolling.
+  // `maxCorrection` is the farthest the list may be from its target to be moved again.
+  const scrollToCard = useCallback(
+    (card: View | null, maxCorrection: number): void => {
+      listContainerRef.current?.measureInWindow((_listX, listY, _listWidth, listHeight) => {
+        listHeaderRef.current?.measureInWindow((_headerX, headerY) => {
+          card?.measureInWindow((_cardX, cardY, _cardWidth, cardHeight) => {
+            const cardTop = cardY - headerY;
+            const visibleHeight = listHeight - keyboardHeightRef.current - bottomInset - CARD_TOP_MARGIN;
+            const offset = Math.max(
+              0,
+              cardHeight > visibleHeight ? cardTop - CARD_TOP_MARGIN : cardTop + cardHeight - visibleHeight,
+            );
+            const distance = Math.abs(offset - (listY - headerY));
+
+            if (distance > MIN_CORRECTION && distance < maxCorrection) {
+              listRef.current?.scrollToOffset({ offset, animated: true });
+            }
+          });
+        });
+      });
+    },
+    [listRef, listContainerRef, listHeaderRef, bottomInset],
+  );
+
+  // NOTE: Items the list has not laid out yet are measured while it scrolls, and the content they change moves
+  // the card under a scroll whose target is already set: on a device the card stopped 44 dp past its place. So
+  // the card is measured and scrolled to once more when the first scroll is over.
   return useCallback(
     (cardInteractionId: string, card: View | null): void => {
       if (scrolledInteractionIdRef.current === cardInteractionId) {
@@ -65,20 +95,9 @@ export function useScrollToElicitation({
       }
 
       scrolledInteractionIdRef.current = cardInteractionId;
-
-      listContainerRef.current?.measureInWindow((_listX, _listY, _listWidth, listHeight) => {
-        listHeaderRef.current?.measureInWindow((_headerX, headerY) => {
-          card?.measureInWindow((_cardX, cardY, _cardWidth, cardHeight) => {
-            const cardTop = cardY - headerY;
-            const visibleHeight = listHeight - keyboardHeightRef.current - bottomInset - CARD_TOP_MARGIN;
-            const offset =
-              cardHeight > visibleHeight ? cardTop - CARD_TOP_MARGIN : cardTop + cardHeight - visibleHeight;
-
-            listRef.current?.scrollToOffset({ offset: Math.max(0, offset), animated: true });
-          });
-        });
-      });
+      scrollToCard(card, Infinity);
+      setTimeout(() => scrollToCard(card, CORRECTION_LIMIT), CORRECTION_DELAY);
     },
-    [listRef, listContainerRef, listHeaderRef, bottomInset],
+    [scrollToCard],
   );
 }
