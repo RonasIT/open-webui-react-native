@@ -3,7 +3,13 @@ import { FlashList } from '@shopify/flash-list';
 import { useLocalSearchParams } from 'expo-router';
 import { delay } from 'lodash-es';
 import React, { ReactElement, useCallback, useRef } from 'react';
-import { GestureResponderEvent, NativeScrollEvent, NativeSyntheticEvent, ScrollViewProps } from 'react-native';
+import {
+  GestureResponderEvent,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  ScrollViewProps,
+  View as RNView,
+} from 'react-native';
 import { useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AiMessageActions } from '@open-webui-react-native/mobile/chat/features/ai-message-actions';
@@ -65,6 +71,8 @@ export default function ChatMessagesList({
   canDeleteMessages,
 }: ChatMessagesListProps): ReactElement {
   const listRef = useRef<React.ComponentRef<typeof FlashList<Message>>>(null);
+  const listContainerRef = useRef<RNView>(null);
+  const listHeaderRef = useRef<RNView>(null);
   const isScrollToBottomAvailable = useRef(false);
   const isScrollToBottomAvailableTimeout = useRef<NodeJS.Timeout | null | number>(null); //NOTE: number needs to fix pipeline lint error
   const isScrollToBottomVisible = useSharedValue(0);
@@ -81,13 +89,18 @@ export default function ChatMessagesList({
   const { id }: ChatScreenParams = useLocalSearchParams();
   const { modelId } = useSetSelectedModel(id);
 
-  const scrollToElicitation = useScrollToElicitation({ chatId, messages, listRef, bottomInset: listBottomInset });
+  const handleElicitationCardLayout = useScrollToElicitation({
+    chatId,
+    messages,
+    listRef,
+    listContainerRef,
+    listHeaderRef,
+    bottomInset: listBottomInset,
+  });
 
   const renderScrollComponent = useCallback((props: ScrollViewProps) => <AppKeyboardChatScrollView {...props} />, []);
 
   const handleContentSizeChange = (): void => {
-    scrollToElicitation();
-
     //NOTE: Needs to wait until the initial scroll to the bottom or content generation finished and not show the ChatBottomButton before
     isScrollToBottomAvailable.current = false;
 
@@ -260,6 +273,7 @@ export default function ChatMessagesList({
             onFollowUpPress={handleFollowUpPress}
             isResponseGenerating={isResponseGenerating}
             isSkeleton={isSkeleton}
+            onElicitationCardLayout={handleElicitationCardLayout}
           />
         </AiMessageActions>
       ) : (
@@ -295,11 +309,12 @@ export default function ChatMessagesList({
       isResponseGenerating,
       isOfflineMode,
       canDeleteMessages,
+      handleElicitationCardLayout,
     ],
   );
 
   return (
-    <View className='relative flex-1'>
+    <View ref={listContainerRef} className='relative flex-1'>
       <AppFlashList<Message>
         ref={listRef}
         contentContainerClassName='px-16'
@@ -312,6 +327,7 @@ export default function ChatMessagesList({
         getItemType={(item) => item.role}
         ItemSeparatorComponent={() => <View className='h-20' />}
         data={messages}
+        ListHeaderComponent={<View ref={listHeaderRef} collapsable={false} />}
         renderItem={renderItem}
         maintainVisibleContentPosition={{
           startRenderingFromBottom: true,

@@ -1,5 +1,6 @@
 import { useSelector } from '@legendapp/state/react';
 import { Fragment, ReactElement, useMemo } from 'react';
+import { View as RNView } from 'react-native';
 import { FollowUpsList } from '@open-webui-react-native/mobile/chat/features/follow-ups-list';
 import { MessageVersionControls } from '@open-webui-react-native/mobile/chat/features/message-version-controls';
 import { SourceCitationModal } from '@open-webui-react-native/mobile/chat/features/source-citation-modal';
@@ -46,6 +47,7 @@ interface ChatAiMessageProps {
   isResponseGenerating: boolean;
   isSkeleton: boolean;
   onFollowUpPress: (text: string) => void;
+  onElicitationCardLayout?: (interactionId: string, card: RNView | null) => void;
   isEditing?: boolean;
   onPreviousSibling?: UseSiblingMessagesReturn['showPreviousSibling'];
   onNextSibling?: UseSiblingMessagesReturn['showNextSibling'];
@@ -63,6 +65,7 @@ export function ChatAiMessage({
   isResponseGenerating,
   isSkeleton,
   onFollowUpPress,
+  onElicitationCardLayout,
 }: ChatAiMessageProps): ReactElement {
   const {
     content: text,
@@ -181,7 +184,7 @@ export function ChatAiMessage({
           />
         </View>
       )}
-      <ElicitationCard messageId={message.id} />
+      <ElicitationCard messageId={message.id} onLayout={onElicitationCardLayout} />
       {rows.length > 0 && (
         <View className='mt-8 gap-8'>
           {rows.map((row) =>

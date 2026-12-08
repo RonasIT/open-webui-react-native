@@ -1,86 +1,84 @@
 import { useSelector } from '@legendapp/state/react';
 import { FlashListRef } from '@shopify/flash-list';
-import { RefObject, useEffect, useRef } from 'react';
+import { RefObject, useCallback, useEffect, useRef } from 'react';
+import { View } from 'react-native';
+import { useKeyboardState } from 'react-native-keyboard-controller';
 import { elicitationState$, Message } from '@open-webui-react-native/shared/data-access/api';
 
 interface UseScrollToElicitationParams {
   chatId: string;
   messages: Array<Message>;
   listRef: RefObject<FlashListRef<Message> | null>;
+  listContainerRef: RefObject<View | null>;
+  listHeaderRef: RefObject<View | null>;
   bottomInset: number;
 }
 
-interface AwaitedCard {
-  messageHeightBeforeCard?: number;
-}
+const CARD_TOP_MARGIN = 8;
 
-// NOTE: A person who scrolled up stopped the list from following new content, and a question waits
-// only so long for an answer, so its card has to be brought into view, in two steps. When the question
-// arrives, the scroll view itself jumps to the end of its content: from far above, the list's own
-// `scrollToEnd` and `scrollToIndex` did not move the list on a device, and the jump mounts the message.
-// Then the returned function, meant for the list's
-// `onContentSizeChange`, scrolls once more as soon as the message has been measured again with its card:
-// a scroll made before that lands short, with the card's buttons under the composer.
+// NOTE: A question waits only so long for an answer, so its card has to be brought into view even when the
+// person scrolled away. It takes two steps. When the question arrives, the scroll view itself jumps to the end
+// of its content (the list's own `scrollToEnd` and `scrollToIndex` did not move the list on a device from far
+// above), which mounts the message: a message that is not mounted has no card to measure. Then the returned
+// function, meant for the `onLayout` of the card, scrolls to the card once it has been laid out. The height of
+// the message the list reports does not change when the card appears, so only the card itself can tell its size.
 export function useScrollToElicitation({
   chatId,
   messages,
   listRef,
+  listContainerRef,
+  listHeaderRef,
   bottomInset,
-}: UseScrollToElicitationParams): () => void {
+}: UseScrollToElicitationParams): (interactionId: string, card: View | null) => void {
   const interactionId = useSelector(
     () => elicitationState$.pending.get().find((elicitation) => elicitation.chatId === chatId)?.interactionId,
   );
-  const awaitedCardRef = useRef<AwaitedCard | undefined>(undefined);
-
-  // NOTE: Reads the messages of the latest render: the effect and the returned function are made on every render.
-  const getCardMessageIndex = (): number => {
-    const messageId = elicitationState$.pending.peek().find((elicitation) => elicitation.chatId === chatId)?.messageId;
-
-    return messages.findIndex((message) => message.id === messageId);
-  };
-
-  // NOTE: The card is at the bottom of its message, so a message that is not the last one is aligned by its
-  // bottom edge, not by its top: a message taller than the screen would keep the card below the fold.
-  const scrollToMessageBottom = (index: number): void => {
-    if (index === messages.length - 1) {
-      listRef.current?.scrollToEnd({ animated: true });
-    } else {
-      listRef.current?.scrollToIndex({ index, viewPosition: 1, viewOffset: bottomInset, animated: true });
-    }
-  };
+  const scrolledInteractionIdRef = useRef<string | undefined>(undefined);
+  // NOTE: Kept in a ref so that the returned function stays the same while the keyboard opens and closes.
+  const keyboardHeightRef = useRef(0);
+  keyboardHeightRef.current = useKeyboardState((state) => state.height);
 
   // NOTE: Runs only when another question takes the first place, not when the messages change.
   useEffect(() => {
-    const index = getCardMessageIndex();
+    const messageId = elicitationState$.pending.peek().find((elicitation) => elicitation.chatId === chatId)?.messageId;
+    const index = messages.findIndex((message) => message.id === messageId);
 
-    if (interactionId === undefined) {
-      awaitedCardRef.current = undefined;
-
+    if (interactionId === undefined || index === -1) {
       return;
     }
-
-    awaitedCardRef.current = { messageHeightBeforeCard: listRef.current?.getLayout(index)?.height };
 
     if (index === messages.length - 1) {
       listRef.current?.getNativeScrollRef()?.scrollToEnd({ animated: false });
-    } else if (index !== -1) {
-      scrollToMessageBottom(index);
+    } else {
+      listRef.current?.scrollToIndex({ index, viewPosition: 1, viewOffset: bottomInset, animated: false });
     }
   }, [interactionId]);
 
-  return (): void => {
-    const index = getCardMessageIndex();
-    const awaitedCard = awaitedCardRef.current;
+  // NOTE: The position of the card in the content of the list is its distance to the empty header of the list,
+  // which does not depend on where the list is scrolled and so needs no scroll offset: the offset the list reports
+  // is late right after a jump. A card that fits above the composer is brought in with its bottom edge above the
+  // composer; a taller one is aligned by its top, so the title shows and the fields are reached by scrolling.
+  return useCallback(
+    (cardInteractionId: string, card: View | null): void => {
+      if (scrolledInteractionIdRef.current === cardInteractionId) {
+        return;
+      }
 
-    if (
-      !awaitedCard ||
-      index === -1 ||
-      listRef.current?.getLayout(index)?.height === awaitedCard.messageHeightBeforeCard
-    ) {
-      return;
-    }
+      scrolledInteractionIdRef.current = cardInteractionId;
 
-    awaitedCardRef.current = undefined;
-    scrollToMessageBottom(index);
-  };
+      listContainerRef.current?.measureInWindow((_listX, _listY, _listWidth, listHeight) => {
+        listHeaderRef.current?.measureInWindow((_headerX, headerY) => {
+          card?.measureInWindow((_cardX, cardY, _cardWidth, cardHeight) => {
+            const cardTop = cardY - headerY;
+            const visibleHeight = listHeight - keyboardHeightRef.current - bottomInset - CARD_TOP_MARGIN;
+            const offset =
+              cardHeight > visibleHeight ? cardTop - CARD_TOP_MARGIN : cardTop + cardHeight - visibleHeight;
+
+            listRef.current?.scrollToOffset({ offset: Math.max(0, offset), animated: true });
+          });
+        });
+      });
+    },
+    [listRef, listContainerRef, listHeaderRef, bottomInset],
+  );
 }
