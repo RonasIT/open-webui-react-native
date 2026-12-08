@@ -31,3 +31,4 @@ export * from './get-available-generation-options';
 export * from './resolve-default-generation-options';
 export * from './details-edit-markers';
 export * from './background-request';
+export * from './elicitation';
