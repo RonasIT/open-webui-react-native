@@ -4,7 +4,8 @@ import {
   ElicitationMode,
   ElicitationRequestData,
 } from '@open-webui-react-native/shared/data-access/websocket';
-import { enqueueElicitation } from '../../elicitation';
+import { elicitationState$, enqueueElicitation } from '../../elicitation';
+import { ElicitationAction } from '../../enums';
 import { ElicitationAck } from '../../types';
 import { parseElicitationFields } from '../elicitation';
 
@@ -15,6 +16,15 @@ export function handleElicitationRequestEvent(socketResponse: ChatEventBase, ack
   }
 
   const { chatId, messageId } = socketResponse;
+
+  // NOTE: A question for a chat that is not on screen has nobody to answer it, so the backend is
+  // told at once instead of waiting out its timeout.
+  if (chatId !== elicitationState$.openChatId.peek()) {
+    ack({ action: ElicitationAction.CANCEL });
+
+    return;
+  }
+
   const data = plainToInstance(ElicitationRequestData, socketResponse.data.data);
   const mode = data.mode === ElicitationMode.URL ? ElicitationMode.URL : ElicitationMode.FORM;
 

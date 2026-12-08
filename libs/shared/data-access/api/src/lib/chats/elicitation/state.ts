@@ -44,6 +44,27 @@ export function answerElicitation(interactionId: string, answer: ElicitationAnsw
   ack?.(answer);
 }
 
+export function cancelElicitationsForChat(chatId: string): void {
+  elicitationState$.pending
+    .peek()
+    .filter((elicitation) => elicitation.chatId === chatId)
+    .forEach(({ interactionId }) => answerElicitation(interactionId, { action: ElicitationAction.CANCEL }));
+}
+
+export function openElicitationChat(chatId: string): void {
+  elicitationState$.openChatId.set(chatId);
+}
+
+// NOTE: Another chat may already be marked as the open one (a chat pushed over this one), so the mark
+// is cleared only when it is still this chat's.
+export function closeElicitationChat(chatId: string): void {
+  cancelElicitationsForChat(chatId);
+
+  if (elicitationState$.openChatId.peek() === chatId) {
+    elicitationState$.openChatId.set(undefined);
+  }
+}
+
 function dropAllElicitations(): void {
   acksByInteractionId.clear();
   elicitationState$.pending.set([]);
