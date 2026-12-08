@@ -38,8 +38,13 @@ export function AppBottomSheetKeyboardAwareScrollView({
   children,
   ...restProps
 }: PropsWithChildren<AppKeyboardAwareScrollViewProps>): ReactElement {
+  // NOTE: Without `handled`, a tap on a floating label while another field is focused is swallowed by
+  // the scroll view: it only closes the keyboard instead of focusing the field.
   return (
-    <CustomizedBottomSheetKeyboardAwareScrollView showsVerticalScrollIndicator={false} {...restProps}>
+    <CustomizedBottomSheetKeyboardAwareScrollView
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps='handled'
+      {...restProps}>
       {children}
     </CustomizedBottomSheetKeyboardAwareScrollView>
   );
