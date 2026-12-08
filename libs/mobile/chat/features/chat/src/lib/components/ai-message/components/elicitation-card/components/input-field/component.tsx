@@ -3,7 +3,7 @@ import { FormTextInput, FormTextInputProps, View } from '@open-webui-react-nativ
 import {
   ElicitationField,
   ElicitationValue,
-  isElicitationValueValid,
+  getElicitationValueError,
 } from '@open-webui-react-native/shared/data-access/api';
 import { ElicitationFormValues } from '../../types';
 import { FieldLabel } from '../field-label';
@@ -21,7 +21,7 @@ export function InputField({ field, ...inputProps }: InputFieldProps): ReactElem
       </View>
       <FormTextInput
         className='bg-background-primary'
-        rules={{ validate: (value: ElicitationValue | undefined) => isElicitationValueValid(field, value) }}
+        rules={{ validate: (value: ElicitationValue | undefined) => getElicitationValueError(field, value) }}
         {...inputProps}
       />
     </View>

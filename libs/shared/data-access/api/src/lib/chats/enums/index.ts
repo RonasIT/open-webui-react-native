@@ -9,3 +9,5 @@ export * from './built-in-tool-name';
 export * from './elicitation-action';
 export * from './elicitation-field-kind';
 export * from './elicitation-text-format';
+export * from './elicitation-option-key';
+export * from './elicitation-value-error';

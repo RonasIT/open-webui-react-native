@@ -6,6 +6,7 @@ import {
   answerElicitation,
   buildElicitationContent,
   ElicitationAction,
+  ElicitationValueError,
   getElicitationDefaultValues,
 } from '@open-webui-react-native/shared/data-access/api';
 import { ElicitationCardContentProps, ElicitationFieldProps, ElicitationFormValues } from '../../types';
@@ -17,7 +18,9 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
   const translate = useTranslation('CHAT.AI_MESSAGE.ELICITATION_CARD');
 
   const { interactionId } = elicitation;
-  // NOTE: `undefined` means the form has a field the app cannot show: no fields, so nothing to submit.
+  // NOTE: `undefined` means the form has a field the app cannot show, so there is nothing to submit; an
+  // empty array is a form with nothing to fill in, which is submitted as it is.
+  const isSupported = elicitation.fields !== undefined;
   const fields = elicitation.fields ?? [];
 
   const {
@@ -37,15 +40,14 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
     }),
   );
 
-  // NOTE: Only a failed `validate` rule (the number of choices) is told under the form; a missing choice
-  // of a required field is shown on the field itself.
-  const invalidTitles = fields
-    .filter((_, index) => errors.values?.[index]?.type === 'validate')
-    .map((field) => field.title);
+  // NOTE: Only a wrong number of choices is told under the form; every other error is shown on the field itself.
+  const invalidChoiceFields = fields.filter(
+    (_, index) => errors.values?.[index]?.message === ElicitationValueError.CHOICE_COUNT,
+  );
 
   return (
-    <CardLayout elicitation={elicitation} onSubmitPress={fields.length ? handleSubmitPress : undefined}>
-      {!elicitation.fields && (
+    <CardLayout elicitation={elicitation} onSubmitPress={isSupported ? handleSubmitPress : undefined}>
+      {!isSupported && (
         <AppText className='text-sm-sm sm:text-sm text-text-secondary'>
           {translate('TEXT_UNSUPPORTED_INPUT_FORMAT')}
         </AppText>
@@ -60,7 +62,7 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
           name={`values.${index}`}
           control={control} />;
       })}
-      {!!invalidTitles.length && <InvalidFields titles={invalidTitles} />}
+      {!!invalidChoiceFields.length && <InvalidFields fields={invalidChoiceFields} />}
     </CardLayout>
   );
 }
