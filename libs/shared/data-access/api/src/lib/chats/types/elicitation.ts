@@ -1,5 +1,5 @@
 import { ElicitationMode } from '@open-webui-react-native/shared/data-access/websocket';
-import { ElicitationAction, ElicitationFieldKind } from '../enums';
+import { ElicitationAction, ElicitationFieldKind, ElicitationTextFormat } from '../enums';
 
 export interface ElicitationFieldBase {
   // The property name of the schema: the key of the field in the answer.
@@ -14,9 +14,30 @@ export interface ElicitationBooleanField extends ElicitationFieldBase {
   defaultValue: boolean;
 }
 
-export type ElicitationField = ElicitationBooleanField;
+export interface ElicitationTextField extends ElicitationFieldBase {
+  kind: ElicitationFieldKind.TEXT;
+  defaultValue: string;
+  format?: ElicitationTextFormat;
+  minLength?: number;
+  maxLength?: number;
+}
 
-export type ElicitationValue = boolean;
+export interface ElicitationNumberField extends ElicitationFieldBase {
+  kind: ElicitationFieldKind.NUMBER;
+  // The text the person types, so an empty field can be told from a zero.
+  defaultValue: string;
+  isInteger: boolean;
+  minimum?: number;
+  maximum?: number;
+}
+
+export type ElicitationField = ElicitationBooleanField | ElicitationTextField | ElicitationNumberField;
+
+// What a field holds in the form: a switch is a boolean, a text or number field is the typed text.
+export type ElicitationValue = boolean | string;
+
+// What the server receives for a field.
+export type ElicitationContentValue = boolean | string | number;
 
 export type ElicitationFieldClassifier = (
   base: ElicitationFieldBase,
@@ -25,7 +46,7 @@ export type ElicitationFieldClassifier = (
 
 export interface ElicitationAnswer {
   action: ElicitationAction;
-  content?: Record<string, ElicitationValue>;
+  content?: Record<string, ElicitationContentValue>;
 }
 
 // The function socket.io hands to the listener as its last argument; calling it sends the answer back.
