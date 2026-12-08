@@ -230,6 +230,9 @@
         "BUTTON_SUBMIT": "Submit",
         "BUTTON_DECLINE": "Decline",
         "BUTTON_CANCEL": "Cancel"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "Open this link to continue:"
       }
     },
     "MODEL_CONTROLS_SHEET": {

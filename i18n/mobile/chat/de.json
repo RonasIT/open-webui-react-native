@@ -230,6 +230,9 @@
         "BUTTON_SUBMIT": "Absenden",
         "BUTTON_DECLINE": "Ablehnen",
         "BUTTON_CANCEL": "Abbrechen"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "Öffne diesen Link, um fortzufahren:"
       }
     },
     "MODEL_CONTROLS_SHEET": {

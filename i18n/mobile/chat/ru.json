@@ -234,6 +234,9 @@
         "BUTTON_SUBMIT": "Отправить",
         "BUTTON_DECLINE": "Отклонить",
         "BUTTON_CANCEL": "Отмена"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "Откройте эту ссылку, чтобы продолжить:"
       }
     },
     "MODEL_CONTROLS_SHEET": {

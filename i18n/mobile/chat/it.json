@@ -230,6 +230,9 @@
         "BUTTON_SUBMIT": "Invia",
         "BUTTON_DECLINE": "Rifiuta",
         "BUTTON_CANCEL": "Annulla"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "Apri questo link per continuare:"
       }
     },
     "MODEL_CONTROLS_SHEET": {
