@@ -1,6 +1,5 @@
 import { useSelector } from '@legendapp/state/react';
 import { Fragment, ReactElement, useMemo } from 'react';
-import { View as RNView } from 'react-native';
 import { FollowUpsList } from '@open-webui-react-native/mobile/chat/features/follow-ups-list';
 import { MessageVersionControls } from '@open-webui-react-native/mobile/chat/features/message-version-controls';
 import { SourceCitationModal } from '@open-webui-react-native/mobile/chat/features/source-citation-modal';
@@ -47,7 +46,7 @@ interface ChatAiMessageProps {
   isResponseGenerating: boolean;
   isSkeleton: boolean;
   onFollowUpPress: (text: string) => void;
-  onElicitationCardLayout?: (interactionId: string, card: RNView | null) => void;
+  onElicitationCardLayout?: (interactionId: string) => void;
   isEditing?: boolean;
   onPreviousSibling?: UseSiblingMessagesReturn['showPreviousSibling'];
   onNextSibling?: UseSiblingMessagesReturn['showNextSibling'];
