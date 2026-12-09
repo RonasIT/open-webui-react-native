@@ -28,13 +28,16 @@ export function useScrollToElicitation({
 
   useEffect(() => () => clearTimeout(scrollTimeoutRef.current), []);
 
-  const scrollToEnd = useCallback((): void => {
-    listRef.current?.getNativeScrollRef()?.scrollToEnd({ animated: false });
-  }, [listRef]);
+  const scrollToEnd = useCallback(
+    (animated: boolean): void => {
+      listRef.current?.getNativeScrollRef()?.scrollToEnd({ animated });
+    },
+    [listRef],
+  );
 
   useEffect(() => {
     if (interactionId !== undefined) {
-      scrollToEnd();
+      scrollToEnd(false);
     }
   }, [interactionId, scrollToEnd]);
 
@@ -45,10 +48,11 @@ export function useScrollToElicitation({
       }
 
       scrolledInteractionIdRef.current = cardInteractionId;
-      scrollToEnd();
+      scrollToEnd(false);
       // NOTE: The list takes the height of the card into its content a moment after the card reports its layout.
+      // The first scrolls are a jump, so that the message is on the screen; this one is the visible movement.
       clearTimeout(scrollTimeoutRef.current);
-      scrollTimeoutRef.current = setTimeout(scrollToEnd, SCROLL_DELAY);
+      scrollTimeoutRef.current = setTimeout(() => scrollToEnd(true), SCROLL_DELAY);
     },
     [scrollToEnd],
   );
