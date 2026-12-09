@@ -73,7 +73,6 @@ export default function ChatMessagesList({
   const previousTouchY = useRef(0);
 
   const { bottom } = useSafeAreaInsets();
-  const listBottomInset = bottom + 120;
   const isOfflineMode = useSelector(appState$.isOfflineMode);
 
   const { showPreviousSibling, showNextSibling, getSiblingsInfo } = useManageMessageSiblings(chatId, history);
@@ -303,7 +302,7 @@ export default function ChatMessagesList({
       <AppFlashList<Message>
         ref={listRef}
         contentContainerClassName='px-16'
-        contentContainerStyle={{ paddingBottom: listBottomInset }}
+        contentContainerStyle={{ paddingBottom: bottom + 120 }}
         showsVerticalScrollIndicator={false}
         // NOTE: Without it the first tap on a button of a card, such as "Submit", only closes the keyboard.
         keyboardShouldPersistTaps='handled'
