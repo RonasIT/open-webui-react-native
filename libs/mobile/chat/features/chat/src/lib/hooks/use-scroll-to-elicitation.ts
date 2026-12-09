@@ -2,7 +2,7 @@ import { useSelector } from '@legendapp/state/react';
 import { FlashListRef } from '@shopify/flash-list';
 import { RefObject, useCallback, useEffect, useRef } from 'react';
 import { View } from 'react-native';
-import { useKeyboardState } from 'react-native-keyboard-controller';
+import { KeyboardEvents, useKeyboardState } from 'react-native-keyboard-controller';
 import { elicitationState$, Message } from '@open-webui-react-native/shared/data-access/api';
 
 interface UseScrollToElicitationParams {
@@ -18,6 +18,8 @@ const CARD_TOP_MARGIN = 8;
 const MIN_CORRECTION = 2;
 const CORRECTION_LIMIT = 120;
 const CORRECTION_DELAY = 700;
+const KEYBOARD_CORRECTION_LIMIT = 240;
+const KEYBOARD_CORRECTION_DELAY = 300;
 
 // NOTE: A question waits only so long for an answer, so its card has to be brought into view even when the
 // person scrolled away. It takes two steps. When the question arrives, the scroll view itself jumps to the end
@@ -38,6 +40,7 @@ export function useScrollToElicitation({
   );
   const scrolledInteractionIdRef = useRef<string | undefined>(undefined);
   const correctionTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const cardRef = useRef<View | null>(null);
   // NOTE: Kept in a ref so that the returned function stays the same while the keyboard opens and closes.
   const keyboardHeightRef = useRef(0);
   keyboardHeightRef.current = useKeyboardState((state) => state.height);
@@ -48,6 +51,7 @@ export function useScrollToElicitation({
   // NOTE: Runs only when another question takes the first place, not when the messages change.
   useEffect(() => {
     clearTimeout(correctionTimeoutRef.current);
+    cardRef.current = null;
 
     const messageId = elicitationState$.pending.peek().find((elicitation) => elicitation.chatId === chatId)?.messageId;
     const index = messages.findIndex((message) => message.id === messageId);
@@ -91,6 +95,21 @@ export function useScrollToElicitation({
     [listRef, listContainerRef, listHeaderRef, bottomInset],
   );
 
+  // NOTE: When the keyboard of a field in the card closes, the list does not come back to where it was before the
+  // keyboard opened, and the buttons of the card stay under the composer. A card that is near its place is brought
+  // back; one the person scrolled far away from is left alone. The delay lets the keyboard height reach zero first.
+  useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    const subscription = KeyboardEvents.addListener('keyboardDidHide', () => {
+      timeout = setTimeout(() => scrollToCard(cardRef.current, KEYBOARD_CORRECTION_LIMIT), KEYBOARD_CORRECTION_DELAY);
+    });
+
+    return () => {
+      subscription.remove();
+      clearTimeout(timeout);
+    };
+  }, [scrollToCard]);
+
   // NOTE: Items the list has not laid out yet are measured while it scrolls, and the content they change moves
   // the card under a scroll whose target is already set: on a device the card stopped 44 dp past its place. So
   // the card is measured and scrolled to once more when the first scroll is over.
@@ -101,6 +120,7 @@ export function useScrollToElicitation({
       }
 
       scrolledInteractionIdRef.current = cardInteractionId;
+      cardRef.current = card;
       scrollToCard(card, Infinity);
       clearTimeout(correctionTimeoutRef.current);
       correctionTimeoutRef.current = setTimeout(() => scrollToCard(card, CORRECTION_LIMIT), CORRECTION_DELAY);
