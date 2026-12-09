@@ -37,7 +37,7 @@ export function useScrollToElicitation({
 
   useEffect(() => {
     if (interactionId !== undefined) {
-      scrollToEnd(false);
+      scrollToEnd(true);
     }
   }, [interactionId, scrollToEnd]);
 
