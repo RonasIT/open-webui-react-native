@@ -1,7 +1,7 @@
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ReactElement } from 'react';
-import { openLink } from '@open-webui-react-native/mobile/shared/features/markdown-view';
 import { AppText } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { answerElicitation, ElicitationAction } from '@open-webui-react-native/shared/data-access/api';
 import { ElicitationCardContentProps } from '../../types';
 import { CardLayout } from '../card-layout';
