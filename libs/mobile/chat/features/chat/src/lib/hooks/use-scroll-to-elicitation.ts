@@ -1,86 +1,59 @@
 import { useSelector } from '@legendapp/state/react';
 import { FlashListRef } from '@shopify/flash-list';
-import { RefObject, useEffect, useRef } from 'react';
+import { RefObject, useCallback, useEffect, useRef } from 'react';
 import { elicitationState$, Message } from '@open-webui-react-native/shared/data-access/api';
 
 interface UseScrollToElicitationParams {
   chatId: string;
-  messages: Array<Message>;
   listRef: RefObject<FlashListRef<Message> | null>;
-  bottomInset: number;
 }
 
-interface AwaitedCard {
-  messageHeightBeforeCard?: number;
-}
+const SCROLL_DELAY = 300;
 
-// NOTE: A person who scrolled up stopped the list from following new content, and a question waits
-// only so long for an answer, so its card has to be brought into view, in two steps. When the question
-// arrives, the scroll view itself jumps to the end of its content: from far above, the list's own
-// `scrollToEnd` and `scrollToIndex` did not move the list on a device, and the jump mounts the message.
-// Then the returned function, meant for the list's
-// `onContentSizeChange`, scrolls once more as soon as the message has been measured again with its card:
-// a scroll made before that lands short, with the card's buttons under the composer.
+// NOTE: A question card is always in the last message, at the bottom of the chat, and a question waits only so long
+// for an answer, so the list is scrolled to its end when a question arrives, even when the person scrolled away.
+// The scroll view itself is scrolled: the list's own `scrollToEnd` did not move the list on a device from far above.
+// The returned function, meant for the `onLayout` of the card, scrolls once more when the card has been laid out:
+// the first scroll comes before the card has its height.
 export function useScrollToElicitation({
   chatId,
-  messages,
   listRef,
-  bottomInset,
-}: UseScrollToElicitationParams): () => void {
+}: UseScrollToElicitationParams): (interactionId: string) => void {
   const interactionId = useSelector(
     () => elicitationState$.pending.get().find((elicitation) => elicitation.chatId === chatId)?.interactionId,
   );
-  const awaitedCardRef = useRef<AwaitedCard | undefined>(undefined);
+  const scrolledInteractionIdRef = useRef<string | undefined>(undefined);
 
-  // NOTE: Reads the messages of the latest render: the effect and the returned function are made on every render.
-  const getCardMessageIndex = (): number => {
-    const messageId = elicitationState$.pending.peek().find((elicitation) => elicitation.chatId === chatId)?.messageId;
+  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-    return messages.findIndex((message) => message.id === messageId);
-  };
+  useEffect(() => () => clearTimeout(scrollTimeoutRef.current), []);
 
-  // NOTE: The card is at the bottom of its message, so a message that is not the last one is aligned by its
-  // bottom edge, not by its top: a message taller than the screen would keep the card below the fold.
-  const scrollToMessageBottom = (index: number): void => {
-    if (index === messages.length - 1) {
-      listRef.current?.scrollToEnd({ animated: true });
-    } else {
-      listRef.current?.scrollToIndex({ index, viewPosition: 1, viewOffset: bottomInset, animated: true });
-    }
-  };
+  const scrollToEnd = useCallback(
+    (animated: boolean): void => {
+      listRef.current?.getNativeScrollRef()?.scrollToEnd({ animated });
+    },
+    [listRef],
+  );
 
-  // NOTE: Runs only when another question takes the first place, not when the messages change.
   useEffect(() => {
-    const index = getCardMessageIndex();
-
-    if (interactionId === undefined) {
-      awaitedCardRef.current = undefined;
-
-      return;
+    if (interactionId !== undefined) {
+      scrollToEnd(false);
     }
+  }, [interactionId, scrollToEnd]);
 
-    awaitedCardRef.current = { messageHeightBeforeCard: listRef.current?.getLayout(index)?.height };
+  return useCallback(
+    (cardInteractionId: string): void => {
+      if (scrolledInteractionIdRef.current === cardInteractionId) {
+        return;
+      }
 
-    if (index === messages.length - 1) {
-      listRef.current?.getNativeScrollRef()?.scrollToEnd({ animated: false });
-    } else if (index !== -1) {
-      scrollToMessageBottom(index);
-    }
-  }, [interactionId]);
-
-  return (): void => {
-    const index = getCardMessageIndex();
-    const awaitedCard = awaitedCardRef.current;
-
-    if (
-      !awaitedCard ||
-      index === -1 ||
-      listRef.current?.getLayout(index)?.height === awaitedCard.messageHeightBeforeCard
-    ) {
-      return;
-    }
-
-    awaitedCardRef.current = undefined;
-    scrollToMessageBottom(index);
-  };
+      scrolledInteractionIdRef.current = cardInteractionId;
+      scrollToEnd(false);
+      // NOTE: The list takes the height of the card into its content a moment after the card reports its layout.
+      // The first scrolls are a jump, so that the message is on the screen; this one is the visible movement.
+      clearTimeout(scrollTimeoutRef.current);
+      scrollTimeoutRef.current = setTimeout(() => scrollToEnd(true), SCROLL_DELAY);
+    },
+    [scrollToEnd],
+  );
 }

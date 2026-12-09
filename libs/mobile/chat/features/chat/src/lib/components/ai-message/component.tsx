@@ -46,6 +46,7 @@ interface ChatAiMessageProps {
   isResponseGenerating: boolean;
   isSkeleton: boolean;
   onFollowUpPress: (text: string) => void;
+  onElicitationCardLayout?: (interactionId: string) => void;
   isEditing?: boolean;
   onPreviousSibling?: UseSiblingMessagesReturn['showPreviousSibling'];
   onNextSibling?: UseSiblingMessagesReturn['showNextSibling'];
@@ -63,6 +64,7 @@ export function ChatAiMessage({
   isResponseGenerating,
   isSkeleton,
   onFollowUpPress,
+  onElicitationCardLayout,
 }: ChatAiMessageProps): ReactElement {
   const {
     content: text,
@@ -181,7 +183,7 @@ export function ChatAiMessage({
           />
         </View>
       )}
-      <ElicitationCard messageId={message.id} />
+      <ElicitationCard messageId={message.id} onLayout={onElicitationCardLayout} />
       {rows.length > 0 && (
         <View className='mt-8 gap-8'>
           {rows.map((row) =>

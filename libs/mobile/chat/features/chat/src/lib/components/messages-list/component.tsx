@@ -81,13 +81,11 @@ export default function ChatMessagesList({
   const { id }: ChatScreenParams = useLocalSearchParams();
   const { modelId } = useSetSelectedModel(id);
 
-  const scrollToElicitation = useScrollToElicitation({ chatId, messages, listRef, bottomInset: listBottomInset });
+  const handleElicitationCardLayout = useScrollToElicitation({ chatId, listRef });
 
   const renderScrollComponent = useCallback((props: ScrollViewProps) => <AppKeyboardChatScrollView {...props} />, []);
 
   const handleContentSizeChange = (): void => {
-    scrollToElicitation();
-
     //NOTE: Needs to wait until the initial scroll to the bottom or content generation finished and not show the ChatBottomButton before
     isScrollToBottomAvailable.current = false;
 
@@ -260,6 +258,7 @@ export default function ChatMessagesList({
             onFollowUpPress={handleFollowUpPress}
             isResponseGenerating={isResponseGenerating}
             isSkeleton={isSkeleton}
+            onElicitationCardLayout={handleElicitationCardLayout}
           />
         </AiMessageActions>
       ) : (
@@ -295,6 +294,7 @@ export default function ChatMessagesList({
       isResponseGenerating,
       isOfflineMode,
       canDeleteMessages,
+      handleElicitationCardLayout,
     ],
   );
 
