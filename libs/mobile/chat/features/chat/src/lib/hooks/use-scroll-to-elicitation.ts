@@ -8,6 +8,8 @@ interface UseScrollToElicitationParams {
   listRef: RefObject<FlashListRef<Message> | null>;
 }
 
+const SCROLL_DELAY = 300;
+
 // NOTE: A question card is always in the last message, at the bottom of the chat, and a question waits only so long
 // for an answer, so the list is scrolled to its end when a question arrives, even when the person scrolled away.
 // The scroll view itself is scrolled: the list's own `scrollToEnd` did not move the list on a device from far above.
@@ -21,6 +23,10 @@ export function useScrollToElicitation({
     () => elicitationState$.pending.get().find((elicitation) => elicitation.chatId === chatId)?.interactionId,
   );
   const scrolledInteractionIdRef = useRef<string | undefined>(undefined);
+
+  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(scrollTimeoutRef.current), []);
 
   const scrollToEnd = useCallback((): void => {
     listRef.current?.getNativeScrollRef()?.scrollToEnd({ animated: false });
@@ -40,6 +46,9 @@ export function useScrollToElicitation({
 
       scrolledInteractionIdRef.current = cardInteractionId;
       scrollToEnd();
+      // NOTE: The list takes the height of the card into its content a moment after the card reports its layout.
+      clearTimeout(scrollTimeoutRef.current);
+      scrollTimeoutRef.current = setTimeout(scrollToEnd, SCROLL_DELAY);
     },
     [scrollToEnd],
   );
