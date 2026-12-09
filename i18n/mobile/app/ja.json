@@ -81,6 +81,7 @@
       "MARKDOWN_RENDERER_SHEET": {
         "TEXT_TITLE": "Markdown レンダラー"
       },
+      "TEXT_PRIVACY_POLICY": "プライバシーポリシー",
       "TEXT_DELETE_ACCOUNT": "アカウントを削除",
       "TEXT_DELETE_ACCOUNT_TITLE": "アカウントを削除してもよろしいですか？",
       "TEXT_DELETE_ACCOUNT_MESSAGE": "今後30日以内にご連絡がない場合、この操作によりデータが永久に失われます。",

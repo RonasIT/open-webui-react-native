@@ -81,6 +81,7 @@
       "MARKDOWN_RENDERER_SHEET": {
         "TEXT_TITLE": "Markdown-Renderer"
       },
+      "TEXT_PRIVACY_POLICY": "Datenschutzrichtlinie",
       "TEXT_DELETE_ACCOUNT": "Konto löschen",
       "TEXT_DELETE_ACCOUNT_TITLE": "Möchten Sie Ihr Konto wirklich löschen?",
       "TEXT_DELETE_ACCOUNT_MESSAGE": "Diese Aktion führt zu einem dauerhaften Datenverlust, wenn wir in den nächsten 30 Tagen nichts von Ihnen hören.",
