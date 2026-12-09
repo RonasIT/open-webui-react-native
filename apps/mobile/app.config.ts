@@ -115,6 +115,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
         {
           savePhotosPermission:
             'Open MobileUI saves photos to your library when you download images shared in chat conversations.',
+          granularPermissions: [],
         },
       ],
       [
@@ -145,7 +146,6 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
         },
       ],
     ]),
-    newArchEnabled: true,
     extra,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } as any;

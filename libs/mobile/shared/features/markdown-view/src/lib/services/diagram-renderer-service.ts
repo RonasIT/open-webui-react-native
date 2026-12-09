@@ -36,7 +36,8 @@ export const getDiagramQueryKey = ({ language, code, isDarkTheme }: DiagramRende
  * Rendered diagrams are cached by TanStack Query in `DiagramBlock`, not here.
  */
 export class DiagramRendererService {
-  private webView: WebView | null = null;
+  // NOTE: react-native-webview 14 defaults the generic to `undefined`, which makes its props `never`.
+  private webView: WebView<object> | null = null;
   private restartWebView: (() => void) | null = null;
   private showWebView: (() => void) | null = null;
   private isWebViewNeeded = false;
@@ -53,7 +54,7 @@ export class DiagramRendererService {
     this.createReady();
   }
 
-  public attach(webView: WebView | null, restartWebView: () => void): void {
+  public attach(webView: WebView<object> | null, restartWebView: () => void): void {
     this.webView = webView;
     this.restartWebView = restartWebView;
   }
