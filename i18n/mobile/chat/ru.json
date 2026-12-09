@@ -245,6 +245,8 @@
           "few": "Не менее {{count}} символов",
           "many": "Не менее {{count}} символов"
         },
+        "ERROR_INVALID_EMAIL": "Введите адрес электронной почты",
+        "ERROR_INVALID_DATE": "Введите дату в формате YYYY-MM-DD",
         "ERROR_BELOW_MINIMUM": "Должно быть не меньше {{value}}",
         "ERROR_ABOVE_MAXIMUM": "Должно быть не больше {{value}}",
         "ERROR_NOT_A_NUMBER": "Введите число",

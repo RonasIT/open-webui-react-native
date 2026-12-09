@@ -235,6 +235,8 @@
         "ERROR_TOO_SHORT": {
           "other": "至少 {{count}} 个字符"
         },
+        "ERROR_INVALID_EMAIL": "请输入电子邮件地址",
+        "ERROR_INVALID_DATE": "请按 YYYY-MM-DD 格式输入日期",
         "ERROR_BELOW_MINIMUM": "不得小于 {{value}}",
         "ERROR_ABOVE_MAXIMUM": "不得大于 {{value}}",
         "ERROR_NOT_A_NUMBER": "请输入数字",

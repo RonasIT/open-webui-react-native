@@ -245,6 +245,8 @@
           "few": "Cel puțin {{count}} caractere",
           "other": "Cel puțin {{count}} de caractere"
         },
+        "ERROR_INVALID_EMAIL": "Introduceți o adresă de e-mail",
+        "ERROR_INVALID_DATE": "Introduceți o dată în formatul YYYY-MM-DD",
         "ERROR_BELOW_MINIMUM": "Trebuie să fie cel puțin {{value}}",
         "ERROR_ABOVE_MAXIMUM": "Trebuie să fie cel mult {{value}}",
         "ERROR_NOT_A_NUMBER": "Introduceți un număr",

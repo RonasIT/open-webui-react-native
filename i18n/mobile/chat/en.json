@@ -240,6 +240,8 @@
           "one": "At least {{count}} character",
           "other": "At least {{count}} characters"
         },
+        "ERROR_INVALID_EMAIL": "Enter an email address",
+        "ERROR_INVALID_DATE": "Enter a date as YYYY-MM-DD",
         "ERROR_BELOW_MINIMUM": "Must be at least {{value}}",
         "ERROR_ABOVE_MAXIMUM": "Must be at most {{value}}",
         "ERROR_NOT_A_NUMBER": "Enter a number",

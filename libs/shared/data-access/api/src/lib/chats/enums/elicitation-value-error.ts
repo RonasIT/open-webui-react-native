@@ -2,6 +2,8 @@
 export enum ElicitationValueError {
   REQUIRED = 'required',
   TOO_SHORT = 'too_short',
+  INVALID_EMAIL = 'invalid_email',
+  INVALID_DATE = 'invalid_date',
   BELOW_MINIMUM = 'below_minimum',
   ABOVE_MAXIMUM = 'above_maximum',
   NOT_A_NUMBER = 'not_a_number',

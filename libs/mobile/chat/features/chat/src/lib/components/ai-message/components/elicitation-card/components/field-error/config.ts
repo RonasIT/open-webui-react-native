@@ -15,6 +15,8 @@ export const captionByError: Record<ElicitationValueError, FieldErrorCaption> = 
     translationKey: 'ERROR_TOO_SHORT',
     getOptions: (field) => ({ count: field.kind === ElicitationFieldKind.TEXT ? field.minLength : undefined }),
   },
+  [ElicitationValueError.INVALID_EMAIL]: { translationKey: 'ERROR_INVALID_EMAIL' },
+  [ElicitationValueError.INVALID_DATE]: { translationKey: 'ERROR_INVALID_DATE' },
   [ElicitationValueError.BELOW_MINIMUM]: {
     translationKey: 'ERROR_BELOW_MINIMUM',
     getOptions: (field) => ({ value: field.kind === ElicitationFieldKind.NUMBER ? field.minimum : undefined }),

@@ -235,6 +235,8 @@
         "ERROR_TOO_SHORT": {
           "other": "{{count}}文字以上で入力してください"
         },
+        "ERROR_INVALID_EMAIL": "メールアドレスを入力してください",
+        "ERROR_INVALID_DATE": "YYYY-MM-DD の形式で日付を入力してください",
         "ERROR_BELOW_MINIMUM": "{{value}}以上にしてください",
         "ERROR_ABOVE_MAXIMUM": "{{value}}以下にしてください",
         "ERROR_NOT_A_NUMBER": "数値を入力してください",
