@@ -17,6 +17,7 @@ type AppButtonProps = {
   isLoading?: boolean;
   isFullWidth?: boolean;
   className?: string;
+  textClassName?: string;
   iconClassName?: string;
   // NOTE: Looks disabled but stays pressable, so onPress can tell the user why (e.g. the offline toast).
   isInactive?: boolean;
@@ -98,6 +99,7 @@ export const AppButton = ({
   isFullWidth,
   disabled,
   className,
+  textClassName,
   iconClassName,
   isInactive,
   ...pressableProps
@@ -124,7 +126,7 @@ export const AppButton = ({
               width={24}
               height={24}
               className={iconClassName} />}
-            <AppText className={cn(textClasses, pressed && pressedTextClasses)}>{text}</AppText>
+            <AppText className={cn(textClasses, pressed && pressedTextClasses, textClassName)}>{text}</AppText>
           </View>
         )
       )}

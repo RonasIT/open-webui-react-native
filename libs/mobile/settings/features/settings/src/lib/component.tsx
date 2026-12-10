@@ -15,6 +15,7 @@ import { SettingsSection, SettingsSectionOption } from '@open-webui-react-native
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { useSetSelectedModel } from '@open-webui-react-native/mobile/shared/features/use-set-selected-model';
 import {
+  AppButton,
   Avatar,
   FullScreenSearchModal,
   FullScreenSearchModalMethods,
@@ -313,12 +314,6 @@ export function Settings(): ReactElement {
       onPress: withOfflineGuard(() => contactSupportSheetRef.current?.present()),
     },
     { label: translate('TEXT_RATE_APP'), iconName: 'star', onPress: handleRateAppPress },
-    {
-      label: translate('TEXT_SUPPORT_THE_PROJECT'),
-      iconName: 'coinsHand',
-      isInactive: isOfflineMode,
-      onPress: withOfflineGuard(() => supportProjectSheetRef.current?.present()),
-    },
   ];
 
   const chatsOptions: Array<SettingsSectionOption> = [
@@ -412,6 +407,18 @@ export function Settings(): ReactElement {
       <SettingsSection title={translate('TEXT_SECTION_GENERAL')} options={generalOptions} />
       <SettingsSection title={translate('TEXT_SECTION_PROFILE')} options={profileOptions} />
       <SettingsSection title={translate('TEXT_SECTION_FEEDBACK')} options={feedbackOptions} />
+      <View className='px-content-offset py-16'>
+        <AppButton
+          variant='outline'
+          className='h-48 px-32 py-0'
+          textClassName='tracking-button'
+          text={translate('TEXT_SUPPORT_THE_PROJECT')}
+          iconName='coinsHand'
+          isInactive={isOfflineMode}
+          iconClassName={isOfflineMode ? 'color-text-tertiary' : 'color-text-primary'}
+          onPress={withOfflineGuard(() => supportProjectSheetRef.current?.present())}
+        />
+      </View>
       <SettingsSection title={translate('TEXT_SECTION_CHATS')} options={chatsOptions} />
       <SettingsSection options={preferenceOptions} />
       <SettingsSection options={accountOptions} />

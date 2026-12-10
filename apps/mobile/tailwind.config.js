@@ -66,6 +66,14 @@ module.exports = {
       sm: ['0.8125rem', '1.21875rem'], // 13px / 150% (Body / Small)
       xs: ['0.6875rem', '1.066875rem'], // 11px / 155% (Body / Extra Small)
     },
+    letterSpacing: {
+      button: '-0.02em',
+      header: '-0.01em',
+      small: '-0.006153846em',
+    },
+    lineHeight: {
+      small: '1.25rem',
+    },
     spacing: {
       0: 0,
       4: '0.25rem',
@@ -76,6 +84,7 @@ module.exports = {
       14: '0.875rem',
       16: '1rem',
       18: '1.125rem',
+      19: '1.1875rem',
       20: '1.25rem',
       24: '1.5rem',
       32: '2rem',

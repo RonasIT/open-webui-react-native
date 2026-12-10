@@ -22,20 +22,22 @@ export function TipButton({
     <AppPressable
       disabled={isDisabled}
       onPress={onPress}
-      className='gap-4 border border-text-primary rounded-3xl px-20 py-18 active:border-text-secondary'>
-      <View className='flex-row items-center gap-8'>
-        <AppText numberOfLines={1} className='flex-1 font-medium'>
+      className='gap-4 border border-text-primary rounded-3xl px-19 py-18 active:border-text-secondary'>
+      <View className='flex-row items-start gap-8'>
+        <AppText className='flex-1 font-medium tracking-button'>
           {label}
         </AppText>
         {isPurchasing ? (
           <AppSpinner size='small' />
         ) : (
-          <AppText numberOfLines={1} className='font-medium'>
+          <AppText className='shrink font-medium tracking-button'>
             {displayPrice}
           </AppText>
         )}
       </View>
-      <AppText className='text-sm-sm sm:text-sm text-text-secondary'>{description}</AppText>
+      <AppText className='text-sm-sm sm:text-sm leading-small sm:leading-small tracking-small text-text-secondary'>
+        {description}
+      </AppText>
     </AppPressable>
   );
 }

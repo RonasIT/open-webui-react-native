@@ -147,24 +147,35 @@ export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps)
       onDismiss={handleDismiss}
       content={
         <View className='flex-1 bg-background-primary'>
-          <SheetHeader title={translate('TEXT_TITLE')} onGoBack={closeSheet} />
-          <AppBottomSheetKeyboardAwareScrollView>
-            <View className='gap-24 pb-24'>
-              <View className='items-center gap-24'>
+          <SheetHeader
+            title={
+              <AppText className='font-medium tracking-header' numberOfLines={1}>
+                {translate('TEXT_TITLE')}
+              </AppText>
+            }
+            accessoryLeft={<View className='h-44' />}
+          />
+          <AppBottomSheetKeyboardAwareScrollView contentContainerClassName='grow pb-safe'>
+            <View className='grow gap-24 py-12'>
+              <View className='grow items-center gap-24'>
                 <View className='w-120 h-120 items-center justify-center rounded-full bg-background-secondary'>
                   <Icon
                     name='coinsHand'
                     width={60}
                     height={60} />
                 </View>
-                <AppText>{translate('TEXT_THANK_YOU')}</AppText>
+                <AppText className='self-stretch'>{translate('TEXT_THANK_YOU')}</AppText>
               </View>
               <View className='gap-12'>
-                <AppText className='text-sm-sm sm:text-sm'>{translate('TEXT_SELECT_TIP')}</AppText>
+                <AppText className='text-sm-sm sm:text-sm leading-small sm:leading-small tracking-small'>
+                  {translate('TEXT_SELECT_TIP')}
+                </AppText>
                 {renderTipProducts()}
               </View>
               <AppButton
                 variant='ghost'
+                className='h-48 px-32 py-0'
+                textClassName='tracking-button'
                 text={translate('BUTTON_NOT_THIS_TIME')}
                 onPress={closeSheet} />
             </View>
