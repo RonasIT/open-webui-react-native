@@ -3,6 +3,7 @@ import {
   AccessPermission,
   Group,
   PrincipalType,
+  TeamInfo,
   UserInfo,
 } from '@open-webui-react-native/shared/data-access/api';
 import { AccessListItem } from '../types';
@@ -10,20 +11,21 @@ import { AccessListItem } from '../types';
 interface BuildAccessListArgs {
   grants: Array<AccessGrant>;
   groups: Array<Group>;
+  teams: Array<TeamInfo>;
   users: Array<UserInfo>;
 }
 
 const getPrincipalName = (
   { principalType, principalId }: AccessGrant,
-  groups: Array<Group>,
-  users: Array<UserInfo>,
+  { groups, teams, users }: Omit<BuildAccessListArgs, 'grants'>,
 ): string => {
-  const principals = principalType === PrincipalType.GROUP ? groups : users;
+  const principals: Array<Group | TeamInfo | UserInfo> =
+    principalType === PrincipalType.GROUP ? groups : principalType === PrincipalType.TEAM ? teams : users;
 
   return principals.find((principal) => principal.id === principalId)?.name ?? principalId;
 };
 
-export const buildAccessList = ({ grants, groups, users }: BuildAccessListArgs): Array<AccessListItem> => {
+export const buildAccessList = ({ grants, ...principals }: BuildAccessListArgs): Array<AccessListItem> => {
   const items: Array<AccessListItem> = [];
 
   grants.forEach((grant) => {
@@ -43,7 +45,7 @@ export const buildAccessList = ({ grants, groups, users }: BuildAccessListArgs):
 
     items.push({
       id: grant.principalId,
-      name: getPrincipalName(grant, groups, users),
+      name: getPrincipalName(grant, principals),
       principalType: grant.principalType,
       permission: grant.permission,
     });

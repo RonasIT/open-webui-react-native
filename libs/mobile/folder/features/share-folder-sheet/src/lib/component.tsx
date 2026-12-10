@@ -33,6 +33,8 @@ import {
   getUserAvatarSource,
   isFeaturePermitted,
   PrincipalType,
+  teamsApiConfig,
+  teamsService,
   usersApiConfig,
   usersService,
 } from '@open-webui-react-native/shared/data-access/api';
@@ -88,8 +90,22 @@ export function ShareFolderSheet({ ref, ...props }: ShareFolderSheetProps): Reac
     })),
   });
 
+  const grantedTeamIds = uniq(
+    grants.filter((grant) => grant.principalType === PrincipalType.TEAM).map((grant) => grant.principalId),
+  );
+  // NOTE: A team grant exists only on 0.14.0+. With Teams turned off the call answers 404 and the row keeps the id.
+  const teamQueries = useQueries({
+    queries: grantedTeamIds.map((id) => ({
+      queryKey: teamsApiConfig.getTeamInfoQueryKey(id),
+      queryFn: () => teamsService.getTeamInfo(id),
+      staleTime: 5 * 60 * 1000, // 5 minutes
+      retry: false,
+    })),
+  });
+
   const users = userQueries.flatMap(({ data }) => (data ? [data] : []));
-  const accessList = buildAccessList({ grants, groups: groups ?? [], users: users ?? [] });
+  const teams = teamQueries.flatMap(({ data }) => (data ? [data] : []));
+  const accessList = buildAccessList({ grants, groups: groups ?? [], teams, users });
 
   const present = (folder: FolderListItem): void => {
     setFolder(folder);
@@ -202,7 +218,9 @@ export function ShareFolderSheet({ ref, ...props }: ShareFolderSheetProps): Reac
                       <AccessRow
                         key={`${item.principalType}-${item.id}`}
                         name={item.name}
-                        isGroup={item.principalType === PrincipalType.GROUP}
+                        isGroup={
+                          item.principalType === PrincipalType.GROUP || item.principalType === PrincipalType.TEAM
+                        }
                         avatarSource={
                           item.principalType === PrincipalType.USER ? getUserAvatarSource(item.id) : undefined
                         }
