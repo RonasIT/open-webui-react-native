@@ -7,8 +7,8 @@ export type ProxyCredentialsSheetProps = {
   sheetRef: RefObject<BottomSheetModal | null>;
   title: string;
   description: string;
-  primaryButtonText: string;
-  onPrimaryPress: () => void;
+  primaryButtonText?: string;
+  onPrimaryPress?: () => void;
   signOutButtonText: string;
   onSignOutPress: () => void;
 };
@@ -43,10 +43,10 @@ export function ProxyCredentialsSheet({
               <AppText className='text-md-sm sm:text-md text-center'>{description}</AppText>
             </View>
           </View>
-          <AppButton
+          {primaryButtonText && <AppButton
             text={primaryButtonText}
             variant='outline'
-            onPress={onPrimaryPress} />
+            onPress={onPrimaryPress} />}
           <AppButton
             text={signOutButtonText}
             variant='outline'

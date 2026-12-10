@@ -8,17 +8,26 @@ const parseVersion = (version?: string): Array<number> | null => {
   return match ? match.slice(1).map(Number) : null;
 };
 
+const isParsedVersionAtLeast = (version: Array<number>, target: Array<number>): boolean => {
+  const index = version.findIndex((part, partIndex) => part !== target[partIndex]);
+
+  return index === -1 || version[index] > target[index];
+};
+
 // NOTE: An unknown version is not "at least" anything, so callers fall back to the old-server path.
 export const isServerVersionAtLeast = (version: string): boolean => {
   const configuration = queryClient.getQueryData<Configuration>(appConfigurationApiConfig.getConfigQueryKey);
   const server = parseVersion(configuration?.version);
   const target = parseVersion(version);
 
-  if (!server || !target) {
-    return false;
-  }
+  return !!server && !!target && isParsedVersionAtLeast(server, target);
+};
 
-  const index = server.findIndex((part, partIndex) => part !== target[partIndex]);
+// NOTE: Takes the version as a string, so the connect screen can check a server before it is saved.
+// A version the app cannot parse is supported: the app cannot prove the server is too old.
+export const isServerVersionSupported = (version?: string): boolean => {
+  const server = parseVersion(version);
+  const minimum = parseVersion(appConfigurationApiConfig.minServerVersion);
 
-  return index === -1 || server[index] > target[index];
+  return !server || !minimum || isParsedVersionAtLeast(server, minimum);
 };

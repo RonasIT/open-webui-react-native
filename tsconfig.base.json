@@ -59,6 +59,9 @@
       "@open-webui-react-native/mobile/auth/features/oauth-web-view": [
         "libs/mobile/auth/features/oauth-web-view/src/index.ts"
       ],
+      "@open-webui-react-native/mobile/auth/features/server-update-needed-sheet": [
+        "libs/mobile/auth/features/server-update-needed-sheet/src/index.ts"
+      ],
       "@open-webui-react-native/mobile/auth/features/sign-in": ["libs/mobile/auth/features/sign-in/src/index.ts"],
       "@open-webui-react-native/mobile/auth/features/sign-in-to-api": [
         "libs/mobile/auth/features/sign-in-to-api/src/index.ts"
