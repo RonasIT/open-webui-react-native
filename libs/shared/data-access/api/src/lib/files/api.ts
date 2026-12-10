@@ -54,11 +54,11 @@ function useGetFileContent(
 
 // NOTE: A document is read by the server in the background after its upload; the status is polled once a
 // second, as the web app's stream does, until it settles. A request that still fails after its retries
-// stops the polling and counts as a failed file, unless a settled status already came. `onSettled` gets the
+// stops the polling and counts as a failed file, unless a settled status already came. `onProcessSettled` gets the
 // settled answer once, like a mutation's `onSuccess`.
 function useGetFilesProcessStatus(
   ids: Array<string>,
-  onSettled?: (id: string, response: ProcessStatusResponse) => void,
+  onProcessSettled: (id: string, response: ProcessStatusResponse) => void,
 ): Record<string, FileProcessStatus> {
   return useQueries({
     queries: ids.map((id) => ({
@@ -66,7 +66,7 @@ function useGetFilesProcessStatus(
         const response = await filesService.getFileProcessStatus(id);
 
         if (response.status === FileProcessStatus.COMPLETED || response.status === FileProcessStatus.FAILED) {
-          onSettled?.(id, response);
+          onProcessSettled(id, response);
         }
 
         return response;

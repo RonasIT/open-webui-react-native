@@ -178,10 +178,9 @@ export function FormChatInput<T extends FieldValues>({
   const isInputEmpty = !field.value?.trim() && items.length === 0 && images.length === 0;
   // NOTE: The web app queues a message sent while its images upload; here sending simply waits.
   const isImageUploading = images.some((image) => image?.status === AttachmentStatus.UPLOADING);
-  // NOTE: As on the web, a document is sent only once the server has read it; a failed one is left out.
-  const hasUnprocessedFile = Object.values(fileProcessStatuses).some(
-    (status) => status === FileProcessStatus.PENDING || status === FileProcessStatus.PROCESSING,
-  );
+  // NOTE: As on the web, a document is sent only once the server has read it; a failed one is left out. A file
+  // whose status request failed has no settled status, so it keeps blocking until it is removed.
+  const hasUnprocessedFile = processingFileIds.length > 0;
 
   const isKnowledgeCollectionAttached = (id: string): boolean =>
     items.some((item) => item?.kind === FileType.COLLECTION && item.collection.id === id);
