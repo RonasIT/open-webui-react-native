@@ -3,6 +3,7 @@ import uuid from 'react-native-uuid';
 import {
   AttachedListItem,
   AttachmentStatus,
+  FileProcessStatus,
   FileType,
   ImageData,
   Role,
@@ -43,7 +44,10 @@ export function createMessagePair({
   const timestampMs = now.valueOf();
 
   const items = attachedItems ?? [];
-  const attachedFiles = pickAttached(items, FileType.FILE, (item) => item.file);
+  // NOTE: A document the server could not read stays in the composer only as an error chip.
+  const attachedFiles = pickAttached(items, FileType.FILE, (item) => item.file).filter(
+    (file) => file.data?.status !== FileProcessStatus.FAILED,
+  );
   const attachedCollections = pickAttached(items, FileType.COLLECTION, (item) => item.collection);
   const attachedChats = pickAttached(items, FileType.CHAT, (item) => item.chat);
   // NOTE: an errored webpage is a client-only chip (see attach-webpage-sheet) — it never had a

@@ -252,7 +252,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "Archivo",
-      "TEXT_UPLOAD_FAILED": "Error al subir",
+      "TEXT_ATTACH_FAILED": "Error al adjuntar",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "Colección",
         "TEXT_WEBPAGE": "Página web",
