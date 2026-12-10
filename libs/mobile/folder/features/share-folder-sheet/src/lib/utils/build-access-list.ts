@@ -19,10 +19,13 @@ const getPrincipalName = (
   { principalType, principalId }: AccessGrant,
   { groups, teams, users }: Omit<BuildAccessListArgs, 'grants'>,
 ): string => {
-  const principals: Array<Group | TeamInfo | UserInfo> =
-    principalType === PrincipalType.GROUP ? groups : principalType === PrincipalType.TEAM ? teams : users;
+  const principalsByType: Partial<Record<PrincipalType, Array<Group | TeamInfo | UserInfo>>> = {
+    [PrincipalType.GROUP]: groups,
+    [PrincipalType.TEAM]: teams,
+    [PrincipalType.USER]: users,
+  };
 
-  return principals.find((principal) => principal.id === principalId)?.name ?? principalId;
+  return (principalsByType[principalType] ?? []).find((principal) => principal.id === principalId)?.name ?? principalId;
 };
 
 export const buildAccessList = ({ grants, ...principals }: BuildAccessListArgs): Array<AccessListItem> => {

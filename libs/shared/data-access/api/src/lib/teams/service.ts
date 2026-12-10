@@ -4,11 +4,12 @@ import { teamsApiConfig } from './config';
 import { TeamInfo } from './models';
 
 class TeamsService {
-  // NOTE: Open WebUI 0.14.0+. `skipToast`: with Teams off, or a deleted team, the server answers 404
-  // and the caller falls back to the team's id, as the web does.
+  // NOTE: Open WebUI 0.14.0+. With Teams off, or a deleted team, the server answers 404 and the caller
+  // falls back to the team's id: an expected answer, so neither a toast nor a Sentry event.
   public async getTeamInfo(id: string): Promise<TeamInfo> {
     const response = await getApiService().get<TeamInfo>(`${teamsApiConfig.route}/id/${id}/info`, {
       skipToast: true,
+      skipSentryReport: true,
     });
 
     return plainToInstance(TeamInfo, response, {
