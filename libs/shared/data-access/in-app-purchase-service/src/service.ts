@@ -5,6 +5,7 @@ import {
   fetchProducts,
   finishTransaction,
   initConnection,
+  isUserCancelledError,
   purchaseErrorListener,
   Purchase,
   purchaseUpdatedListener,
@@ -86,6 +87,11 @@ class InAppPurchaseService {
     } catch (error) {
       if (this.pendingTipPurchase === pendingTipPurchase) {
         this.pendingTipPurchase = null;
+      }
+
+      // NOTE: Cancelling the store sheet can reject this call as well as arrive through the error listener.
+      if (isUserCancelledError(error)) {
+        return false;
       }
 
       throw error;
