@@ -115,8 +115,8 @@ const stripMarkdownForSpeech = (text: string): string => {
   result = result.replace(/^#{1,6}\s+/gm, '');
   result = result.replace(/^\s*([-*+]|\d+\.)\s+/gm, '');
 
-  // NOTE: Citation markers like [1], [12]
-  result = result.replace(/\[(\d+)\]/g, ' ');
+  // NOTE: Citation markers like [1], [12], [1#4]
+  result = result.replace(/\[\d+(?:#\d+)?\]/g, ' ');
 
   // NOTE: Horizontal rules
   result = result.replace(/^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/gm, ' ');
