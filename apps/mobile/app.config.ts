@@ -135,6 +135,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
           project: 'react-native',
         },
       ],
+      'expo-iap',
       [
         'expo-build-properties',
         {
