@@ -74,8 +74,8 @@ export class Features {
   @Expose({ name: 'enable_memories' })
   public enableMemories?: boolean;
 
-  // NOTE: Off unless the server sets ENABLE_TOOL_PERMISSIONS — with it off the
-  // backend forces `tool_approval_mode: 'full'`, so the approval UI has nothing to show.
+  // NOTE: Off unless the server sets ENABLE_TOOL_PERMISSIONS — with it off the backend forces
+  // `tool_approval_mode: 'full'`, so the approval UI has nothing to show.
   @Expose({ name: 'enable_tool_permissions' })
   public enableToolPermissions: boolean;
 

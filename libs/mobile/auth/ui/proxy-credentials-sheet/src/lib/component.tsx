@@ -43,7 +43,7 @@ export function ProxyCredentialsSheet({
               <AppText className='text-md-sm sm:text-md text-center'>{description}</AppText>
             </View>
           </View>
-          {primaryButtonText && <AppButton
+          {!!primaryButtonText && <AppButton
             text={primaryButtonText}
             variant='outline'
             onPress={onPrimaryPress} />}

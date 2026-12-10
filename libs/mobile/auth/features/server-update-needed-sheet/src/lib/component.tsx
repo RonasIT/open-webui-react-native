@@ -11,8 +11,6 @@ import {
 } from '@open-webui-react-native/shared/data-access/api';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 
-// NOTE: The app drops the code paths of older servers, where a save could erase the person's other settings,
-// so a signed-in person on such a server cannot go past this sheet.
 export function ServerUpdateNeededSheet(): ReactElement {
   const translate = useTranslation('AUTH.SERVER_UPDATE_NEEDED_SHEET');
   const { logout } = useLogout();

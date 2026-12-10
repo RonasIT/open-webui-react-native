@@ -175,7 +175,7 @@ export function prepareCompleteChatPayload({
         );
       }
 
-      // NOTE: Drop the empty assistant placeholder. A temporary chat is not in the DB, so 0.10
+      // NOTE: Drop the empty assistant placeholder. A temporary chat is not in the DB, so the server
       // sends this array to the model and to follow-up generation. A blank assistant turn is what
       // comes back as "None". The web client filters the same way (`content.trim()` / `output`).
       if (message.role === Role.ASSISTANT && content.length === 0) {

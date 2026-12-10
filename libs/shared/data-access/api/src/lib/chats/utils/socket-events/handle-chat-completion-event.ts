@@ -22,8 +22,8 @@ import {
 
 // NOTE: `chat:completion` always carries a *snapshot* of the response so far, so its payload
 // replaces the buffered content rather than being appended to it. The text streams as deltas via
-// `response:completion`, and this event carries the tool-call boundaries and the terminal `done`. Both remain authoritative,
-// which is why a snapshot also re-seeds the delta accumulator.
+// `response:completion`, and this event carries the tool-call boundaries and the terminal `done`.
+// Both remain authoritative, which is why a snapshot also re-seeds the delta accumulator.
 export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): Promise<void> => {
   const { chatId, messageId } = socketResponse;
 
