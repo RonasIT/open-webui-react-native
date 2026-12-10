@@ -102,8 +102,8 @@ const applyDelta = (state: ResponseStreamState, event: ResponseStreamEvent, delt
 
 export const createResponseStreamState = (): ResponseStreamState => new Map();
 
-// NOTE: Seeds the accumulator from an authoritative full `output` snapshot. Open WebUI 0.11.1
-// still sends such snapshots via `chat:completion` at tool-call boundaries, and subsequent deltas
+// NOTE: Seeds the accumulator from an authoritative full `output` snapshot. Open WebUI
+// sends such snapshots via `chat:completion` at tool-call boundaries, and subsequent deltas
 // carry indices relative to that same array — so re-seeding by array position keeps them aligned.
 export const seedResponseStreamState = (output?: Array<ChatCompletionOutputItem>): ResponseStreamState =>
   new Map(Array.isArray(output) ? output.map((item, index) => [index, item]) : []);

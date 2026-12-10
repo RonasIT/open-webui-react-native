@@ -8,8 +8,8 @@ export const normalizeChatResponse = (response: ChatResponse): ChatResponse => {
     if (message.role === Role.ASSISTANT) {
       message.done = true;
 
-      // NOTE: Backends on Open WebUI 0.11.0+ may return assistant text only in the `output`
-      // array. Derive `content` from it when absent so both old and new formats render.
+      // NOTE: Open WebUI may return assistant text only in the `output` array, while chats saved by
+      // older servers keep it in `content`. Derive `content` from `output` when absent so both render.
       if (!message.content) {
         message.content = getOutputText(message.output);
       }

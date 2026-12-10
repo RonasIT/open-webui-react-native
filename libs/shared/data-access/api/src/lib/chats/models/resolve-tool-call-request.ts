@@ -1,7 +1,7 @@
 import { Expose } from 'class-transformer';
 import { ToolCallResolveAction } from '../enums';
 
-// NOTE: Body of `POST /chats/{chatId}/messages/{messageId}/resolve` (Open WebUI 0.11.1+). The
+// NOTE: Body of `POST /chats/{chatId}/messages/{messageId}/resolve`. The
 // endpoint writes the tool result into the message `output` and restarts generation itself, so the
 // answer keeps streaming into the same assistant message over the socket.
 export class ResolveToolCallRequest {

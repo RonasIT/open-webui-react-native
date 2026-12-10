@@ -1,5 +1,4 @@
 import { onlineManager } from '@tanstack/react-query';
-import { HttpStatusCode } from 'axios';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { getApiService } from '@open-webui-react-native/shared/data-access/api-client';
 import { EntityPromiseService } from '@open-webui-react-native/shared/data-access/base-entity';
@@ -87,21 +86,9 @@ class FoldersService extends EntityPromiseService<FolderResponse> {
   // NOTE: Folders shared with the current user do not come from `GET /folders/`, which only lists
   // the ones they own.
   public async getSharedFolders(): Promise<Array<SharedFolderListItem>> {
-    const { status, data } = await getApiService().get<Array<SharedFolderListItem>>(
-      `${foldersApiConfig.route}/shared`,
-      undefined,
-      {
-        fullResponse: true,
-        // NOTE: The route exists since Open WebUI 0.10; older servers answer 404, which means "none".
-        validateStatus: (code) => (code >= 200 && code < 300) || code === HttpStatusCode.NotFound,
-      },
-    );
+    const response = await getApiService().get<Array<SharedFolderListItem>>(`${foldersApiConfig.route}/shared`);
 
-    if (status === HttpStatusCode.NotFound) {
-      return [];
-    }
-
-    return data.map((item) => plainToInstance(SharedFolderListItem, item));
+    return response.map((item) => plainToInstance(SharedFolderListItem, item));
   }
 
   public async getFolderChatList({
@@ -128,21 +115,15 @@ class FoldersService extends EntityPromiseService<FolderResponse> {
 
     const response = await getApiService().get<SharedFolderChatsResponse>(
       `${foldersApiConfig.route}/${folderId}/shared/chats`,
-      // NOTE: Open WebUI 0.11 puts unread chats first, which the app does not show; the local database pages
-      // offline by `updated_at`, the default before 0.11, and the pages loaded online and offline must match.
+      // NOTE: Open WebUI puts unread chats first by default, which the app does not show; the local database
+      // pages offline by `updated_at`, and the pages loaded online and offline must match.
       instanceToPlain(new GetFolderChatListRequest({ page, sortBy: 'updated_at' }), { exposeUnsetFields: false }),
     );
 
-    const { chats, hasMore } = plainToInstance(SharedFolderChatsResponse, response, {
+    const { chats } = plainToInstance(SharedFolderChatsResponse, response, {
       excludeExtraneousValues: true,
       enableImplicitConversion: true,
     });
-
-    // NOTE: Open WebUI 0.10.0–0.10.2 ignores `page`, returns the first 60 chats and has no `has_more`;
-    // remove with 0.10.2 support.
-    if (hasMore === undefined && page > 1) {
-      return [];
-    }
 
     return chats ?? [];
   }

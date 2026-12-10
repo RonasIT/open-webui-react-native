@@ -21,9 +21,8 @@ import {
 } from './chat-stream-buffers';
 
 // NOTE: `chat:completion` always carries a *snapshot* of the response so far, so its payload
-// replaces the buffered content rather than being appended to it. Up to Open WebUI 0.11.0 this was
-// the only streaming event; on 0.11.1 the text streams as deltas via `response:completion` and this
-// event is left carrying the tool-call boundaries and the terminal `done`. Both remain authoritative,
+// replaces the buffered content rather than being appended to it. The text streams as deltas via
+// `response:completion`, and this event carries the tool-call boundaries and the terminal `done`. Both remain authoritative,
 // which is why a snapshot also re-seeds the delta accumulator.
 export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): Promise<void> => {
   const { chatId, messageId } = socketResponse;
@@ -42,8 +41,8 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
     buffer.streamState = seedResponseStreamState(chatCompletionData.output);
   }
 
-  // NOTE: Backends up to 0.10.x deliver assistant text as a flat `content` string; 0.11.0+ deliver
-  // it inside an `output` array (Responses API format). Fall back to the latter so streamed content
+  // NOTE: Assistant text comes either as a flat `content` string or inside an `output` array
+  // (Responses API format). Fall back to the latter so streamed content
   // renders and — importantly — the terminal `done` branch below still runs.
   const content = chatCompletionData.content || getOutputText(chatCompletionData.output);
 

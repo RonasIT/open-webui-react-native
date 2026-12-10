@@ -70,8 +70,8 @@ export function ChangePasswordSheet({ ref, ...props }: ChangePasswordSheetProps)
     }
 
     updatePassword(new UpdatePasswordRequest({ password: values.currentPassword, newPassword: values.newPassword }), {
-      // NOTE: Open WebUI 0.12.0+ (0.11.1+ with Redis) revokes every session on a password change, the
-      // current one included; signing out on every version leaves the same clear state, as in the web.
+      // NOTE: Open WebUI revokes every session on a password change, the current one included; signing
+      // out leaves the same clear state, as in the web.
       onSuccess: () => {
         closeSheet();
         ToastService.showSuccess(translate('TEXT_PASSWORD_CHANGED'));

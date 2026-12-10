@@ -8,7 +8,7 @@ import { StopTaskResponse } from './models';
 class TasksService {
   public async stopChatTasks(chatId: string): Promise<StopTaskResponse> {
     const encodedChatId = encodeURIComponent(chatId);
-    // NOTE: Open WebUI 0.10.0–0.13.5 stops a chat's replies at /tasks/chat/{id}/stop, 0.14.0+ at
+    // NOTE: Open WebUI 0.12.0–0.13.5 stops a chat's replies at /tasks/chat/{id}/stop, 0.14.0+ at
     // /v1/chats/{id}/runs/cancel; the answer is the same; remove with 0.13.5 support.
     const route = isServerVersionAtLeast('0.14.0')
       ? `${chatServiceConfig.getChatRoute(encodedChatId)}/runs/cancel`

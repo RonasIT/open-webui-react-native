@@ -77,10 +77,10 @@ export function prepareCompleteChatPayload({
     userMessage ??
     (assistantMessage?.parentId ? chatResponse?.chat.history.messages[assistantMessage.parentId] : undefined);
 
-  // NOTE: `tool_approval_mode` exists only on Open WebUI 0.11.1+. Older backends do not recognise it
-  // and forward the whole `params` object to the model provider, which rejects the request with
-  // "Unknown parameter: 'tool_approval_mode'" — so the param is sent only when the server
-  // advertises the feature, and only when it actually changes behaviour (`ask`).
+  // NOTE: A backend that does not recognise `tool_approval_mode` forwards the whole `params` object to
+  // the model provider, which rejects the request with "Unknown parameter: 'tool_approval_mode'" — so
+  // the param is sent only when the server advertises the feature, and only when it actually changes
+  // behaviour (`ask`).
   const configuration = queryClient.getQueryData<Configuration>(appConfigurationApiConfig.getConfigQueryKey);
   const toolApprovalMode = toolApprovalState$.mode.peek();
   const isToolApprovalSupported = configuration?.features?.enableToolPermissions === true;

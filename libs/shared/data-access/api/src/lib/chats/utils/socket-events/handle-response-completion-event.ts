@@ -8,7 +8,7 @@ import {
 } from '@open-webui-react-native/shared/data-access/websocket';
 import { getChatStreamBuffer, scheduleChatStreamFlush } from './chat-stream-buffers';
 
-// NOTE: `response:completion` is emitted by Open WebUI 0.11.1+ only. Unlike `chat:completion` its
+// NOTE: Unlike `chat:completion` its
 // payload is an *increment* — a Responses-API delta event — so the text is accumulated rather than
 // replaced. The terminal `done` signal still arrives via `chat:completion`, so nothing here
 // completes the message.
