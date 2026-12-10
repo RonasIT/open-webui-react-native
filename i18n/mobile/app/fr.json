@@ -20,6 +20,7 @@
       "TEXT_LOGOUT": "Déconnexion",
       "TEXT_REPORT_A_BUG": "Signaler un bug",
       "TEXT_RATE_APP": "Noter l'application",
+      "TEXT_SUPPORT_THE_PROJECT": "Soutenir le projet",
       "TEXT_ARCHIVED_CHATS": "Discussions archivées",
       "TEXT_EXPORT_ALL_CHATS": "Exporter toutes les discussions",
       "TEXT_ARCHIVE_ALL": "Tout archiver",
@@ -74,6 +75,21 @@
         "TEXT_MESSAGE_SENT": "Merci pour votre retour ! Votre message a été envoyé avec succès",
         "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Joindre des captures d'écran ou une vidéo",
         "TEXT_ATTACHMENTS_LIMIT_REACHED": "Vous pouvez joindre jusqu'à {{count}} fichiers"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Soutenir le projet",
+        "TEXT_THANK_YOU": "Merci de votre intérêt pour le soutien à Open Mobile UI. Même le plus petit pourboire compte beaucoup.",
+        "TEXT_SELECT_TIP": "Choisissez le pourboire qui vous convient le mieux",
+        "TEXT_TIP_SMALL": "Petit pourboire",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Un café pour l'équipe. Merci !",
+        "TEXT_TIP_MEDIUM": "Pourboire moyen",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Un déjeuner pour l'équipe. Merci !",
+        "TEXT_TIP_LARGE": "Gros pourboire",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Un grand merci à l'équipe.",
+        "TEXT_LOAD_ERROR": "Impossible de charger les options. Veuillez réessayer plus tard.",
+        "BUTTON_TRY_AGAIN": "Réessayer",
+        "BUTTON_NOT_THIS_TIME": "Pas cette fois",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Merci pour votre soutien !"
       },
       "LANGUAGE_SHEET": {
         "TEXT_TITLE": "Langue"

@@ -7,6 +7,10 @@ import {
   ContactSupportSheet,
   ContactSupportSheetMethods,
 } from '@open-webui-react-native/mobile/settings/features/contact-support-sheet';
+import {
+  SupportProjectSheet,
+  SupportProjectSheetMethods,
+} from '@open-webui-react-native/mobile/settings/features/support-project-sheet';
 import { SettingsSection, SettingsSectionOption } from '@open-webui-react-native/mobile/settings/ui/section';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { useSetSelectedModel } from '@open-webui-react-native/mobile/shared/features/use-set-selected-model';
@@ -90,6 +94,7 @@ export function Settings(): ReactElement {
   const defaultSystemPromptSheetRef = useRef<DefaultSystemPromptSheetMethods>(null);
   const changePasswordSheetRef = useRef<ChangePasswordSheetMethods>(null);
   const contactSupportSheetRef = useRef<ContactSupportSheetMethods>(null);
+  const supportProjectSheetRef = useRef<SupportProjectSheetMethods>(null);
   const languageSheetRef = useRef<SelectionSheetMethods>(null);
   const markdownRendererSheetRef = useRef<SelectionSheetMethods>(null);
 
@@ -308,6 +313,12 @@ export function Settings(): ReactElement {
       onPress: withOfflineGuard(() => contactSupportSheetRef.current?.present()),
     },
     { label: translate('TEXT_RATE_APP'), iconName: 'star', onPress: handleRateAppPress },
+    {
+      label: translate('TEXT_SUPPORT_THE_PROJECT'),
+      iconName: 'coinsHand',
+      isInactive: isOfflineMode,
+      onPress: withOfflineGuard(() => supportProjectSheetRef.current?.present()),
+    },
   ];
 
   const chatsOptions: Array<SettingsSectionOption> = [
@@ -428,6 +439,7 @@ export function Settings(): ReactElement {
         onConfirm={handleDefaultSystemPromptChange}
       />
       <ContactSupportSheet ref={contactSupportSheetRef} />
+      <SupportProjectSheet ref={supportProjectSheetRef} />
       <SelectionSheet
         ref={languageSheetRef}
         title={translate('LANGUAGE_SHEET.TEXT_TITLE')}

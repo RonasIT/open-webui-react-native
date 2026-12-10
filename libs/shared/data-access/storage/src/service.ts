@@ -20,6 +20,8 @@ class AppStorageService {
   public locale = new StorageItem('locale', storage);
   public markdownRenderer = new StorageItem('markdownRenderer', storage);
   public hapticFeedback = new StorageItem('hapticFeedback', storage);
+  // NOTE: Set by the in-app purchase service once a tip is finished; the support modal reads it to stay hidden.
+  public hasTipped = new StorageItem('hasTipped', storage);
   public createdChatsIds = new StorageItem('createdChatsIds', storage);
   public storeReviewFirstTriggeredAt = new StorageItem('storeReviewFirstTriggeredAt', storage);
   public storeReviewNextAttemptAt = new StorageItem('storeReviewNextAttemptAt', storage);

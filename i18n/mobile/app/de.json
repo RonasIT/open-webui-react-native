@@ -20,6 +20,7 @@
       "TEXT_LOGOUT": "Abmelden",
       "TEXT_REPORT_A_BUG": "Fehler melden",
       "TEXT_RATE_APP": "App bewerten",
+      "TEXT_SUPPORT_THE_PROJECT": "Projekt unterstützen",
       "TEXT_ARCHIVED_CHATS": "Archivierte Chats",
       "TEXT_EXPORT_ALL_CHATS": "Alle Chats exportieren",
       "TEXT_ARCHIVE_ALL": "Alle archivieren",
@@ -74,6 +75,21 @@
         "TEXT_MESSAGE_SENT": "Vielen Dank für Ihr Feedback! Ihre Nachricht wurde erfolgreich gesendet",
         "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Screenshots oder Video anhängen",
         "TEXT_ATTACHMENTS_LIMIT_REACHED": "Sie können maximal {{count}} Dateien anhängen"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Projekt unterstützen",
+        "TEXT_THANK_YOU": "Vielen Dank für dein Interesse an der Unterstützung von Open Mobile UI. Auch der kleinste Tipp hilft sehr.",
+        "TEXT_SELECT_TIP": "Wähle den Tippbetrag, der am besten zu dir passt",
+        "TEXT_TIP_SMALL": "Kleiner Tipp",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Ein Kaffee für das Team. Vielen Dank!",
+        "TEXT_TIP_MEDIUM": "Mittlerer Tipp",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Ein Mittagessen für das Team. Vielen Dank!",
+        "TEXT_TIP_LARGE": "Großer Tipp",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Ein großes Dankeschön an das Team.",
+        "TEXT_LOAD_ERROR": "Optionen konnten nicht geladen werden. Versuche es später erneut.",
+        "BUTTON_TRY_AGAIN": "Erneut versuchen",
+        "BUTTON_NOT_THIS_TIME": "Nicht dieses Mal",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Vielen Dank für deine Unterstützung!"
       },
       "LANGUAGE_SHEET": {
         "TEXT_TITLE": "Sprache"

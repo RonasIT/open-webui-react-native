@@ -201,6 +201,9 @@
       "@open-webui-react-native/mobile/settings/features/settings": [
         "libs/mobile/settings/features/settings/src/index.ts"
       ],
+      "@open-webui-react-native/mobile/settings/features/support-project-sheet": [
+        "libs/mobile/settings/features/support-project-sheet/src/index.ts"
+      ],
       "@open-webui-react-native/mobile/settings/ui/section": ["libs/mobile/settings/ui/section/src/index.ts"],
       "@open-webui-react-native/mobile/shared/data-access/file-system-service": [
         "libs/mobile/shared/data-access/file-system-service/src/index.ts"
@@ -281,6 +284,9 @@
       "@open-webui-react-native/shared/data-access/chat-sync": ["libs/shared/data-access/chat-sync/src/index.ts"],
       "@open-webui-react-native/shared/data-access/common": ["libs/shared/data-access/common/src/index.ts"],
       "@open-webui-react-native/shared/data-access/cookie": ["libs/shared/data-access/cookie/src/index.ts"],
+      "@open-webui-react-native/shared/data-access/in-app-purchase-service": [
+        "libs/shared/data-access/in-app-purchase-service/src/index.ts"
+      ],
       "@open-webui-react-native/shared/data-access/local-db": ["libs/shared/data-access/local-db/src/index.ts"],
       "@open-webui-react-native/shared/data-access/persist-query-helpers": [
         "libs/shared/data-access/persist-query-helpers/src/index.ts"

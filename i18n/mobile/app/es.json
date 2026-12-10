@@ -20,6 +20,7 @@
       "TEXT_LOGOUT": "Cerrar sesión",
       "TEXT_REPORT_A_BUG": "Informar un error",
       "TEXT_RATE_APP": "Valorar la aplicación",
+      "TEXT_SUPPORT_THE_PROJECT": "Apoyar el proyecto",
       "TEXT_ARCHIVED_CHATS": "Chats archivados",
       "TEXT_EXPORT_ALL_CHATS": "Exportar todos los chats",
       "TEXT_ARCHIVE_ALL": "Archivar todo",
@@ -74,6 +75,21 @@
         "TEXT_MESSAGE_SENT": "¡Gracias por tus comentarios! Tu mensaje se ha enviado correctamente",
         "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Adjuntar capturas de pantalla o video",
         "TEXT_ATTACHMENTS_LIMIT_REACHED": "Puedes adjuntar hasta {{count}} archivos"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Apoyar el proyecto",
+        "TEXT_THANK_YOU": "Gracias por tu interés en apoyar Open Mobile UI. Incluso la propina más pequeña ayuda mucho.",
+        "TEXT_SELECT_TIP": "Selecciona la propina que mejor se adapte a ti",
+        "TEXT_TIP_SMALL": "Propina pequeña",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Un café para el equipo. ¡Gracias!",
+        "TEXT_TIP_MEDIUM": "Propina mediana",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Un almuerzo para el equipo. ¡Gracias!",
+        "TEXT_TIP_LARGE": "Propina grande",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Un gran agradecimiento al equipo.",
+        "TEXT_LOAD_ERROR": "No se pudieron cargar las opciones. Inténtalo de nuevo más tarde.",
+        "BUTTON_TRY_AGAIN": "Intentar de nuevo",
+        "BUTTON_NOT_THIS_TIME": "Esta vez no",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "¡Gracias por tu apoyo!"
       },
       "LANGUAGE_SHEET": {
         "TEXT_TITLE": "Idioma"
