@@ -11,6 +11,14 @@ module.exports = {
       md: '390px',
     },
     extend: {
+      letterSpacing: {
+        button: '-0.02em',
+        header: '-0.01em',
+        small: '-0.006153846em',
+      },
+      lineHeight: {
+        small: '1.25rem',
+      },
       colors: {
         'brand-primary': 'var(--brand-primary)',
         'brand-primary-hover': 'var(--brand-primary-hover)',
@@ -65,14 +73,6 @@ module.exports = {
       md: ['1rem', '1.5rem'], // 16px / 150% (Body / Default)
       sm: ['0.8125rem', '1.21875rem'], // 13px / 150% (Body / Small)
       xs: ['0.6875rem', '1.066875rem'], // 11px / 155% (Body / Extra Small)
-    },
-    letterSpacing: {
-      button: '-0.02em',
-      header: '-0.01em',
-      small: '-0.006153846em',
-    },
-    lineHeight: {
-      small: '1.25rem',
     },
     spacing: {
       0: 0,
