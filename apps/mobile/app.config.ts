@@ -67,7 +67,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
       playStoreUrl: `https://play.google.com/store/apps/details?id=${playStoreAppId}`,
       versionCode: appEnv.select({
         default: 15,
-        production: 59,
+        production: 60,
       }),
       adaptiveIcon: {
         foregroundImage: './assets/adaptive-icon.png',
