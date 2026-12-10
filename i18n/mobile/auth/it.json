@@ -5,10 +5,11 @@
       "TEXT_DESCRIPTION": "Inserisci l'URL del server API per accedere",
       "TEXT_API_URL": "URL API",
       "BUTTON_CONTINUE": "Continua",
-      "TEXT_SERVER_UNREACHABLE": "Impossibile raggiungere il server. Controlla l'indirizzo e la connessione. Per un server locale HTTP, inizia con http://.",
+      "TEXT_SERVER_UNREACHABLE": "Impossibile raggiungere il server. Controlla l'indirizzo e la connessione. Per un server locale HTTP, l'indirizzo deve iniziare con http://.",
       "TEXT_NOT_OPEN_WEBUI_SERVER": "Il server ha risposto, ma non è un server Open WebUI. Controlla l'indirizzo.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "Il server ha rifiutato le intestazioni di richiesta personalizzate. Controlla i nomi e i valori.",
       "TEXT_SSO_MISCONFIGURED": "L'accesso non è configurato su questo server. Contatta l'amministratore.",
-      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Questo metodo di accesso non è supportato dall'app. Prova un'altra opzione.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Questo metodo di accesso non è ancora supportato dall'app. Prova un'altra opzione.",
       "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Questo server è protetto da Cloudflare Access",
       "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Accesso a Cloudflare Access effettuato",
       "TEXT_YOU_LOGGED_IN": "Accesso effettuato.",
@@ -16,6 +17,40 @@
         "TEXT_TITLE": "Accedi con Cloudflare",
         "TEXT_DESCRIPTION": "Sembra che il server API sia protetto da Cloudflare Access. Accedi con Cloudflare per continuare l'accesso.",
         "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Accedi con Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Impostazioni di connessione aggiuntive",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Intestazioni di richiesta personalizzate",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Configura la connessione a un server dietro Cloudflare Access o un proxy che richiede intestazioni HTTP personalizzate"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Intestazioni di richiesta personalizzate",
+      "TEXT_DESCRIPTION": "Configura le intestazioni HTTP se esegui il server dietro un proxy o gateway che lascia passare solo le richieste con determinate intestazioni.",
+      "TEXT_HEADERS_IN_USE": "Intestazioni in uso",
+      "TEXT_NO_HEADERS": "Nessuna intestazione di richiesta personalizzata aggiunta",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Aggiungi intestazioni per Cloudflare Access:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Modifica",
+        "BUTTON_DELETE": "Elimina"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Aggiungi intestazione personalizzata",
+        "TEXT_EDIT_TITLE": "Modifica intestazione personalizzata",
+        "LABEL_NAME": "Nome",
+        "PLACEHOLDER_NAME": "Inserisci il nome dell'intestazione",
+        "LABEL_VALUE": "Valore",
+        "PLACEHOLDER_VALUE": "Valore",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Inserisci un nome per l'intestazione",
+          "TEXT_NAME_RESERVED": "Questa intestazione è impostata dall'app e non può essere modificata",
+          "TEXT_NAME_TAKEN": "Esiste già un'intestazione con questo nome",
+          "TEXT_NAME_INVALID": "Usa lettere latine, cifre e simboli come - o _, senza spazi",
+          "TEXT_VALUE_REQUIRED": "Inserisci un valore per l'intestazione",
+          "TEXT_VALUE_INVALID": "Usa solo lettere latine, cifre e simboli standard"
+        }
       }
     },
     "SIGN_IN": {
@@ -53,12 +88,12 @@
     },
     "MFA_VERIFICATION": {
       "TEXT_TITLE": "Verifica il tuo accesso",
-      "TEXT_DESCRIPTION": "Inserisci il codice a sei cifre dalla tua app authenticator.",
+      "TEXT_DESCRIPTION": "Inserisci il codice a sei cifre dalla tua app di autenticazione.",
       "TEXT_RECOVERY_CODE_DESCRIPTION": "Usa uno dei tuoi codici di recupero salvati.",
-      "TEXT_AUTHENTICATOR_CODE": "Codice authenticator",
+      "TEXT_AUTHENTICATOR_CODE": "Codice di autenticazione",
       "TEXT_RECOVERY_CODE": "Codice di recupero",
       "BUTTON_USE_RECOVERY_CODE": "Usa un codice di recupero",
-      "BUTTON_USE_AUTHENTICATOR_CODE": "Usa un codice di authenticator",
+      "BUTTON_USE_AUTHENTICATOR_CODE": "Usa un codice di autenticazione",
       "BUTTON_CONTINUE": "Continua",
       "BUTTON_BACK_TO_SIGN_IN": "Torna all'accesso",
       "VALIDATION": {
@@ -66,12 +101,12 @@
       }
     },
     "MFA_AUTHENTICATOR_SETUP": {
-      "TEXT_TITLE": "Configura il tuo authenticator",
-      "TEXT_DESCRIPTION": "Scansiona il QR o inserisci la chiave nella tua app authenticator, poi inserisci un codice a sei cifre.",
+      "TEXT_TITLE": "Configura la tua app di autenticazione",
+      "TEXT_DESCRIPTION": "Scansiona il QR o inserisci la chiave nella tua app di autenticazione, poi inserisci un codice a sei cifre.",
       "TEXT_TAP_TO_COPY_KEY": "Tocca per copiare la chiave",
-      "TEXT_FAILED_TO_LOAD_KEY": "Impossibile caricare la chiave authenticator. Riprova.",
+      "TEXT_FAILED_TO_LOAD_KEY": "Impossibile caricare la chiave di autenticazione. Riprova.",
       "BUTTON_TRY_AGAIN": "Riprova",
-      "TEXT_AUTHENTICATOR_CODE": "Codice authenticator",
+      "TEXT_AUTHENTICATOR_CODE": "Codice di autenticazione",
       "BUTTON_CONTINUE": "Continua",
       "BUTTON_BACK_TO_SIGN_IN": "Torna all'accesso",
       "VALIDATION": {
