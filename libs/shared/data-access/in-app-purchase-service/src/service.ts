@@ -1,6 +1,5 @@
 import Constants from 'expo-constants';
 import {
-  endConnection,
   ErrorCode,
   ExpoPurchaseError,
   fetchProducts,
@@ -36,13 +35,8 @@ interface ConfiguredTipProduct {
   kind: TipProductKind;
 }
 
-type PurchaseUpdatedSubscription = ReturnType<typeof purchaseUpdatedListener>;
-type PurchaseErrorSubscription = ReturnType<typeof purchaseErrorListener>;
-
 class InAppPurchaseService {
   private connectionPromise: Promise<boolean> | null = null;
-  private purchaseUpdatedSubscription: PurchaseUpdatedSubscription | null = null;
-  private purchaseErrorSubscription: PurchaseErrorSubscription | null = null;
   private pendingTipPurchase: PendingTipPurchase | null = null;
 
   public async fetchTipProducts(): Promise<Array<TipProduct>> {
@@ -69,9 +63,17 @@ class InAppPurchaseService {
       throw new Error('A tip purchase is already in progress');
     }
 
+    const pendingTipPurchase: PendingTipPurchase = {
+      productId,
+      resolve: () => undefined,
+      reject: () => undefined,
+    };
     const purchasePromise = new Promise<boolean>((resolve, reject) => {
-      this.pendingTipPurchase = { productId, resolve, reject };
+      pendingTipPurchase.resolve = resolve;
+      pendingTipPurchase.reject = reject;
     });
+
+    this.pendingTipPurchase = pendingTipPurchase;
 
     try {
       await requestPurchase({
@@ -82,43 +84,14 @@ class InAppPurchaseService {
         type: 'in-app',
       });
     } catch (error) {
-      this.pendingTipPurchase = null;
+      if (this.pendingTipPurchase === pendingTipPurchase) {
+        this.pendingTipPurchase = null;
+      }
+
       throw error;
     }
 
     return purchasePromise;
-  }
-
-  public async disconnect(): Promise<void> {
-    this.pendingTipPurchase?.resolve(false);
-    this.pendingTipPurchase = null;
-
-    let isConnected = false;
-
-    if (this.connectionPromise) {
-      try {
-        isConnected = await this.connectionPromise;
-      } catch {
-        isConnected = false;
-      }
-    }
-
-    this.connectionPromise = null;
-
-    this.purchaseUpdatedSubscription?.remove();
-    this.purchaseUpdatedSubscription = null;
-    this.purchaseErrorSubscription?.remove();
-    this.purchaseErrorSubscription = null;
-
-    if (!isConnected) {
-      return;
-    }
-
-    try {
-      await endConnection();
-    } catch {
-      // NOTE: Disconnecting an already closed store connection is not a failure the caller can act on.
-    }
   }
 
   private async connect(): Promise<void> {
@@ -141,10 +114,11 @@ class InAppPurchaseService {
       throw new Error('Store connection failed');
     }
 
-    this.purchaseUpdatedSubscription = purchaseUpdatedListener((purchase) => {
+    // NOTE: Listeners stay registered for the life of the connection, so a purchase completing after its sheet closed still finishes.
+    purchaseUpdatedListener((purchase) => {
       this.handlePurchaseUpdated(purchase);
     });
-    this.purchaseErrorSubscription = purchaseErrorListener((error) => {
+    purchaseErrorListener((error) => {
       this.handlePurchaseError(error);
     });
 
@@ -164,19 +138,17 @@ class InAppPurchaseService {
 
     try {
       await finishTransaction({ purchase, isConsumable: true });
-    } catch (error) {
-      if (pendingTipPurchase) {
-        this.pendingTipPurchase = null;
-        pendingTipPurchase.reject(error as ExpoPurchaseError);
-      }
-
-      return;
+    } catch {
+      // NOTE: The purchase is already paid for, so a failed finish must not be reported as a failed purchase; the store redelivers unfinished transactions and the finish is retried then.
     }
 
     appStorageService.hasTipped.set(true);
 
     if (pendingTipPurchase) {
-      this.pendingTipPurchase = null;
+      if (this.pendingTipPurchase === pendingTipPurchase) {
+        this.pendingTipPurchase = null;
+      }
+
       pendingTipPurchase.resolve(true);
     }
   }

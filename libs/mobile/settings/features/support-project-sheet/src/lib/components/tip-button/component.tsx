@@ -5,8 +5,8 @@ export interface TipButtonProps {
   label: string;
   description: string;
   displayPrice: string;
-  isDisabled?: boolean;
-  isPurchasing?: boolean;
+  isDisabled: boolean;
+  isPurchasing: boolean;
   onPress: () => void;
 }
 

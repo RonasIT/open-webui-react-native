@@ -27,14 +27,16 @@ export type SupportProjectSheetProps = Partial<Omit<AppBottomSheetPropsType, 're
   ref?: SupportProjectSheetRef;
 };
 
+type TipProductsState =
+  { status: 'idle' } | { status: 'loading' } | { status: 'error' } | { status: 'ready'; products: Array<TipProduct> };
+
 export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps): ReactElement {
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
 
   const sheetRef = useRef<BottomSheetModal>(null);
+  const tipProductsLoadGenerationRef = useRef<number>(0);
 
-  const [tipProducts, setTipProducts] = useState<Array<TipProduct> | null>(null);
-  const [isLoadingTips, setIsLoadingTips] = useState<boolean>(false);
-  const [isLoadError, setIsLoadError] = useState<boolean>(false);
+  const [tipProductsState, setTipProductsState] = useState<TipProductsState>({ status: 'idle' });
   const [purchasingTipId, setPurchasingTipId] = useState<string | null>(null);
 
   const closeSheet = (): void => sheetRef.current?.close();
@@ -42,36 +44,30 @@ export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps)
   const openSheet = (): void => sheetRef.current?.present();
 
   const loadTipProducts = async (): Promise<void> => {
-    setIsLoadingTips(true);
-    setIsLoadError(false);
+    const loadGeneration = ++tipProductsLoadGenerationRef.current;
+
+    setTipProductsState({ status: 'loading' });
 
     try {
       const products = await inAppPurchaseService.fetchTipProducts();
 
-      if (products.length !== tipProductsCount) {
-        setTipProducts(null);
-        setIsLoadError(true);
-      } else {
-        setTipProducts(products);
+      // NOTE: A load superseded by a dismiss or a newer load must not overwrite the newer state.
+      if (loadGeneration !== tipProductsLoadGenerationRef.current) {
+        return;
       }
+
+      setTipProductsState(products.length === tipProductsCount ? { status: 'ready', products } : { status: 'error' });
     } catch {
-      setTipProducts(null);
-      setIsLoadError(true);
-    } finally {
-      setIsLoadingTips(false);
+      if (loadGeneration === tipProductsLoadGenerationRef.current) {
+        setTipProductsState({ status: 'error' });
+      }
     }
   };
 
-  const handleOpen = (): void => {
-    loadTipProducts();
-  };
-
   const handleDismiss = (): void => {
-    setTipProducts(null);
-    setIsLoadingTips(false);
-    setIsLoadError(false);
+    tipProductsLoadGenerationRef.current += 1;
+    setTipProductsState({ status: 'idle' });
     setPurchasingTipId(null);
-    inAppPurchaseService.disconnect();
   };
 
   const handleTipPress = async (productId: string): Promise<void> => {
@@ -93,10 +89,6 @@ export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps)
     } finally {
       setPurchasingTipId(null);
     }
-  };
-
-  const handleTryAgainPress = (): void => {
-    loadTipProducts();
   };
 
   useImperativeHandle(
@@ -124,16 +116,16 @@ export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps)
   };
 
   const renderTipProducts = (): ReactElement => {
-    if (isLoadError) {
+    if (tipProductsState.status === 'error') {
       return (
         <View className='gap-12'>
           <AppText>{translate('TEXT_LOAD_ERROR')}</AppText>
-          <AppButton text={translate('BUTTON_TRY_AGAIN')} onPress={handleTryAgainPress} />
+          <AppButton text={translate('BUTTON_TRY_AGAIN')} onPress={() => loadTipProducts()} />
         </View>
       );
     }
 
-    if (isLoadingTips || !tipProducts) {
+    if (tipProductsState.status !== 'ready') {
       return (
         <View className='items-center py-24'>
           <AppSpinner />
@@ -141,7 +133,7 @@ export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps)
       );
     }
 
-    return <View className='gap-12'>{tipProducts.map(renderTipButton)}</View>;
+    return <View className='gap-12'>{tipProductsState.products.map(renderTipButton)}</View>;
   };
 
   return (
@@ -151,7 +143,7 @@ export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps)
       ref={sheetRef}
       isScrollable
       snapPoints={['100%']}
-      onOpen={handleOpen}
+      onOpen={() => loadTipProducts()}
       onDismiss={handleDismiss}
       content={
         <View className='flex-1 bg-background-primary'>
