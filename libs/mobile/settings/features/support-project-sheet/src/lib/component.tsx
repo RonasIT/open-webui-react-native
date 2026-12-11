@@ -76,6 +76,10 @@ export function SupportProjectSheet(): ReactElement {
     }
   }, [isOpen, isAuthenticated]);
 
+  useEffect(() => (): void => {
+    supportProjectSheetState$.isOpen.set(false);
+  }, []);
+
   const renderTipButton = (product: TipProduct): ReactElement => {
     const presentation = tipProductPresentation[product.kind];
 

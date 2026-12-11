@@ -7,7 +7,7 @@ import {
   ContactSupportSheet,
   ContactSupportSheetMethods,
 } from '@open-webui-react-native/mobile/settings/features/contact-support-sheet';
-import { supportProjectSheetState$ } from '@open-webui-react-native/mobile/settings/features/support-project-sheet';
+import { SupportProjectSheet, supportProjectSheetState$ } from '@open-webui-react-native/mobile/settings/features/support-project-sheet';
 import { SettingsSection, SettingsSectionOption } from '@open-webui-react-native/mobile/settings/ui/section';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { useSetSelectedModel } from '@open-webui-react-native/mobile/shared/features/use-set-selected-model';
@@ -441,6 +441,7 @@ export function Settings(): ReactElement {
         onConfirm={handleDefaultSystemPromptChange}
       />
       <ContactSupportSheet ref={contactSupportSheetRef} />
+      <SupportProjectSheet />
       <SelectionSheet
         ref={languageSheetRef}
         title={translate('LANGUAGE_SHEET.TEXT_TITLE')}
