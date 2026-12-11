@@ -31,7 +31,8 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
 
   const [tipProductsState, setTipProductsState] = useState<TipProductsState>({ status: TipProductsStatus.IDLE });
 
-  const isLoadingTipProducts = tipProductsState.status === TipProductsStatus.LOADING;
+  const isLoadingTipProducts =
+    tipProductsState.status === TipProductsStatus.IDLE || tipProductsState.status === TipProductsStatus.LOADING;
 
   const closeSheet = (): void => {
     inAppPurchasesState$.isSupportProjectSheetOpen.set(false);
@@ -134,7 +135,7 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
             }
             accessoryLeft={<View className='h-44' />}
           />
-          <AppBottomSheetKeyboardAwareScrollView contentContainerClassName='grow pb-safe'>
+          <AppBottomSheetKeyboardAwareScrollView className='flex-1' contentContainerClassName='grow pb-safe'>
             <View className='grow gap-24 py-12'>
               <View className={cn('items-center gap-24', !isLoadingTipProducts && 'grow')}>
                 <View className='w-120 h-120 items-center justify-center rounded-full bg-background-secondary'>
