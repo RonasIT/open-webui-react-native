@@ -22,7 +22,7 @@ export function TipButton({
     <AppPressable
       disabled={isDisabled}
       onPress={onPress}
-      className='min-h-86 justify-center gap-4 border border-text-primary rounded-3xl px-20 py-16 active:border-text-secondary'>
+      className='min-h-86 justify-center gap-4 border border-text-primary rounded-3xl p-20 active:border-text-secondary'>
       <View className='flex-row items-start gap-8'>
         <AppText className='flex-1 font-medium tracking-button'>
           {label}
