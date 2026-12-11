@@ -33,6 +33,7 @@ import {
   getUserAvatarSource,
   isFeaturePermitted,
   PrincipalType,
+  teamsApi,
   usersApiConfig,
   usersService,
 } from '@open-webui-react-native/shared/data-access/api';
@@ -88,8 +89,13 @@ export function ShareFolderSheet({ ref, ...props }: ShareFolderSheetProps): Reac
     })),
   });
 
+  const grantedTeamIds = uniq(
+    grants.filter((grant) => grant.principalType === PrincipalType.TEAM).map((grant) => grant.principalId),
+  );
+  const teams = teamsApi.useGetTeamsInfo(grantedTeamIds);
+
   const users = userQueries.flatMap(({ data }) => (data ? [data] : []));
-  const accessList = buildAccessList({ grants, groups: groups ?? [], users: users ?? [] });
+  const accessList = buildAccessList({ grants, groups: groups ?? [], teams, users });
 
   const present = (folder: FolderListItem): void => {
     setFolder(folder);
@@ -202,7 +208,9 @@ export function ShareFolderSheet({ ref, ...props }: ShareFolderSheetProps): Reac
                       <AccessRow
                         key={`${item.principalType}-${item.id}`}
                         name={item.name}
-                        isGroup={item.principalType === PrincipalType.GROUP}
+                        isGroup={
+                          item.principalType === PrincipalType.GROUP || item.principalType === PrincipalType.TEAM
+                        }
                         avatarSource={
                           item.principalType === PrincipalType.USER ? getUserAvatarSource(item.id) : undefined
                         }
