@@ -6,7 +6,12 @@ import { appStorageService } from '@open-webui-react-native/shared/data-access/s
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { configuredTipProducts } from './config';
 import { inAppPurchasesState$ } from './state';
-import { InAppPurchasesUsage, TipProduct } from './types';
+import { TipProduct } from './types';
+
+export interface InAppPurchasesUsage {
+  fetchTipProducts: () => Promise<Array<TipProduct>>;
+  purchaseTip: (productId: string) => Promise<void>;
+}
 
 export function useInAppPurchases(): InAppPurchasesUsage {
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
