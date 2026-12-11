@@ -122,7 +122,7 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
         <View className='flex-1 bg-background-primary'>
           <SheetHeader
             title={
-              <AppText className='font-medium tracking-header' numberOfLines={1}>
+              <AppText className='font-medium' numberOfLines={1}>
                 {translate('TEXT_TITLE')}
               </AppText>
             }
@@ -140,7 +140,7 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
                 <AppText className='self-stretch'>{translate('TEXT_THANK_YOU')}</AppText>
               </View>
               <View className='gap-12'>
-                <AppText className='text-sm-sm sm:text-sm leading-small sm:leading-small tracking-small'>
+                <AppText className='text-sm-sm sm:text-sm leading-small sm:leading-small'>
                   {translate('TEXT_SELECT_TIP')}
                 </AppText>
                 {renderTipProducts()}
@@ -148,7 +148,6 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
               <AppButton
                 variant='ghost'
                 className='h-48 px-32 py-0'
-                textClassName='tracking-button'
                 text={translate('BUTTON_NOT_THIS_TIME')}
                 onPress={closeSheet}
               />

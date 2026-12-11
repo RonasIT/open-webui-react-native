@@ -407,7 +407,6 @@ export function Settings(): ReactElement {
         <AppButton
           variant='outline'
           className='h-48 px-32 py-0'
-          textClassName='tracking-button'
           text={translate('TEXT_SUPPORT_THE_PROJECT')}
           iconName='coinsHand'
           isInactive={isOfflineMode}

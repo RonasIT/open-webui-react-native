@@ -11,11 +11,6 @@ module.exports = {
       md: '390px',
     },
     extend: {
-      letterSpacing: {
-        button: '-0.02em',
-        header: '-0.01em',
-        small: '-0.006153846em',
-      },
       lineHeight: {
         small: '1.25rem',
       },

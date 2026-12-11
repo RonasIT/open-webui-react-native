@@ -24,18 +24,18 @@ export function TipButton({
       onPress={onPress}
       className='min-h-86 justify-center gap-4 border border-text-primary rounded-3xl p-20 active:border-text-secondary'>
       <View className='flex-row items-start gap-8'>
-        <AppText className='flex-1 font-medium tracking-button'>
+        <AppText className='flex-1 font-medium'>
           {label}
         </AppText>
         {isPurchasing ? (
           <AppSpinner size='small' />
         ) : (
-          <AppText className='shrink font-medium tracking-button'>
+          <AppText className='shrink font-medium'>
             {displayPrice}
           </AppText>
         )}
       </View>
-      <AppText className='text-sm-sm sm:text-sm leading-small sm:leading-small tracking-small text-text-secondary'>
+      <AppText className='text-sm-sm sm:text-sm leading-small sm:leading-small text-text-secondary'>
         {description}
       </AppText>
     </AppPressable>
