@@ -109,7 +109,7 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
 
     return (
       <View className='gap-12'>
-        <AppText className='text-sm-sm sm:text-sm leading-small sm:leading-small'>
+        <AppText className='text-sm-sm sm:text-sm leading-[1.25rem] sm:leading-[1.25rem]'>
           {translate('TEXT_SELECT_TIP')}
         </AppText>
         <View className='gap-12'>{tipProductsState.products.map(renderTipButton)}</View>

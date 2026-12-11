@@ -11,9 +11,6 @@ module.exports = {
       md: '390px',
     },
     extend: {
-      lineHeight: {
-        small: '1.25rem',
-      },
       colors: {
         'brand-primary': 'var(--brand-primary)',
         'brand-primary-hover': 'var(--brand-primary-hover)',

@@ -35,7 +35,7 @@ export function TipButton({
           </AppText>
         )}
       </View>
-      <AppText className='text-sm-sm sm:text-sm leading-small sm:leading-small text-text-secondary'>
+      <AppText className='text-sm-sm sm:text-sm leading-[1.25rem] sm:leading-[1.25rem] text-text-secondary'>
         {description}
       </AppText>
     </AppPressable>
