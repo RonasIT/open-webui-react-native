@@ -248,7 +248,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "ファイル",
-      "TEXT_UPLOAD_FAILED": "アップロード失敗",
+      "TEXT_ATTACH_FAILED": "添付に失敗しました",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "コレクション",
         "TEXT_WEBPAGE": "Webページ",
