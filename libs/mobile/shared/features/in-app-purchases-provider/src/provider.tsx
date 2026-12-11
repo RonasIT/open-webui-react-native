@@ -18,9 +18,9 @@ import { AppState } from 'react-native';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { SupportProjectSheet } from './components';
-import { configuredTipProducts } from './config';
+import { configuredTipProducts, tipProductsCount } from './config';
 import { InAppPurchasesContext } from './context';
-import { TipPurchaseStatus } from './enums';
+import { TipProductsStatus, TipPurchaseStatus } from './enums';
 import { TipProduct, TipPurchaseState } from './types';
 
 export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactElement {
@@ -32,6 +32,8 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     isChecking: false,
     notice: null,
   });
+  const [tipProducts, setTipProducts] = useState<Array<TipProduct>>([]);
+  const [tipProductsStatus, setTipProductsStatus] = useState(TipProductsStatus.IDLE);
   const purchaseStateRef = useRef(purchaseState);
   const isDispatchingRef = useRef(false);
   const lastPaidKeyRef = useRef<string | null>(null);
@@ -150,19 +152,35 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     onPurchaseError: handlePurchaseError,
   });
 
-  const fetchTipProducts = useCallback(async (): Promise<Array<TipProduct>> => {
-    if (!connected && !(await reconnect())) {
-      throw new Error('Store connection failed');
+  const loadTipProducts = async (): Promise<void> => {
+    const areTipProductsLoaded =
+      tipProductsStatus === TipProductsStatus.READY && tipProducts.length === tipProductsCount;
+
+    if (tipProductsStatus === TipProductsStatus.LOADING || areTipProductsLoaded) {
+      return;
     }
 
-    const result = await fetchStoreProducts({ skus: configuredTipProducts.map(({ id }) => id), type: 'in-app' });
+    setTipProductsStatus(TipProductsStatus.LOADING);
 
-    return configuredTipProducts.flatMap(({ id, kind }) => {
-      const product = result?.find((item) => item.id === id);
+    try {
+      if (!connected && !(await reconnect())) {
+        throw new Error('Store connection failed');
+      }
 
-      return product?.displayPrice ? [{ id, kind, displayPrice: product.displayPrice }] : [];
-    });
-  }, [connected, reconnect]);
+      const result = await fetchStoreProducts({ skus: configuredTipProducts.map(({ id }) => id), type: 'in-app' });
+
+      setTipProducts(
+        configuredTipProducts.flatMap(({ id, kind }) => {
+          const product = result?.find((item) => item.id === id);
+
+          return product?.displayPrice ? [{ id, kind, displayPrice: product.displayPrice }] : [];
+        }),
+      );
+      setTipProductsStatus(TipProductsStatus.READY);
+    } catch {
+      setTipProductsStatus(TipProductsStatus.ERROR);
+    }
+  };
 
   const purchaseTip = useCallback(
     async (productId: string): Promise<void> => {
@@ -313,7 +331,10 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
         ref={supportProjectSheetRef}
         purchasingProductId={purchaseState.productId}
         isChecking={purchaseState.isChecking}
-        fetchTipProducts={fetchTipProducts}
+        tipProducts={tipProducts}
+        tipProductsStatus={tipProductsStatus}
+        onLoadTipProducts={loadTipProducts}
+        onRetryTipProductsLoad={loadTipProducts}
         onPurchaseTip={purchaseTip}
         onClose={closeSupportSheet}
         onDismiss={handleSupportSheetDismiss}

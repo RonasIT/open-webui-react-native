@@ -1,7 +1,5 @@
 import { TipProductKind } from '../../enums';
 
-export const tipProductsCount = Object.values(TipProductKind).length;
-
 export const tipProductPresentation: Record<TipProductKind, { labelKey: string; descriptionKey: string }> = {
   [TipProductKind.SMALL]: {
     labelKey: 'TEXT_TIP_SMALL',

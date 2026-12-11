@@ -1,6 +1,6 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { ReactElement, RefObject, useState } from 'react';
+import { ReactElement, RefObject } from 'react';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppBottomSheet,
@@ -12,16 +12,20 @@ import {
   SheetHeader,
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { tipProductsCount } from '../../config';
+import { TipProductsStatus } from '../../enums';
 import { TipProduct } from '../../types';
 import { TipButton } from './components';
-import { tipProductPresentation, tipProductsCount } from './config';
-import { TipProductsStatus } from './enums';
+import { tipProductPresentation } from './config';
 
 export interface SupportProjectSheetProps {
   ref?: RefObject<BottomSheetModal | null>;
   purchasingProductId: string | null;
   isChecking: boolean;
-  fetchTipProducts: () => Promise<Array<TipProduct>>;
+  tipProducts: Array<TipProduct>;
+  tipProductsStatus: TipProductsStatus;
+  onLoadTipProducts: () => Promise<void>;
+  onRetryTipProductsLoad: () => Promise<void>;
   onPurchaseTip: (productId: string) => Promise<void>;
   onClose: () => void;
   onDismiss: () => void;
@@ -31,38 +35,18 @@ export function SupportProjectSheet({
   ref,
   purchasingProductId,
   isChecking,
-  fetchTipProducts,
+  tipProducts,
+  tipProductsStatus,
+  onLoadTipProducts,
+  onRetryTipProductsLoad,
   onPurchaseTip,
   onClose,
   onDismiss,
 }: SupportProjectSheetProps): ReactElement {
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
 
-  const [tipProducts, setTipProducts] = useState<Array<TipProduct>>([]);
-  const [tipProductsStatus, setTipProductsStatus] = useState(TipProductsStatus.IDLE);
-
   const isLoadingTipProducts =
     tipProductsStatus === TipProductsStatus.IDLE || tipProductsStatus === TipProductsStatus.LOADING;
-
-  const loadTipProducts = async (): Promise<void> => {
-    const areTipProductsLoaded =
-      tipProductsStatus === TipProductsStatus.READY && tipProducts.length === tipProductsCount;
-
-    if (tipProductsStatus === TipProductsStatus.LOADING || areTipProductsLoaded) {
-      return;
-    }
-
-    setTipProductsStatus(TipProductsStatus.LOADING);
-
-    try {
-      const products = await fetchTipProducts();
-
-      setTipProducts(products);
-      setTipProductsStatus(TipProductsStatus.READY);
-    } catch {
-      setTipProductsStatus(TipProductsStatus.ERROR);
-    }
-  };
 
   const renderTipButton = (product: TipProduct): ReactElement => {
     const presentation = tipProductPresentation[product.kind];
@@ -88,7 +72,7 @@ export function SupportProjectSheet({
       return (
         <View className='gap-12'>
           <AppText>{translate('TEXT_LOAD_ERROR')}</AppText>
-          <AppButton text={translate('BUTTON_TRY_AGAIN')} onPress={() => loadTipProducts()} />
+          <AppButton text={translate('BUTTON_TRY_AGAIN')} onPress={() => onRetryTipProductsLoad()} />
         </View>
       );
     }
@@ -113,7 +97,7 @@ export function SupportProjectSheet({
       ref={ref}
       isScrollable
       snapPoints={['100%']}
-      onOpen={() => loadTipProducts()}
+      onOpen={() => onLoadTipProducts()}
       onDismiss={onDismiss}
       content={
         <View className='flex-1 bg-background-primary'>
