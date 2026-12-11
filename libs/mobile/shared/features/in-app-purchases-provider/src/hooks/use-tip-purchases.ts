@@ -36,6 +36,14 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
   const purchasingProductId = useSelector(() => activeTip$.get()?.productId ?? null);
   const paidIds = useRef(new Set<string>());
 
+  const completeTip = (status: TipPurchaseStatus | null): void => {
+    activeTip$.set(null);
+
+    if (status) {
+      onResult(status);
+    }
+  };
+
   const handlePurchaseError = (error: unknown): void => {
     const active = activeTip$.peek();
     const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : undefined;
@@ -45,11 +53,13 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
       return;
     }
 
-    activeTip$.set(null);
+    if (isUserCancelledError(error)) {
+      completeTip(null);
 
-    if (!isUserCancelledError(error)) {
-      onResult(code === ErrorCode.DeferredPayment ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED);
+      return;
     }
+
+    completeTip(code === ErrorCode.DeferredPayment ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED);
   };
 
   const handlePurchaseOutcome = ({ purchase, status }: PurchaseFlowOutcome<Purchase>): void => {
@@ -71,8 +81,7 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
       paidIds.current.add(purchase.id);
 
       if (!active || active.productId === purchase.productId) {
-        activeTip$.set(null);
-        onResult(TipPurchaseStatus.SUCCESS);
+        completeTip(TipPurchaseStatus.SUCCESS);
       }
 
       return;
@@ -83,18 +92,17 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
     }
 
     if (active?.productId === purchase.productId) {
-      activeTip$.set(null);
-      onResult(status.status === 'store_pending' ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED);
+      completeTip(status.status === 'store_pending' ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED);
     }
   };
 
-  const { connected, reconnect, requestPurchase } = useIAP({
+  const { connected: isConnected, reconnect, requestPurchase } = useIAP({
     purchaseFlow,
     onPurchaseFlowOutcome: handlePurchaseOutcome,
     onPurchaseError: handlePurchaseError,
   });
 
-  usePurchaseRecovery(purchaseFlow, connected, reconnect);
+  usePurchaseRecovery(purchaseFlow, isConnected, reconnect);
 
   const loadTipProducts = async (): Promise<void> => {
     if (tipProductsStatus === TipProductsStatus.LOADING || tipProducts.length === tipProductsCount) {
@@ -104,7 +112,7 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
     setTipProductsStatus(TipProductsStatus.LOADING);
 
     try {
-      if (!connected && !(await reconnect())) {
+      if (!isConnected && !(await reconnect())) {
         throw new Error('Store connection failed');
       }
 
@@ -137,9 +145,10 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
         return;
       }
 
-      if (outcomes.some(({ purchase }) => purchase.productId === productId)) {
-        activeTip$.set(null);
-        onResult(TipPurchaseStatus.FAILED);
+      const recovered = outcomes.find(({ purchase }) => purchase.productId === productId);
+
+      if (recovered) {
+        completeTip(recovered.status.status === 'entitled' ? null : TipPurchaseStatus.FAILED);
 
         return;
       }
@@ -147,8 +156,7 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
       Sentry.captureException(new Error('Failed to check tip purchases'));
 
       if (activeTip$.peek() === attempt) {
-        activeTip$.set(null);
-        onResult(TipPurchaseStatus.FAILED);
+        completeTip(TipPurchaseStatus.FAILED);
       }
 
       return;

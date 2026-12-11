@@ -6,7 +6,7 @@ import { AppState } from 'react-native';
 
 export function usePurchaseRecovery(
   flow: PurchaseFlow<Purchase> | undefined,
-  connected: boolean,
+  isConnected: boolean,
   reconnect: () => Promise<boolean>,
 ): void {
   useEffect(() => {
@@ -16,7 +16,7 @@ export function usePurchaseRecovery(
 
     const recover = async (): Promise<void> => {
       try {
-        if (connected || (await reconnect())) {
+        if (isConnected || (await reconnect())) {
           await flow.recoverPurchases();
         }
       } catch {
@@ -39,5 +39,5 @@ export function usePurchaseRecovery(
       subscription.remove();
       unsubscribe();
     };
-  }, [flow, connected, reconnect]);
+  }, [flow, isConnected, reconnect]);
 }
