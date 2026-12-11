@@ -2,6 +2,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ReactElement, useEffect, useRef, useState } from 'react';
+import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppBottomSheet,
   AppBottomSheetKeyboardAwareScrollView,
@@ -29,6 +30,8 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
   const tipProductsLoadGenerationRef = useRef<number>(0);
 
   const [tipProductsState, setTipProductsState] = useState<TipProductsState>({ status: TipProductsStatus.IDLE });
+
+  const isLoadingTipProducts = tipProductsState.status === TipProductsStatus.LOADING;
 
   const closeSheet = (): void => {
     inAppPurchasesState$.isSupportProjectSheetOpen.set(false);
@@ -100,14 +103,17 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
     }
 
     if (tipProductsState.status !== TipProductsStatus.READY) {
-      return (
-        <View className='items-center py-24'>
-          <AppSpinner />
-        </View>
-      );
+      return <AppSpinner />;
     }
 
-    return <View className='gap-12'>{tipProductsState.products.map(renderTipButton)}</View>;
+    return (
+      <View className='gap-12'>
+        <AppText className='text-sm-sm sm:text-sm leading-small sm:leading-small'>
+          {translate('TEXT_SELECT_TIP')}
+        </AppText>
+        <View className='gap-12'>{tipProductsState.products.map(renderTipButton)}</View>
+      </View>
+    );
   };
 
   return (
@@ -130,7 +136,7 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
           />
           <AppBottomSheetKeyboardAwareScrollView contentContainerClassName='grow pb-safe'>
             <View className='grow gap-24 py-12'>
-              <View className='grow items-center gap-24'>
+              <View className={cn('items-center gap-24', !isLoadingTipProducts && 'grow')}>
                 <View className='w-120 h-120 items-center justify-center rounded-full bg-background-secondary'>
                   <Icon
                     name='coinsHand'
@@ -139,10 +145,7 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
                 </View>
                 <AppText className='self-stretch'>{translate('TEXT_THANK_YOU')}</AppText>
               </View>
-              <View className='gap-12'>
-                <AppText className='text-sm-sm sm:text-sm leading-small sm:leading-small'>
-                  {translate('TEXT_SELECT_TIP')}
-                </AppText>
+              <View className={cn('gap-12', isLoadingTipProducts && 'flex-1 items-center justify-center')}>
                 {renderTipProducts()}
               </View>
               <AppButton
