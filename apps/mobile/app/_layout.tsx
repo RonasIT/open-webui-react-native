@@ -2,6 +2,7 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useSelector } from '@legendapp/state/react';
 import { AccessPassExpiredSheet } from '@open-webui-react-native/mobile/auth/features/access-pass-expired-sheet';
 import { CustomHeadersRejectedSheet } from '@open-webui-react-native/mobile/auth/features/custom-headers-rejected-sheet';
+import { SupportProjectSheet } from '@open-webui-react-native/mobile/settings/features/support-project-sheet';
 import { DiagramRenderer } from '@open-webui-react-native/mobile/shared/features/markdown-view';
 import { ToastProvider } from '@open-webui-react-native/mobile/shared/features/toast';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
@@ -19,6 +20,7 @@ import {
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { useSocket } from '@open-webui-react-native/shared/data-access/websocket';
 import { useNetworkConnection } from '@open-webui-react-native/shared/features/network';
+import { useInAppPurchases } from '@open-webui-react-native/shared/features/use-in-app-purchases';
 import { constants, LanguageCode } from '@open-webui-react-native/shared/utils/config';
 import { setupReactotron } from '@open-webui-react-native/shared/utils/reactotron';
 import { supabaseService } from '@open-webui-react-native/shared/utils/supabase-service';
@@ -195,6 +197,7 @@ function App(): ReactElement | null {
 }
 
 function RootLayout(): ReactElement | null {
+  const inAppPurchases = useInAppPurchases();
   const locale = useSelector(appState$.locale);
   useLanguage(locale);
   const [isFontsLoaded] = useFonts(fonts);
@@ -233,6 +236,7 @@ function RootLayout(): ReactElement | null {
             <ToastProvider>
               <BottomSheetModalProvider>
                 <App key={locale} />
+                <SupportProjectSheet {...inAppPurchases} />
               </BottomSheetModalProvider>
             </ToastProvider>
           </PersistQueryClientProvider>

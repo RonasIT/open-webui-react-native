@@ -1,10 +1,10 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { ForwardedRef, ReactElement, useImperativeHandle, useRef, useState } from 'react';
+import { ReactElement, useEffect, useRef, useState } from 'react';
 import {
   AppBottomSheet,
   AppBottomSheetKeyboardAwareScrollView,
-  AppBottomSheetPropsType,
   AppButton,
   AppSpinner,
   AppText,
@@ -12,92 +12,66 @@ import {
   SheetHeader,
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
-import { inAppPurchaseService, TipProduct } from '@open-webui-react-native/shared/data-access/in-app-purchase-service';
-import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
+import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { inAppPurchasesState$, TipProduct } from '@open-webui-react-native/shared/features/use-in-app-purchases';
 import { TipButton } from './components';
 import { tipProductPresentation, tipProductsCount } from './config';
+import { TipProductsStatus } from './enums';
+import { SupportProjectSheetProps, TipProductsState } from './types';
 
-export type SupportProjectSheetMethods = {
-  present: () => void;
-};
-
-export type SupportProjectSheetRef = ForwardedRef<SupportProjectSheetMethods>;
-
-export type SupportProjectSheetProps = Partial<Omit<AppBottomSheetPropsType, 'ref'>> & {
-  ref?: SupportProjectSheetRef;
-};
-
-type TipProductsState =
-  { status: 'idle' } | { status: 'loading' } | { status: 'error' } | { status: 'ready'; products: Array<TipProduct> };
-
-export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps): ReactElement {
+export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportProjectSheetProps): ReactElement {
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
+  const isAuthenticated = useSelector(authState$.isAuthenticated);
+  const isOpen = useSelector(inAppPurchasesState$.isSupportProjectSheetOpen);
+  const purchasingTipId = useSelector(inAppPurchasesState$.purchasingTipId);
 
   const sheetRef = useRef<BottomSheetModal>(null);
   const tipProductsLoadGenerationRef = useRef<number>(0);
 
-  const [tipProductsState, setTipProductsState] = useState<TipProductsState>({ status: 'idle' });
-  const [purchasingTipId, setPurchasingTipId] = useState<string | null>(null);
+  const [tipProductsState, setTipProductsState] = useState<TipProductsState>({ status: TipProductsStatus.IDLE });
 
-  const closeSheet = (): void => sheetRef.current?.close();
-
-  const openSheet = (): void => sheetRef.current?.present();
+  const closeSheet = (): void => {
+    inAppPurchasesState$.isSupportProjectSheetOpen.set(false);
+  };
 
   const loadTipProducts = async (): Promise<void> => {
     const loadGeneration = ++tipProductsLoadGenerationRef.current;
 
-    setTipProductsState({ status: 'loading' });
+    setTipProductsState({ status: TipProductsStatus.LOADING });
 
     try {
-      const products = await inAppPurchaseService.fetchTipProducts();
+      const products = await fetchTipProducts();
 
       // NOTE: A load superseded by a dismiss or a newer load must not overwrite the newer state.
       if (loadGeneration !== tipProductsLoadGenerationRef.current) {
         return;
       }
 
-      setTipProductsState(products.length === tipProductsCount ? { status: 'ready', products } : { status: 'error' });
+      setTipProductsState(
+        products.length === tipProductsCount
+          ? { status: TipProductsStatus.READY, products }
+          : { status: TipProductsStatus.ERROR },
+      );
     } catch {
       if (loadGeneration === tipProductsLoadGenerationRef.current) {
-        setTipProductsState({ status: 'error' });
+        setTipProductsState({ status: TipProductsStatus.ERROR });
       }
     }
   };
 
   const handleDismiss = (): void => {
     tipProductsLoadGenerationRef.current += 1;
-    setTipProductsState({ status: 'idle' });
-    setPurchasingTipId(null);
+    setTipProductsState({ status: TipProductsStatus.IDLE });
+    closeSheet();
   };
 
-  const handleTipPress = async (productId: string): Promise<void> => {
-    if (purchasingTipId) {
-      return;
+  useEffect(() => {
+    if (isOpen && isAuthenticated) {
+      sheetRef.current?.present();
+    } else {
+      sheetRef.current?.close();
     }
-
-    setPurchasingTipId(productId);
-
-    try {
-      const isPurchased = await inAppPurchaseService.buyTip(productId);
-
-      if (isPurchased) {
-        closeSheet();
-        ToastService.showSuccess(translate('TEXT_THANK_YOU_FOR_SUPPORT'));
-      }
-    } catch {
-      ToastService.showError();
-    } finally {
-      setPurchasingTipId(null);
-    }
-  };
-
-  useImperativeHandle(
-    ref,
-    () => ({
-      present: openSheet,
-    }),
-    [],
-  );
+  }, [isOpen, isAuthenticated]);
 
   const renderTipButton = (product: TipProduct): ReactElement => {
     const presentation = tipProductPresentation[product.kind];
@@ -110,13 +84,13 @@ export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps)
         displayPrice={product.displayPrice}
         isDisabled={purchasingTipId !== null}
         isPurchasing={purchasingTipId === product.id}
-        onPress={() => handleTipPress(product.id)}
+        onPress={() => purchaseTip(product.id)}
       />
     );
   };
 
   const renderTipProducts = (): ReactElement => {
-    if (tipProductsState.status === 'error') {
+    if (tipProductsState.status === TipProductsStatus.ERROR) {
       return (
         <View className='gap-12'>
           <AppText>{translate('TEXT_LOAD_ERROR')}</AppText>
@@ -125,7 +99,7 @@ export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps)
       );
     }
 
-    if (tipProductsState.status !== 'ready') {
+    if (tipProductsState.status !== TipProductsStatus.READY) {
       return (
         <View className='items-center py-24'>
           <AppSpinner />
@@ -138,7 +112,6 @@ export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps)
 
   return (
     <AppBottomSheet
-      {...props}
       isModal={true}
       ref={sheetRef}
       isScrollable
@@ -177,7 +150,8 @@ export function SupportProjectSheet({ ref, ...props }: SupportProjectSheetProps)
                 className='h-48 px-32 py-0'
                 textClassName='tracking-button'
                 text={translate('BUTTON_NOT_THIS_TIME')}
-                onPress={closeSheet} />
+                onPress={closeSheet}
+              />
             </View>
           </AppBottomSheetKeyboardAwareScrollView>
         </View>

@@ -1,4 +1,4 @@
-import { TipProductKind } from '@open-webui-react-native/shared/data-access/in-app-purchase-service';
+import { TipProductKind } from '@open-webui-react-native/shared/features/use-in-app-purchases';
 
 export const tipProductsCount = Object.values(TipProductKind).length;
 

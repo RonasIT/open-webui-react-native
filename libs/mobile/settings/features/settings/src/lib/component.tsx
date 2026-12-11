@@ -7,10 +7,6 @@ import {
   ContactSupportSheet,
   ContactSupportSheetMethods,
 } from '@open-webui-react-native/mobile/settings/features/contact-support-sheet';
-import {
-  SupportProjectSheet,
-  SupportProjectSheetMethods,
-} from '@open-webui-react-native/mobile/settings/features/support-project-sheet';
 import { SettingsSection, SettingsSectionOption } from '@open-webui-react-native/mobile/settings/ui/section';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { useSetSelectedModel } from '@open-webui-react-native/mobile/shared/features/use-set-selected-model';
@@ -37,6 +33,7 @@ import {
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { withOfflineGuard } from '@open-webui-react-native/shared/features/network';
+import { inAppPurchasesState$ } from '@open-webui-react-native/shared/features/use-in-app-purchases';
 import { alertService } from '@open-webui-react-native/shared/utils/alert-service';
 import {
   availableLanguages,
@@ -95,7 +92,6 @@ export function Settings(): ReactElement {
   const defaultSystemPromptSheetRef = useRef<DefaultSystemPromptSheetMethods>(null);
   const changePasswordSheetRef = useRef<ChangePasswordSheetMethods>(null);
   const contactSupportSheetRef = useRef<ContactSupportSheetMethods>(null);
-  const supportProjectSheetRef = useRef<SupportProjectSheetMethods>(null);
   const languageSheetRef = useRef<SelectionSheetMethods>(null);
   const markdownRendererSheetRef = useRef<SelectionSheetMethods>(null);
 
@@ -416,7 +412,7 @@ export function Settings(): ReactElement {
           iconName='coinsHand'
           isInactive={isOfflineMode}
           iconClassName={isOfflineMode ? 'color-text-tertiary' : 'color-text-primary'}
-          onPress={withOfflineGuard(() => supportProjectSheetRef.current?.present())}
+          onPress={withOfflineGuard(() => inAppPurchasesState$.isSupportProjectSheetOpen.set(true))}
         />
       </View>
       <SettingsSection title={translate('TEXT_SECTION_CHATS')} options={chatsOptions} />
@@ -446,7 +442,6 @@ export function Settings(): ReactElement {
         onConfirm={handleDefaultSystemPromptChange}
       />
       <ContactSupportSheet ref={contactSupportSheetRef} />
-      <SupportProjectSheet ref={supportProjectSheetRef} />
       <SelectionSheet
         ref={languageSheetRef}
         title={translate('LANGUAGE_SHEET.TEXT_TITLE')}

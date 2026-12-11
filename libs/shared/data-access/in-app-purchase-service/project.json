@@ -1,9 +1,0 @@
-{
-  "name": "shared/data-access/in-app-purchase-service",
-  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/shared/data-access/in-app-purchase-service/src",
-  "projectType": "library",
-  "tags": ["app:shared", "scope:shared", "type:data-access"],
-  "// targets": "to see all targets run: nx show project shared/data-access/in-app-purchase-service --web",
-  "targets": {}
-}

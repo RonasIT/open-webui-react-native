@@ -284,9 +284,6 @@
       "@open-webui-react-native/shared/data-access/chat-sync": ["libs/shared/data-access/chat-sync/src/index.ts"],
       "@open-webui-react-native/shared/data-access/common": ["libs/shared/data-access/common/src/index.ts"],
       "@open-webui-react-native/shared/data-access/cookie": ["libs/shared/data-access/cookie/src/index.ts"],
-      "@open-webui-react-native/shared/data-access/in-app-purchase-service": [
-        "libs/shared/data-access/in-app-purchase-service/src/index.ts"
-      ],
       "@open-webui-react-native/shared/data-access/local-db": ["libs/shared/data-access/local-db/src/index.ts"],
       "@open-webui-react-native/shared/data-access/persist-query-helpers": [
         "libs/shared/data-access/persist-query-helpers/src/index.ts"
@@ -302,6 +299,9 @@
         "libs/shared/features/get-chat-as-text/src/index.ts"
       ],
       "@open-webui-react-native/shared/features/network": ["libs/shared/features/network/src/index.ts"],
+      "@open-webui-react-native/shared/features/use-in-app-purchases": [
+        "libs/shared/features/use-in-app-purchases/src/index.ts"
+      ],
       "@open-webui-react-native/shared/features/use-init-requests": [
         "libs/shared/features/use-init-requests/src/index.ts"
       ],
