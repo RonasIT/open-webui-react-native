@@ -219,6 +219,30 @@
         "BUTTON_NEXT": "下一步",
         "BUTTON_SUBMIT": "发送",
         "BUTTON_DENY": "跳过"
+      },
+      "ELICITATION_CARD": {
+        "TEXT_REQUIRED": "必填",
+        "TEXT_UNSUPPORTED_INPUT_FORMAT": "不支持的输入格式",
+        "BUTTON_SUBMIT": "提交",
+        "BUTTON_DECLINE": "拒绝",
+        "BUTTON_CANCEL": "取消"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "请打开此链接以继续："
+      },
+      "ELICITATION_FIELD_ERROR": {
+        "ERROR_REQUIRED": "此项为必填项",
+        "ERROR_TOO_SHORT": {
+          "other": "至少 {{count}} 个字符"
+        },
+        "ERROR_INVALID_EMAIL": "请输入电子邮件地址",
+        "ERROR_INVALID_DATE": "请按 YYYY-MM-DD 格式输入日期",
+        "ERROR_BELOW_MINIMUM": "不得小于 {{value}}",
+        "ERROR_ABOVE_MAXIMUM": "不得大于 {{value}}",
+        "ERROR_NOT_A_NUMBER": "请输入数字",
+        "ERROR_NOT_A_WHOLE_NUMBER": "请输入整数",
+        "ERROR_TOO_FEW_CHOICES": "至少选择 {{count}} 项",
+        "ERROR_TOO_MANY_CHOICES": "最多选择 {{count}} 项"
       }
     },
     "MODEL_CONTROLS_SHEET": {
@@ -258,6 +282,9 @@
     },
     "ATTACHED_IMAGE_ITEM": {
       "TEXT_UPLOAD_FAILED": "上传失败"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "需要输入"
     }
   }
 }

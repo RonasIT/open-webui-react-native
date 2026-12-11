@@ -299,6 +299,8 @@ export default function ChatMessagesList({
         contentContainerClassName='px-16'
         contentContainerStyle={{ paddingBottom: bottom + 120 }}
         showsVerticalScrollIndicator={false}
+        // NOTE: Without it the first tap on a button of a card, such as "Submit", only closes the keyboard.
+        keyboardShouldPersistTaps='handled'
         drawDistance={1500} //NOTE: Needs to avoid image jumping (while rerendering) when scrolling
         keyExtractor={(item) => item.id}
         getItemType={(item) => item.role}

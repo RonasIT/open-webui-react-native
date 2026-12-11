@@ -227,6 +227,32 @@
         "BUTTON_NEXT": "Далее",
         "BUTTON_SUBMIT": "Отправить",
         "BUTTON_DENY": "Пропустить"
+      },
+      "ELICITATION_CARD": {
+        "TEXT_REQUIRED": "обязательно",
+        "TEXT_UNSUPPORTED_INPUT_FORMAT": "Неподдерживаемый формат ввода",
+        "BUTTON_SUBMIT": "Отправить",
+        "BUTTON_DECLINE": "Отклонить",
+        "BUTTON_CANCEL": "Отмена"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "Откройте эту ссылку, чтобы продолжить:"
+      },
+      "ELICITATION_FIELD_ERROR": {
+        "ERROR_REQUIRED": "Обязательное поле",
+        "ERROR_TOO_SHORT": {
+          "one": "Не менее {{count}} символа",
+          "few": "Не менее {{count}} символов",
+          "many": "Не менее {{count}} символов"
+        },
+        "ERROR_INVALID_EMAIL": "Введите адрес электронной почты",
+        "ERROR_INVALID_DATE": "Введите дату в формате YYYY-MM-DD",
+        "ERROR_BELOW_MINIMUM": "Должно быть не меньше {{value}}",
+        "ERROR_ABOVE_MAXIMUM": "Должно быть не больше {{value}}",
+        "ERROR_NOT_A_NUMBER": "Введите число",
+        "ERROR_NOT_A_WHOLE_NUMBER": "Введите целое число",
+        "ERROR_TOO_FEW_CHOICES": "Выберите не менее {{count}}",
+        "ERROR_TOO_MANY_CHOICES": "Выберите не более {{count}}"
       }
     },
     "MODEL_CONTROLS_SHEET": {
@@ -266,6 +292,9 @@
     },
     "ATTACHED_IMAGE_ITEM": {
       "TEXT_UPLOAD_FAILED": "Не загружено"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "Запрос данных"
     }
   }
 }

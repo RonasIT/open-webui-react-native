@@ -223,6 +223,31 @@
         "BUTTON_NEXT": "Suivant",
         "BUTTON_SUBMIT": "Envoyer",
         "BUTTON_DENY": "Ignorer"
+      },
+      "ELICITATION_CARD": {
+        "TEXT_REQUIRED": "obligatoire",
+        "TEXT_UNSUPPORTED_INPUT_FORMAT": "Format de saisie non pris en charge",
+        "BUTTON_SUBMIT": "Envoyer",
+        "BUTTON_DECLINE": "Refuser",
+        "BUTTON_CANCEL": "Annuler"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "Ouvrez ce lien pour continuer :"
+      },
+      "ELICITATION_FIELD_ERROR": {
+        "ERROR_REQUIRED": "Ce champ est obligatoire",
+        "ERROR_TOO_SHORT": {
+          "one": "Au moins {{count}} caractère",
+          "other": "Au moins {{count}} caractères"
+        },
+        "ERROR_INVALID_EMAIL": "Saisissez une adresse e-mail",
+        "ERROR_INVALID_DATE": "Saisissez une date au format YYYY-MM-DD",
+        "ERROR_BELOW_MINIMUM": "Doit être supérieur ou égal à {{value}}",
+        "ERROR_ABOVE_MAXIMUM": "Doit être inférieur ou égal à {{value}}",
+        "ERROR_NOT_A_NUMBER": "Saisissez un nombre",
+        "ERROR_NOT_A_WHOLE_NUMBER": "Saisissez un nombre entier",
+        "ERROR_TOO_FEW_CHOICES": "Choisissez au moins {{count}}",
+        "ERROR_TOO_MANY_CHOICES": "Choisissez au plus {{count}}"
       }
     },
     "MODEL_CONTROLS_SHEET": {
@@ -262,6 +287,9 @@
     },
     "ATTACHED_IMAGE_ITEM": {
       "TEXT_UPLOAD_FAILED": "Échec de l'envoi"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "Informations demandées"
     }
   }
 }

@@ -1,4 +1,5 @@
 import { Observable, observable } from '@legendapp/state';
+import { cancelAllElicitations, elicitationState$ } from './elicitation';
 import { ChatGenerationOption, ToolApprovalMode } from './enums';
 
 interface ToolApprovalState {
@@ -64,4 +65,7 @@ export function resetChatSessionState(): void {
   toolApprovalState$.mode.set(ToolApprovalMode.FULL);
   chatSelectionState$.set({});
   chatSystemPromptState$.set({});
+  // NOTE: Answering first keeps the backend from waiting out its timeout for a person who has left.
+  cancelAllElicitations();
+  elicitationState$.openChatId.set(undefined);
 }

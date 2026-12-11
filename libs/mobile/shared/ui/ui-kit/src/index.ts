@@ -35,6 +35,8 @@ export * from './math-svg';
 export * from './pressable';
 export * from './floated-label-input';
 export * from './form-floated-label-input';
+export * from './form-switch';
+export * from './form-text-input';
 export * from './search-input';
 export * from './header';
 export * from './full-screen-modal';

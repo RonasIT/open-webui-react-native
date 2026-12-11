@@ -14,4 +14,9 @@ export enum ChatEventType {
   // calling still send `files` with the same payload shape, so both event types are handled the same way.
   MESSAGE_FILES = 'chat:message:files',
   MESSAGE_FOLLOW_UPS = 'chat:message:follow_ups',
+  // NOTE: Since Open WebUI 0.12 an MCP server can ask the person a question in the middle of a tool call.
+  // The backend sends it as a socket.io call and waits for the acknowledgement; `INTERACTION_DONE`
+  // names a question that is over, whatever its outcome.
+  ELICITATION_REQUEST = 'request:elicitation',
+  INTERACTION_DONE = 'request:interaction:done',
 }

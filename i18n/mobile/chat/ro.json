@@ -227,6 +227,32 @@
         "BUTTON_NEXT": "Următorul",
         "BUTTON_SUBMIT": "Trimite",
         "BUTTON_DENY": "Omite"
+      },
+      "ELICITATION_CARD": {
+        "TEXT_REQUIRED": "obligatoriu",
+        "TEXT_UNSUPPORTED_INPUT_FORMAT": "Format de intrare neacceptat",
+        "BUTTON_SUBMIT": "Trimite",
+        "BUTTON_DECLINE": "Refuză",
+        "BUTTON_CANCEL": "Anulează"
+      },
+      "ELICITATION_URL_CARD": {
+        "TEXT_OPEN_LINK": "Deschide acest link pentru a continua:"
+      },
+      "ELICITATION_FIELD_ERROR": {
+        "ERROR_REQUIRED": "Acest câmp este obligatoriu",
+        "ERROR_TOO_SHORT": {
+          "one": "Cel puțin {{count}} caracter",
+          "few": "Cel puțin {{count}} caractere",
+          "other": "Cel puțin {{count}} de caractere"
+        },
+        "ERROR_INVALID_EMAIL": "Introduceți o adresă de e-mail",
+        "ERROR_INVALID_DATE": "Introduceți o dată în formatul YYYY-MM-DD",
+        "ERROR_BELOW_MINIMUM": "Trebuie să fie cel puțin {{value}}",
+        "ERROR_ABOVE_MAXIMUM": "Trebuie să fie cel mult {{value}}",
+        "ERROR_NOT_A_NUMBER": "Introduceți un număr",
+        "ERROR_NOT_A_WHOLE_NUMBER": "Introduceți un număr întreg",
+        "ERROR_TOO_FEW_CHOICES": "Alegeți cel puțin {{count}}",
+        "ERROR_TOO_MANY_CHOICES": "Alegeți cel mult {{count}}"
       }
     },
     "MODEL_CONTROLS_SHEET": {
@@ -266,6 +292,9 @@
     },
     "ATTACHED_IMAGE_ITEM": {
       "TEXT_UPLOAD_FAILED": "Încărcare eșuată"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "Informații solicitate"
     }
   }
 }
