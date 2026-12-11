@@ -14,7 +14,6 @@ import {
   SheetHeader,
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
-import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import {
   useInAppPurchasesContext,
   TipProduct,
@@ -28,7 +27,6 @@ import { supportProjectSheetState$ } from './state';
 export function SupportProjectSheet(): ReactElement {
   const { fetchTipProducts, purchaseTip, purchasingTipId, subscribeToPurchases } = useInAppPurchasesContext();
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
-  const isAuthenticated = useSelector(authState$.isAuthenticated);
   const isOpen = useSelector(supportProjectSheetState$.isOpen);
 
   const sheetRef = useRef<BottomSheetModal>(null);
@@ -128,12 +126,12 @@ export function SupportProjectSheet(): ReactElement {
   };
 
   useEffect(() => {
-    if (isOpen && isAuthenticated) {
+    if (isOpen) {
       sheetRef.current?.present();
     } else {
       sheetRef.current?.close();
     }
-  }, [isOpen, isAuthenticated]);
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
