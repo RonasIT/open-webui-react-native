@@ -79,6 +79,7 @@
       "SUPPORT_PROJECT_SHEET": {
         "TEXT_TITLE": "Support project",
         "TEXT_THANK_YOU": "Thank you for your interest in supporting Open Mobile UI. Even the smallest tip goes a long way.",
+        "TEXT_PAYMENT_PENDING": "Payment is awaiting confirmation.",
         "TEXT_SELECT_TIP": "Select the tip amount that suits you best",
         "TEXT_TIP_SMALL": "Small tip",
         "TEXT_TIP_SMALL_DESCRIPTION": "A coffee for the team. Thank you!",

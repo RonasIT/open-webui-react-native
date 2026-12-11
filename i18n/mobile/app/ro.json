@@ -79,6 +79,7 @@
       "SUPPORT_PROJECT_SHEET": {
         "TEXT_TITLE": "Susține proiectul",
         "TEXT_THANK_YOU": "Îți mulțumim pentru interesul de a sprijini Open Mobile UI. Chiar și cel mai mic bacșiș ajută mult.",
+        "TEXT_PAYMENT_PENDING": "Plata așteaptă confirmarea.",
         "TEXT_SELECT_TIP": "Selectează bacșișul care ți se potrivește cel mai bine",
         "TEXT_TIP_SMALL": "Bacșiș mic",
         "TEXT_TIP_SMALL_DESCRIPTION": "O cafea pentru echipă. Mulțumim!",

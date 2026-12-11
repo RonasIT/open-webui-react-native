@@ -2,7 +2,10 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useSelector } from '@legendapp/state/react';
 import { AccessPassExpiredSheet } from '@open-webui-react-native/mobile/auth/features/access-pass-expired-sheet';
 import { CustomHeadersRejectedSheet } from '@open-webui-react-native/mobile/auth/features/custom-headers-rejected-sheet';
-import { SupportProjectSheet } from '@open-webui-react-native/mobile/settings/features/support-project-sheet';
+import {
+  SupportProjectSheet,
+  supportProjectSheetState$,
+} from '@open-webui-react-native/mobile/settings/features/support-project-sheet';
 import { DiagramRenderer } from '@open-webui-react-native/mobile/shared/features/markdown-view';
 import { ToastProvider } from '@open-webui-react-native/mobile/shared/features/toast';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
@@ -19,11 +22,12 @@ import {
 } from '@open-webui-react-native/shared/data-access/persist-query-storage';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { useSocket } from '@open-webui-react-native/shared/data-access/websocket';
+import { InAppPurchasesProvider } from '@open-webui-react-native/shared/features/in-app-purchases-provider';
 import { useNetworkConnection } from '@open-webui-react-native/shared/features/network';
-import { useInAppPurchases } from '@open-webui-react-native/shared/features/use-in-app-purchases';
 import { constants, LanguageCode } from '@open-webui-react-native/shared/utils/config';
 import { setupReactotron } from '@open-webui-react-native/shared/utils/reactotron';
 import { supabaseService } from '@open-webui-react-native/shared/utils/supabase-service';
+import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { i18n, setLanguage } from '@ronas-it/react-native-common-modules/i18n';
 import * as Sentry from '@sentry/react-native';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
@@ -197,11 +201,15 @@ function App(): ReactElement | null {
 }
 
 function RootLayout(): ReactElement | null {
-  const inAppPurchases = useInAppPurchases();
   const locale = useSelector(appState$.locale);
   useLanguage(locale);
   const [isFontsLoaded] = useFonts(fonts);
   const navigationContainerRef = useNavigationContainerRef();
+
+  const handleTipPurchased = (): void => {
+    supportProjectSheetState$.isOpen.set(false);
+    ToastService.showSuccess(i18n.t('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET.TEXT_THANK_YOU_FOR_SUPPORT'));
+  };
 
   useEffect(() => {
     if (navigationContainerRef) {
@@ -235,8 +243,10 @@ function RootLayout(): ReactElement | null {
             }}>
             <ToastProvider>
               <BottomSheetModalProvider>
-                <App key={locale} />
-                <SupportProjectSheet {...inAppPurchases} />
+                <InAppPurchasesProvider onTipPurchased={handleTipPurchased}>
+                  <App key={locale} />
+                  <SupportProjectSheet />
+                </InAppPurchasesProvider>
               </BottomSheetModalProvider>
             </ToastProvider>
           </PersistQueryClientProvider>

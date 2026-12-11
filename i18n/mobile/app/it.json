@@ -79,6 +79,7 @@
       "SUPPORT_PROJECT_SHEET": {
         "TEXT_TITLE": "Sostieni il progetto",
         "TEXT_THANK_YOU": "Grazie per il tuo interesse nel sostenere Open Mobile UI. Anche la mancia più piccola aiuta molto.",
+        "TEXT_PAYMENT_PENDING": "Il pagamento è in attesa di conferma.",
         "TEXT_SELECT_TIP": "Seleziona la mancia più adatta a te",
         "TEXT_TIP_SMALL": "Mancia piccola",
         "TEXT_TIP_SMALL_DESCRIPTION": "Un caffè per il team. Grazie!",

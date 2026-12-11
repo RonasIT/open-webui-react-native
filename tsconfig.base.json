@@ -298,10 +298,10 @@
       "@open-webui-react-native/shared/features/get-chat-as-text": [
         "libs/shared/features/get-chat-as-text/src/index.ts"
       ],
-      "@open-webui-react-native/shared/features/network": ["libs/shared/features/network/src/index.ts"],
-      "@open-webui-react-native/shared/features/use-in-app-purchases": [
-        "libs/shared/features/use-in-app-purchases/src/index.ts"
+      "@open-webui-react-native/shared/features/in-app-purchases-provider": [
+        "libs/shared/features/in-app-purchases-provider/src/index.ts"
       ],
+      "@open-webui-react-native/shared/features/network": ["libs/shared/features/network/src/index.ts"],
       "@open-webui-react-native/shared/features/use-init-requests": [
         "libs/shared/features/use-init-requests/src/index.ts"
       ],

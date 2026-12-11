@@ -79,6 +79,7 @@
       "SUPPORT_PROJECT_SHEET": {
         "TEXT_TITLE": "Projekt unterstützen",
         "TEXT_THANK_YOU": "Vielen Dank für dein Interesse an der Unterstützung von Open Mobile UI. Auch das kleinste Trinkgeld hilft sehr.",
+        "TEXT_PAYMENT_PENDING": "Die Zahlung wartet auf Bestätigung.",
         "TEXT_SELECT_TIP": "Wähle den Trinkgeldbetrag, der am besten zu dir passt",
         "TEXT_TIP_SMALL": "Kleines Trinkgeld",
         "TEXT_TIP_SMALL_DESCRIPTION": "Ein Kaffee für das Team. Vielen Dank!",

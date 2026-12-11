@@ -79,6 +79,7 @@
       "SUPPORT_PROJECT_SHEET": {
         "TEXT_TITLE": "Apoyar el proyecto",
         "TEXT_THANK_YOU": "Gracias por tu interés en apoyar Open Mobile UI. Incluso la propina más pequeña ayuda mucho.",
+        "TEXT_PAYMENT_PENDING": "El pago está pendiente de confirmación.",
         "TEXT_SELECT_TIP": "Selecciona la propina que mejor se adapte a ti",
         "TEXT_TIP_SMALL": "Propina pequeña",
         "TEXT_TIP_SMALL_DESCRIPTION": "Un café para el equipo. ¡Gracias!",

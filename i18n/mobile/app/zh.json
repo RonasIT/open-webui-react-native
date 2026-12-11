@@ -79,6 +79,7 @@
       "SUPPORT_PROJECT_SHEET": {
         "TEXT_TITLE": "支持项目",
         "TEXT_THANK_YOU": "感谢您对支持 Open Mobile UI 的兴趣。即使是最微小的打赏也能帮上大忙。",
+        "TEXT_PAYMENT_PENDING": "付款正在等待确认。",
         "TEXT_SELECT_TIP": "请选择最适合您的打赏金额",
         "TEXT_TIP_SMALL": "小额打赏",
         "TEXT_TIP_SMALL_DESCRIPTION": "给团队的一杯咖啡。谢谢！",

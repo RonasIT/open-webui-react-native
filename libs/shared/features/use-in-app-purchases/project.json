@@ -1,9 +1,0 @@
-{
-  "name": "shared-features-use-in-app-purchases",
-  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/shared/features/use-in-app-purchases/src",
-  "projectType": "library",
-  "tags": ["app:shared", "scope:shared", "type:features"],
-  "// targets": "to see all targets run: nx show project shared-features-use-in-app-purchases --web",
-  "targets": {}
-}

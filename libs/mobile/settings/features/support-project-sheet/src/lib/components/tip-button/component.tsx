@@ -24,20 +24,10 @@ export function TipButton({
       onPress={onPress}
       className='min-h-86 justify-center gap-4 border border-text-primary rounded-3xl p-20 active:border-text-secondary'>
       <View className='flex-row items-start gap-8'>
-        <AppText className='flex-1 font-medium'>
-          {label}
-        </AppText>
-        {isPurchasing ? (
-          <AppSpinner size='small' />
-        ) : (
-          <AppText className='shrink font-medium'>
-            {displayPrice}
-          </AppText>
-        )}
+        <AppText className='flex-1 font-medium'>{label}</AppText>
+        {isPurchasing ? <AppSpinner size='small' /> : <AppText className='shrink font-medium'>{displayPrice}</AppText>}
       </View>
-      <AppText className='text-sm-sm sm:text-sm leading-[1.25rem] sm:leading-[1.25rem] text-text-secondary'>
-        {description}
-      </AppText>
+      <AppText className='text-sm-sm sm:text-sm text-text-secondary'>{description}</AppText>
     </AppPressable>
   );
 }

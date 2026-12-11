@@ -79,6 +79,7 @@
       "SUPPORT_PROJECT_SHEET": {
         "TEXT_TITLE": "Apoiar o projeto",
         "TEXT_THANK_YOU": "Obrigado pelo seu interesse em apoiar o Open Mobile UI. Até a menor gorjeta ajuda muito.",
+        "TEXT_PAYMENT_PENDING": "O pagamento está aguardando confirmação.",
         "TEXT_SELECT_TIP": "Selecione a gorjeta ideal para você",
         "TEXT_TIP_SMALL": "Gorjeta pequena",
         "TEXT_TIP_SMALL_DESCRIPTION": "Um café para a equipe. Obrigado!",

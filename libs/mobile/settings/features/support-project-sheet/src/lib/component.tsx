@@ -14,17 +14,21 @@ import {
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
-import { inAppPurchasesState$, TipProduct } from '@open-webui-react-native/shared/features/use-in-app-purchases';
+import {
+  useInAppPurchasesContext,
+  TipProduct,
+} from '@open-webui-react-native/shared/features/in-app-purchases-provider';
 import { TipButton } from './components';
 import { tipProductPresentation, tipProductsCount } from './config';
 import { TipProductsStatus } from './enums';
-import { SupportProjectSheetProps, TipProductsState } from './types';
+import { supportProjectSheetState$ } from './state';
+import { TipProductsState } from './types';
 
-export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportProjectSheetProps): ReactElement {
+export function SupportProjectSheet(): ReactElement {
+  const { fetchTipProducts, purchaseTip, purchasingTipId, pendingTipIds } = useInAppPurchasesContext();
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
   const isAuthenticated = useSelector(authState$.isAuthenticated);
-  const isOpen = useSelector(inAppPurchasesState$.isSupportProjectSheetOpen);
-  const purchasingTipId = useSelector(inAppPurchasesState$.purchasingTipId);
+  const isOpen = useSelector(supportProjectSheetState$.isOpen);
 
   const sheetRef = useRef<BottomSheetModal>(null);
   const tipProductsLoadGenerationRef = useRef<number>(0);
@@ -35,7 +39,7 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
     tipProductsState.status === TipProductsStatus.IDLE || tipProductsState.status === TipProductsStatus.LOADING;
 
   const closeSheet = (): void => {
-    inAppPurchasesState$.isSupportProjectSheetOpen.set(false);
+    supportProjectSheetState$.isOpen.set(false);
   };
 
   const loadTipProducts = async (): Promise<void> => {
@@ -84,9 +88,11 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
       <TipButton
         key={product.id}
         label={translate(presentation.labelKey)}
-        description={translate(presentation.descriptionKey)}
+        description={translate(
+          pendingTipIds.includes(product.id) ? 'TEXT_PAYMENT_PENDING' : presentation.descriptionKey,
+        )}
         displayPrice={product.displayPrice}
-        isDisabled={purchasingTipId !== null}
+        isDisabled={purchasingTipId !== null || pendingTipIds.includes(product.id)}
         isPurchasing={purchasingTipId === product.id}
         onPress={() => purchaseTip(product.id)}
       />
@@ -109,7 +115,7 @@ export function SupportProjectSheet({ fetchTipProducts, purchaseTip }: SupportPr
 
     return (
       <View className='gap-12'>
-        <AppText className='text-sm-sm sm:text-sm leading-[1.25rem] sm:leading-[1.25rem]'>
+        <AppText className='text-sm-sm sm:text-sm'>
           {translate('TEXT_SELECT_TIP')}
         </AppText>
         <View className='gap-12'>{tipProductsState.products.map(renderTipButton)}</View>
