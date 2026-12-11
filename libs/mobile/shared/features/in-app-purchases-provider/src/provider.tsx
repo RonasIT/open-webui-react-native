@@ -1,3 +1,5 @@
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import * as Sentry from '@sentry/react-native';
 import { onlineManager } from '@tanstack/react-query';
 import {
@@ -14,22 +16,27 @@ import {
 import { PropsWithChildren, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
+import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
+import { SupportProjectSheet } from './components';
 import { configuredTipProducts } from './config';
 import { InAppPurchasesContext } from './context';
 import { TipPurchaseStatus } from './enums';
 import { TipProduct, TipPurchaseState } from './types';
 
 export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactElement {
+  const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
+
   const [purchaseFlow, setPurchaseFlow] = useState<PurchaseFlow<Purchase>>();
   const [purchaseState, setPurchaseState] = useState<TipPurchaseState>({
     productId: null,
     isChecking: false,
-    paidRevision: 0,
     notice: null,
   });
   const purchaseStateRef = useRef(purchaseState);
   const isDispatchingRef = useRef(false);
   const lastPaidKeyRef = useRef<string | null>(null);
+  const supportProjectSheetRef = useRef<BottomSheetModal>(null);
+  const isSupportSheetOpenRef = useRef(false);
 
   const updatePurchaseState = useCallback((change: (state: TipPurchaseState) => TipPurchaseState): void => {
     const next = change(purchaseStateRef.current);
@@ -37,27 +44,61 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     setPurchaseState(next);
   }, []);
 
-  const handlePurchaseError = useCallback((error: unknown): void => {
-    const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : undefined;
-    const productId = typeof error === 'object' && error !== null && 'productId' in error ? error.productId : undefined;
-    const currentProductId = purchaseStateRef.current.productId;
+  const closeSupportSheet = useCallback((): void => {
+    isSupportSheetOpenRef.current = false;
+    supportProjectSheetRef.current?.close();
+  }, []);
 
-    if (
-      code === ErrorCode.PurchaseInProgress ||
-      currentProductId === null ||
-      (typeof productId === 'string' && productId !== currentProductId)
-    ) {
+  const showPendingNotice = useCallback((): void => {
+    const { notice, productId, isChecking } = purchaseStateRef.current;
+
+    if (!notice || productId !== null || isChecking) {
       return;
     }
 
-    updatePurchaseState((state) => ({
-      ...state,
-      productId: null,
-      notice: isUserCancelledError(error)
-        ? state.notice
-        : { status: code === ErrorCode.DeferredPayment ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED },
-    }));
-  }, [updatePurchaseState]);
+    updatePurchaseState((state) => ({ ...state, notice: null }));
+
+    if (!isSupportSheetOpenRef.current) {
+      return;
+    }
+
+    if (notice.status === TipPurchaseStatus.SUCCESS) {
+      closeSupportSheet();
+      ToastService.showSuccess(translate('TEXT_THANK_YOU_FOR_SUPPORT'));
+    } else if (notice.status === TipPurchaseStatus.PENDING) {
+      ToastService.show(translate('TEXT_PAYMENT_PENDING'));
+    } else {
+      ToastService.showError();
+    }
+  }, [closeSupportSheet, translate, updatePurchaseState]);
+
+  const handlePurchaseError = useCallback(
+    (error: unknown): void => {
+      const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : undefined;
+      const productId =
+        typeof error === 'object' && error !== null && 'productId' in error ? error.productId : undefined;
+      const currentProductId = purchaseStateRef.current.productId;
+
+      if (
+        code === ErrorCode.PurchaseInProgress ||
+        currentProductId === null ||
+        (typeof productId === 'string' && productId !== currentProductId)
+      ) {
+        return;
+      }
+
+      updatePurchaseState((state) => ({
+        ...state,
+        productId: null,
+        notice:
+          isUserCancelledError(error) || state.notice?.status === TipPurchaseStatus.SUCCESS
+            ? state.notice
+            : { status: code === ErrorCode.DeferredPayment ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED },
+      }));
+      showPendingNotice();
+    },
+    [showPendingNotice, updatePurchaseState],
+  );
 
   const handlePurchaseOutcome = ({ purchase, status }: PurchaseFlowOutcome<Purchase>): void => {
     if (!configuredTipProducts.some(({ id }) => id === purchase.productId)) {
@@ -91,11 +132,16 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     updatePurchaseState((state) => ({
       ...state,
       productId: state.productId === purchase.productId ? null : state.productId,
-      paidRevision: state.paidRevision + Number(isNewPaid),
-      notice: state.productId === purchase.productId && status.status !== 'entitled'
-        ? { status: status.status === 'store_pending' ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED }
-        : state.notice,
+      notice:
+        status.status === 'entitled'
+          ? isNewPaid
+            ? { status: TipPurchaseStatus.SUCCESS }
+            : state.notice
+          : state.productId === purchase.productId && state.notice?.status !== TipPurchaseStatus.SUCCESS
+            ? { status: status.status === 'store_pending' ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED }
+            : state.notice,
     }));
+    showPendingNotice();
   };
 
   const { connected, reconnect, requestPurchase } = useIAP({
@@ -139,11 +185,18 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
           outcomes = await purchaseFlow.recoverPurchases();
         } catch {
           Sentry.captureException(new Error('Failed to check tip purchases'));
-          updatePurchaseState((state) => state.productId === null ? state : ({
-            ...state,
-            productId: null,
-            notice: { status: TipPurchaseStatus.FAILED },
-          }));
+          updatePurchaseState((state) =>
+            state.productId === null
+              ? state
+              : {
+                  ...state,
+                  productId: null,
+                  notice:
+                    state.notice?.status === TipPurchaseStatus.SUCCESS
+                      ? state.notice
+                      : { status: TipPurchaseStatus.FAILED },
+                },
+          );
 
           return;
         }
@@ -153,7 +206,14 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
         }
 
         if (outcomes.some(({ purchase }) => purchase.productId === productId)) {
-          updatePurchaseState((state) => ({ ...state, productId: null, notice: { status: TipPurchaseStatus.FAILED } }));
+          updatePurchaseState((state) => ({
+            ...state,
+            productId: null,
+            notice:
+              state.notice?.status === TipPurchaseStatus.SUCCESS
+                ? state.notice
+                : { status: TipPurchaseStatus.FAILED },
+          }));
 
           return;
         }
@@ -171,10 +231,21 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
       } finally {
         isDispatchingRef.current = false;
         updatePurchaseState((state) => ({ ...state, isChecking: false }));
+        showPendingNotice();
       }
     },
-    [purchaseFlow, requestPurchase, handlePurchaseError, updatePurchaseState],
+    [purchaseFlow, requestPurchase, handlePurchaseError, showPendingNotice, updatePurchaseState],
   );
+
+  const openSupportSheet = useCallback((): void => {
+    isSupportSheetOpenRef.current = true;
+    updatePurchaseState((state) => ({ ...state, notice: null }));
+    supportProjectSheetRef.current?.present();
+  }, [updatePurchaseState]);
+
+  const handleSupportSheetDismiss = (): void => {
+    isSupportSheetOpenRef.current = false;
+  };
 
   useEffect(() => {
     const flow = createPurchaseFlow({
@@ -230,12 +301,23 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
 
   const value = useMemo(
     () => ({
-      fetchTipProducts,
-      purchaseTip,
-      purchaseState,
+      openSupportSheet,
     }),
-    [fetchTipProducts, purchaseTip, purchaseState],
+    [openSupportSheet],
   );
 
-  return <InAppPurchasesContext.Provider value={value}>{children}</InAppPurchasesContext.Provider>;
+  return (
+    <InAppPurchasesContext.Provider value={value}>
+      {children}
+      <SupportProjectSheet
+        ref={supportProjectSheetRef}
+        purchasingProductId={purchaseState.productId}
+        isChecking={purchaseState.isChecking}
+        fetchTipProducts={fetchTipProducts}
+        onPurchaseTip={purchaseTip}
+        onClose={closeSupportSheet}
+        onDismiss={handleSupportSheetDismiss}
+      />
+    </InAppPurchasesContext.Provider>
+  );
 }

@@ -1,4 +1,4 @@
-import { TipProductKind } from '@open-webui-react-native/shared/features/in-app-purchases-provider';
+import { TipProductKind } from '../../enums';
 
 export const tipProductsCount = Object.values(TipProductKind).length;
 

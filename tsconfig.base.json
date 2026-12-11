@@ -201,9 +201,6 @@
       "@open-webui-react-native/mobile/settings/features/settings": [
         "libs/mobile/settings/features/settings/src/index.ts"
       ],
-      "@open-webui-react-native/mobile/settings/features/support-project-sheet": [
-        "libs/mobile/settings/features/support-project-sheet/src/index.ts"
-      ],
       "@open-webui-react-native/mobile/settings/ui/section": ["libs/mobile/settings/ui/section/src/index.ts"],
       "@open-webui-react-native/mobile/shared/data-access/file-system-service": [
         "libs/mobile/shared/data-access/file-system-service/src/index.ts"
@@ -228,6 +225,9 @@
       ],
       "@open-webui-react-native/mobile/shared/features/image-preview-modal": [
         "libs/mobile/shared/features/image-preview-modal/src/index.ts"
+      ],
+      "@open-webui-react-native/mobile/shared/features/in-app-purchases-provider": [
+        "libs/mobile/shared/features/in-app-purchases-provider/src/index.ts"
       ],
       "@open-webui-react-native/mobile/shared/features/markdown-view": [
         "libs/mobile/shared/features/markdown-view/src/index.ts"
@@ -297,9 +297,6 @@
       "@open-webui-react-native/shared/features/chat-sync": ["libs/shared/features/chat-sync/src/index.ts"],
       "@open-webui-react-native/shared/features/get-chat-as-text": [
         "libs/shared/features/get-chat-as-text/src/index.ts"
-      ],
-      "@open-webui-react-native/shared/features/in-app-purchases-provider": [
-        "libs/shared/features/in-app-purchases-provider/src/index.ts"
       ],
       "@open-webui-react-native/shared/features/network": ["libs/shared/features/network/src/index.ts"],
       "@open-webui-react-native/shared/features/use-init-requests": [

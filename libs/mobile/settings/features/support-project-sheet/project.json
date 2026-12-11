@@ -1,9 +1,0 @@
-{
-  "name": "mobile/settings/features/support-project-sheet",
-  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/mobile/settings/features/support-project-sheet/src",
-  "projectType": "library",
-  "tags": ["app:mobile", "scope:settings", "type:features"],
-  "// targets": "to see all targets run: nx show project mobile/settings/features/support-project-sheet --web",
-  "targets": {}
-}

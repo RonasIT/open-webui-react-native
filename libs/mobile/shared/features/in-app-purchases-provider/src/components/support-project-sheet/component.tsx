@@ -1,7 +1,6 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { ReactElement, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { ReactElement, RefObject, useState } from 'react';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppBottomSheet,
@@ -13,66 +12,37 @@ import {
   SheetHeader,
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
-import {
-  useInAppPurchasesContext,
-  TipProduct,
-  TipPurchaseStatus,
-} from '@open-webui-react-native/shared/features/in-app-purchases-provider';
-import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
+import { TipProduct } from '../../types';
 import { TipButton } from './components';
 import { tipProductPresentation, tipProductsCount } from './config';
 import { TipProductsStatus } from './enums';
-import { supportProjectSheetState$ } from './state';
 
-export function SupportProjectSheet(): ReactElement {
-  const { fetchTipProducts, purchaseTip, purchaseState } = useInAppPurchasesContext();
+export interface SupportProjectSheetProps {
+  ref?: RefObject<BottomSheetModal | null>;
+  purchasingProductId: string | null;
+  isChecking: boolean;
+  fetchTipProducts: () => Promise<Array<TipProduct>>;
+  onPurchaseTip: (productId: string) => Promise<void>;
+  onClose: () => void;
+  onDismiss: () => void;
+}
+
+export function SupportProjectSheet({
+  ref,
+  purchasingProductId,
+  isChecking,
+  fetchTipProducts,
+  onPurchaseTip,
+  onClose,
+  onDismiss,
+}: SupportProjectSheetProps): ReactElement {
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
-  const isOpen = useSelector(supportProjectSheetState$.isOpen);
-
-  const sheetRef = useRef<BottomSheetModal>(null);
-  const shownPaidRevisionRef = useRef(purchaseState.paidRevision);
-  const shownNoticeRef = useRef(purchaseState.notice);
 
   const [tipProducts, setTipProducts] = useState<Array<TipProduct>>([]);
   const [tipProductsStatus, setTipProductsStatus] = useState(TipProductsStatus.IDLE);
 
   const isLoadingTipProducts =
     tipProductsStatus === TipProductsStatus.IDLE || tipProductsStatus === TipProductsStatus.LOADING;
-
-  const closeSheet = (): void => {
-    supportProjectSheetState$.isOpen.set(false);
-  };
-
-  const presentSheet = useEffectEvent((): void => {
-    shownPaidRevisionRef.current = purchaseState.paidRevision;
-    shownNoticeRef.current = purchaseState.notice;
-    sheetRef.current?.present();
-  });
-
-  const handlePurchaseState = useEffectEvent((): void => {
-    if (
-      !supportProjectSheetState$.isOpen.peek() ||
-      purchaseState.productId !== null ||
-      purchaseState.isChecking
-    ) {
-      return;
-    }
-
-    if (purchaseState.paidRevision > shownPaidRevisionRef.current) {
-      shownPaidRevisionRef.current = purchaseState.paidRevision;
-      shownNoticeRef.current = purchaseState.notice;
-      closeSheet();
-      ToastService.showSuccess(translate('TEXT_THANK_YOU_FOR_SUPPORT'));
-    } else if (purchaseState.notice && purchaseState.notice !== shownNoticeRef.current) {
-      shownNoticeRef.current = purchaseState.notice;
-
-      if (purchaseState.notice.status === TipPurchaseStatus.PENDING) {
-        ToastService.show(translate('TEXT_PAYMENT_PENDING'));
-      } else {
-        ToastService.showError();
-      }
-    }
-  });
 
   const loadTipProducts = async (): Promise<void> => {
     const areTipProductsLoaded =
@@ -94,28 +64,6 @@ export function SupportProjectSheet(): ReactElement {
     }
   };
 
-  const handleDismiss = (): void => {
-    closeSheet();
-  };
-
-  useEffect(() => {
-    if (isOpen) {
-      presentSheet();
-    } else {
-      sheetRef.current?.close();
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (isOpen) {
-      handlePurchaseState();
-    }
-  }, [isOpen, purchaseState]);
-
-  useEffect(() => (): void => {
-    supportProjectSheetState$.isOpen.set(false);
-  }, []);
-
   const renderTipButton = (product: TipProduct): ReactElement => {
     const presentation = tipProductPresentation[product.kind];
 
@@ -125,9 +73,9 @@ export function SupportProjectSheet(): ReactElement {
         label={translate(presentation.labelKey)}
         description={translate(presentation.descriptionKey)}
         displayPrice={product.displayPrice}
-        isDisabled={purchaseState.productId !== null || purchaseState.isChecking}
-        isPurchasing={purchaseState.productId === product.id}
-        onPress={() => purchaseTip(product.id)}
+        isDisabled={purchasingProductId !== null || isChecking}
+        isPurchasing={purchasingProductId === product.id}
+        onPress={() => onPurchaseTip(product.id)}
       />
     );
   };
@@ -162,11 +110,11 @@ export function SupportProjectSheet(): ReactElement {
   return (
     <AppBottomSheet
       isModal={true}
-      ref={sheetRef}
+      ref={ref}
       isScrollable
       snapPoints={['100%']}
       onOpen={() => loadTipProducts()}
-      onDismiss={handleDismiss}
+      onDismiss={onDismiss}
       content={
         <View className='flex-1 bg-background-primary'>
           <SheetHeader
@@ -195,7 +143,7 @@ export function SupportProjectSheet(): ReactElement {
                 variant='ghost'
                 className='h-48 px-32 py-0'
                 text={translate('BUTTON_NOT_THIS_TIME')}
-                onPress={closeSheet}
+                onPress={onClose}
               />
             </View>
           </AppBottomSheetKeyboardAwareScrollView>

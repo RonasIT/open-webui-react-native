@@ -7,8 +7,8 @@ import {
   ContactSupportSheet,
   ContactSupportSheetMethods,
 } from '@open-webui-react-native/mobile/settings/features/contact-support-sheet';
-import { SupportProjectSheet, supportProjectSheetState$ } from '@open-webui-react-native/mobile/settings/features/support-project-sheet';
 import { SettingsSection, SettingsSectionOption } from '@open-webui-react-native/mobile/settings/ui/section';
+import { useInAppPurchasesContext } from '@open-webui-react-native/mobile/shared/features/in-app-purchases-provider';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { useSetSelectedModel } from '@open-webui-react-native/mobile/shared/features/use-set-selected-model';
 import {
@@ -69,6 +69,7 @@ export function Settings(): ReactElement {
   const isHapticFeedbackEnabled = useSelector(appState$.isHapticFeedbackEnabled);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
   const { logout } = useLogout();
+  const { openSupportSheet } = useInAppPurchasesContext();
   const navigateOnce = useNavigateOnce();
 
   const { data: profile, isError: isProfileError } = authApi.useGetProfile();
@@ -411,7 +412,7 @@ export function Settings(): ReactElement {
           iconName='coinsHand'
           isInactive={isOfflineMode}
           iconClassName={isOfflineMode ? 'color-text-tertiary' : 'color-text-primary'}
-          onPress={withOfflineGuard(() => supportProjectSheetState$.isOpen.set(true))}
+          onPress={withOfflineGuard(() => openSupportSheet())}
         />
       </View>
       <SettingsSection title={translate('TEXT_SECTION_CHATS')} options={chatsOptions} />
@@ -441,7 +442,6 @@ export function Settings(): ReactElement {
         onConfirm={handleDefaultSystemPromptChange}
       />
       <ContactSupportSheet ref={contactSupportSheetRef} />
-      <SupportProjectSheet />
       <SelectionSheet
         ref={languageSheetRef}
         title={translate('LANGUAGE_SHEET.TEXT_TITLE')}
