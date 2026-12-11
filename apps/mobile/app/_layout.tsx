@@ -207,6 +207,10 @@ function RootLayout(): ReactElement | null {
   const navigationContainerRef = useNavigationContainerRef();
 
   const handleTipPurchased = (): void => {
+    if (!supportProjectSheetState$.isOpen.peek()) {
+      return;
+    }
+
     supportProjectSheetState$.isOpen.set(false);
     ToastService.showSuccess(i18n.t('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET.TEXT_THANK_YOU_FOR_SUPPORT'));
   };

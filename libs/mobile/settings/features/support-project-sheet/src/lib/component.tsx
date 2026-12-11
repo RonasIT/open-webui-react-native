@@ -22,10 +22,9 @@ import { TipButton } from './components';
 import { tipProductPresentation, tipProductsCount } from './config';
 import { TipProductsStatus } from './enums';
 import { supportProjectSheetState$ } from './state';
-import { TipProductsState } from './types';
 
 export function SupportProjectSheet(): ReactElement {
-  const { fetchTipProducts, purchaseTip, purchasingTipId, pendingTipIds } = useInAppPurchasesContext();
+  const { tipProducts, fetchTipProducts, purchaseTip, purchasingTipId } = useInAppPurchasesContext();
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
   const isAuthenticated = useSelector(authState$.isAuthenticated);
   const isOpen = useSelector(supportProjectSheetState$.isOpen);
@@ -33,10 +32,10 @@ export function SupportProjectSheet(): ReactElement {
   const sheetRef = useRef<BottomSheetModal>(null);
   const tipProductsLoadGenerationRef = useRef<number>(0);
 
-  const [tipProductsState, setTipProductsState] = useState<TipProductsState>({ status: TipProductsStatus.IDLE });
+  const [tipProductsStatus, setTipProductsStatus] = useState(TipProductsStatus.IDLE);
 
   const isLoadingTipProducts =
-    tipProductsState.status === TipProductsStatus.IDLE || tipProductsState.status === TipProductsStatus.LOADING;
+    tipProductsStatus === TipProductsStatus.IDLE || tipProductsStatus === TipProductsStatus.LOADING;
 
   const closeSheet = (): void => {
     supportProjectSheetState$.isOpen.set(false);
@@ -45,31 +44,27 @@ export function SupportProjectSheet(): ReactElement {
   const loadTipProducts = async (): Promise<void> => {
     const loadGeneration = ++tipProductsLoadGenerationRef.current;
 
-    setTipProductsState({ status: TipProductsStatus.LOADING });
+    setTipProductsStatus(TipProductsStatus.LOADING);
 
     try {
-      const products = await fetchTipProducts();
+      await fetchTipProducts();
 
       // NOTE: A load superseded by a dismiss or a newer load must not overwrite the newer state.
       if (loadGeneration !== tipProductsLoadGenerationRef.current) {
         return;
       }
 
-      setTipProductsState(
-        products.length === tipProductsCount
-          ? { status: TipProductsStatus.READY, products }
-          : { status: TipProductsStatus.ERROR },
-      );
+      setTipProductsStatus(TipProductsStatus.READY);
     } catch {
       if (loadGeneration === tipProductsLoadGenerationRef.current) {
-        setTipProductsState({ status: TipProductsStatus.ERROR });
+        setTipProductsStatus(TipProductsStatus.ERROR);
       }
     }
   };
 
   const handleDismiss = (): void => {
     tipProductsLoadGenerationRef.current += 1;
-    setTipProductsState({ status: TipProductsStatus.IDLE });
+    setTipProductsStatus(TipProductsStatus.IDLE);
     closeSheet();
   };
 
@@ -88,11 +83,9 @@ export function SupportProjectSheet(): ReactElement {
       <TipButton
         key={product.id}
         label={translate(presentation.labelKey)}
-        description={translate(
-          pendingTipIds.includes(product.id) ? 'TEXT_PAYMENT_PENDING' : presentation.descriptionKey,
-        )}
+        description={translate(presentation.descriptionKey)}
         displayPrice={product.displayPrice}
-        isDisabled={purchasingTipId !== null || pendingTipIds.includes(product.id)}
+        isDisabled={purchasingTipId !== null}
         isPurchasing={purchasingTipId === product.id}
         onPress={() => purchaseTip(product.id)}
       />
@@ -100,7 +93,10 @@ export function SupportProjectSheet(): ReactElement {
   };
 
   const renderTipProducts = (): ReactElement => {
-    if (tipProductsState.status === TipProductsStatus.ERROR) {
+    if (
+      tipProductsStatus === TipProductsStatus.ERROR ||
+      (tipProductsStatus === TipProductsStatus.READY && tipProducts.length !== tipProductsCount)
+    ) {
       return (
         <View className='gap-12'>
           <AppText>{translate('TEXT_LOAD_ERROR')}</AppText>
@@ -109,7 +105,7 @@ export function SupportProjectSheet(): ReactElement {
       );
     }
 
-    if (tipProductsState.status !== TipProductsStatus.READY) {
+    if (tipProductsStatus !== TipProductsStatus.READY) {
       return <AppSpinner />;
     }
 
@@ -118,7 +114,7 @@ export function SupportProjectSheet(): ReactElement {
         <AppText className='text-sm-sm sm:text-sm'>
           {translate('TEXT_SELECT_TIP')}
         </AppText>
-        <View className='gap-12'>{tipProductsState.products.map(renderTipButton)}</View>
+        <View className='gap-12'>{tipProducts.map(renderTipButton)}</View>
       </View>
     );
   };

@@ -1,8 +1,8 @@
 import { TipProduct } from './tip-product';
 
 export interface InAppPurchasesContextValue {
-  fetchTipProducts: () => Promise<Array<TipProduct>>;
+  tipProducts: Array<TipProduct>;
+  fetchTipProducts: () => Promise<void>;
   purchaseTip: (productId: string) => Promise<void>;
   purchasingTipId: string | null;
-  pendingTipIds: Array<string>;
 }

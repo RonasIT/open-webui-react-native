@@ -11,6 +11,3 @@ export const configuredTipProducts: Array<ConfiguredTipProduct> = Object.values(
   id: `${prefix}tip.${kind}`,
   kind,
 }));
-
-// NOTE: Match the SDK purchase flow tolerance for store/device clock differences.
-export const purchaseRequestClockSkewMs = 10 * 60 * 1000;
