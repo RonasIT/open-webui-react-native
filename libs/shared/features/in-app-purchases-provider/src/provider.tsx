@@ -25,7 +25,6 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     productId: null,
     isChecking: false,
     paidRevision: 0,
-    pendingProductIds: [],
     notice: null,
   });
   const purchaseStateRef = useRef(purchaseState);
@@ -54,9 +53,6 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     updatePurchaseState((state) => ({
       ...state,
       productId: null,
-      pendingProductIds: code === ErrorCode.DeferredPayment && !state.pendingProductIds.includes(currentProductId)
-        ? [...state.pendingProductIds, currentProductId]
-        : state.pendingProductIds,
       notice: isUserCancelledError(error)
         ? state.notice
         : { status: code === ErrorCode.DeferredPayment ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED },
@@ -96,11 +92,6 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
       ...state,
       productId: state.productId === purchase.productId ? null : state.productId,
       paidRevision: state.paidRevision + Number(isNewPaid),
-      pendingProductIds: status.status === 'entitled'
-        ? state.pendingProductIds.filter((id) => id !== purchase.productId)
-        : status.status === 'store_pending' && !state.pendingProductIds.includes(purchase.productId)
-          ? [...state.pendingProductIds, purchase.productId]
-          : state.pendingProductIds,
       notice: state.productId === purchase.productId && status.status !== 'entitled'
         ? { status: status.status === 'store_pending' ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED }
         : state.notice,
@@ -158,12 +149,6 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
         }
 
         if (purchaseStateRef.current.productId === null) {
-          return;
-        }
-
-        if (purchaseStateRef.current.pendingProductIds.includes(productId)) {
-          updatePurchaseState((state) => ({ ...state, productId: null, notice: { status: TipPurchaseStatus.PENDING } }));
-
           return;
         }
 
