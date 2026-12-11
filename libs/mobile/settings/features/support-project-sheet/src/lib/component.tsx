@@ -30,7 +30,6 @@ export function SupportProjectSheet(): ReactElement {
   const isOpen = useSelector(supportProjectSheetState$.isOpen);
 
   const sheetRef = useRef<BottomSheetModal>(null);
-  const tipProductsLoadGenerationRef = useRef<number>(0);
   const shownPaidRevisionRef = useRef(purchaseState.paidRevision);
   const shownNoticeRef = useRef(purchaseState.notice);
 
@@ -76,31 +75,26 @@ export function SupportProjectSheet(): ReactElement {
   });
 
   const loadTipProducts = async (): Promise<void> => {
-    const loadGeneration = ++tipProductsLoadGenerationRef.current;
+    const areTipProductsLoaded =
+      tipProductsStatus === TipProductsStatus.READY && tipProducts.length === tipProductsCount;
+
+    if (tipProductsStatus === TipProductsStatus.LOADING || areTipProductsLoaded) {
+      return;
+    }
 
     setTipProductsStatus(TipProductsStatus.LOADING);
 
     try {
       const products = await fetchTipProducts();
 
-      // NOTE: A load superseded by a dismiss or a newer load must not overwrite the newer state.
-      if (loadGeneration !== tipProductsLoadGenerationRef.current) {
-        return;
-      }
-
       setTipProducts(products);
       setTipProductsStatus(TipProductsStatus.READY);
     } catch {
-      if (loadGeneration === tipProductsLoadGenerationRef.current) {
-        setTipProductsStatus(TipProductsStatus.ERROR);
-      }
+      setTipProductsStatus(TipProductsStatus.ERROR);
     }
   };
 
   const handleDismiss = (): void => {
-    tipProductsLoadGenerationRef.current += 1;
-    setTipProducts([]);
-    setTipProductsStatus(TipProductsStatus.IDLE);
     closeSheet();
   };
 
@@ -119,7 +113,6 @@ export function SupportProjectSheet(): ReactElement {
   }, [isOpen, purchaseState]);
 
   useEffect(() => (): void => {
-    tipProductsLoadGenerationRef.current += 1;
     supportProjectSheetState$.isOpen.set(false);
   }, []);
 
