@@ -23,7 +23,6 @@ import {
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { socketService } from '@open-webui-react-native/shared/data-access/websocket';
-import { useScrollToElicitation } from '../../hooks';
 import { isSkeletonMessage } from '../../utils';
 import { ChatAiMessage } from '../ai-message';
 import { ChatBottomButton } from '../chat-bottom-button';
@@ -79,8 +78,6 @@ export default function ChatMessagesList({
   const { mutate: completeChat } = chatApi.useCompleteChat();
   const { id }: ChatScreenParams = useLocalSearchParams();
   const { modelId } = useSetSelectedModel(id);
-
-  const handleElicitationCardLayout = useScrollToElicitation({ chatId, listRef });
 
   const renderScrollComponent = useCallback((props: ScrollViewProps) => <AppKeyboardChatScrollView {...props} />, []);
 
@@ -257,7 +254,6 @@ export default function ChatMessagesList({
             onFollowUpPress={handleFollowUpPress}
             isResponseGenerating={isResponseGenerating}
             isSkeleton={isSkeleton}
-            onElicitationCardLayout={handleElicitationCardLayout}
           />
         </AiMessageActions>
       ) : (
@@ -293,7 +289,6 @@ export default function ChatMessagesList({
       isResponseGenerating,
       isOfflineMode,
       canDeleteMessages,
-      handleElicitationCardLayout,
     ],
   );
 

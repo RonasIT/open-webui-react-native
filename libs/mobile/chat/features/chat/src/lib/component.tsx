@@ -41,6 +41,7 @@ import { useSubscribeToQueryCache } from '@open-webui-react-native/shared/data-a
 import { webSocketConfig, webSocketState$ } from '@open-webui-react-native/shared/data-access/websocket';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { useAppStateChange } from '@open-webui-react-native/shared/utils/use-app-state-change';
+import { ElicitationSheet } from './components/elicitation-sheet';
 import { ActiveInputMode } from './enums';
 import { patchNewChat, requestStoreReview } from './utils';
 
@@ -416,6 +417,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
           )}
         </View>
       </AppKeyboardStickyView>
+      <ElicitationSheet chatId={chatId} />
     </Fragment>
   );
 }

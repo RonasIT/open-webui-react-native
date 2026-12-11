@@ -287,6 +287,9 @@
     },
     "ATTACHED_IMAGE_ITEM": {
       "TEXT_UPLOAD_FAILED": "Error al subir"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "Se solicita información"
     }
   }
 }

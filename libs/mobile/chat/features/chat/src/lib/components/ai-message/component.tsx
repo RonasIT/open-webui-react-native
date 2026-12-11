@@ -36,7 +36,7 @@ import { ChatImagesGroup } from '../images';
 import { ReasoningCard } from '../reasoning-card';
 import { SkeletonMessage } from '../skeleton-message';
 import { ToolCallCard } from '../tool-call-card';
-import { AskUserCard, ElicitationCard, ToolApprovalCard } from './components';
+import { AskUserCard, ToolApprovalCard } from './components';
 
 interface ChatAiMessageProps {
   message: Message;
@@ -46,7 +46,6 @@ interface ChatAiMessageProps {
   isResponseGenerating: boolean;
   isSkeleton: boolean;
   onFollowUpPress: (text: string) => void;
-  onElicitationCardLayout?: (interactionId: string) => void;
   isEditing?: boolean;
   onPreviousSibling?: UseSiblingMessagesReturn['showPreviousSibling'];
   onNextSibling?: UseSiblingMessagesReturn['showNextSibling'];
@@ -64,7 +63,6 @@ export function ChatAiMessage({
   isResponseGenerating,
   isSkeleton,
   onFollowUpPress,
-  onElicitationCardLayout,
 }: ChatAiMessageProps): ReactElement {
   const {
     content: text,
@@ -183,7 +181,6 @@ export function ChatAiMessage({
           />
         </View>
       )}
-      <ElicitationCard messageId={message.id} onLayout={onElicitationCardLayout} />
       {rows.length > 0 && (
         <View className='mt-8 gap-8'>
           {rows.map((row) =>

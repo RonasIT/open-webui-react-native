@@ -282,6 +282,9 @@
     },
     "ATTACHED_IMAGE_ITEM": {
       "TEXT_UPLOAD_FAILED": "上传失败"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "需要输入"
     }
   }
 }

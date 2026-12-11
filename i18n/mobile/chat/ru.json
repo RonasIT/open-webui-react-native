@@ -292,6 +292,9 @@
     },
     "ATTACHED_IMAGE_ITEM": {
       "TEXT_UPLOAD_FAILED": "Не загружено"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "Запрос данных"
     }
   }
 }
