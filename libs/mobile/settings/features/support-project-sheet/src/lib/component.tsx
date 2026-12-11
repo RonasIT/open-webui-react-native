@@ -25,7 +25,7 @@ import { TipProductsStatus } from './enums';
 import { supportProjectSheetState$ } from './state';
 
 export function SupportProjectSheet(): ReactElement {
-  const { tipProducts, fetchTipProducts, purchaseTip, purchasingTipId, subscribeToPurchases } = useInAppPurchasesContext();
+  const { tipProducts, fetchTipProducts, purchaseTip, purchasingTipId } = useInAppPurchasesContext();
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
   const isAuthenticated = useSelector(authState$.isAuthenticated);
   const isOpen = useSelector(supportProjectSheetState$.isOpen);
@@ -69,6 +69,24 @@ export function SupportProjectSheet(): ReactElement {
     closeSheet();
   };
 
+  const handleTipPress = async (productId: string): Promise<void> => {
+    const purchaseGeneration = tipProductsLoadGenerationRef.current;
+    const status = await purchaseTip(productId);
+
+    if (purchaseGeneration !== tipProductsLoadGenerationRef.current || !supportProjectSheetState$.isOpen.peek()) {
+      return;
+    }
+
+    if (status?.status === 'entitled') {
+      closeSheet();
+      ToastService.showSuccess(translate('TEXT_THANK_YOU_FOR_SUPPORT'));
+    } else if (status?.status === 'store_pending') {
+      ToastService.show(translate('TEXT_PAYMENT_PENDING'));
+    } else if (status?.status === 'failed') {
+      ToastService.showError();
+    }
+  };
+
   useEffect(() => {
     if (isOpen && isAuthenticated) {
       sheetRef.current?.present();
@@ -78,27 +96,9 @@ export function SupportProjectSheet(): ReactElement {
   }, [isOpen, isAuthenticated]);
 
   useEffect(() => (): void => {
+    tipProductsLoadGenerationRef.current += 1;
     supportProjectSheetState$.isOpen.set(false);
   }, []);
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    return subscribeToPurchases(({ purchase, status }) => {
-      if (
-        !supportProjectSheetState$.isOpen.peek() ||
-        !tipProducts.some(({ id }) => id === purchase.productId) ||
-        status.status !== 'entitled'
-      ) {
-        return;
-      }
-
-      supportProjectSheetState$.isOpen.set(false);
-      ToastService.showSuccess(translate('TEXT_THANK_YOU_FOR_SUPPORT'));
-    });
-  }, [isOpen, subscribeToPurchases, tipProducts, translate]);
 
   const renderTipButton = (product: TipProduct): ReactElement => {
     const presentation = tipProductPresentation[product.kind];
@@ -111,7 +111,7 @@ export function SupportProjectSheet(): ReactElement {
         displayPrice={product.displayPrice}
         isDisabled={purchasingTipId !== null}
         isPurchasing={purchasingTipId === product.id}
-        onPress={() => purchaseTip(product.id)}
+        onPress={() => handleTipPress(product.id)}
       />
     );
   };

@@ -1,14 +1,16 @@
-import { i18n } from '@ronas-it/react-native-common-modules/i18n';
 import * as Sentry from '@sentry/react-native';
 import { onlineManager } from '@tanstack/react-query';
 import {
   createPurchaseFlow,
   ErrorCode,
+  fetchProducts as fetchStoreProducts,
   isUserCancelledError,
+  Product,
   Purchase,
   PurchaseConfirmation,
   PurchaseFlow,
   PurchaseFlowOutcome,
+  PurchaseFlowStatus,
   useIAP,
 } from 'expo-iap';
 import { PropsWithChildren, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -23,63 +25,26 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
   const isPurchaseActiveRef = useRef(false);
   const [purchasingTipId, setPurchasingTipId] = useState<string | null>(null);
   const [purchaseFlow, setPurchaseFlow] = useState<PurchaseFlow<Purchase>>();
-
-  const handlePurchaseError = useCallback((error: unknown): void => {
-    if (typeof error === 'object' && error !== null && 'code' in error && error.code === ErrorCode.PurchaseInProgress) {
-      return;
-    }
-
-    if (!isPurchaseActiveRef.current) {
-      return;
-    }
-
-    isPurchaseActiveRef.current = false;
-    setPurchasingTipId(null);
-
-    if (!isUserCancelledError(error)) {
-      ToastService.showError();
-    }
-  }, []);
+  const [products, setProducts] = useState<Array<Product>>([]);
 
   const handlePurchaseOutcome = ({ purchase, status }: PurchaseFlowOutcome<Purchase>): void => {
     if (!configuredTipProducts.some(({ id }) => id === purchase.productId)) {
       return;
     }
 
-    const wasActive = isPurchaseActiveRef.current;
-    isPurchaseActiveRef.current = false;
-    setPurchasingTipId(null);
-
-    if (status.status === 'store_pending') {
-      if (wasActive) {
-        ToastService.show(i18n.t('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET.TEXT_PAYMENT_PENDING'));
-      }
-
-      return;
-    }
-
     if (status.status === 'failed') {
       // NOTE: Native purchase errors and receipts must never reach diagnostics.
       Sentry.captureException(new Error('Failed to process a tip'));
-
-      if (wasActive) {
-        ToastService.showError();
-      }
-
-      return;
     }
 
-    if (status.status === 'entitled') {
-      if (status.finishError) {
-        Sentry.captureException(new Error('Failed to finish a paid tip'));
-      }
+    if (status.status === 'entitled' && status.finishError) {
+      Sentry.captureException(new Error('Failed to finish a paid tip'));
     }
   };
 
-  const { connected, reconnect, products, fetchProducts, requestPurchase } = useIAP({
+  const { connected, reconnect, requestPurchase } = useIAP({
     purchaseFlow,
     onPurchaseFlowOutcome: handlePurchaseOutcome,
-    onPurchaseError: handlePurchaseError,
   });
 
   const fetchTipProducts = useCallback(async (): Promise<void> => {
@@ -87,11 +52,12 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
       throw new Error('Store connection failed');
     }
 
-    await fetchProducts({ skus: configuredTipProducts.map(({ id }) => id), type: 'in-app' });
-  }, [connected, reconnect, fetchProducts]);
+    const result = await fetchStoreProducts({ skus: configuredTipProducts.map(({ id }) => id), type: 'in-app' });
+    setProducts((result ?? []) as Array<Product>);
+  }, [connected, reconnect]);
 
   const purchaseTip = useCallback(
-    async (productId: string): Promise<void> => {
+    async (productId: string): Promise<PurchaseFlowStatus | undefined> => {
       if (!purchaseFlow || isPurchaseActiveRef.current || !configuredTipProducts.some(({ id }) => id === productId)) {
         return;
       }
@@ -100,15 +66,27 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
       setPurchasingTipId(productId);
 
       try {
-        await requestPurchase({
+        const result = await requestPurchase({
           request: { apple: { sku: productId }, google: { skus: [productId] } },
           type: 'in-app',
         });
+        const purchases = Array.isArray(result) ? result : result ? [result] : [];
+        const purchase = purchases.find((item) => item.productId === productId);
+
+        return purchase ? await purchaseFlow.processPurchase(purchase) : undefined;
       } catch (error) {
-        handlePurchaseError(error);
+        if (
+          !isUserCancelledError(error) &&
+          !(typeof error === 'object' && error !== null && 'code' in error && error.code === ErrorCode.PurchaseInProgress)
+        ) {
+          ToastService.showError();
+        }
+      } finally {
+        isPurchaseActiveRef.current = false;
+        setPurchasingTipId(null);
       }
     },
-    [purchaseFlow, requestPurchase, handlePurchaseError],
+    [purchaseFlow, requestPurchase],
   );
 
   useEffect(() => {
