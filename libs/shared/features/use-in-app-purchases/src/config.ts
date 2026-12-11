@@ -1,10 +1,11 @@
-import Constants from 'expo-constants';
+import { appEnv } from '@open-webui-react-native/shared/utils/app-env';
 import { TipProductKind } from './enums';
 import { ConfiguredTipProduct } from './types';
 
-// NOTE: The dev store app has separate product IDs; environment names alone do not identify the installed app.
-const bundleId = Constants.expoConfig?.ios?.bundleIdentifier ?? Constants.expoConfig?.android?.package;
-const prefix = bundleId?.endsWith('.dev') ? 'openmobileui.dev.' : 'openmobileui.';
+const prefix = appEnv.select({
+  development: 'openmobileui.dev.',
+  default: 'openmobileui.',
+});
 
 export const configuredTipProducts: Array<ConfiguredTipProduct> = Object.values(TipProductKind).map((kind) => ({
   id: `${prefix}tip.${kind}`,
