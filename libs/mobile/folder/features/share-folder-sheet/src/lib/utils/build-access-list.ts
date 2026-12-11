@@ -18,14 +18,14 @@ interface BuildAccessListArgs {
 const getPrincipalName = (
   { principalType, principalId }: AccessGrant,
   { groups, teams, users }: Omit<BuildAccessListArgs, 'grants'>,
-): string => {
+): string | undefined => {
   const principalsByType: Partial<Record<PrincipalType, Array<Group | TeamInfo | UserInfo>>> = {
     [PrincipalType.GROUP]: groups,
     [PrincipalType.TEAM]: teams,
     [PrincipalType.USER]: users,
   };
 
-  return (principalsByType[principalType] ?? []).find((principal) => principal.id === principalId)?.name ?? principalId;
+  return (principalsByType[principalType] ?? []).find((principal) => principal.id === principalId)?.name;
 };
 
 export const buildAccessList = ({ grants, ...principals }: BuildAccessListArgs): Array<AccessListItem> => {
@@ -46,9 +46,17 @@ export const buildAccessList = ({ grants, ...principals }: BuildAccessListArgs):
       return;
     }
 
+    const name = getPrincipalName(grant, principals);
+
+    // NOTE: A team the server no longer returns (Teams turned off, or the team deleted) is hidden,
+    // as the web folder overview does; its grant is kept and saved back untouched.
+    if (!name && grant.principalType === PrincipalType.TEAM) {
+      return;
+    }
+
     items.push({
       id: grant.principalId,
-      name: getPrincipalName(grant, principals),
+      name: name ?? grant.principalId,
       principalType: grant.principalType,
       permission: grant.permission,
     });
