@@ -2,25 +2,66 @@ import * as Sentry from '@sentry/react-native';
 import { onlineManager } from '@tanstack/react-query';
 import {
   createPurchaseFlow,
+  ErrorCode,
   fetchProducts as fetchStoreProducts,
+  isUserCancelledError,
   Purchase,
   PurchaseConfirmation,
   PurchaseFlow,
   PurchaseFlowOutcome,
   useIAP,
 } from 'expo-iap';
-import { PropsWithChildren, ReactElement, useCallback, useEffect, useMemo, useState } from 'react';
+import { PropsWithChildren, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { configuredTipProducts } from './config';
 import { InAppPurchasesContext } from './context';
-import { InAppPurchasesContextValue, TipProduct } from './types';
-import { TipPurchaseCoordinator } from './utils';
+import { TipPurchaseStatus } from './enums';
+import { TipProduct, TipPurchaseState } from './types';
 
 export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactElement {
-  const [purchasingTipId, setPurchasingTipId] = useState<string | null>(null);
   const [purchaseFlow, setPurchaseFlow] = useState<PurchaseFlow<Purchase>>();
-  const [coordinator] = useState(() => new TipPurchaseCoordinator(setPurchasingTipId));
+  const [purchaseState, setPurchaseState] = useState<TipPurchaseState>({
+    productId: null,
+    isChecking: false,
+    paidRevision: 0,
+    pendingProductIds: [],
+    notice: null,
+  });
+  const purchaseStateRef = useRef(purchaseState);
+  const isDispatchingRef = useRef(false);
+  const lastPaidKeyRef = useRef<string | null>(null);
+
+  const updatePurchaseState = useCallback((change: (state: TipPurchaseState) => TipPurchaseState): void => {
+    const next = change(purchaseStateRef.current);
+    purchaseStateRef.current = next;
+    setPurchaseState(next);
+  }, []);
+
+  const handlePurchaseError = useCallback((error: unknown): void => {
+    const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : undefined;
+    const productId = typeof error === 'object' && error !== null && 'productId' in error ? error.productId : undefined;
+    const currentProductId = purchaseStateRef.current.productId;
+
+    if (
+      code === ErrorCode.PurchaseInProgress ||
+      currentProductId === null ||
+      (typeof productId === 'string' && productId !== currentProductId)
+    ) {
+      return;
+    }
+
+    updatePurchaseState((state) => ({
+      ...state,
+      productId: null,
+      pendingProductIds: code === ErrorCode.DeferredPayment && !state.pendingProductIds.includes(currentProductId)
+        ? [...state.pendingProductIds, currentProductId]
+        : state.pendingProductIds,
+      notice: isUserCancelledError(error)
+        ? state.notice
+        : { status: code === ErrorCode.DeferredPayment ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED },
+    }));
+  }, [updatePurchaseState]);
 
   const handlePurchaseOutcome = ({ purchase, status }: PurchaseFlowOutcome<Purchase>): void => {
     if (!configuredTipProducts.some(({ id }) => id === purchase.productId)) {
@@ -36,13 +77,40 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
       Sentry.captureException(new Error('Failed to finish a paid tip'));
     }
 
-    coordinator.handleOutcome({ purchase, status });
+    if (status.status !== 'entitled' && status.status !== 'store_pending' && status.status !== 'failed') {
+      return;
+    }
+
+    const key = `${purchase.store}:${purchase.store === 'google' ? purchase.purchaseToken || purchase.id : purchase.id}`;
+    const isNewPaid = status.status === 'entitled' && lastPaidKeyRef.current !== key;
+
+    if (status.status === 'entitled' && !isNewPaid && !purchaseStateRef.current.isChecking) {
+      return;
+    }
+
+    if (status.status === 'entitled') {
+      lastPaidKeyRef.current = key;
+    }
+
+    updatePurchaseState((state) => ({
+      ...state,
+      productId: state.productId === purchase.productId ? null : state.productId,
+      paidRevision: state.paidRevision + Number(isNewPaid),
+      pendingProductIds: status.status === 'entitled'
+        ? state.pendingProductIds.filter((id) => id !== purchase.productId)
+        : status.status === 'store_pending' && !state.pendingProductIds.includes(purchase.productId)
+          ? [...state.pendingProductIds, purchase.productId]
+          : state.pendingProductIds,
+      notice: state.productId === purchase.productId && status.status !== 'entitled'
+        ? { status: status.status === 'store_pending' ? TipPurchaseStatus.PENDING : TipPurchaseStatus.FAILED }
+        : state.notice,
+    }));
   };
 
   const { connected, reconnect, requestPurchase } = useIAP({
     purchaseFlow,
     onPurchaseFlowOutcome: handlePurchaseOutcome,
-    onPurchaseError: (error): void => coordinator.handleError(error),
+    onPurchaseError: handlePurchaseError,
   });
 
   const fetchTipProducts = useCallback(async (): Promise<Array<TipProduct>> => {
@@ -61,28 +129,66 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
 
   const purchaseTip = useCallback(
     async (productId: string): Promise<void> => {
-      if (!purchaseFlow || !configuredTipProducts.some(({ id }) => id === productId)) {
+      if (
+        !purchaseFlow ||
+        isDispatchingRef.current ||
+        purchaseStateRef.current.productId !== null ||
+        !configuredTipProducts.some(({ id }) => id === productId)
+      ) {
         return;
       }
 
-      const requestId = coordinator.begin(productId);
-
-      if (requestId === undefined) {
-        return;
-      }
+      isDispatchingRef.current = true;
+      updatePurchaseState((state) => ({ ...state, productId, isChecking: true, notice: null }));
 
       try {
-        await requestPurchase({
-          request: { apple: { sku: productId }, google: { skus: [productId] } },
-          type: 'in-app',
-        });
-      } catch (error) {
-        coordinator.handleError(error, requestId);
+        let outcomes: Array<PurchaseFlowOutcome<Purchase>>;
+
+        try {
+          outcomes = await purchaseFlow.recoverPurchases();
+        } catch {
+          Sentry.captureException(new Error('Failed to check tip purchases'));
+          updatePurchaseState((state) => state.productId === null ? state : ({
+            ...state,
+            productId: null,
+            notice: { status: TipPurchaseStatus.FAILED },
+          }));
+
+          return;
+        }
+
+        if (purchaseStateRef.current.productId === null) {
+          return;
+        }
+
+        if (purchaseStateRef.current.pendingProductIds.includes(productId)) {
+          updatePurchaseState((state) => ({ ...state, productId: null, notice: { status: TipPurchaseStatus.PENDING } }));
+
+          return;
+        }
+
+        if (outcomes.some(({ purchase }) => purchase.productId === productId)) {
+          updatePurchaseState((state) => ({ ...state, productId: null, notice: { status: TipPurchaseStatus.FAILED } }));
+
+          return;
+        }
+
+        updatePurchaseState((state) => ({ ...state, isChecking: false }));
+
+        try {
+          await requestPurchase({
+            request: { apple: { sku: productId }, google: { skus: [productId] } },
+            type: 'in-app',
+          });
+        } catch (error) {
+          handlePurchaseError(error);
+        }
       } finally {
-        coordinator.finishDispatch(requestId);
+        isDispatchingRef.current = false;
+        updatePurchaseState((state) => ({ ...state, isChecking: false }));
       }
     },
-    [purchaseFlow, requestPurchase, coordinator],
+    [purchaseFlow, requestPurchase, handlePurchaseError, updatePurchaseState],
   );
 
   useEffect(() => {
@@ -101,11 +207,8 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     });
     setPurchaseFlow(flow);
 
-    return (): void => {
-      flow.dispose();
-      coordinator.dispose();
-    };
-  }, [coordinator]);
+    return (): void => flow.dispose();
+  }, []);
 
   useEffect(() => {
     const recoverTipPurchases = async (): Promise<void> => {
@@ -140,18 +243,13 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     };
   }, [connected, reconnect, purchaseFlow]);
 
-  const subscribeToTips = useCallback<InAppPurchasesContextValue['subscribeToTips']>(
-    (listener) => coordinator.subscribe(listener),
-    [coordinator],
-  );
   const value = useMemo(
     () => ({
       fetchTipProducts,
       purchaseTip,
-      purchasingTipId,
-      subscribeToTips,
+      purchaseState,
     }),
-    [fetchTipProducts, purchaseTip, purchasingTipId, subscribeToTips],
+    [fetchTipProducts, purchaseTip, purchaseState],
   );
 
   return <InAppPurchasesContext.Provider value={value}>{children}</InAppPurchasesContext.Provider>;

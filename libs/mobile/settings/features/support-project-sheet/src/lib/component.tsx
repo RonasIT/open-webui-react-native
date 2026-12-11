@@ -25,12 +25,14 @@ import { TipProductsStatus } from './enums';
 import { supportProjectSheetState$ } from './state';
 
 export function SupportProjectSheet(): ReactElement {
-  const { fetchTipProducts, purchaseTip, purchasingTipId, subscribeToTips } = useInAppPurchasesContext();
+  const { fetchTipProducts, purchaseTip, purchaseState } = useInAppPurchasesContext();
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
   const isOpen = useSelector(supportProjectSheetState$.isOpen);
 
   const sheetRef = useRef<BottomSheetModal>(null);
   const tipProductsLoadGenerationRef = useRef<number>(0);
+  const shownPaidRevisionRef = useRef(purchaseState.paidRevision);
+  const shownNoticeRef = useRef(purchaseState.notice);
 
   const [tipProducts, setTipProducts] = useState<Array<TipProduct>>([]);
   const [tipProductsStatus, setTipProductsStatus] = useState(TipProductsStatus.IDLE);
@@ -42,18 +44,34 @@ export function SupportProjectSheet(): ReactElement {
     supportProjectSheetState$.isOpen.set(false);
   };
 
-  const handleTipUpdate = useEffectEvent((status: TipPurchaseStatus): void => {
-    if (!supportProjectSheetState$.isOpen.peek()) {
+  const presentSheet = useEffectEvent((): void => {
+    shownPaidRevisionRef.current = purchaseState.paidRevision;
+    shownNoticeRef.current = purchaseState.notice;
+    sheetRef.current?.present();
+  });
+
+  const handlePurchaseState = useEffectEvent((): void => {
+    if (
+      !supportProjectSheetState$.isOpen.peek() ||
+      purchaseState.productId !== null ||
+      purchaseState.isChecking
+    ) {
       return;
     }
 
-    if (status === TipPurchaseStatus.PAID) {
+    if (purchaseState.paidRevision > shownPaidRevisionRef.current) {
+      shownPaidRevisionRef.current = purchaseState.paidRevision;
+      shownNoticeRef.current = purchaseState.notice;
       closeSheet();
       ToastService.showSuccess(translate('TEXT_THANK_YOU_FOR_SUPPORT'));
-    } else if (status === TipPurchaseStatus.PENDING) {
-      ToastService.show(translate('TEXT_PAYMENT_PENDING'));
-    } else if (status === TipPurchaseStatus.FAILED) {
-      ToastService.showError();
+    } else if (purchaseState.notice && purchaseState.notice !== shownNoticeRef.current) {
+      shownNoticeRef.current = purchaseState.notice;
+
+      if (purchaseState.notice.status === TipPurchaseStatus.PENDING) {
+        ToastService.show(translate('TEXT_PAYMENT_PENDING'));
+      } else {
+        ToastService.showError();
+      }
     }
   });
 
@@ -88,7 +106,7 @@ export function SupportProjectSheet(): ReactElement {
 
   useEffect(() => {
     if (isOpen) {
-      sheetRef.current?.present();
+      presentSheet();
     } else {
       sheetRef.current?.close();
     }
@@ -96,9 +114,9 @@ export function SupportProjectSheet(): ReactElement {
 
   useEffect(() => {
     if (isOpen) {
-      return subscribeToTips(handleTipUpdate);
+      handlePurchaseState();
     }
-  }, [isOpen, subscribeToTips]);
+  }, [isOpen, purchaseState]);
 
   useEffect(() => (): void => {
     tipProductsLoadGenerationRef.current += 1;
@@ -114,8 +132,8 @@ export function SupportProjectSheet(): ReactElement {
         label={translate(presentation.labelKey)}
         description={translate(presentation.descriptionKey)}
         displayPrice={product.displayPrice}
-        isDisabled={purchasingTipId !== null}
-        isPurchasing={purchasingTipId === product.id}
+        isDisabled={purchaseState.productId !== null || purchaseState.isChecking}
+        isPurchasing={purchaseState.productId === product.id}
         onPress={() => purchaseTip(product.id)}
       />
     );

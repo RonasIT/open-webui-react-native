@@ -1,9 +1,8 @@
 import { TipProduct } from './tip-product';
-import { TipPurchaseListener } from './tip-purchase-listener';
+import { TipPurchaseState } from './tip-purchase-state';
 
 export interface InAppPurchasesContextValue {
   fetchTipProducts: () => Promise<Array<TipProduct>>;
   purchaseTip: (productId: string) => Promise<void>;
-  purchasingTipId: string | null;
-  subscribeToTips: (listener: TipPurchaseListener) => () => void;
+  purchaseState: TipPurchaseState;
 }
