@@ -12,7 +12,6 @@ import {
   SheetHeader,
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
-import { tipProductsCount } from '../../config';
 import { TipProductsStatus } from '../../enums';
 import { TipProduct } from '../../types';
 import { TipButton } from './components';
@@ -21,11 +20,9 @@ import { tipProductPresentation } from './config';
 export interface SupportProjectSheetProps {
   ref?: RefObject<BottomSheetModal | null>;
   purchasingProductId: string | null;
-  isChecking: boolean;
   tipProducts: Array<TipProduct>;
   tipProductsStatus: TipProductsStatus;
   onLoadTipProducts: () => Promise<void>;
-  onRetryTipProductsLoad: () => Promise<void>;
   onPurchaseTip: (productId: string) => Promise<void>;
   onClose: () => void;
   onDismiss: () => void;
@@ -34,11 +31,9 @@ export interface SupportProjectSheetProps {
 export function SupportProjectSheet({
   ref,
   purchasingProductId,
-  isChecking,
   tipProducts,
   tipProductsStatus,
   onLoadTipProducts,
-  onRetryTipProductsLoad,
   onPurchaseTip,
   onClose,
   onDismiss,
@@ -57,7 +52,7 @@ export function SupportProjectSheet({
         label={translate(presentation.labelKey)}
         description={translate(presentation.descriptionKey)}
         displayPrice={product.displayPrice}
-        isDisabled={purchasingProductId !== null || isChecking}
+        isDisabled={purchasingProductId !== null}
         isPurchasing={purchasingProductId === product.id}
         onPress={() => onPurchaseTip(product.id)}
       />
@@ -65,14 +60,11 @@ export function SupportProjectSheet({
   };
 
   const renderTipProducts = (): ReactElement => {
-    if (
-      tipProductsStatus === TipProductsStatus.ERROR ||
-      (tipProductsStatus === TipProductsStatus.READY && tipProducts.length !== tipProductsCount)
-    ) {
+    if (tipProductsStatus === TipProductsStatus.ERROR) {
       return (
         <View className='gap-12'>
           <AppText>{translate('TEXT_LOAD_ERROR')}</AppText>
-          <AppButton text={translate('BUTTON_TRY_AGAIN')} onPress={() => onRetryTipProductsLoad()} />
+          <AppButton text={translate('BUTTON_TRY_AGAIN')} onPress={() => onLoadTipProducts()} />
         </View>
       );
     }
