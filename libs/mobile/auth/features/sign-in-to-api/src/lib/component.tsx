@@ -17,8 +17,10 @@ import {
 import { navigationConfig, useInitialNavigation } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import {
   appConfigurationApi,
+  appConfigurationApiConfig,
   authApi,
   Configuration,
+  isServerVersionSupported,
   SignInResponse,
 } from '@open-webui-react-native/shared/data-access/api';
 import { ApiErrorData, isCloudflareAccessError } from '@open-webui-react-native/shared/data-access/api-client';
@@ -105,7 +107,12 @@ export function SignInToApi(): ReactElement {
       return;
     }
 
-    if (result.isError || !result.data?.name || !result.data.version) {
+    if (
+      result.isError ||
+      !result.data?.name ||
+      !result.data.version ||
+      !isServerVersionSupported(result.data.version)
+    ) {
       return;
     }
 
@@ -172,6 +179,13 @@ export function SignInToApi(): ReactElement {
 
     if (!config.name || !config.version) {
       return translate('TEXT_NOT_OPEN_WEBUI_SERVER');
+    }
+
+    if (!isServerVersionSupported(config.version)) {
+      return translate('TEXT_SERVER_TOO_OLD', {
+        version: config.version,
+        minVersion: appConfigurationApiConfig.minServerVersion,
+      });
     }
 
     if (hasSupportedSignIn(config)) {

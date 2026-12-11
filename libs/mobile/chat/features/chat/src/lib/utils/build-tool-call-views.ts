@@ -95,9 +95,9 @@ interface RawToolCall {
   attachments: Array<ChatCompletionOutputFile>;
 }
 
-// NOTE: Assistant messages reach the app in two shapes. Since Open WebUI 0.11.0 tool calls live in
-// the message `output`, which is the only source that carries call state and tool-produced files.
-// Chats stored before that keep them inline in the text as `<details type="tool_calls">`, so the
+// NOTE: Assistant messages reach the app in two shapes. Tool calls live in the message `output`,
+// which is the only source that carries call state and tool-produced files. Chats saved by older
+// servers keep them inline in the text as `<details type="tool_calls">`, so the
 // legacy parse stays as a fallback — those blocks only ever describe a finished call.
 const getRawToolCalls = (message: Message, legacyToolsData: Array<ToolData>): Array<RawToolCall> => {
   const toolCalls = getToolCalls(message);

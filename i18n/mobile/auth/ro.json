@@ -7,6 +7,7 @@
       "BUTTON_CONTINUE": "Continuă",
       "TEXT_SERVER_UNREACHABLE": "Serverul nu poate fi accesat. Verifică adresa și conexiunea. Pentru un server HTTP local, începe adresa cu http://.",
       "TEXT_NOT_OPEN_WEBUI_SERVER": "Serverul a răspuns, dar nu este un server Open WebUI. Verifică adresa.",
+      "TEXT_SERVER_TOO_OLD": "Acest server rulează Open WebUI {{version}}. Aplicația are nevoie de {{minVersion}} sau mai nouă. Cereți administratorului să actualizeze serverul.",
       "TEXT_CUSTOM_HEADERS_REJECTED": "Serverul a respins anteturile de cerere personalizate. Verifică numele și valorile lor.",
       "TEXT_SSO_MISCONFIGURED": "Conectarea nu este configurată pe acest server. Te rugăm să contactezi administratorul.",
       "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Această metodă de conectare nu este încă acceptată de aplicație. Te rugăm să încerci o altă opțiune de conectare.",
@@ -145,6 +146,11 @@
       "TEXT_TITLE": "Serverul a respins cererea",
       "TEXT_DESCRIPTION": "Verifică anteturile și încearcă din nou. Rămâi conectat la Open WebUI.",
       "BUTTON_EDIT_HEADERS": "Editează anteturile",
+      "BUTTON_SIGN_OUT": "Deconectare"
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "TEXT_TITLE": "Este necesară actualizarea serverului",
+      "TEXT_DESCRIPTION": "Acest server rulează Open WebUI {{version}}. Aplicația are nevoie de {{minVersion}} sau mai nouă. Cereți administratorului să actualizeze serverul.",
       "BUTTON_SIGN_OUT": "Deconectare"
     }
   }

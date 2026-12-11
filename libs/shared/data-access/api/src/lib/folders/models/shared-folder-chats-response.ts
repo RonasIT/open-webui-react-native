@@ -9,9 +9,6 @@ export class SharedFolderChatsResponse {
   @Expose({ name: 'folder_permission' })
   public folderPermission: 'read' | 'write';
 
-  @Expose({ name: 'has_more' })
-  public hasMore?: boolean;
-
   @Expose()
   public total?: number;
 
