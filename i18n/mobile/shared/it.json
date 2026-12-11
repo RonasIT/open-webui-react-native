@@ -5,7 +5,7 @@
       "TEXT_REQUIRED_EMAIL": "Inserisci la tua email",
       "TEXT_REQUIRED_USERNAME": "Inserisci il tuo nome utente",
       "TEXT_REQUIRED_PASSWORD": "Inserisci la tua password",
-      "TEXT_INVALID_URL": "Inserisci un URL API valido, es. https://tuo.dominio o http://192.168.1.10:3000",
+      "TEXT_INVALID_URL": "Inserisci un URL del server valido, es. https://tuo.dominio o http://192.168.1.10:3000",
       "TEXT_REQUIRED_FOLDER_NAME": "Inserisci un nome cartella",
       "TEXT_REQUIRED_MESSAGE": "Inserisci un messaggio",
       "TEXT_REQUIRED_PROFILE_NAME": "Inserisci un nome profilo",
@@ -34,7 +34,7 @@
       "TEXT_SOMETHING_WENT_WRONG": "Si è verificato un errore",
       "TEXT_YOUR_SESSION_HAS_EXPIRED": "La sessione è scaduta. Accedi di nuovo",
       "TEXT_FORBIDDEN_ERROR": "Non hai accesso a questa azione",
-      "TEXT_PROXY_REJECTION": "Un proxy ha bloccato l'accesso del dispositivo. Controlla la rete o VPN, oppure contatta l'amministratore",
+      "TEXT_PROXY_REJECTION": "Un proxy davanti al server ha bloccato questo dispositivo. Controlla la rete o la VPN, oppure contatta l'amministratore del server",
       "TEXT_INTERNAL_SERVER_ERROR": "Errore nel caricamento dei dati",
       "TEXT_NOT_FOUND_ERROR": "Dati non trovati"
     },
