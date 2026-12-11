@@ -1,10 +1,9 @@
-import { Purchase, PurchaseFlow, PurchaseFlowStatus } from 'expo-iap';
+import { Purchase, PurchaseFlow, PurchaseFlowOutcome } from 'expo-iap';
 import { TipProduct } from './tip-product';
 
 export interface InAppPurchasesContextValue {
-  tipProducts: Array<TipProduct>;
-  fetchTipProducts: () => Promise<void>;
-  purchaseTip: (productId: string) => Promise<PurchaseFlowStatus | undefined>;
+  fetchTipProducts: () => Promise<Array<TipProduct>>;
+  purchaseTip: (productId: string) => Promise<PurchaseFlowOutcome<Purchase> | undefined>;
   purchasingTipId: string | null;
   subscribeToPurchases: PurchaseFlow<Purchase>['subscribe'];
 }

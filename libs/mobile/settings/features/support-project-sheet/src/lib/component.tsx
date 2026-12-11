@@ -1,7 +1,8 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { ReactElement, useEffect, useRef, useState } from 'react';
+import { Purchase, PurchaseFlowOutcome } from 'expo-iap';
+import { ReactElement, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppBottomSheet,
@@ -25,22 +26,44 @@ import { TipProductsStatus } from './enums';
 import { supportProjectSheetState$ } from './state';
 
 export function SupportProjectSheet(): ReactElement {
-  const { tipProducts, fetchTipProducts, purchaseTip, purchasingTipId } = useInAppPurchasesContext();
+  const { fetchTipProducts, purchaseTip, purchasingTipId, subscribeToPurchases } = useInAppPurchasesContext();
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
   const isAuthenticated = useSelector(authState$.isAuthenticated);
   const isOpen = useSelector(supportProjectSheetState$.isOpen);
 
   const sheetRef = useRef<BottomSheetModal>(null);
   const tipProductsLoadGenerationRef = useRef<number>(0);
+  const pendingPurchaseIdRef = useRef<Purchase['id'] | null>(null);
+  const confirmedPurchaseIdsRef = useRef<Set<Purchase['id']> | null>(null);
 
+  const [tipProducts, setTipProducts] = useState<Array<TipProduct>>([]);
   const [tipProductsStatus, setTipProductsStatus] = useState(TipProductsStatus.IDLE);
 
   const isLoadingTipProducts =
     tipProductsStatus === TipProductsStatus.IDLE || tipProductsStatus === TipProductsStatus.LOADING;
 
   const closeSheet = (): void => {
+    pendingPurchaseIdRef.current = null;
+    confirmedPurchaseIdsRef.current = null;
     supportProjectSheetState$.isOpen.set(false);
   };
+
+  const handleTipPurchased = (): void => {
+    closeSheet();
+    ToastService.showSuccess(translate('TEXT_THANK_YOU_FOR_SUPPORT'));
+  };
+
+  const handlePurchaseOutcome = useEffectEvent(({ purchase, status }: PurchaseFlowOutcome<Purchase>): void => {
+    if (!supportProjectSheetState$.isOpen.peek() || status.status !== 'entitled') {
+      return;
+    }
+
+    confirmedPurchaseIdsRef.current?.add(purchase.id);
+
+    if (pendingPurchaseIdRef.current === purchase.id) {
+      handleTipPurchased();
+    }
+  });
 
   const loadTipProducts = async (): Promise<void> => {
     const loadGeneration = ++tipProductsLoadGenerationRef.current;
@@ -48,13 +71,14 @@ export function SupportProjectSheet(): ReactElement {
     setTipProductsStatus(TipProductsStatus.LOADING);
 
     try {
-      await fetchTipProducts();
+      const products = await fetchTipProducts();
 
       // NOTE: A load superseded by a dismiss or a newer load must not overwrite the newer state.
       if (loadGeneration !== tipProductsLoadGenerationRef.current) {
         return;
       }
 
+      setTipProducts(products);
       setTipProductsStatus(TipProductsStatus.READY);
     } catch {
       if (loadGeneration === tipProductsLoadGenerationRef.current) {
@@ -65,24 +89,40 @@ export function SupportProjectSheet(): ReactElement {
 
   const handleDismiss = (): void => {
     tipProductsLoadGenerationRef.current += 1;
+    setTipProducts([]);
     setTipProductsStatus(TipProductsStatus.IDLE);
     closeSheet();
   };
 
   const handleTipPress = async (productId: string): Promise<void> => {
+    if (confirmedPurchaseIdsRef.current) {
+      return;
+    }
+
+    pendingPurchaseIdRef.current = null;
+    const confirmedPurchaseIds = new Set<Purchase['id']>();
+    confirmedPurchaseIdsRef.current = confirmedPurchaseIds;
     const purchaseGeneration = tipProductsLoadGenerationRef.current;
-    const status = await purchaseTip(productId);
+    const outcome = await purchaseTip(productId);
+
+    if (confirmedPurchaseIdsRef.current === confirmedPurchaseIds) {
+      confirmedPurchaseIdsRef.current = null;
+    }
 
     if (purchaseGeneration !== tipProductsLoadGenerationRef.current || !supportProjectSheetState$.isOpen.peek()) {
       return;
     }
 
-    if (status?.status === 'entitled') {
-      closeSheet();
-      ToastService.showSuccess(translate('TEXT_THANK_YOU_FOR_SUPPORT'));
-    } else if (status?.status === 'store_pending') {
+    if (!outcome) {
+      return;
+    }
+
+    if (outcome.status.status === 'entitled' || confirmedPurchaseIds.has(outcome.purchase.id)) {
+      handleTipPurchased();
+    } else if (outcome.status.status === 'store_pending') {
+      pendingPurchaseIdRef.current = outcome.purchase.id;
       ToastService.show(translate('TEXT_PAYMENT_PENDING'));
-    } else if (status?.status === 'failed') {
+    } else if (outcome.status.status === 'failed') {
       ToastService.showError();
     }
   };
@@ -95,8 +135,16 @@ export function SupportProjectSheet(): ReactElement {
     }
   }, [isOpen, isAuthenticated]);
 
+  useEffect(() => {
+    if (isOpen) {
+      return subscribeToPurchases(handlePurchaseOutcome);
+    }
+  }, [isOpen, subscribeToPurchases]);
+
   useEffect(() => (): void => {
     tipProductsLoadGenerationRef.current += 1;
+    pendingPurchaseIdRef.current = null;
+    confirmedPurchaseIdsRef.current = null;
     supportProjectSheetState$.isOpen.set(false);
   }, []);
 
