@@ -11,15 +11,14 @@ import {
   PurchaseFlowOutcome,
   useIAP,
 } from 'expo-iap';
-import { ReactElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PropsWithChildren, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { configuredTipProducts } from './config';
 import { InAppPurchasesContext } from './context';
-import { InAppPurchasesProviderProps } from './types';
 
-export function InAppPurchasesProvider({ children, onTipPurchased }: InAppPurchasesProviderProps): ReactElement {
+export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactElement {
   // NOTE: Native callbacks can precede React's next render; the lock prevents double dispatch and duplicate errors.
   const isPurchaseActiveRef = useRef(false);
   const [purchasingTipId, setPurchasingTipId] = useState<string | null>(null);
@@ -74,7 +73,6 @@ export function InAppPurchasesProvider({ children, onTipPurchased }: InAppPurcha
       if (status.finishError) {
         Sentry.captureException(new Error('Failed to finish a paid tip'));
       }
-      onTipPurchased();
     }
   };
 
@@ -174,14 +172,19 @@ export function InAppPurchasesProvider({ children, onTipPurchased }: InAppPurcha
       }),
     [products],
   );
+  const subscribeToPurchases = useCallback<PurchaseFlow<Purchase>['subscribe']>(
+    (listener) => purchaseFlow?.subscribe(listener) ?? ((): void => {}),
+    [purchaseFlow],
+  );
   const value = useMemo(
     () => ({
       tipProducts,
       fetchTipProducts,
       purchaseTip,
       purchasingTipId,
+      subscribeToPurchases,
     }),
-    [tipProducts, fetchTipProducts, purchaseTip, purchasingTipId],
+    [tipProducts, fetchTipProducts, purchaseTip, purchasingTipId, subscribeToPurchases],
   );
 
   return <InAppPurchasesContext.Provider value={value}>{children}</InAppPurchasesContext.Provider>;

@@ -18,13 +18,14 @@ import {
   useInAppPurchasesContext,
   TipProduct,
 } from '@open-webui-react-native/shared/features/in-app-purchases-provider';
+import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { TipButton } from './components';
 import { tipProductPresentation, tipProductsCount } from './config';
 import { TipProductsStatus } from './enums';
 import { supportProjectSheetState$ } from './state';
 
 export function SupportProjectSheet(): ReactElement {
-  const { tipProducts, fetchTipProducts, purchaseTip, purchasingTipId } = useInAppPurchasesContext();
+  const { tipProducts, fetchTipProducts, purchaseTip, purchasingTipId, subscribeToPurchases } = useInAppPurchasesContext();
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
   const isAuthenticated = useSelector(authState$.isAuthenticated);
   const isOpen = useSelector(supportProjectSheetState$.isOpen);
@@ -79,6 +80,25 @@ export function SupportProjectSheet(): ReactElement {
   useEffect(() => (): void => {
     supportProjectSheetState$.isOpen.set(false);
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    return subscribeToPurchases(({ purchase, status }) => {
+      if (
+        !supportProjectSheetState$.isOpen.peek() ||
+        !tipProducts.some(({ id }) => id === purchase.productId) ||
+        status.status !== 'entitled'
+      ) {
+        return;
+      }
+
+      supportProjectSheetState$.isOpen.set(false);
+      ToastService.showSuccess(translate('TEXT_THANK_YOU_FOR_SUPPORT'));
+    });
+  }, [isOpen, subscribeToPurchases, tipProducts, translate]);
 
   const renderTipButton = (product: TipProduct): ReactElement => {
     const presentation = tipProductPresentation[product.kind];
