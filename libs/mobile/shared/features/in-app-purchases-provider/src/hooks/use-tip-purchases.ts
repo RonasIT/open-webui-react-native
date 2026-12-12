@@ -11,7 +11,6 @@ import { useEffect, useRef, useState } from 'react';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { tipProductIds } from '../config';
 import { TipPurchaseStatus } from '../enums';
-import { TipPurchaseAttempt } from '../types';
 import { createConfirmTipPurchase, resolveTipPurchaseResult } from '../utils';
 import { usePurchaseRecovery } from './use-purchase-recovery';
 
@@ -25,14 +24,14 @@ interface TipPurchases {
 export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): TipPurchases {
   const [purchaseFlow, setPurchaseFlow] = useState<PurchaseFlow<Purchase>>();
   const [purchasingProductId, setPurchasingProductId] = useState<string | null>(null);
-  const activeAttemptRef = useRef<TipPurchaseAttempt | null>(null);
+  const activeProductIdRef = useRef<string | null>(null);
 
-  const completeAttempt = (attempt: TipPurchaseAttempt, status: TipPurchaseStatus | null): void => {
-    if (activeAttemptRef.current !== attempt) {
+  const completePurchase = (productId: string, status: TipPurchaseStatus | null): void => {
+    if (activeProductIdRef.current !== productId) {
       return;
     }
 
-    activeAttemptRef.current = null;
+    activeProductIdRef.current = null;
     setPurchasingProductId(null);
 
     if (status) {
@@ -65,42 +64,41 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
         Sentry.captureException(new Error('Failed to process a tip'));
       }
 
-      const attempt = activeAttemptRef.current;
+      const activeProductId = activeProductIdRef.current;
 
-      if (!attempt) {
+      if (!activeProductId) {
         return;
       }
 
-      const result = resolveTipPurchaseResult(attempt, { purchase, status });
+      const result = resolveTipPurchaseResult(activeProductId, { purchase, status });
 
       if (result) {
-        completeAttempt(attempt, result);
+        completePurchase(activeProductId, result);
       }
     },
     onPurchaseError: (error) => {
-      const attempt = activeAttemptRef.current;
+      const activeProductId = activeProductIdRef.current;
 
-      if (!attempt || error.code === ErrorCode.PurchaseInProgress) {
+      if (!activeProductId || error.code === ErrorCode.PurchaseInProgress) {
         return;
       }
 
-      if (error.productId && error.productId !== attempt.productId) {
+      if (error.productId && error.productId !== activeProductId) {
         return;
       }
 
-      completeAttempt(attempt, getErrorStatus(error));
+      completePurchase(activeProductId, getErrorStatus(error));
     },
   });
 
   usePurchaseRecovery(purchaseFlow, isConnected, reconnect);
 
   const purchaseTip = async (productId: string): Promise<void> => {
-    if (!purchaseFlow || activeAttemptRef.current || !tipProductIds.includes(productId)) {
+    if (!purchaseFlow || activeProductIdRef.current || !tipProductIds.includes(productId)) {
       return;
     }
 
-    const attempt: TipPurchaseAttempt = { productId, startedAt: Date.now() };
-    activeAttemptRef.current = attempt;
+    activeProductIdRef.current = productId;
     setPurchasingProductId(productId);
 
     try {
@@ -109,7 +107,7 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
         type: 'in-app',
       });
     } catch (error) {
-      completeAttempt(attempt, getErrorStatus(error));
+      completePurchase(productId, getErrorStatus(error));
     }
   };
 

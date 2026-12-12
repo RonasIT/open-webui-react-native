@@ -16,8 +16,10 @@ export function usePurchaseRecovery(
 
     const recover = async (): Promise<void> => {
       try {
-        if (isConnected || (await reconnect())) {
+        if (isConnected) {
           await flow.recoverPurchases();
+        } else {
+          await reconnect();
         }
       } catch {
         Sentry.captureException(new Error('Failed to recover tip purchases'));

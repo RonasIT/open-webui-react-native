@@ -1,5 +1,4 @@
 import { TipPurchaseStatus } from '../enums';
-import { TipPurchaseAttempt } from '../types';
 import type { Purchase, PurchaseConfirmation, PurchaseFlowOutcome } from 'expo-iap';
 
 export function createConfirmTipPurchase(
@@ -9,10 +8,6 @@ export function createConfirmTipPurchase(
   return async (purchase: Purchase): Promise<PurchaseConfirmation> => {
     if (!tipProductIds.includes(purchase.productId)) {
       throw new Error('Unknown tip product');
-    }
-
-    if (purchase.purchaseState === 'pending') {
-      return { status: 'store_pending' };
     }
 
     if (purchase.purchaseState !== 'purchased') {
@@ -26,12 +21,12 @@ export function createConfirmTipPurchase(
 }
 
 export function resolveTipPurchaseResult(
-  attempt: TipPurchaseAttempt,
+  purchasingProductId: string,
   outcome: PurchaseFlowOutcome<Purchase>,
 ): TipPurchaseStatus | null {
   const { purchase, status } = outcome;
 
-  if (purchase.productId !== attempt.productId || purchase.transactionDate < attempt.startedAt) {
+  if (purchase.productId !== purchasingProductId) {
     return null;
   }
 
