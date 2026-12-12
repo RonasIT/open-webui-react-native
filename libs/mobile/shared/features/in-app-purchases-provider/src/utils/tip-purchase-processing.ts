@@ -27,7 +27,14 @@ export async function confirmTipPurchase(
   }
 
   if (purchase.store === 'apple') {
-    return confirmAppleTip(purchase, context);
+    try {
+      return await confirmAppleTip(purchase, context);
+    } catch {
+      // NOTE: A failed StoreKit lookup leaves the transaction unfinished for recovery.
+      Sentry.captureException(new Error('Failed to verify a StoreKit tip'));
+
+      return { status: 'store_pending' };
+    }
   }
 
   if (purchase.store !== 'google' || !purchase.purchaseToken) {

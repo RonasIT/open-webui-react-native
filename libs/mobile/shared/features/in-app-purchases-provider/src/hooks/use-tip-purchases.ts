@@ -1,5 +1,13 @@
 import { randomUUID } from 'expo-crypto';
-import { createPurchaseFlow, ErrorCode, isUserCancelledError, Purchase, PurchaseFlow, useIAP } from 'expo-iap';
+import {
+  createPurchaseFlow,
+  ErrorCode,
+  isUserCancelledError,
+  Purchase,
+  PurchaseFlow,
+  purchaseUpdatedListener,
+  useIAP,
+} from 'expo-iap';
 import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import { tipProductIds } from '../config';
@@ -17,8 +25,15 @@ interface TipPurchases {
 interface TipRequest {
   productId: string;
   key?: string;
-  startedAt: number;
   isDismissed: boolean;
+}
+
+function getTipPurchaseKey(purchase: Purchase): string | undefined {
+  if (purchase.store === 'google') {
+    return purchase.purchaseToken ?? undefined;
+  }
+
+  return 'appAccountToken' in purchase ? purchase.appAccountToken?.toLowerCase() : undefined;
 }
 
 export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): TipPurchases {
@@ -53,15 +68,16 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
     onResult(status);
   };
 
-  const { connected, reconnect, requestPurchase } = useIAP({
+  const {
+    connected: isConnected,
+    reconnect,
+    requestPurchase,
+  } = useIAP({
     purchaseFlow,
     onPurchaseFlowOutcome: ({ purchase, status }) => {
       const result = getTipPurchaseStatus(status);
       const request = requestRef.current;
-      const key =
-        purchase.store === 'google'
-          ? purchase.purchaseToken
-          : 'appAccountToken' in purchase && purchase.appAccountToken?.toLowerCase();
+      const key = getTipPurchaseKey(purchase);
 
       if (!key) {
         return;
@@ -75,29 +91,17 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
         return;
       }
 
-      // NOTE: Play can redeliver a consumed tip. The SDK skips consumption but publishes its outcome again.
-      if (purchase.store === 'google') {
-        if (seenPlayTokensRef.current.has(key)) {
-          return;
-        }
-
+      if (purchase.store === 'google' && request?.productId !== purchase.productId) {
         seenPlayTokensRef.current.add(key);
       }
 
-      if (request?.productId !== purchase.productId) {
-        return;
-      }
-
-      // NOTE: Recovery can find an older tip of the same amount before Play returns the new token.
-      const matches = request.key ? request.key === key : purchase.transactionDate >= request.startedAt;
-
-      if (matches) {
+      if (request?.productId === purchase.productId && request.key === key) {
         completeRequest(result, key);
       }
     },
   });
 
-  usePurchaseRecovery(purchaseFlow, connected, reconnect);
+  usePurchaseRecovery(purchaseFlow, isConnected, reconnect);
 
   const purchaseTip = async (productId: string): Promise<void> => {
     if (!purchaseFlow || requestRef.current || !tipProductIds.includes(productId)) {
@@ -106,7 +110,6 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
 
     const request: TipRequest = {
       productId,
-      startedAt: Date.now(),
       key: Platform.OS === 'ios' ? randomUUID().toLowerCase() : undefined,
       isDismissed: false,
     };
@@ -119,21 +122,23 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
         type: 'in-app',
       });
 
-      if (requestRef.current !== request || !Array.isArray(reply)) {
+      if (requestRef.current !== request) {
         return;
       }
 
-      // NOTE: Play can resolve ITEM_ALREADY_OWNED with a replay. Only flow events report payment.
-      const purchase = reply.find((item) => item.productId === productId);
+      // NOTE: The store can answer a new request with an unfinished purchase it already owns.
+      const purchase = Array.isArray(reply) ? reply.find((item) => item.productId === productId) : reply;
 
-      if (!purchase?.purchaseToken) {
+      if (!purchase) {
         return;
       }
 
-      if (purchase.transactionDate < request.startedAt || seenPlayTokensRef.current.has(purchase.purchaseToken)) {
+      const key = getTipPurchaseKey(purchase);
+
+      if (!key || (request.key ? request.key !== key : seenPlayTokensRef.current.has(key))) {
         completeRequest(null);
       } else {
-        request.key = purchase.purchaseToken;
+        request.key = key;
       }
     } catch (error) {
       // NOTE: Both bridges also broadcast errors. Only the rejection belongs to this specific request.
@@ -160,6 +165,25 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
     const flow = createPurchaseFlow({
       isConsumable: (productId) => tipProductIds.includes(productId),
       confirmWithBackend: confirmTipPurchase,
+      // NOTE: Only a live delivery can identify a new Play request. Recovery can return the same SKU.
+      listenForPurchases: (deliver) =>
+        purchaseUpdatedListener(
+          (purchase) => {
+            const request = requestRef.current;
+            const key = getTipPurchaseKey(purchase);
+
+            if (purchase.store === 'google' && key && !seenPlayTokensRef.current.has(key)) {
+              seenPlayTokensRef.current.add(key);
+
+              if (request?.productId === purchase.productId) {
+                request.key ??= key;
+              }
+            }
+
+            deliver(purchase);
+          },
+          { dedupeTransactionIOS: false },
+        ),
     });
     setPurchaseFlow(flow);
 
