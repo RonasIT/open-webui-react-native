@@ -101,7 +101,10 @@ export function SupportProjectSheet({
             <View className='grow gap-24 py-12'>
               <View className={cn('items-center gap-24', !isLoadingTipProducts && 'grow')}>
                 <View className='w-120 h-120 items-center justify-center rounded-full bg-background-secondary'>
-                  <Icon name='coinsHand' width={60} height={60} />
+                  <Icon
+                    name='coinsHand'
+                    width={60}
+                    height={60} />
                 </View>
                 <AppText className='self-stretch'>{translate('TEXT_THANK_YOU')}</AppText>
               </View>

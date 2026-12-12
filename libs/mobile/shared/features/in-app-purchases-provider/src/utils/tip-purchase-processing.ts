@@ -3,6 +3,8 @@ import { Purchase, PurchaseConfirmation, PurchaseFlowStatus } from 'expo-iap';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { TipPurchaseStatus } from '../enums';
 
+const verifiedTip: PurchaseConfirmation = { status: 'verified' };
+
 export async function confirmTipPurchase(
   purchase: Purchase,
   { isConsumable }: { isConsumable: boolean },
@@ -21,19 +23,23 @@ export async function confirmTipPurchase(
     Sentry.captureException(new Error('Failed to save the paid tip flag'));
 
     // NOTE: The store confirmed payment. Leave it unfinished so recovery can retry the write before consumption.
-    return { status: 'verified' };
+    return verifiedTip;
   }
 
   return { status: 'entitled', alreadyGranted: false };
 }
 
-export function getPlayPurchaseToken(purchase: Purchase): string {
-  return purchase.purchaseToken || purchase.id;
+export function getTipPurchaseKey(purchase: Purchase): string | undefined {
+  if (purchase.store === 'google') {
+    return purchase.purchaseToken || purchase.id;
+  }
+
+  return 'appAccountToken' in purchase ? purchase.appAccountToken?.toLowerCase() : undefined;
 }
 
 export function getTipPurchaseStatus(status: PurchaseFlowStatus): TipPurchaseStatus {
   switch (status.status) {
-    case 'verified':
+    case verifiedTip.status:
       return TipPurchaseStatus.SUCCESS;
     case 'entitled':
       if (status.finishError) {

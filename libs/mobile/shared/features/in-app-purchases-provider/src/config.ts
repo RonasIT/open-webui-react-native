@@ -13,3 +13,6 @@ export const configuredTipProducts: Array<ConfiguredTipProduct> = Object.values(
 }));
 
 export const tipProductIds = configuredTipProducts.map(({ id }) => id);
+
+// NOTE: Only a matching native reply can use expo-iap's clock tolerance. A recent recovery may predate the tap.
+export const purchaseClockSkewMs = 10 * 60 * 1000;
