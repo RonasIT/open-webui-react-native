@@ -34,16 +34,20 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     }
   });
 
-  const products = useTipProducts(purchases.isConnected, purchases.reconnect);
+  const { tipProducts, tipProductsStatus, loadTipProducts, resetTipProducts } = useTipProducts(
+    purchases.isConnected,
+    purchases.reconnect,
+  );
 
   const value = useMemo<InAppPurchasesContextValue>(
     () => ({
       openSupportSheet: () => {
         isSheetOpenRef.current = true;
+        void loadTipProducts();
         sheetRef.current?.present();
       },
     }),
-    [],
+    [loadTipProducts],
   );
 
   return (
@@ -52,13 +56,14 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
       <SupportProjectSheet
         ref={sheetRef}
         purchasingProductId={purchases.purchasingProductId}
-        tipProducts={products.tipProducts}
-        tipProductsStatus={products.tipProductsStatus}
-        onLoadTipProducts={products.loadTipProducts}
+        tipProducts={tipProducts}
+        tipProductsStatus={tipProductsStatus}
+        onLoadTipProducts={loadTipProducts}
         onPurchaseTip={purchases.purchaseTip}
         onClose={closeSheet}
         onDismiss={() => {
           isSheetOpenRef.current = false;
+          resetTipProducts();
         }}
       />
     </InAppPurchasesContext.Provider>

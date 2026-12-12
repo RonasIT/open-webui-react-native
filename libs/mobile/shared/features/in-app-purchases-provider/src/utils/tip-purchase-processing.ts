@@ -1,42 +1,43 @@
+import * as Sentry from '@sentry/react-native';
+import { Purchase, PurchaseConfirmation, PurchaseFlowStatus } from 'expo-iap';
+import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { TipPurchaseStatus } from '../enums';
-import type { Purchase, PurchaseConfirmation, PurchaseFlowOutcome } from 'expo-iap';
 
-export function createConfirmTipPurchase(
-  tipProductIds: ReadonlyArray<string>,
-  markTipAsPaid: () => void,
-): (purchase: Purchase) => Promise<PurchaseConfirmation> {
-  return async (purchase: Purchase): Promise<PurchaseConfirmation> => {
-    if (!tipProductIds.includes(purchase.productId)) {
-      throw new Error('Unknown tip product');
-    }
+export async function confirmTipPurchase(
+  purchase: Purchase,
+  { isConsumable }: { isConsumable: boolean },
+): Promise<PurchaseConfirmation> {
+  if (!isConsumable) {
+    throw new Error('Unknown tip product');
+  }
 
-    if (purchase.purchaseState !== 'purchased') {
-      return { status: 'verification_delayed', retryAfterMs: 30000 };
-    }
+  if (purchase.purchaseState !== 'purchased') {
+    return { status: 'verification_delayed', retryAfterMs: 30000 };
+  }
 
-    markTipAsPaid();
+  appStorageService.hasTipped.set(true);
 
-    return { status: 'entitled', alreadyGranted: false };
-  };
+  return { status: 'entitled', alreadyGranted: false };
 }
 
-export function resolveTipPurchaseResult(
-  purchasingProductId: string,
-  outcome: PurchaseFlowOutcome<Purchase>,
-): TipPurchaseStatus | null {
-  const { purchase, status } = outcome;
+export function getPlayPurchaseToken(purchase: Purchase): string {
+  return purchase.purchaseToken || purchase.id;
+}
 
-  if (purchase.productId !== purchasingProductId) {
-    return null;
+export function getTipPurchaseStatus(status: PurchaseFlowStatus): TipPurchaseStatus {
+  switch (status.status) {
+    case 'entitled':
+      if (status.finishError) {
+        Sentry.captureException(new Error('Failed to finish a paid tip'));
+      }
+
+      return TipPurchaseStatus.SUCCESS;
+    case 'store_pending':
+    case 'verification_delayed':
+      return TipPurchaseStatus.PENDING;
+    default:
+      Sentry.captureException(new Error('Failed to process a tip'));
+
+      return TipPurchaseStatus.FAILED;
   }
-
-  if (status.status === 'entitled') {
-    return TipPurchaseStatus.SUCCESS;
-  }
-
-  if (status.status === 'store_pending' || status.status === 'verification_delayed') {
-    return TipPurchaseStatus.PENDING;
-  }
-
-  return TipPurchaseStatus.FAILED;
 }

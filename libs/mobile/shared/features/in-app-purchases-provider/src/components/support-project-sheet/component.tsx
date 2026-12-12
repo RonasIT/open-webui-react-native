@@ -17,7 +17,7 @@ import { TipProduct } from '../../types';
 import { TipButton } from './components';
 import { tipProductPresentation } from './config';
 
-export interface SupportProjectSheetProps {
+interface SupportProjectSheetProps {
   ref?: RefObject<BottomSheetModal | null>;
   purchasingProductId: string | null;
   tipProducts: Array<TipProduct>;
@@ -69,15 +69,13 @@ export function SupportProjectSheet({
       );
     }
 
-    if (tipProductsStatus !== TipProductsStatus.READY) {
+    if (isLoadingTipProducts) {
       return <AppSpinner />;
     }
 
     return (
       <View className='gap-12'>
-        <AppText className='text-sm-sm sm:text-sm'>
-          {translate('TEXT_SELECT_TIP')}
-        </AppText>
+        <AppText className='text-sm-sm sm:text-sm'>{translate('TEXT_SELECT_TIP')}</AppText>
         <View className='gap-12'>{tipProducts.map(renderTipButton)}</View>
       </View>
     );
@@ -89,7 +87,6 @@ export function SupportProjectSheet({
       ref={ref}
       isScrollable
       snapPoints={['100%']}
-      onOpen={() => onLoadTipProducts()}
       onDismiss={onDismiss}
       content={
         <View className='flex-1 bg-background-primary'>

@@ -1,6 +1,6 @@
 import { fetchProducts } from 'expo-iap';
-import { useRef, useState } from 'react';
-import { configuredTipProducts, tipProductIds, tipProductsCount } from '../config';
+import { useCallback, useRef, useState } from 'react';
+import { configuredTipProducts, tipProductIds } from '../config';
 import { TipProductsStatus } from '../enums';
 import { TipProduct } from '../types';
 
@@ -8,19 +8,24 @@ interface TipProducts {
   tipProducts: Array<TipProduct>;
   tipProductsStatus: TipProductsStatus;
   loadTipProducts: () => Promise<void>;
+  resetTipProducts: () => void;
 }
 
 export function useTipProducts(isConnected: boolean, reconnect: () => Promise<boolean>): TipProducts {
   const [tipProducts, setTipProducts] = useState<Array<TipProduct>>([]);
   const [tipProductsStatus, setTipProductsStatus] = useState(TipProductsStatus.IDLE);
-  const isLoadingRef = useRef(false);
+  const requestIdRef = useRef(0);
 
-  const loadTipProducts = async (): Promise<void> => {
-    if (isLoadingRef.current) {
-      return;
-    }
+  const resetTipProducts = (): void => {
+    requestIdRef.current++;
+    setTipProducts([]);
+    setTipProductsStatus(TipProductsStatus.IDLE);
+  };
 
-    isLoadingRef.current = true;
+  const loadTipProducts = useCallback(async (): Promise<void> => {
+    const requestId = ++requestIdRef.current;
+    let tips: Array<TipProduct>;
+
     setTipProductsStatus(TipProductsStatus.LOADING);
 
     try {
@@ -29,20 +34,25 @@ export function useTipProducts(isConnected: boolean, reconnect: () => Promise<bo
       }
 
       const products = await fetchProducts({ skus: tipProductIds, type: 'in-app' });
-      const tips = configuredTipProducts.flatMap(({ id, kind }) => {
+
+      tips = configuredTipProducts.flatMap(({ id, kind }) => {
         const product = products?.find((item) => item.id === id);
 
         return product?.displayPrice ? [{ id, kind, displayPrice: product.displayPrice }] : [];
       });
-
-      setTipProducts(tips);
-      setTipProductsStatus(tips.length === tipProductsCount ? TipProductsStatus.READY : TipProductsStatus.ERROR);
     } catch {
-      setTipProductsStatus(TipProductsStatus.ERROR);
-    } finally {
-      isLoadingRef.current = false;
+      tips = [];
     }
-  };
 
-  return { tipProducts, tipProductsStatus, loadTipProducts };
+    if (requestId !== requestIdRef.current) {
+      return;
+    }
+
+    setTipProducts(tips);
+    setTipProductsStatus(
+      tips.length === configuredTipProducts.length ? TipProductsStatus.READY : TipProductsStatus.ERROR,
+    );
+  }, [isConnected, reconnect]);
+
+  return { tipProducts, tipProductsStatus, loadTipProducts, resetTipProducts };
 }

@@ -1,7 +1,7 @@
 import { ReactElement } from 'react';
 import { AppPressable, AppSpinner, AppText, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 
-export interface TipButtonProps {
+interface TipButtonProps {
   label: string;
   description: string;
   displayPrice: string;
