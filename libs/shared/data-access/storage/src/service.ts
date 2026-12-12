@@ -20,6 +20,8 @@ class AppStorageService {
   public locale = new StorageItem('locale', storage);
   public markdownRenderer = new StorageItem('markdownRenderer', storage);
   public hapticFeedback = new StorageItem('hapticFeedback', storage);
+  // NOTE: A confirmed paid tip suppresses the support reminder even if finishing its transaction fails.
+  public hasTipped = new StorageItem('hasTipped', storage);
   public createdChatsIds = new StorageItem('createdChatsIds', storage);
   public storeReviewFirstTriggeredAt = new StorageItem('storeReviewFirstTriggeredAt', storage);
   public storeReviewNextAttemptAt = new StorageItem('storeReviewNextAttemptAt', storage);

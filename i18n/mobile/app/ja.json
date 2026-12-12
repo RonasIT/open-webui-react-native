@@ -20,6 +20,7 @@
       "TEXT_LOGOUT": "ログアウト",
       "TEXT_REPORT_A_BUG": "不具合を報告",
       "TEXT_RATE_APP": "アプリを評価",
+      "TEXT_SUPPORT_THE_PROJECT": "プロジェクトを支援",
       "TEXT_ARCHIVED_CHATS": "アーカイブ済みチャット",
       "TEXT_EXPORT_ALL_CHATS": "すべてのチャットをエクスポート",
       "TEXT_ARCHIVE_ALL": "すべてアーカイブ",
@@ -74,6 +75,22 @@
         "TEXT_MESSAGE_SENT": "フィードバックをありがとうございます！メッセージが正常に送信されました",
         "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "スクリーンショットまたは動画を添付",
         "TEXT_ATTACHMENTS_LIMIT_REACHED": "添付できるファイルは最大{{count}}件までです"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "プロジェクトを支援",
+        "TEXT_THANK_YOU": "Open Mobile UI を応援したいと思ってくださり、ありがとうございます。少額のチップでも大きな助けになります。",
+        "TEXT_PAYMENT_PENDING": "お支払いの確認を待っています。",
+        "TEXT_SELECT_TIP": "チップの金額をお選びください",
+        "TEXT_TIP_SMALL": "小さなチップ",
+        "TEXT_TIP_SMALL_DESCRIPTION": "チームへのコーヒー代です。ありがとうございます！",
+        "TEXT_TIP_MEDIUM": "中くらいのチップ",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "チームへのランチ代です。ありがとうございます！",
+        "TEXT_TIP_LARGE": "大きなチップ",
+        "TEXT_TIP_LARGE_DESCRIPTION": "チームへの大きな感謝の気持ちです。",
+        "TEXT_LOAD_ERROR": "オプションを読み込めませんでした。後でもう一度お試しください。",
+        "BUTTON_TRY_AGAIN": "再試行",
+        "BUTTON_NOT_THIS_TIME": "今回はしない",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "ご支援ありがとうございます！"
       },
       "LANGUAGE_SHEET": {
         "TEXT_TITLE": "言語"

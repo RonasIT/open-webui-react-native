@@ -20,6 +20,7 @@
       "TEXT_LOGOUT": "Esci",
       "TEXT_REPORT_A_BUG": "Segnala un bug",
       "TEXT_RATE_APP": "Valuta l'app",
+      "TEXT_SUPPORT_THE_PROJECT": "Sostieni il progetto",
       "TEXT_ARCHIVED_CHATS": "Chat archiviate",
       "TEXT_EXPORT_ALL_CHATS": "Esporta tutte le chat",
       "TEXT_ARCHIVE_ALL": "Archivia tutto",
@@ -74,6 +75,22 @@
         "TEXT_MESSAGE_SENT": "Grazie per il feedback! Il tuo messaggio è stato inviato con successo",
         "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Allega screenshot o video",
         "TEXT_ATTACHMENTS_LIMIT_REACHED": "Puoi allegare fino a {{count}} file"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Sostieni il progetto",
+        "TEXT_THANK_YOU": "Grazie per il tuo interesse nel sostenere Open Mobile UI. Anche la mancia più piccola aiuta molto.",
+        "TEXT_PAYMENT_PENDING": "Il pagamento è in attesa di conferma.",
+        "TEXT_SELECT_TIP": "Seleziona la mancia più adatta a te",
+        "TEXT_TIP_SMALL": "Mancia piccola",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Un caffè per il team. Grazie!",
+        "TEXT_TIP_MEDIUM": "Mancia media",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Un pranzo per il team. Grazie!",
+        "TEXT_TIP_LARGE": "Mancia grande",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Un grande ringraziamento al team.",
+        "TEXT_LOAD_ERROR": "Impossibile caricare le opzioni. Riprova più tardi.",
+        "BUTTON_TRY_AGAIN": "Riprova",
+        "BUTTON_NOT_THIS_TIME": "Non questa volta",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Grazie per il tuo supporto!"
       },
       "LANGUAGE_SHEET": {
         "TEXT_TITLE": "Lingua"

@@ -20,6 +20,7 @@
       "TEXT_LOGOUT": "Sair",
       "TEXT_REPORT_A_BUG": "Reportar um bug",
       "TEXT_RATE_APP": "Avaliar o aplicativo",
+      "TEXT_SUPPORT_THE_PROJECT": "Apoiar o projeto",
       "TEXT_ARCHIVED_CHATS": "Chats arquivados",
       "TEXT_EXPORT_ALL_CHATS": "Exportar todos os chats",
       "TEXT_ARCHIVE_ALL": "Arquivar tudo",
@@ -74,6 +75,22 @@
         "TEXT_MESSAGE_SENT": "Obrigado pelo seu feedback! Sua mensagem foi enviada com sucesso",
         "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Anexar capturas de tela ou vídeo",
         "TEXT_ATTACHMENTS_LIMIT_REACHED": "Você pode anexar até {{count}} arquivos"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Apoiar o projeto",
+        "TEXT_THANK_YOU": "Obrigado pelo seu interesse em apoiar o Open Mobile UI. Até a menor gorjeta ajuda muito.",
+        "TEXT_PAYMENT_PENDING": "O pagamento está aguardando confirmação.",
+        "TEXT_SELECT_TIP": "Selecione a gorjeta ideal para você",
+        "TEXT_TIP_SMALL": "Gorjeta pequena",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Um café para a equipe. Obrigado!",
+        "TEXT_TIP_MEDIUM": "Gorjeta média",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Um almoço para a equipe. Obrigado!",
+        "TEXT_TIP_LARGE": "Gorjeta grande",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Um grande agradecimento à equipe.",
+        "TEXT_LOAD_ERROR": "Não foi possível carregar as opções. Tente novamente mais tarde.",
+        "BUTTON_TRY_AGAIN": "Tentar novamente",
+        "BUTTON_NOT_THIS_TIME": "Agora não",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Obrigado pelo seu apoio!"
       },
       "LANGUAGE_SHEET": {
         "TEXT_TITLE": "Idioma"

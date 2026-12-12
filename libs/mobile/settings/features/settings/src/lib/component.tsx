@@ -8,9 +8,11 @@ import {
   ContactSupportSheetMethods,
 } from '@open-webui-react-native/mobile/settings/features/contact-support-sheet';
 import { SettingsSection, SettingsSectionOption } from '@open-webui-react-native/mobile/settings/ui/section';
+import { useInAppPurchasesContext } from '@open-webui-react-native/mobile/shared/features/in-app-purchases-provider';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { useSetSelectedModel } from '@open-webui-react-native/mobile/shared/features/use-set-selected-model';
 import {
+  AppButton,
   Avatar,
   FullScreenSearchModal,
   FullScreenSearchModalMethods,
@@ -67,6 +69,7 @@ export function Settings(): ReactElement {
   const isHapticFeedbackEnabled = useSelector(appState$.isHapticFeedbackEnabled);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
   const { logout } = useLogout();
+  const { openSupportSheet } = useInAppPurchasesContext();
   const navigateOnce = useNavigateOnce();
 
   const { data: profile, isError: isProfileError } = authApi.useGetProfile();
@@ -401,6 +404,17 @@ export function Settings(): ReactElement {
       <SettingsSection title={translate('TEXT_SECTION_GENERAL')} options={generalOptions} />
       <SettingsSection title={translate('TEXT_SECTION_PROFILE')} options={profileOptions} />
       <SettingsSection title={translate('TEXT_SECTION_FEEDBACK')} options={feedbackOptions} />
+      <View className='px-content-offset py-16'>
+        <AppButton
+          variant='outline'
+          className='h-48 px-32 py-0'
+          text={translate('TEXT_SUPPORT_THE_PROJECT')}
+          iconName='coinsHand'
+          isInactive={isOfflineMode}
+          iconClassName={isOfflineMode ? 'color-text-tertiary' : 'color-text-primary'}
+          onPress={withOfflineGuard(() => openSupportSheet())}
+        />
+      </View>
       <SettingsSection title={translate('TEXT_SECTION_CHATS')} options={chatsOptions} />
       <SettingsSection options={preferenceOptions} />
       <SettingsSection options={accountOptions} />

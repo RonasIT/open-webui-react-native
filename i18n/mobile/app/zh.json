@@ -20,6 +20,7 @@
       "TEXT_LOGOUT": "退出登录",
       "TEXT_REPORT_A_BUG": "报告错误",
       "TEXT_RATE_APP": "为应用评分",
+      "TEXT_SUPPORT_THE_PROJECT": "支持本项目",
       "TEXT_ARCHIVED_CHATS": "已归档聊天",
       "TEXT_EXPORT_ALL_CHATS": "导出所有聊天",
       "TEXT_ARCHIVE_ALL": "全部归档",
@@ -74,6 +75,22 @@
         "TEXT_MESSAGE_SENT": "感谢您的反馈！您的消息已成功发送",
         "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "添加截图或视频",
         "TEXT_ATTACHMENTS_LIMIT_REACHED": "最多只能添加 {{count}} 个附件"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "支持项目",
+        "TEXT_THANK_YOU": "感谢您愿意支持 Open Mobile UI！哪怕是一小笔打赏，也能帮上大忙。",
+        "TEXT_PAYMENT_PENDING": "付款正在等待确认。",
+        "TEXT_SELECT_TIP": "请选择最适合您的打赏金额",
+        "TEXT_TIP_SMALL": "小额打赏",
+        "TEXT_TIP_SMALL_DESCRIPTION": "给团队的一杯咖啡。谢谢！",
+        "TEXT_TIP_MEDIUM": "中等打赏",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "给团队的一顿午餐。谢谢！",
+        "TEXT_TIP_LARGE": "大额打赏",
+        "TEXT_TIP_LARGE_DESCRIPTION": "向团队表示衷心的感谢。",
+        "TEXT_LOAD_ERROR": "无法加载选项。请稍后再试。",
+        "BUTTON_TRY_AGAIN": "重试",
+        "BUTTON_NOT_THIS_TIME": "这次先不",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "感谢您的支持！"
       },
       "LANGUAGE_SHEET": {
         "TEXT_TITLE": "语言"

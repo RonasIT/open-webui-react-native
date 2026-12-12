@@ -20,6 +20,7 @@
       "TEXT_LOGOUT": "Выйти",
       "TEXT_REPORT_A_BUG": "Сообщить об ошибке",
       "TEXT_RATE_APP": "Оценить приложение",
+      "TEXT_SUPPORT_THE_PROJECT": "Поддержать проект",
       "TEXT_ARCHIVED_CHATS": "Архивные чаты",
       "TEXT_EXPORT_ALL_CHATS": "Экспортировать все чаты",
       "TEXT_ARCHIVE_ALL": "Архивировать все",
@@ -74,6 +75,22 @@
         "TEXT_MESSAGE_SENT": "Спасибо за отзыв! Ваше сообщение успешно отправлено",
         "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Прикрепить скриншот или видео",
         "TEXT_ATTACHMENTS_LIMIT_REACHED": "Можно прикрепить не более {{count}} вложений"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Поддержка проекта",
+        "TEXT_THANK_YOU": "Спасибо, что хотите поддержать Open Mobile UI! Даже самые маленькие чаевые очень помогают.",
+        "TEXT_PAYMENT_PENDING": "Платёж ожидает подтверждения.",
+        "TEXT_SELECT_TIP": "Выберите размер чаевых",
+        "TEXT_TIP_SMALL": "Маленькие чаевые",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Кофе для команды. Спасибо!",
+        "TEXT_TIP_MEDIUM": "Средние чаевые",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Обед для команды. Спасибо!",
+        "TEXT_TIP_LARGE": "Большие чаевые",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Большая благодарность команде.",
+        "TEXT_LOAD_ERROR": "Не удалось загрузить варианты. Попробуйте ещё раз позже.",
+        "BUTTON_TRY_AGAIN": "Попробовать снова",
+        "BUTTON_NOT_THIS_TIME": "Не сейчас",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Спасибо за поддержку!"
       },
       "LANGUAGE_SHEET": {
         "TEXT_TITLE": "Язык"
