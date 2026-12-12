@@ -1,6 +1,7 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { PropsWithChildren, ReactElement, useMemo, useRef } from 'react';
+import { PropsWithChildren, ReactElement, useEffect, useEffectEvent, useMemo, useRef } from 'react';
+import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { SupportProjectSheet } from './components';
 import { InAppPurchasesContext } from './context';
@@ -24,10 +25,7 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     }
   });
 
-  const { tipProducts, tipProductsStatus, loadTipProducts, resetTipProducts } = useTipProducts(
-    purchases.isConnected,
-    purchases.reconnect,
-  );
+  const { tipProducts, tipProductsStatus, loadTipProducts, resetTipProducts } = useTipProducts(purchases.reconnect);
 
   const handleClose = (): void => {
     purchases.resetPurchaseFeedback();
@@ -38,6 +36,18 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     purchases.resetPurchaseFeedback();
     resetTipProducts();
   };
+
+  const handleSignOut = useEffectEvent(handleClose);
+
+  useEffect(
+    () =>
+      authState$.isAuthenticated.onChange(({ value }) => {
+        if (!value) {
+          handleSignOut();
+        }
+      }),
+    [],
+  );
 
   const value = useMemo<InAppPurchasesContextValue>(
     () => ({

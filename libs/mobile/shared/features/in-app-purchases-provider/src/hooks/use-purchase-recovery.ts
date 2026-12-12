@@ -16,10 +16,9 @@ export function usePurchaseRecovery(
 
     const recover = async (): Promise<void> => {
       try {
-        if (isConnected) {
+        // NOTE: Play can disconnect without updating connected. useIAP recovers on a new connection.
+        if ((await reconnect()) && isConnected) {
           await flow.recoverPurchases();
-        } else {
-          await reconnect();
         }
       } catch {
         Sentry.captureException(new Error('Failed to recover tip purchases'));

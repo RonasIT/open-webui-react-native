@@ -11,7 +11,7 @@ interface TipProducts {
   resetTipProducts: () => void;
 }
 
-export function useTipProducts(isConnected: boolean, reconnect: () => Promise<boolean>): TipProducts {
+export function useTipProducts(reconnect: () => Promise<boolean>): TipProducts {
   const [tipProducts, setTipProducts] = useState<Array<TipProduct>>([]);
   const [tipProductsStatus, setTipProductsStatus] = useState(TipProductsStatus.LOADING);
   const requestIdRef = useRef(0);
@@ -29,7 +29,7 @@ export function useTipProducts(isConnected: boolean, reconnect: () => Promise<bo
     setTipProductsStatus(TipProductsStatus.LOADING);
 
     try {
-      if (!isConnected && !(await reconnect())) {
+      if (!(await reconnect())) {
         throw new Error('Store connection failed');
       }
 
@@ -52,7 +52,7 @@ export function useTipProducts(isConnected: boolean, reconnect: () => Promise<bo
     setTipProductsStatus(
       tips.length === configuredTipProducts.length ? TipProductsStatus.READY : TipProductsStatus.ERROR,
     );
-  }, [isConnected, reconnect]);
+  }, [reconnect]);
 
   return { tipProducts, tipProductsStatus, loadTipProducts, resetTipProducts };
 }
