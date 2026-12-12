@@ -12,20 +12,10 @@ import { InAppPurchasesContextValue } from './types';
 export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactElement {
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
   const sheetRef = useRef<BottomSheetModal>(null);
-  const isSheetOpenRef = useRef(false);
-
-  const closeSheet = (): void => {
-    isSheetOpenRef.current = false;
-    sheetRef.current?.close();
-  };
 
   const purchases = useTipPurchases((status) => {
-    if (!isSheetOpenRef.current) {
-      return;
-    }
-
     if (status === TipPurchaseStatus.SUCCESS) {
-      closeSheet();
+      handleClose();
       ToastService.showSuccess(translate('TEXT_THANK_YOU_FOR_SUPPORT'));
     } else if (status === TipPurchaseStatus.PENDING) {
       ToastService.show(translate('TEXT_PAYMENT_PENDING'));
@@ -39,10 +29,19 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     purchases.reconnect,
   );
 
+  const handleClose = (): void => {
+    purchases.resetPurchaseFeedback();
+    sheetRef.current?.close();
+  };
+
+  const handleDismiss = (): void => {
+    purchases.resetPurchaseFeedback();
+    resetTipProducts();
+  };
+
   const value = useMemo<InAppPurchasesContextValue>(
     () => ({
       openSupportSheet: () => {
-        isSheetOpenRef.current = true;
         void loadTipProducts();
         sheetRef.current?.present();
       },
@@ -60,11 +59,8 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
         tipProductsStatus={tipProductsStatus}
         onLoadTipProducts={loadTipProducts}
         onPurchaseTip={purchases.purchaseTip}
-        onClose={closeSheet}
-        onDismiss={() => {
-          isSheetOpenRef.current = false;
-          resetTipProducts();
-        }}
+        onClose={handleClose}
+        onDismiss={handleDismiss}
       />
     </InAppPurchasesContext.Provider>
   );

@@ -13,6 +13,3 @@ export const configuredTipProducts: Array<ConfiguredTipProduct> = Object.values(
 }));
 
 export const tipProductIds = configuredTipProducts.map(({ id }) => id);
-
-// NOTE: Match expo-iap's purchase request clock tolerance when Play reports store time.
-export const purchaseClockSkewMs = 10 * 60 * 1000;

@@ -1,17 +1,8 @@
 import { randomUUID } from 'expo-crypto';
-import {
-  createPurchaseFlow,
-  ErrorCode,
-  getAvailablePurchases,
-  isUserCancelledError,
-  Purchase,
-  PurchaseFlow,
-  purchaseUpdatedListener,
-  useIAP,
-} from 'expo-iap';
+import { createPurchaseFlow, ErrorCode, isUserCancelledError, Purchase, PurchaseFlow, useIAP } from 'expo-iap';
 import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
-import { purchaseClockSkewMs, tipProductIds } from '../config';
+import { tipProductIds } from '../config';
 import { TipPurchaseStatus } from '../enums';
 import { confirmTipPurchase, getPlayPurchaseToken, getTipPurchaseStatus } from '../utils';
 import { usePurchaseRecovery } from './use-purchase-recovery';
@@ -21,12 +12,14 @@ interface TipPurchases {
   isConnected: boolean;
   reconnect: () => Promise<boolean>;
   purchaseTip: (productId: string) => Promise<void>;
+  resetPurchaseFeedback: () => void;
 }
 
 interface TipAttempt {
   productId: string;
   startedAt: number;
-  key?: string;
+  appAccountToken?: string;
+  isDismissed: boolean;
 }
 
 export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): TipPurchases {
@@ -34,30 +27,37 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
   const [purchasingProductId, setPurchasingProductId] = useState<string | null>(null);
   const activeAttemptRef = useRef<TipAttempt | null>(null);
   const pendingProductsRef = useRef(new Map<string, string>());
+  const seenPlayTokensRef = useRef(new Set<string>());
 
-  const completeAttempt = (status: TipPurchaseStatus | null): void => {
-    const attempt = activeAttemptRef.current;
+  const resetPurchaseFeedback = (): void => {
+    pendingProductsRef.current.clear();
 
-    if (status === TipPurchaseStatus.PENDING && attempt?.key) {
-      pendingProductsRef.current.set(attempt.key, attempt.productId);
+    if (activeAttemptRef.current) {
+      activeAttemptRef.current.isDismissed = true;
     }
+  };
+
+  const completeAttempt = (status: TipPurchaseStatus | null, key = activeAttemptRef.current?.appAccountToken): void => {
+    const attempt = activeAttemptRef.current;
 
     activeAttemptRef.current = null;
     setPurchasingProductId(null);
 
-    if (status) {
-      onResult(status);
+    if (!status || !attempt || attempt.isDismissed) {
+      return;
     }
+
+    if (status === TipPurchaseStatus.PENDING && key) {
+      pendingProductsRef.current.set(key, attempt.productId);
+    }
+
+    onResult(status);
   };
 
   const handlePurchaseError = (error: unknown): void => {
     const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : undefined;
 
-    if (code === ErrorCode.PurchaseInProgress) {
-      return;
-    }
-
-    if (isUserCancelledError(error)) {
+    if (isUserCancelledError(error) || code === ErrorCode.PurchaseInProgress) {
       completeAttempt(null);
 
       return;
@@ -74,19 +74,29 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
     purchaseFlow,
     onPurchaseFlowOutcome: ({ purchase, status }) => {
       const result = getTipPurchaseStatus(status);
-      const key =
-        purchase.store === 'google'
-          ? getPlayPurchaseToken(purchase)
-          : 'appAccountToken' in purchase && purchase.appAccountToken?.toLowerCase();
+      const isPlayPurchase = purchase.store === 'google';
+      const key = isPlayPurchase
+        ? getPlayPurchaseToken(purchase)
+        : 'appAccountToken' in purchase && purchase.appAccountToken?.toLowerCase();
 
       if (!key) {
         return;
       }
 
       const attempt = activeAttemptRef.current;
+      // NOTE: Recovery can deliver the current purchase first. A recent tip from before the tap is still a replay.
+      const matchesAttempt =
+        attempt?.productId === purchase.productId &&
+        (isPlayPurchase
+          ? !seenPlayTokensRef.current.has(key) && purchase.transactionDate >= attempt.startedAt
+          : attempt.appAccountToken === key);
 
-      if (attempt?.key === key && attempt.productId === purchase.productId) {
-        completeAttempt(result);
+      if (isPlayPurchase) {
+        seenPlayTokensRef.current.add(key);
+      }
+
+      if (matchesAttempt) {
+        completeAttempt(result, key);
       } else if (result !== TipPurchaseStatus.PENDING && pendingProductsRef.current.get(key) === purchase.productId) {
         pendingProductsRef.current.delete(key);
 
@@ -98,7 +108,12 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
     onPurchaseError: (error) => {
       const attempt = activeAttemptRef.current;
 
-      if (attempt && (!error.productId || error.productId === attempt.productId)) {
+      // NOTE: Only a rejected request identifies which tap Play refused while another was in progress.
+      if (error.code === ErrorCode.PurchaseInProgress || !attempt) {
+        return;
+      }
+
+      if (!error.productId || error.productId === attempt.productId) {
         handlePurchaseError(error);
       }
     },
@@ -114,16 +129,33 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
     const attempt: TipAttempt = {
       productId,
       startedAt: Date.now(),
-      key: Platform.OS === 'ios' ? randomUUID().toLowerCase() : undefined,
+      appAccountToken: Platform.OS === 'ios' ? randomUUID().toLowerCase() : undefined,
+      isDismissed: false,
     };
     activeAttemptRef.current = attempt;
     setPurchasingProductId(productId);
 
     try {
-      await requestPurchase({
-        request: { apple: { sku: productId, appAccountToken: attempt.key }, google: { skus: [productId] } },
+      const purchases = await requestPurchase({
+        request: { apple: { sku: productId, appAccountToken: attempt.appAccountToken }, google: { skus: [productId] } },
         type: 'in-app',
       });
+
+      if (activeAttemptRef.current !== attempt) {
+        return;
+      }
+
+      const purchase = Array.isArray(purchases) ? purchases.find((item) => item.productId === productId) : purchases;
+
+      // NOTE: The native reply can beat the listener. The flow shares concurrent work for the same transaction.
+      if (purchase && (purchase.store !== 'google' || !seenPlayTokensRef.current.has(getPlayPurchaseToken(purchase)))) {
+        await purchaseFlow.processPurchase(purchase);
+      }
+
+      // NOTE: Play can resolve with an already-owned tip. Its replay must unlock this request without thanking twice.
+      if (activeAttemptRef.current === attempt) {
+        completeAttempt(null);
+      }
     } catch (error) {
       if (activeAttemptRef.current === attempt) {
         handlePurchaseError(error);
@@ -132,42 +164,14 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
   };
 
   useEffect(() => {
-    const seenTokens = new Set<string>();
-
     const flow = createPurchaseFlow({
       isConsumable: (productId) => tipProductIds.includes(productId),
       confirmWithBackend: confirmTipPurchase,
-      // NOTE: Play can replay a token before finishing it. Recovery and live updates publish identical outcomes.
-      ...(Platform.OS === 'android' && {
-        getAvailablePurchases: async () => {
-          const purchases = await getAvailablePurchases();
-          purchases.forEach((purchase) => seenTokens.add(getPlayPurchaseToken(purchase)));
-
-          return purchases;
-        },
-        listenForPurchases: (deliver) =>
-          purchaseUpdatedListener((purchase) => {
-            const attempt = activeAttemptRef.current;
-            const token = getPlayPurchaseToken(purchase);
-
-            if (
-              attempt?.productId === purchase.productId &&
-              !attempt.key &&
-              !seenTokens.has(token) &&
-              purchase.transactionDate >= attempt.startedAt - purchaseClockSkewMs
-            ) {
-              attempt.key = token;
-            }
-
-            seenTokens.add(token);
-            deliver(purchase);
-          }),
-      }),
     });
     setPurchaseFlow(flow);
 
     return (): void => flow.dispose();
   }, []);
 
-  return { purchasingProductId, isConnected, reconnect, purchaseTip };
+  return { purchasingProductId, isConnected, reconnect, purchaseTip, resetPurchaseFeedback };
 }
