@@ -20,7 +20,7 @@
       "TEXT_LOGOUT": "Logout",
       "TEXT_REPORT_A_BUG": "Report a bug",
       "TEXT_RATE_APP": "Rate app",
-      "TEXT_SUPPORT_THE_PROJECT": "Support project",
+      "TEXT_SUPPORT_THE_PROJECT": "Support the project",
       "TEXT_ARCHIVED_CHATS": "Archived chats",
       "TEXT_EXPORT_ALL_CHATS": "Export all chats",
       "TEXT_ARCHIVE_ALL": "Archive all",
@@ -77,7 +77,7 @@
         "TEXT_ATTACHMENTS_LIMIT_REACHED": "You can attach up to {{count}} files"
       },
       "SUPPORT_PROJECT_SHEET": {
-        "TEXT_TITLE": "Support project",
+        "TEXT_TITLE": "Support the project",
         "TEXT_THANK_YOU": "Thank you for your interest in supporting Open Mobile UI. Even the smallest tip goes a long way.",
         "TEXT_PAYMENT_PENDING": "Payment is awaiting confirmation.",
         "TEXT_SELECT_TIP": "Select the tip amount that suits you best",
