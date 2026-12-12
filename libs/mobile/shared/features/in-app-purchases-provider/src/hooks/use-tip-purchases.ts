@@ -25,6 +25,7 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
   const [purchaseFlow, setPurchaseFlow] = useState<PurchaseFlow<Purchase>>();
   const [purchasingProductId, setPurchasingProductId] = useState<string | null>(null);
   const activeProductIdRef = useRef<string | null>(null);
+  const processedPurchaseIdsRef = useRef(new Set<string>());
 
   const completePurchase = (productId: string, status: TipPurchaseStatus | null): void => {
     if (activeProductIdRef.current !== productId) {
@@ -56,8 +57,16 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
         return;
       }
 
-      if (status.status === 'entitled' && status.finishError) {
-        Sentry.captureException(new Error('Failed to finish a paid tip'));
+      if (status.status === 'entitled') {
+        if (processedPurchaseIdsRef.current.has(purchase.id)) {
+          return;
+        }
+
+        processedPurchaseIdsRef.current.add(purchase.id);
+
+        if (status.finishError) {
+          Sentry.captureException(new Error('Failed to finish a paid tip'));
+        }
       }
 
       if (status.status === 'failed') {
