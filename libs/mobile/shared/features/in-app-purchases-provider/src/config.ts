@@ -12,4 +12,6 @@ export const configuredTipProducts: Array<ConfiguredTipProduct> = Object.values(
   kind,
 }));
 
+export const tipProductIds = configuredTipProducts.map(({ id }) => id);
+
 export const tipProductsCount = Object.values(TipProductKind).length;

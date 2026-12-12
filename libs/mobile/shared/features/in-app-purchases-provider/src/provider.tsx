@@ -5,6 +5,7 @@ import { ToastService } from '@open-webui-react-native/shared/utils/toast-servic
 import { SupportProjectSheet } from './components';
 import { InAppPurchasesContext } from './context';
 import { TipPurchaseStatus } from './enums';
+import { useTipProducts } from './hooks/use-tip-products';
 import { useTipPurchases } from './hooks/use-tip-purchases';
 import { InAppPurchasesContextValue } from './types';
 
@@ -33,6 +34,8 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     }
   });
 
+  const products = useTipProducts(purchases.isConnected, purchases.reconnect);
+
   const value = useMemo<InAppPurchasesContextValue>(
     () => ({
       openSupportSheet: () => {
@@ -49,9 +52,9 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
       <SupportProjectSheet
         ref={sheetRef}
         purchasingProductId={purchases.purchasingProductId}
-        tipProducts={purchases.tipProducts}
-        tipProductsStatus={purchases.tipProductsStatus}
-        onLoadTipProducts={purchases.loadTipProducts}
+        tipProducts={products.tipProducts}
+        tipProductsStatus={products.tipProductsStatus}
+        onLoadTipProducts={products.loadTipProducts}
         onPurchaseTip={purchases.purchaseTip}
         onClose={closeSheet}
         onDismiss={() => {
