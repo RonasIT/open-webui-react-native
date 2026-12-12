@@ -78,9 +78,9 @@
       },
       "SUPPORT_PROJECT_SHEET": {
         "TEXT_TITLE": "プロジェクトを支援",
-        "TEXT_THANK_YOU": "Open Mobile UI の支援への関心をお寄せいただきありがとうございます。ほんの小さなチップでも大きな助けになります。",
+        "TEXT_THANK_YOU": "Open Mobile UI を応援したいと思ってくださり、ありがとうございます。少額のチップでも大きな助けになります。",
         "TEXT_PAYMENT_PENDING": "お支払いの確認を待っています。",
-        "TEXT_SELECT_TIP": "最適なチップ金額をお選びください",
+        "TEXT_SELECT_TIP": "チップの金額をお選びください",
         "TEXT_TIP_SMALL": "小さなチップ",
         "TEXT_TIP_SMALL_DESCRIPTION": "チームへのコーヒー代です。ありがとうございます！",
         "TEXT_TIP_MEDIUM": "中くらいのチップ",
