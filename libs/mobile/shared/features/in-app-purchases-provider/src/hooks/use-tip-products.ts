@@ -13,13 +13,13 @@ interface TipProducts {
 
 export function useTipProducts(isConnected: boolean, reconnect: () => Promise<boolean>): TipProducts {
   const [tipProducts, setTipProducts] = useState<Array<TipProduct>>([]);
-  const [tipProductsStatus, setTipProductsStatus] = useState(TipProductsStatus.IDLE);
+  const [tipProductsStatus, setTipProductsStatus] = useState(TipProductsStatus.LOADING);
   const requestIdRef = useRef(0);
 
   const resetTipProducts = (): void => {
     requestIdRef.current++;
     setTipProducts([]);
-    setTipProductsStatus(TipProductsStatus.IDLE);
+    setTipProductsStatus(TipProductsStatus.LOADING);
   };
 
   const loadTipProducts = useCallback(async (): Promise<void> => {
