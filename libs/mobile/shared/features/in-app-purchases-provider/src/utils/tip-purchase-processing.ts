@@ -15,7 +15,14 @@ export async function confirmTipPurchase(
     return { status: 'verification_delayed', retryAfterMs: 30000 };
   }
 
-  appStorageService.hasTipped.set(true);
+  try {
+    appStorageService.hasTipped.set(true);
+  } catch {
+    Sentry.captureException(new Error('Failed to save the paid tip flag'));
+
+    // NOTE: The store confirmed payment. Leave it unfinished so recovery can retry the write before consumption.
+    return { status: 'verified' };
+  }
 
   return { status: 'entitled', alreadyGranted: false };
 }
@@ -26,6 +33,8 @@ export function getPlayPurchaseToken(purchase: Purchase): string {
 
 export function getTipPurchaseStatus(status: PurchaseFlowStatus): TipPurchaseStatus {
   switch (status.status) {
+    case 'verified':
+      return TipPurchaseStatus.SUCCESS;
     case 'entitled':
       if (status.finishError) {
         Sentry.captureException(new Error('Failed to finish a paid tip'));
