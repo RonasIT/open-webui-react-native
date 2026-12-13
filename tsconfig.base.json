@@ -226,6 +226,9 @@
       "@open-webui-react-native/mobile/shared/features/image-preview-modal": [
         "libs/mobile/shared/features/image-preview-modal/src/index.ts"
       ],
+      "@open-webui-react-native/mobile/shared/features/in-app-purchases-provider": [
+        "libs/mobile/shared/features/in-app-purchases-provider/src/index.ts"
+      ],
       "@open-webui-react-native/mobile/shared/features/markdown-view": [
         "libs/mobile/shared/features/markdown-view/src/index.ts"
       ],
