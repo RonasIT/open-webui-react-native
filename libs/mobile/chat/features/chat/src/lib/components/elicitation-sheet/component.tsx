@@ -25,19 +25,32 @@ export function ElicitationSheet({ chatId }: ElicitationSheetProps): ReactElemen
   const elicitation = useSelector(() => elicitationState$.pending.get().find((item) => item.chatId === chatId));
   const sheetRef = useRef<BottomSheetModal>(null);
   const [shownElicitation, setShownElicitation] = useState<PendingElicitation | undefined>(undefined);
+  // NOTE: A present() before @gorhom/bottom-sheet has finished closing and re-rendered leaves a sheet that a later
+  // dismiss() no longer closes, so a question that arrives during the close waits for it.
+  const [isDismissing, setIsDismissing] = useState(false);
   const interactionId = elicitation?.interactionId;
 
   useEffect(() => {
+    if (isDismissing) {
+      return;
+    }
+
     if (elicitation) {
       setShownElicitation(elicitation);
       sheetRef.current?.present();
     } else if (shownElicitation) {
       // NOTE: Dismissing a sheet that was never presented leaves @gorhom/bottom-sheet in a dismissing state,
       // and every later present() is then ignored, so only a shown question closes the sheet.
+      setIsDismissing(true);
       sheetRef.current?.dismiss();
     }
     // NOTE: Only a new question opens the sheet; the same question re-rendered with new data must not reopen it.
-  }, [interactionId]);
+  }, [interactionId, isDismissing]);
+
+  const handleDismiss = (): void => {
+    setShownElicitation(undefined);
+    setIsDismissing(false);
+  };
 
   // NOTE: The last question stays while the sheet slides away after it is answered, so the content does not vanish mid-animation.
   const Content = shownElicitation ? elicitationContentByMode[shownElicitation.mode] : undefined;
@@ -53,6 +66,7 @@ export function ElicitationSheet({ chatId }: ElicitationSheetProps): ReactElemen
       enableOverDrag={false}
       enableHandlePanningGesture={false}
       enableContentPanningGesture={false}
+      onDismiss={handleDismiss}
       content={
         shownElicitation &&
         Content && (
