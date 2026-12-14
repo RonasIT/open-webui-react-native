@@ -8,7 +8,7 @@ interface FieldLabelProps {
 }
 
 export function FieldLabel({ field }: FieldLabelProps): ReactElement {
-  const translate = useTranslation('CHAT.AI_MESSAGE.ELICITATION_CARD');
+  const translate = useTranslation('CHAT.ELICITATION_SHEET');
 
   const { title, description, isRequired } = field;
 

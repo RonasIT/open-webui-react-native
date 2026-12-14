@@ -7,7 +7,7 @@ import {
   ElicitationValue,
   getElicitationValueError,
 } from '@open-webui-react-native/shared/data-access/api';
-import { AskUserOption } from '../../../ask-user-option';
+import { AskUserOption } from '../../../ai-message/components/ask-user-option';
 import { ElicitationFieldProps } from '../../types';
 import { FieldError } from '../field-error';
 import { FieldLabel } from '../field-label';

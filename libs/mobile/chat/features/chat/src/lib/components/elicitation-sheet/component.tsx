@@ -8,7 +8,7 @@ import {
   SheetHeader,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { elicitationState$, PendingElicitation } from '@open-webui-react-native/shared/data-access/api';
-import { elicitationCardByMode } from '../ai-message/components/elicitation-card/config';
+import { elicitationContentByMode } from './config';
 
 // NOTE: Room kept under a focused field, so the answer buttons below it stay above the keyboard.
 const ANSWER_BUTTONS_OFFSET = 88;
@@ -40,7 +40,7 @@ export function ElicitationSheet({ chatId }: ElicitationSheetProps): ReactElemen
   }, [interactionId]);
 
   // NOTE: The last question stays while the sheet slides away after it is answered, so the content does not vanish mid-animation.
-  const Card = shownElicitation ? elicitationCardByMode[shownElicitation.mode] : undefined;
+  const Content = shownElicitation ? elicitationContentByMode[shownElicitation.mode] : undefined;
 
   return (
     <AppBottomSheet
@@ -55,13 +55,13 @@ export function ElicitationSheet({ chatId }: ElicitationSheetProps): ReactElemen
       enableContentPanningGesture={false}
       content={
         shownElicitation &&
-        Card && (
+        Content && (
           <Fragment>
             <SheetHeader title={translate('TEXT_TITLE')} />
             <AppBottomSheetKeyboardAwareScrollView
               bottomOffset={ANSWER_BUTTONS_OFFSET}
               contentContainerClassName='pb-safe android:pb-24'>
-              <Card key={shownElicitation.interactionId} elicitation={shownElicitation} />
+              <Content key={shownElicitation.interactionId} elicitation={shownElicitation} />
             </AppBottomSheetKeyboardAwareScrollView>
           </Fragment>
         )

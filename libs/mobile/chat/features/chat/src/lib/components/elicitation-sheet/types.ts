@@ -12,7 +12,7 @@ export interface ElicitationFormValues {
   values: Array<ElicitationValue | undefined>;
 }
 
-export interface ElicitationCardContentProps {
+export interface ElicitationContentProps {
   elicitation: PendingElicitation;
 }
 

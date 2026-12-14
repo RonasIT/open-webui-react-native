@@ -2,15 +2,15 @@ import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ReactElement, ReactNode } from 'react';
 import { AppButton, AppText, Icon, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { answerElicitation, ElicitationAction } from '@open-webui-react-native/shared/data-access/api';
-import { ElicitationCardContentProps } from '../../types';
+import { ElicitationContentProps } from '../../types';
 
-interface CardLayoutProps extends ElicitationCardContentProps {
+interface ContentLayoutProps extends ElicitationContentProps {
   onSubmitPress?: () => void;
   children?: ReactNode;
 }
 
-export function CardLayout({ elicitation, onSubmitPress, children }: CardLayoutProps): ReactElement {
-  const translate = useTranslation('CHAT.AI_MESSAGE.ELICITATION_CARD');
+export function ContentLayout({ elicitation, onSubmitPress, children }: ContentLayoutProps): ReactElement {
+  const translate = useTranslation('CHAT.ELICITATION_SHEET');
 
   const { interactionId, serverName, message } = elicitation;
 

@@ -3,11 +3,11 @@ import { ReactElement } from 'react';
 import { AppText } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { answerElicitation, ElicitationAction } from '@open-webui-react-native/shared/data-access/api';
-import { ElicitationCardContentProps } from '../../types';
-import { CardLayout } from '../card-layout';
+import { ElicitationContentProps } from '../../types';
+import { ContentLayout } from '../content-layout';
 
-export function UrlCard({ elicitation }: ElicitationCardContentProps): ReactElement {
-  const translate = useTranslation('CHAT.AI_MESSAGE.ELICITATION_URL_CARD');
+export function UrlContent({ elicitation }: ElicitationContentProps): ReactElement {
+  const translate = useTranslation('CHAT.ELICITATION_SHEET');
 
   const { interactionId, url } = elicitation;
 
@@ -21,13 +21,13 @@ export function UrlCard({ elicitation }: ElicitationCardContentProps): ReactElem
   };
 
   return (
-    <CardLayout elicitation={elicitation}>
+    <ContentLayout elicitation={elicitation}>
       <AppText className='text-sm-sm sm:text-sm text-text-secondary'>{translate('TEXT_OPEN_LINK')}</AppText>
       {!!url && (
         <AppText className='text-sm-sm sm:text-sm text-brand-primary underline' onPress={handleLinkPress}>
           {url}
         </AppText>
       )}
-    </CardLayout>
+    </ContentLayout>
   );
 }

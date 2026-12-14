@@ -11,7 +11,7 @@ interface FieldErrorProps {
 }
 
 export function FieldError({ field, message }: FieldErrorProps): ReactElement | null {
-  const translate = useTranslation('CHAT.AI_MESSAGE.ELICITATION_FIELD_ERROR');
+  const translate = useTranslation('CHAT.ELICITATION_FIELD_ERROR');
 
   const error = Object.values(ElicitationValueError).find((value) => value === message);
 

@@ -8,12 +8,12 @@ import {
   ElicitationAction,
   getElicitationDefaultValues,
 } from '@open-webui-react-native/shared/data-access/api';
-import { ElicitationCardContentProps, ElicitationFieldProps, ElicitationFormValues } from '../../types';
-import { CardLayout } from '../card-layout';
+import { ElicitationContentProps, ElicitationFieldProps, ElicitationFormValues } from '../../types';
+import { ContentLayout } from '../content-layout';
 import { elicitationFieldComponentByKind } from './config';
 
-export function FormCard({ elicitation }: ElicitationCardContentProps): ReactElement {
-  const translate = useTranslation('CHAT.AI_MESSAGE.ELICITATION_CARD');
+export function FormContent({ elicitation }: ElicitationContentProps): ReactElement {
+  const translate = useTranslation('CHAT.ELICITATION_SHEET');
 
   const { interactionId } = elicitation;
   // NOTE: `undefined` means the form has a field the app cannot show, so there is nothing to submit; an
@@ -35,7 +35,7 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
   );
 
   return (
-    <CardLayout elicitation={elicitation} onSubmitPress={isSupported ? handleSubmitPress : undefined}>
+    <ContentLayout elicitation={elicitation} onSubmitPress={isSupported ? handleSubmitPress : undefined}>
       {!isSupported && (
         <AppText className='text-sm-sm sm:text-sm text-text-secondary'>
           {translate('TEXT_UNSUPPORTED_INPUT_FORMAT')}
@@ -51,6 +51,6 @@ export function FormCard({ elicitation }: ElicitationCardContentProps): ReactEle
           name={`values.${index}`}
           control={control} />;
       })}
-    </CardLayout>
+    </ContentLayout>
   );
 }
