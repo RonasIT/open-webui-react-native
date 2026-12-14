@@ -4,7 +4,7 @@ import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { useQueryClient } from '@tanstack/react-query';
 import { Fragment, ReactElement, useEffect, useRef, useState } from 'react';
 import { CloudflareAccessWebView } from '@open-webui-react-native/mobile/auth/features/cloudflare-access-web-view';
-import { ProxyCredentialsSheet } from '@open-webui-react-native/mobile/auth/ui/proxy-credentials-sheet';
+import { BlockingSheet } from '@open-webui-react-native/mobile/auth/ui/blocking-sheet';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { cookieService } from '@open-webui-react-native/shared/data-access/cookie';
@@ -68,7 +68,7 @@ export function AccessPassExpiredSheet(): ReactElement {
 
   return (
     <Fragment>
-      <ProxyCredentialsSheet
+      <BlockingSheet
         sheetRef={sheetRef}
         title={translate('TEXT_TITLE')}
         description={translate('TEXT_DESCRIPTION')}

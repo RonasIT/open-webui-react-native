@@ -16,7 +16,7 @@ interface ChatStreamBuffer {
   output?: Array<ChatCompletionOutputItem>;
   // NOTE: Sources arrive only in the first chunk, so they are kept until the response is complete.
   sources?: Array<MessageSource>;
-  // NOTE: Reassembles the visible text from `response:completion` deltas (Open WebUI 0.11.1+).
+  // NOTE: Reassembles the visible text from `response:completion` deltas.
   streamState: ResponseStreamState;
   frameHandle?: number;
 }

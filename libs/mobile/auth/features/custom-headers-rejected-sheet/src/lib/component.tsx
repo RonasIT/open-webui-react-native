@@ -4,7 +4,7 @@ import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { useQueryClient } from '@tanstack/react-query';
 import { router, usePathname } from 'expo-router';
 import { ReactElement, useEffect, useRef } from 'react';
-import { ProxyCredentialsSheet } from '@open-webui-react-native/mobile/auth/ui/proxy-credentials-sheet';
+import { BlockingSheet } from '@open-webui-react-native/mobile/auth/ui/blocking-sheet';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { authService } from '@open-webui-react-native/shared/data-access/api';
@@ -84,7 +84,7 @@ export function CustomHeadersRejectedSheet(): ReactElement {
   }, [isCustomHeadersRejected, isEditingCustomHeaders]);
 
   return (
-    <ProxyCredentialsSheet
+    <BlockingSheet
       sheetRef={sheetRef}
       title={translate('TEXT_TITLE')}
       description={translate('TEXT_DESCRIPTION')}

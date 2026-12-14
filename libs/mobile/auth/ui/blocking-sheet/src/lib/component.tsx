@@ -3,17 +3,17 @@ import { ReactElement, RefObject } from 'react';
 import { AppBottomSheet, AppButton, AppText, Icon, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';
 
-export type ProxyCredentialsSheetProps = {
+export type BlockingSheetProps = {
   sheetRef: RefObject<BottomSheetModal | null>;
   title: string;
   description: string;
-  primaryButtonText: string;
-  onPrimaryPress: () => void;
+  primaryButtonText?: string;
+  onPrimaryPress?: () => void;
   signOutButtonText: string;
   onSignOutPress: () => void;
 };
 
-export function ProxyCredentialsSheet({
+export function BlockingSheet({
   sheetRef,
   title,
   description,
@@ -21,7 +21,7 @@ export function ProxyCredentialsSheet({
   onPrimaryPress,
   signOutButtonText,
   onSignOutPress,
-}: ProxyCredentialsSheetProps): ReactElement {
+}: BlockingSheetProps): ReactElement {
   const bottomInset = useBottomInset();
 
   return (
@@ -43,10 +43,10 @@ export function ProxyCredentialsSheet({
               <AppText className='text-md-sm sm:text-md text-center'>{description}</AppText>
             </View>
           </View>
-          <AppButton
+          {!!primaryButtonText && <AppButton
             text={primaryButtonText}
             variant='outline'
-            onPress={onPrimaryPress} />
+            onPress={onPrimaryPress} />}
           <AppButton
             text={signOutButtonText}
             variant='outline'

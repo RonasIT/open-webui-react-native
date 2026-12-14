@@ -7,6 +7,7 @@
       "BUTTON_CONTINUE": "Continua",
       "TEXT_SERVER_UNREACHABLE": "Impossibile raggiungere il server. Controlla l'indirizzo e la connessione. Per un server locale HTTP, inizia con http://.",
       "TEXT_NOT_OPEN_WEBUI_SERVER": "Il server ha risposto, ma non è un server Open WebUI. Controlla l'indirizzo.",
+      "TEXT_SERVER_TOO_OLD": "Questo server esegue Open WebUI {{version}}. L'app richiede la versione {{minVersion}} o successiva. Chiedi al tuo amministratore di aggiornare il server.",
       "TEXT_SSO_MISCONFIGURED": "L'accesso non è configurato su questo server. Contatta l'amministratore.",
       "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Questo metodo di accesso non è supportato dall'app. Prova un'altra opzione.",
       "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Questo server è protetto da Cloudflare Access",
@@ -110,6 +111,11 @@
       "TEXT_TITLE": "Il server ha rifiutato la richiesta",
       "TEXT_DESCRIPTION": "Controlla le intestazioni e riprova. Resti connesso a Open WebUI.",
       "BUTTON_EDIT_HEADERS": "Modifica intestazioni",
+      "BUTTON_SIGN_OUT": "Esci"
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "TEXT_TITLE": "Aggiornamento del server necessario",
+      "TEXT_DESCRIPTION": "Questo server esegue Open WebUI {{version}}. L'app richiede la versione {{minVersion}} o successiva. Chiedi al tuo amministratore di aggiornare il server.",
       "BUTTON_SIGN_OUT": "Esci"
     }
   }

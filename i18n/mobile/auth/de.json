@@ -7,6 +7,7 @@
       "BUTTON_CONTINUE": "Weiter",
       "TEXT_SERVER_UNREACHABLE": "Der Server ist nicht erreichbar. Überprüfen Sie die Adresse und Ihre Verbindung. Beginnen Sie die Adresse eines lokalen HTTP-Servers mit http://.",
       "TEXT_NOT_OPEN_WEBUI_SERVER": "Der Server hat geantwortet, ist aber kein Open WebUI-Server. Überprüfen Sie die Adresse.",
+      "TEXT_SERVER_TOO_OLD": "Auf diesem Server läuft Open WebUI {{version}}. Die App benötigt {{minVersion}} oder neuer. Bitten Sie Ihren Administrator, den Server zu aktualisieren.",
       "TEXT_CUSTOM_HEADERS_REJECTED": "Der Server hat die benutzerdefinierten Anfrage-Header abgelehnt. Prüfe ihre Namen und Werte.",
       "TEXT_SSO_MISCONFIGURED": "Die Anmeldung ist auf diesem Server nicht konfiguriert. Bitte wenden Sie sich an Ihren Administrator.",
       "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Diese Anmeldemethode wird von der App noch nicht unterstützt. Bitte versuchen Sie eine andere Anmeldeoption.",
@@ -145,6 +146,11 @@
       "TEXT_TITLE": "Der Server hat die Anfrage abgelehnt",
       "TEXT_DESCRIPTION": "Prüfe deine Header und versuche es erneut. Du bleibst bei Open WebUI angemeldet.",
       "BUTTON_EDIT_HEADERS": "Header bearbeiten",
+      "BUTTON_SIGN_OUT": "Abmelden"
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "TEXT_TITLE": "Server-Update erforderlich",
+      "TEXT_DESCRIPTION": "Auf diesem Server läuft Open WebUI {{version}}. Die App benötigt {{minVersion}} oder neuer. Bitten Sie Ihren Administrator, den Server zu aktualisieren.",
       "BUTTON_SIGN_OUT": "Abmelden"
     }
   }
