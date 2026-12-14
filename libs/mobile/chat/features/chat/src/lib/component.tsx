@@ -12,6 +12,7 @@ import { useEditMessage } from '@open-webui-react-native/mobile/chat/features/us
 import { useSendMessage } from '@open-webui-react-native/mobile/chat/features/use-send-message';
 import { useSuggestChange } from '@open-webui-react-native/mobile/chat/features/use-suggest-change';
 import { speechStreamingService } from '@open-webui-react-native/mobile/shared/data-access/speech-streaming-service';
+import { useInAppPurchasesContext } from '@open-webui-react-native/mobile/shared/features/in-app-purchases-provider';
 import { useAttachedFiles } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
@@ -54,6 +55,7 @@ interface ChatProps {
 export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: ChatProps): ReactElement {
   const translate = useTranslation('CHAT.CHAT');
   const translateRegeneratePrompt = useTranslation('CHAT.AI_MESSAGE_ACTIONS.REGENERATE_MESSAGE_ACTION_SHEET');
+  const { handleNewChatReplyFinished } = useInAppPurchasesContext();
 
   const [isInputFocusing, setIsInputFocusing] = useState(false); //NOTE: Needs to avoid ChatBottomButton jumping when auto-scrolling after focus
 
@@ -316,8 +318,9 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     if (isNewChat && !firstMessageGeneratedRef.current && isAssistantMessage && currentMessage.done) {
       firstMessageGeneratedRef.current = true;
       requestStoreReview(chatId);
+      handleNewChatReplyFinished();
     }
-  }, [isNewChat, chatId, currentMessage?.done, isAssistantMessage]);
+  }, [isNewChat, chatId, currentMessage?.done, isAssistantMessage, handleNewChatReplyFinished]);
 
   return (
     <Fragment>

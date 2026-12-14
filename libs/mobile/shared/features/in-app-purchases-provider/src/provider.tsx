@@ -1,8 +1,10 @@
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { PropsWithChildren, ReactElement, useEffect, useEffectEvent, useMemo, useRef } from 'react';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { SupportProjectSheet, SupportProjectSheetMethods } from './components';
+import { supportSheetNewChatNumber } from './config';
 import { InAppPurchasesContext } from './context';
 import { TipPurchaseStatus } from './enums';
 import { useTipProducts } from './hooks/use-tip-products';
@@ -43,6 +45,31 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     resetTipProducts();
   };
 
+  const openSupportSheet = useEffectEvent((): void => {
+    void loadTipProducts();
+    sheetRef.current?.present();
+    isPresented.current = true;
+  });
+
+  // NOTE: The shown mark is written before the sheet is presented: if the app is killed with
+  // the sheet open, no dismiss callback runs, and the sheet must still never come back.
+  const handleNewChatReplyFinished = useEffectEvent((): void => {
+    const newChatsCount = (Number(appStorageService.newChatsCount.get()) || 0) + 1;
+
+    appStorageService.newChatsCount.set(String(newChatsCount));
+
+    if (
+      newChatsCount < supportSheetNewChatNumber ||
+      appStorageService.hasTipped.getBoolean() ||
+      appStorageService.supportSheetShownAt.get()
+    ) {
+      return;
+    }
+
+    appStorageService.supportSheetShownAt.set(String(Date.now()));
+    openSupportSheet();
+  });
+
   // NOTE: Signing out happens outside the authorised UI. dismiss() unmounts the sheet even when
   // another modal has minimised it, where close() would be ignored and the sheet would reappear
   // over the sign-in screen. Dismissing a modal that is not presented leaves it stuck in
@@ -71,13 +98,10 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
 
   const value = useMemo<InAppPurchasesContextValue>(
     () => ({
-      openSupportSheet: () => {
-        void loadTipProducts();
-        sheetRef.current?.present();
-        isPresented.current = true;
-      },
+      openSupportSheet,
+      handleNewChatReplyFinished,
     }),
-    [loadTipProducts],
+    [openSupportSheet, handleNewChatReplyFinished],
   );
 
   return (

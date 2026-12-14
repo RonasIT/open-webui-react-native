@@ -21,6 +21,10 @@ class AppStorageService {
   public markdownRenderer = new StorageItem('markdownRenderer', storage);
   public hapticFeedback = new StorageItem('hapticFeedback', storage);
   public createdChatsIds = new StorageItem('createdChatsIds', storage);
+  // NOTE: New chats counted for the one-time support sheet; the counter starts when the key is first written.
+  public newChatsCount = new StorageItem('newChatsCount', storage);
+  public supportSheetShownAt = new StorageItem('supportSheetShownAt', storage);
+  public hasTipped = new StorageItem('hasTipped', storage);
   public storeReviewFirstTriggeredAt = new StorageItem('storeReviewFirstTriggeredAt', storage);
   public storeReviewNextAttemptAt = new StorageItem('storeReviewNextAttemptAt', storage);
   public localDbWipePending = new StorageItem('localDbWipePending', storage);
