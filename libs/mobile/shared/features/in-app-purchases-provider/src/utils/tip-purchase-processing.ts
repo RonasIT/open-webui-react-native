@@ -1,6 +1,6 @@
-import * as Sentry from '@sentry/react-native';
 import { confirmOnDeviceIOS, Purchase, PurchaseConfirmation, PurchaseFlowStatus } from 'expo-iap';
 import { TipPurchaseStatus } from '../enums';
+import { captureTipError } from './capture-tip-error';
 
 // NOTE: The SDK requires a grant for consumables; a tip credits nothing, so it stays a no-op.
 const confirmAppleTip = confirmOnDeviceIOS({ grant: async () => undefined });
@@ -20,11 +20,12 @@ export async function confirmTipPurchase(
   if (purchase.store === 'apple') {
     try {
       return await confirmAppleTip(purchase, context);
-    } catch {
-      // NOTE: A failed StoreKit lookup leaves the transaction unfinished for recovery.
-      Sentry.captureException(new Error('Failed to verify a StoreKit tip'));
+    } catch (error) {
+      // NOTE: A failed StoreKit lookup leaves the transaction unfinished for recovery. The person
+      // has paid, so this is a delayed verification, not a payment still pending in the store.
+      captureTipError('Failed to verify a StoreKit tip', error, purchase.purchaseToken);
 
-      return { status: 'store_pending' };
+      return { status: 'verification_delayed', retryAfterMs: 30_000 };
     }
   }
 
@@ -38,17 +39,11 @@ export async function confirmTipPurchase(
 export function getTipPurchaseStatus(status: PurchaseFlowStatus): TipPurchaseStatus {
   switch (status.status) {
     case 'entitled':
-      if (status.finishError) {
-        Sentry.captureException(new Error('Failed to finish a paid tip'));
-      }
-
       return TipPurchaseStatus.SUCCESS;
     case 'store_pending':
     case 'verification_delayed':
       return TipPurchaseStatus.PENDING;
     default:
-      Sentry.captureException(new Error('Failed to process a tip'));
-
       return TipPurchaseStatus.FAILED;
   }
 }

@@ -13,7 +13,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import { storeClockSkewMs, tipProductIds } from '../config';
 import { TipPurchaseStatus } from '../enums';
-import { confirmTipPurchase, getTipPurchaseStatus } from '../utils';
+import { PendingTip } from '../types';
+import {
+  captureTipError,
+  confirmTipPurchase,
+  getRequestKey,
+  getTipPurchaseStatus,
+  getTransactionId,
+  matchesPending,
+} from '../utils';
 import { usePurchaseRecovery } from './use-purchase-recovery';
 
 interface TipPurchases {
@@ -21,13 +29,6 @@ interface TipPurchases {
   reconnect: () => Promise<boolean>;
   purchaseTip: (productId: string) => Promise<void>;
   resetPurchaseFeedback: () => void;
-}
-
-interface PendingTip {
-  productId: string;
-  key?: string;
-  transactionId?: string | null;
-  isRestored: boolean;
 }
 
 interface TipRequest {
@@ -38,31 +39,6 @@ interface TipRequest {
   isRecovering?: boolean;
   deliveryIds: Set<string>;
   hasRecoveredTip: boolean;
-}
-
-function getTransactionId(purchase: Purchase): string | null | undefined {
-  return purchase.store === 'google' ? purchase.purchaseToken : purchase.id;
-}
-
-function getRequestKey(purchase: Purchase): string | undefined {
-  if ('obfuscatedAccountIdAndroid' in purchase) {
-    return purchase.obfuscatedAccountIdAndroid?.toLowerCase();
-  }
-
-  return 'appAccountToken' in purchase ? purchase.appAccountToken?.toLowerCase() : undefined;
-}
-
-function matchesPending(pending: PendingTip | null, purchase: Purchase): boolean {
-  if (pending?.productId !== purchase.productId) {
-    return false;
-  }
-
-  const key = getRequestKey(purchase);
-
-  // NOTE: A missing request key can fall back to the transaction, a conflicting key cannot.
-  return key && pending.key
-    ? key === pending.key
-    : Boolean(pending.transactionId) && pending.transactionId === getTransactionId(purchase);
 }
 
 export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): TipPurchases {
@@ -220,6 +196,20 @@ export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): 
       }
 
       const result = getTipPurchaseStatus(status);
+
+      if (status.status === 'entitled' && status.finishError) {
+        captureTipError('Failed to finish a paid tip', status.finishError, purchase.purchaseToken);
+      } else if (
+        status.status !== 'entitled' &&
+        status.status !== 'store_pending' &&
+        status.status !== 'verification_delayed'
+      ) {
+        captureTipError(
+          'Failed to process a tip',
+          status.status === 'failed' ? status.error : undefined,
+          purchase.purchaseToken,
+        );
+      }
 
       if (transactionId) {
         if (result === TipPurchaseStatus.PENDING) {

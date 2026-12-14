@@ -1,6 +1,6 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { ReactElement, RefObject } from 'react';
+import { ForwardedRef, ReactElement, useImperativeHandle, useRef } from 'react';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppBottomSheet,
@@ -17,8 +17,16 @@ import { TipProduct } from '../../types';
 import { TipButton } from './components';
 import { tipProductPresentation } from './config';
 
+export type SupportProjectSheetMethods = {
+  present: () => void;
+  close: () => void;
+  dismiss: () => void;
+};
+
+export type SupportProjectSheetRef = ForwardedRef<SupportProjectSheetMethods>;
+
 interface SupportProjectSheetProps {
-  ref?: RefObject<BottomSheetModal | null>;
+  ref?: SupportProjectSheetRef;
   purchasingProductId: string | null;
   tipProducts: Array<TipProduct>;
   tipProductsStatus: TipProductsStatus;
@@ -39,6 +47,17 @@ export function SupportProjectSheet({
   onDismiss,
 }: SupportProjectSheetProps): ReactElement {
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
+  const sheetRef = useRef<BottomSheetModal>(null);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      present: () => sheetRef.current?.present(),
+      close: () => sheetRef.current?.close(),
+      dismiss: () => sheetRef.current?.dismiss(),
+    }),
+    [],
+  );
 
   const isLoadingTipProducts = tipProductsStatus === TipProductsStatus.LOADING;
 
@@ -83,7 +102,7 @@ export function SupportProjectSheet({
   return (
     <AppBottomSheet
       isModal={true}
-      ref={ref}
+      ref={sheetRef}
       isScrollable
       snapPoints={['100%']}
       onDismiss={onDismiss}

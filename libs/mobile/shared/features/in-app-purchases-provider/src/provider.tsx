@@ -1,9 +1,8 @@
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { PropsWithChildren, ReactElement, useEffect, useEffectEvent, useMemo, useRef } from 'react';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
-import { SupportProjectSheet } from './components';
+import { SupportProjectSheet, SupportProjectSheetMethods } from './components';
 import { InAppPurchasesContext } from './context';
 import { TipPurchaseStatus } from './enums';
 import { useTipProducts } from './hooks/use-tip-products';
@@ -12,7 +11,7 @@ import { InAppPurchasesContextValue } from './types';
 
 export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactElement {
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
-  const sheetRef = useRef<BottomSheetModal>(null);
+  const sheetRef = useRef<SupportProjectSheetMethods>(null);
   const isPresented = useRef(false);
 
   const purchases = useTipPurchases((status) => {
