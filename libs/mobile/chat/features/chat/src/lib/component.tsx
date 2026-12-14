@@ -180,9 +180,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     },
   });
 
-  // NOTE: Pushed screens keep the chat mounted, so this runs on focus, not on mount: the open chat is the
-  // one the person sees. The cleanup runs on blur and on unmount, so a question the person can no longer
-  // see is cancelled.
+  // NOTE: As on the web, leaving the chat cancels its questions; on focus, since pushed screens keep it mounted.
   useFocusEffect(
     useCallback(() => {
       setElicitationChatOnScreen(chatId);
