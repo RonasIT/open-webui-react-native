@@ -4,7 +4,7 @@ import { ElicitationAction } from '../enums';
 import { ElicitationAck, ElicitationAnswer, PendingElicitation } from '../types';
 
 interface ElicitationState {
-  // NOTE: In the order the questions arrived: the first one of a message is the one its card shows.
+  // NOTE: In the order the questions arrived: the first one of a chat is the one its sheet shows.
   pending: Array<PendingElicitation>;
   openChatId?: string;
 }
@@ -21,10 +21,6 @@ const acksByInteractionId = new Map<string, ElicitationAck>();
 export function enqueueElicitation(elicitation: PendingElicitation, ack: ElicitationAck): void {
   acksByInteractionId.set(elicitation.interactionId, ack);
   elicitationState$.pending.push(elicitation);
-}
-
-export function getActiveElicitation(messageId: string): PendingElicitation | undefined {
-  return elicitationState$.pending.get().find((elicitation) => elicitation.messageId === messageId);
 }
 
 // NOTE: Forgets a question without answering it, for a question the backend already closed.

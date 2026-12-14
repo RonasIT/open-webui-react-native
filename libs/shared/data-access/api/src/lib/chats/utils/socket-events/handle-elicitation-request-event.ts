@@ -15,7 +15,7 @@ export function handleElicitationRequestEvent(socketResponse: ChatEventBase, ack
     return;
   }
 
-  const { chatId, messageId } = socketResponse;
+  const { chatId } = socketResponse;
 
   // NOTE: A question for a chat that is not on screen has nobody to answer it, so the backend is
   // told at once instead of waiting out its timeout.
@@ -32,7 +32,6 @@ export function handleElicitationRequestEvent(socketResponse: ChatEventBase, ack
     {
       interactionId: data.interactionId,
       chatId,
-      messageId,
       mode,
       message: data.message,
       serverName: data.serverName,

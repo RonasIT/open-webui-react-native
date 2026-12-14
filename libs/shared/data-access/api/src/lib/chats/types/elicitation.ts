@@ -69,7 +69,6 @@ export type ElicitationAck = (answer: ElicitationAnswer) => void;
 export interface PendingElicitation {
   interactionId: string;
   chatId: string;
-  messageId: string;
   mode: ElicitationMode;
   message: string;
   serverName: string;
