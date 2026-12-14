@@ -12,7 +12,7 @@ import {
   isTemporaryChatEnforced,
   NEW_CHAT_SELECTION_KEY,
   NEW_CHAT_SYSTEM_PROMPT_KEY,
-  openElicitationChat,
+  setElicitationChatOnScreen,
   patchChatList,
   prepareCompleteChatPayload,
   prepareCreateChatPayload,
@@ -65,7 +65,7 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
       }
 
       // NOTE: The reply's questions can arrive before the chat screen takes focus and marks itself open.
-      openElicitationChat(chatId);
+      setElicitationChatOnScreen(chatId);
     };
 
     // NOTE: The system prompt (if any) is already baked into `payload.chat.params.system` above —

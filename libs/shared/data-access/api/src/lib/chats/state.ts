@@ -67,5 +67,5 @@ export function resetChatSessionState(): void {
   chatSystemPromptState$.set({});
   // NOTE: Answering first keeps the backend from waiting out its timeout for a person who has left.
   cancelAllElicitations();
-  elicitationState$.openChatId.set(undefined);
+  elicitationState$.onScreenChatId.set(undefined);
 }

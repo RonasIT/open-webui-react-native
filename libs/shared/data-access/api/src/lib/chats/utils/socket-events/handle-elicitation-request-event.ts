@@ -19,7 +19,7 @@ export function handleElicitationRequestEvent(socketResponse: ChatEventBase, ack
 
   // NOTE: A question for a chat that is not on screen has nobody to answer it, so the backend is
   // told at once instead of waiting out its timeout.
-  if (chatId !== elicitationState$.openChatId.peek()) {
+  if (chatId !== elicitationState$.onScreenChatId.peek()) {
     ack({ action: ElicitationAction.CANCEL });
 
     return;

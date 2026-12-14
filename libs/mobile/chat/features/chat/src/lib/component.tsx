@@ -27,12 +27,12 @@ import {
   chatApi,
   ChatGenerationOption,
   chatQueriesKeys,
-  closeElicitationChat,
+  leaveElicitationChat,
   createMessagesList,
   getPendingToolCall,
   isFeaturePermitted,
   isTemporaryChatId,
-  openElicitationChat,
+  setElicitationChatOnScreen,
   usersApi,
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
@@ -185,9 +185,9 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   // see is cancelled.
   useFocusEffect(
     useCallback(() => {
-      openElicitationChat(chatId);
+      setElicitationChatOnScreen(chatId);
 
-      return () => closeElicitationChat(chatId);
+      return () => leaveElicitationChat(chatId);
     }, [chatId]),
   );
 

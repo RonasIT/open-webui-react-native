@@ -6,12 +6,13 @@ import { ElicitationAck, ElicitationAnswer, PendingElicitation } from '../types'
 interface ElicitationState {
   // NOTE: In the order the questions arrived: the first one of a chat is the one its sheet shows.
   pending: Array<PendingElicitation>;
-  openChatId?: string;
+  // NOTE: The chat the person sees; a question for any other chat is cancelled on arrival.
+  onScreenChatId?: string;
 }
 
 export const elicitationState$: Observable<ElicitationState> = observable<ElicitationState>({
   pending: [],
-  openChatId: undefined,
+  onScreenChatId: undefined,
 });
 
 // NOTE: The acks are kept outside the observable: Legend State treats a function inside an observable
@@ -23,8 +24,8 @@ export function enqueueElicitation(elicitation: PendingElicitation, ack: Elicita
   elicitationState$.pending.push(elicitation);
 }
 
-// NOTE: Forgets a question without answering it, for a question the backend already closed.
-export function dropElicitation(interactionId: string): void {
+// NOTE: Forgets a question without answering it: the backend already closed it, so there is nobody to answer.
+export function forgetElicitation(interactionId: string): void {
   acksByInteractionId.delete(interactionId);
   elicitationState$.pending.set((pending) =>
     pending.filter((elicitation) => elicitation.interactionId !== interactionId),
@@ -35,7 +36,7 @@ export function dropElicitation(interactionId: string): void {
 export function answerElicitation(interactionId: string, answer: ElicitationAnswer): void {
   const ack = acksByInteractionId.get(interactionId);
 
-  dropElicitation(interactionId);
+  forgetElicitation(interactionId);
   ack?.(answer);
 }
 
@@ -52,21 +53,21 @@ export function cancelElicitationsForChat(chatId: string): void {
   );
 }
 
-export function openElicitationChat(chatId: string): void {
-  elicitationState$.openChatId.set(chatId);
+export function setElicitationChatOnScreen(chatId: string): void {
+  elicitationState$.onScreenChatId.set(chatId);
 }
 
-// NOTE: Another chat may already be marked as the open one (a chat pushed over this one), so the mark
-// is cleared only when it is still this chat's.
-export function closeElicitationChat(chatId: string): void {
+// NOTE: Answers `cancel` to the questions of this chat, then clears its on-screen mark. Another chat may already
+// be marked (a chat pushed over this one), so the mark is cleared only when it is still this chat's.
+export function leaveElicitationChat(chatId: string): void {
   cancelElicitationsForChat(chatId);
 
-  if (elicitationState$.openChatId.peek() === chatId) {
-    elicitationState$.openChatId.set(undefined);
+  if (elicitationState$.onScreenChatId.peek() === chatId) {
+    elicitationState$.onScreenChatId.set(undefined);
   }
 }
 
-function dropAllElicitations(): void {
+function forgetAllElicitations(): void {
   acksByInteractionId.clear();
   elicitationState$.pending.set([]);
 }
@@ -75,10 +76,10 @@ export function cancelAllElicitations(): void {
   cancelElicitations([...acksByInteractionId.keys()]);
 }
 
-// NOTE: A dropped socket takes the questions with it, so nothing is acknowledged: the map is empty
+// NOTE: A lost socket takes the questions with it, so nothing is acknowledged: the map is empty
 // from then on, which also keeps `cancelAllElicitations` from answering over a dead socket.
 webSocketState$.isSocketConnected.onChange(({ value: isConnected }) => {
   if (!isConnected) {
-    dropAllElicitations();
+    forgetAllElicitations();
   }
 });
