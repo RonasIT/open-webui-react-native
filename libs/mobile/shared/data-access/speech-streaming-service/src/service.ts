@@ -1,10 +1,20 @@
 import { observable } from '@legendapp/state';
-import { setAudioModeAsync } from 'expo-audio';
+import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
+import { File, Paths } from 'expo-file-system';
 import * as Speech from 'expo-speech';
-import { UserSettings, usersApiConfig } from '@open-webui-react-native/shared/data-access/api';
+import {
+  appConfigurationApiConfig,
+  audioService,
+  Configuration,
+  CreateSpeechRequest,
+  TtsSplitOn,
+  UserSettings,
+  usersApiConfig,
+} from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { SpeechStreamingServiceEvent } from './enums';
+import { getServerSpeechParts } from './get-server-speech-parts';
 import { prepareSpeakableText } from './prepare-speakable-text';
 import { hasEnoughLettersForSpeechLanguage, resolveSpeechLanguage } from './resolve-speech-language';
 import { splitSpeechText } from './split-speech-text';
@@ -33,6 +43,8 @@ class SpeechStreamingService {
   // NOTE: Voice tag picked for the current reply, e.g. 'de-DE'
   private voiceLanguage?: string;
   private voices?: Array<Speech.Voice>;
+  // NOTE: Ends the server audio that is playing now
+  private stopServerAudio?: () => void;
 
   constructor() {
     this.spokenText = '';
@@ -72,6 +84,7 @@ class SpeechStreamingService {
     this.speakingMessageId$.set(null);
     this.spokenText = '';
     this.queue = [];
+    this.stopServerAudio?.();
     await Speech.stop();
     this.isProcessingQueue = false;
   };
@@ -88,6 +101,15 @@ class SpeechStreamingService {
 
     this.resumeContentSpeaking();
     this.speakingMessageId$.set(messageId);
+
+    const tts = queryClient.getQueryData<Configuration>(appConfigurationApiConfig.getConfigQueryKey)?.audio?.tts;
+
+    if (tts?.engine) {
+      await this.speakWithServer(text, tts.voice, tts.splitOn, generation);
+
+      return;
+    }
+
     this.handleContent(text, true);
   };
 
@@ -230,6 +252,71 @@ class SpeechStreamingService {
       });
     }
   };
+
+  // NOTE: One request runs ahead of the piece that plays, so the next piece is ready when it ends; a stop lets
+  // the request in flight finish but sends no new one
+  private speakWithServer = async (
+    text: string,
+    voice: string,
+    splitOn: TtsSplitOn,
+    generation: number,
+  ): Promise<void> => {
+    const parts = getServerSpeechParts(prepareSpeakableText(text), splitOn);
+    const isCurrent = (): boolean => generation === this.speechGeneration;
+
+    try {
+      await setAudioModeAsync({ playsInSilentMode: true });
+      let nextFile = parts[0] ? this.createSpeechFile(parts[0], voice, generation, 0) : undefined;
+
+      for (let index = 1; nextFile; index++) {
+        const file = await nextFile;
+        nextFile =
+          isCurrent() && index < parts.length ? this.createSpeechFile(parts[index], voice, generation, index) : undefined;
+
+        if (isCurrent()) {
+          await this.playServerAudio(file.uri);
+        }
+
+        file.delete();
+      }
+    } catch {
+      // NOTE: The api-client has already shown the request's error; the rest of the reply is not requested
+    } finally {
+      if (isCurrent()) {
+        this.speakingMessageId$.set(null);
+      }
+    }
+  };
+
+  // NOTE: Named by the reply and the piece, so the next piece never overwrites the one that plays
+  private createSpeechFile = async (input: string, voice: string, generation: number, index: number): Promise<File> => {
+    const audio = await audioService.createSpeech(new CreateSpeechRequest({ input, voice }));
+    // NOTE: Always .mp3, which the OpenAI engine returns; an engine that answers in another format may need the
+    // response's content type here
+    const file = new File(Paths.cache, `speech-${generation}-${index}.mp3`);
+    file.write(new Uint8Array(audio));
+
+    return file;
+  };
+
+  private playServerAudio = (uri: string): Promise<void> =>
+    new Promise((resolve) => {
+      const player = createAudioPlayer(uri);
+
+      const finish = (): void => {
+        this.stopServerAudio = undefined;
+        player.remove();
+        resolve();
+      };
+
+      this.stopServerAudio = finish;
+      player.addListener('playbackStatusUpdate', ({ didJustFinish }) => {
+        if (didJustFinish) {
+          finish();
+        }
+      });
+      player.play();
+    });
 
   private getVoiceLanguage = async (): Promise<string> => {
     if (!this.voices?.length) {
