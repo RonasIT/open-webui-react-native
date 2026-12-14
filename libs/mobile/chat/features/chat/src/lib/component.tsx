@@ -11,6 +11,7 @@ import { SuggestChangeInput } from '@open-webui-react-native/mobile/chat/feature
 import { useEditMessage } from '@open-webui-react-native/mobile/chat/features/use-edit-message';
 import { useSendMessage } from '@open-webui-react-native/mobile/chat/features/use-send-message';
 import { useSuggestChange } from '@open-webui-react-native/mobile/chat/features/use-suggest-change';
+import { voiceModeState$ } from '@open-webui-react-native/mobile/chat/features/voice-mode-modal';
 import { speechStreamingService } from '@open-webui-react-native/mobile/shared/data-access/speech-streaming-service';
 import { useAttachedFiles } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
@@ -64,6 +65,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const speakingMessageId = useSelector(speechStreamingService.speakingMessageId$);
   const isSocketConnected = useSelector(webSocketState$.isSocketConnected);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
+  const isVoiceModeVisible = useSelector(voiceModeState$.isVisible);
   const { data: userSettings } = usersApi.useGetUserSettings();
   const isMessageQueueEnabled = userSettings?.ui.enableMessageQueue ?? true;
 
@@ -415,7 +417,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
           )}
         </View>
       </AppKeyboardStickyView>
-      <ElicitationSheet chatId={chatId} />
+      {/* NOTE: Voice mode covers the screen and shows the question in its own sheet. */}
+      {!isVoiceModeVisible && <ElicitationSheet chatId={chatId} />}
     </Fragment>
   );
 }

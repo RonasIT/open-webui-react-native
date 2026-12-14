@@ -32,6 +32,7 @@ import { showOfflineToast } from '@open-webui-react-native/shared/features/netwo
 import { parseResponseMessageContent } from '@open-webui-react-native/shared/utils/strings';
 import { ImageSourceSheet, Loader, SpeechListener } from './components';
 import { voiceModeModalConfig } from './config';
+import { voiceModeState$ } from './state';
 
 export type VoiceModeModalMethods = {
   present: ({ chatId, modelId }: { chatId?: string; modelId: string }) => Promise<void>;
@@ -60,7 +61,7 @@ export function VoiceModeModal({ onChatCreated, renderOverlay, ref, ...props }: 
   const shouldResumeListeningRef = useRef(false);
   const isVisibleRef = useRef(false);
 
-  const [isVisible, setIsVisible] = useState(false);
+  const isVisible = useSelector(voiceModeState$.isVisible);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
 
   const [isUserSpeaking, setIsUserSpeaking] = useState(false);
@@ -147,7 +148,7 @@ export function VoiceModeModal({ onChatCreated, renderOverlay, ref, ...props }: 
     setIsAiSpeaking(false);
     setIsWaitingNewMessage(false);
     setIsReceivingNewMessage(false);
-    setIsVisible(false);
+    voiceModeState$.isVisible.set(false);
     await stopSpeakingPromise;
     await stopSpeechRecording();
   };
@@ -171,7 +172,7 @@ export function VoiceModeModal({ onChatCreated, renderOverlay, ref, ...props }: 
           return;
         }
 
-        setIsVisible(true);
+        voiceModeState$.isVisible.set(true);
       },
       close,
     }),
