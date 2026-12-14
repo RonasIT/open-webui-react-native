@@ -6,7 +6,6 @@ import {
   answerElicitation,
   buildElicitationContent,
   ElicitationAction,
-  getElicitationDefaultValues,
 } from '@open-webui-react-native/shared/data-access/api';
 import { ElicitationContentProps, ElicitationFieldProps, ElicitationFormValues } from '../../types';
 import { ContentLayout } from '../content-layout';
@@ -22,7 +21,9 @@ export function FormContent({ elicitation }: ElicitationContentProps): ReactElem
   const fields = elicitation.fields ?? [];
 
   const { control, handleSubmit } = useForm<ElicitationFormValues>({
-    defaultValues: { values: getElicitationDefaultValues(fields) },
+    // NOTE: Indexed like the fields, not keyed by the server's property names: a name with a dot would be
+    // read by React Hook Form as a path into a nested object.
+    defaultValues: { values: fields.map((field) => field.defaultValue) },
     // NOTE: A form that cannot be sent shows the reason under the fields it stops at; it does not open the keyboard.
     shouldFocusError: false,
   });
