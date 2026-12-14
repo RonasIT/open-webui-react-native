@@ -41,8 +41,10 @@ export function ChoiceField({
   const handleOptionPress = (optionValue: string): void => {
     const isChosen = chosenValues.includes(optionValue);
 
+    // NOTE: An empty string, not `undefined`: React Hook Form shows the field's default value in place of `undefined`,
+    // so a default option tapped off would keep its checkmark and stay unsent.
     if (!isMultiple) {
-      return onChange(isChosen ? undefined : optionValue);
+      return onChange(isChosen ? '' : optionValue);
     }
 
     // NOTE: Keeps the options' order, not the order of the taps.
