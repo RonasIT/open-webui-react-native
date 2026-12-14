@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import { storeClockSkewMs, tipProductIds } from '../config';
 import { TipPurchaseStatus } from '../enums';
-import { PendingTip } from '../types';
+import { PendingTip, TipRequest } from '../types';
 import {
   captureTipError,
   confirmTipPurchase,
@@ -29,16 +29,6 @@ interface TipPurchases {
   reconnect: () => Promise<boolean>;
   purchaseTip: (productId: string) => Promise<void>;
   resetPurchaseFeedback: () => void;
-}
-
-interface TipRequest {
-  productId: string;
-  requestKey: string;
-  startedAt: number;
-  isDismissed: boolean;
-  isRecovering?: boolean;
-  deliveryIds: Set<string>;
-  hasRecoveredTip: boolean;
 }
 
 export function useTipPurchases(onResult: (status: TipPurchaseStatus) => void): TipPurchases {
