@@ -29,9 +29,9 @@ export class Message extends BaseEntity<string> {
   @Expose()
   public content: string;
 
-  // NOTE: Open WebUI 0.11.0+ persists assistant text as an `output` array (Responses API
-  // format) in addition to `content`. Kept so the client can derive text itself and stay
-  // compatible with both the old (flat `content`) and new (`output`) backend formats.
+  // NOTE: Open WebUI persists assistant text as an `output` array (Responses API format) in
+  // addition to `content`. Kept so the client can derive text itself; chats saved by older servers
+  // have only the flat `content`.
   @Expose()
   @Type(() => ChatCompletionOutputItem)
   public output?: Array<ChatCompletionOutputItem>;
