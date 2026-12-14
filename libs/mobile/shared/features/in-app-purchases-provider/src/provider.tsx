@@ -1,5 +1,6 @@
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { PropsWithChildren, ReactElement, useEffect, useEffectEvent, useMemo, useRef } from 'react';
+import { PropsWithChildren, ReactElement, useCallback, useEffect, useEffectEvent, useMemo, useRef } from 'react';
+import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
@@ -15,6 +16,7 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
   const translate = useTranslation('APP.SETTINGS_SCREEN.SUPPORT_PROJECT_SHEET');
   const sheetRef = useRef<SupportProjectSheetMethods>(null);
   const isPresented = useRef(false);
+  const isSupportSheetPending = useRef(false);
 
   const purchases = useTipPurchases((status) => {
     if (status === TipPurchaseStatus.SUCCESS) {
@@ -45,30 +47,55 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
     resetTipProducts();
   };
 
-  const openSupportSheet = useEffectEvent((): void => {
+  const openSupportSheet = useCallback((): void => {
     void loadTipProducts();
     sheetRef.current?.present();
     isPresented.current = true;
-  });
+  }, [loadTipProducts]);
 
   // NOTE: The shown mark is written before the sheet is presented: if the app is killed with
   // the sheet open, no dismiss callback runs, and the sheet must still never come back.
-  const handleNewChatReplyFinished = useEffectEvent((): void => {
-    const newChatsCount = (Number(appStorageService.newChatsCount.get()) || 0) + 1;
-
-    appStorageService.newChatsCount.set(String(newChatsCount));
-
-    if (
-      newChatsCount < supportSheetNewChatNumber ||
-      appStorageService.hasTipped.getBoolean() ||
-      appStorageService.supportSheetShownAt.get()
-    ) {
+  const showSupportSheet = useCallback((): void => {
+    if (appStorageService.hasTipped.getBoolean() || appStorageService.supportSheetShownAt.get()) {
       return;
     }
 
     appStorageService.supportSheetShownAt.set(String(Date.now()));
     openSupportSheet();
-  });
+  }, [openSupportSheet]);
+
+  const handleNewChatReplyFinished = useCallback(
+    (chatId: string): void => {
+      // NOTE: A relaunch restores the new-chat screen with the reply already finished, so the
+      // chat reports the same chat again; the last counted id keeps the counter honest.
+      if (appStorageService.supportSheetLastCountedChatId.get() === chatId) {
+        return;
+      }
+
+      appStorageService.supportSheetLastCountedChatId.set(chatId);
+
+      const newChatsCount = (Number(appStorageService.newChatsCount.get()) || 0) + 1;
+
+      appStorageService.newChatsCount.set(String(newChatsCount));
+
+      if (newChatsCount < supportSheetNewChatNumber) {
+        return;
+      }
+
+      // NOTE: Presenting under the voice-mode modal would hide the sheet behind it while the
+      // shown mark already burns the one showing. Wait for the modal to close (the subscription
+      // below); a kill in between leaves the counter at the threshold, so the next new chat
+      // shows the sheet instead of it being lost.
+      if (appState$.isVoiceModeOpen.get()) {
+        isSupportSheetPending.current = true;
+
+        return;
+      }
+
+      showSupportSheet();
+    },
+    [showSupportSheet],
+  );
 
   // NOTE: Signing out happens outside the authorised UI. dismiss() unmounts the sheet even when
   // another modal has minimised it, where close() would be ignored and the sheet would reappear
@@ -79,6 +106,7 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
   const handleSignOut = useEffectEvent((): void => {
     purchases.resetPurchaseFeedback();
     resetTipProducts();
+    isSupportSheetPending.current = false;
 
     if (isPresented.current) {
       sheetRef.current?.dismiss();
@@ -94,6 +122,17 @@ export function InAppPurchasesProvider({ children }: PropsWithChildren): ReactEl
         }
       }),
     [],
+  );
+
+  useEffect(
+    () =>
+      appState$.isVoiceModeOpen.onChange(({ value }) => {
+        if (!value && isSupportSheetPending.current) {
+          isSupportSheetPending.current = false;
+          showSupportSheet();
+        }
+      }),
+    [showSupportSheet],
   );
 
   const value = useMemo<InAppPurchasesContextValue>(

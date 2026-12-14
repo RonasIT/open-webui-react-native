@@ -280,6 +280,16 @@ export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalP
     }
   }, [isVisible]);
 
+  // NOTE: The in-app purchases provider reads this to keep the one-time support sheet from
+  // presenting underneath this modal — hidden behind it, yet already marked as shown.
+  useEffect(() => {
+    appState$.isVoiceModeOpen.set(isVisible);
+
+    return () => {
+      appState$.isVoiceModeOpen.set(false);
+    };
+  }, [isVisible]);
+
   useEffect(() => {
     if (!isVisible) {
       return;

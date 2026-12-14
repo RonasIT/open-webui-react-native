@@ -23,6 +23,9 @@ class AppStorageService {
   public createdChatsIds = new StorageItem('createdChatsIds', storage);
   // NOTE: New chats counted for the one-time support sheet; the counter starts when the key is first written.
   public newChatsCount = new StorageItem('newChatsCount', storage);
+  // NOTE: Last chat the counter already counted, so a relaunch restoring its new-chat screen
+  // (the first reply is already finished there) does not count the same chat again.
+  public supportSheetLastCountedChatId = new StorageItem('supportSheetLastCountedChatId', storage);
   public supportSheetShownAt = new StorageItem('supportSheetShownAt', storage);
   public hasTipped = new StorageItem('hasTipped', storage);
   public storeReviewFirstTriggeredAt = new StorageItem('storeReviewFirstTriggeredAt', storage);

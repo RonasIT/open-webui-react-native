@@ -1,4 +1,4 @@
 export interface InAppPurchasesContextValue {
   openSupportSheet: () => void;
-  handleNewChatReplyFinished: () => void;
+  handleNewChatReplyFinished: (chatId: string) => void;
 }

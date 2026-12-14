@@ -314,13 +314,16 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     }
   }, [isFocused, speakingMessageId, messages]);
 
+  // NOTE: A failed reply also ends with `done`, but it must not count as the new chat here:
+  // asking for support (or a store review) right after an error, and spending the one showing
+  // on it, is the wrong moment. A successful retry in this chat still reports, once.
   useEffect(() => {
-    if (isNewChat && !firstMessageGeneratedRef.current && isAssistantMessage && currentMessage.done) {
+    if (isNewChat && !firstMessageGeneratedRef.current && isAssistantMessage && currentMessage.done && !hasFailed) {
       firstMessageGeneratedRef.current = true;
       requestStoreReview(chatId);
-      handleNewChatReplyFinished();
+      handleNewChatReplyFinished(chatId);
     }
-  }, [isNewChat, chatId, currentMessage?.done, isAssistantMessage, handleNewChatReplyFinished]);
+  }, [isNewChat, chatId, currentMessage?.done, isAssistantMessage, hasFailed, handleNewChatReplyFinished]);
 
   return (
     <Fragment>
