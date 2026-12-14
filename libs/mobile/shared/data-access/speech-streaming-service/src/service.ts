@@ -1,4 +1,6 @@
 import { observable } from '@legendapp/state';
+import * as Sentry from '@sentry/react-native';
+import { isAxiosError } from 'axios';
 import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { File, Paths } from 'expo-file-system';
 import * as Speech from 'expo-speech';
@@ -43,7 +45,6 @@ class SpeechStreamingService {
   // NOTE: Voice tag picked for the current reply, e.g. 'de-DE'
   private voiceLanguage?: string;
   private voices?: Array<Speech.Voice>;
-  // NOTE: Ends the server audio that is playing now
   private stopServerAudio?: () => void;
 
   constructor() {
@@ -253,8 +254,8 @@ class SpeechStreamingService {
     }
   };
 
-  // NOTE: One request runs ahead of the piece that plays, so the next piece is ready when it ends; a stop lets
-  // the request in flight finish but sends no new one
+  // NOTE: The next piece is requested while the current one plays, so it is ready when the current one ends; a stop
+  // lets the request in flight finish but sends no new one
   private speakWithServer = async (
     text: string,
     voice: string,
@@ -266,21 +267,23 @@ class SpeechStreamingService {
 
     try {
       await setAudioModeAsync({ playsInSilentMode: true });
-      let nextFile = parts[0] ? this.createSpeechFile(parts[0], voice, generation, 0) : undefined;
+      let file = parts[0] ? await this.fetchSpeechFile(parts[0], voice, generation, 0) : undefined;
 
-      for (let index = 1; nextFile; index++) {
-        const file = await nextFile;
-        nextFile =
-          isCurrent() && index < parts.length ? this.createSpeechFile(parts[index], voice, generation, index) : undefined;
-
-        if (isCurrent()) {
-          await this.playServerAudio(file.uri);
-        }
-
+      for (let index = 1; file; index++) {
+        const [nextFile] = await Promise.all([
+          isCurrent() && index < parts.length
+            ? this.fetchSpeechFile(parts[index], voice, generation, index)
+            : undefined,
+          isCurrent() ? this.playServerAudio(file.uri) : undefined,
+        ]);
         file.delete();
+        file = nextFile;
       }
-    } catch {
-      // NOTE: The api-client has already shown the request's error; the rest of the reply is not requested
+    } catch (error) {
+      // NOTE: The api-client has already shown and reported a failed request; the rest of the reply is not requested
+      if (!isAxiosError(error)) {
+        Sentry.captureException(error);
+      }
     } finally {
       if (isCurrent()) {
         this.speakingMessageId$.set(null);
@@ -289,7 +292,7 @@ class SpeechStreamingService {
   };
 
   // NOTE: Named by the reply and the piece, so the next piece never overwrites the one that plays
-  private createSpeechFile = async (input: string, voice: string, generation: number, index: number): Promise<File> => {
+  private fetchSpeechFile = async (input: string, voice: string, generation: number, index: number): Promise<File> => {
     const audio = await audioService.createSpeech(new CreateSpeechRequest({ input, voice }));
     // NOTE: Always .mp3, which the OpenAI engine returns; an engine that answers in another format may need the
     // response's content type here
@@ -310,8 +313,9 @@ class SpeechStreamingService {
       };
 
       this.stopServerAudio = finish;
-      player.addListener('playbackStatusUpdate', ({ didJustFinish }) => {
-        if (didJustFinish) {
+      // NOTE: A file the player cannot play ends with an error instead of didJustFinish
+      player.addListener('playbackStatusUpdate', ({ didJustFinish, error }) => {
+        if (didJustFinish || error) {
           finish();
         }
       });

@@ -10,10 +10,13 @@ export class AudioService {
     return plainToInstance(TranscriptionAudio, response);
   }
 
-  // NOTE: The server answers with the audio file itself (MP3 for the OpenAI engine)
+  // NOTE: The server answers with the audio file itself (MP3 for the OpenAI engine), and an error with JSON: it is
+  // decoded so the api-client reads its detail and status as for any other request
   public async createSpeech(request: CreateSpeechRequest): Promise<ArrayBuffer> {
     return getApiService().post<ArrayBuffer>(`${audioApiConfig.route}/speech`, instanceToPlain(request), {
       responseType: 'arraybuffer',
+      transformResponse: (data: ArrayBuffer, headers) =>
+        String(headers['content-type']).includes('json') ? JSON.parse(new TextDecoder().decode(data)) : data,
     });
   }
 }
