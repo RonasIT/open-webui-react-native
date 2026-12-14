@@ -105,7 +105,8 @@ export function getElicitationValueError(
         return missingError;
       }
 
-      if (text.length < (field.minLength ?? 0)) {
+      // NOTE: Counted in characters like the server's JSON Schema check; `length` counts an emoji as two.
+      if ([...text].length < (field.minLength ?? 0)) {
         return ElicitationValueError.TOO_SHORT;
       }
 
