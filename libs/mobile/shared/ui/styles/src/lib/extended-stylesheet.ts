@@ -38,4 +38,5 @@ export interface MediaQuery {
 
 export const createStyles = <T = EStyleSet>(styles: EStyleSet<T>): StyleSet<T> =>
   EStyleSheet.create(styles) as StyleSet<T>;
-export const styleValue = (key: string, prop?: string) => EStyleSheet.value(key, prop);
+export const styleValue = (key: string, prop?: string): string | number | undefined =>
+  EStyleSheet.value(key, prop);
