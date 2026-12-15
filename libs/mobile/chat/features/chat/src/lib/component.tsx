@@ -13,6 +13,7 @@ import { useSendMessage } from '@open-webui-react-native/mobile/chat/features/us
 import { useSuggestChange } from '@open-webui-react-native/mobile/chat/features/use-suggest-change';
 import { voiceModeState$ } from '@open-webui-react-native/mobile/chat/features/voice-mode-modal';
 import { speechStreamingService } from '@open-webui-react-native/mobile/shared/data-access/speech-streaming-service';
+import { useInAppPurchasesContext } from '@open-webui-react-native/mobile/shared/features/in-app-purchases-provider';
 import { useAttachedFiles } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
@@ -58,6 +59,7 @@ interface ChatProps {
 export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: ChatProps): ReactElement {
   const translate = useTranslation('CHAT.CHAT');
   const translateRegeneratePrompt = useTranslation('CHAT.AI_MESSAGE_ACTIONS.REGENERATE_MESSAGE_ACTION_SHEET');
+  const { handleNewChatReplyFinished } = useInAppPurchasesContext();
 
   const [isInputFocusing, setIsInputFocusing] = useState(false); //NOTE: Needs to avoid ChatBottomButton jumping when auto-scrolling after focus
 
@@ -326,12 +328,16 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     }
   }, [isFocused, speakingMessageId, messages]);
 
+  // NOTE: A failed reply also ends with `done`, but it must not count as the new chat here:
+  // asking for support (or a store review) right after an error, and spending the one showing
+  // on it, is the wrong moment. A successful retry in this chat still reports, once.
   useEffect(() => {
-    if (isNewChat && !firstMessageGeneratedRef.current && isAssistantMessage && currentMessage.done) {
+    if (isNewChat && !firstMessageGeneratedRef.current && isAssistantMessage && currentMessage.done && !hasFailed) {
       firstMessageGeneratedRef.current = true;
       requestStoreReview(chatId);
+      handleNewChatReplyFinished(chatId);
     }
-  }, [isNewChat, chatId, currentMessage?.done, isAssistantMessage]);
+  }, [isNewChat, chatId, currentMessage?.done, isAssistantMessage, hasFailed, handleNewChatReplyFinished]);
 
   return (
     <Fragment>

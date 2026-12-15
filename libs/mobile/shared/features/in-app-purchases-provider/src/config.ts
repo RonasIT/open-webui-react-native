@@ -16,3 +16,6 @@ export const tipProductIds = configuredTipProducts.map(({ id }) => id);
 
 // NOTE: Match expo-iap's request window when the phone clock is ahead of the store.
 export const storeClockSkewMs = 10 * 60 * 1000;
+
+// NOTE: The support sheet opens on the first reply in this new chat; changing it moves when people are asked.
+export const supportSheetNewChatNumber = 30;

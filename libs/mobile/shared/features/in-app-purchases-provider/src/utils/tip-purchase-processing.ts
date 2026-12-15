@@ -1,9 +1,16 @@
 import { confirmOnDeviceIOS, Purchase, PurchaseConfirmation, PurchaseFlowStatus } from 'expo-iap';
+import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { TipPurchaseStatus } from '../enums';
 import { captureTipError } from './capture-tip-error';
 
-// NOTE: The SDK requires a grant for consumables; a tip credits nothing, so it stays a no-op.
-const confirmAppleTip = confirmOnDeviceIOS({ grant: async () => undefined });
+// NOTE: The grant runs after the on-device verification and before the SDK finishes the
+// consumable. Marking the tip there means a kill between payment and finishing still counts
+// as tipped (tips are never restored by the store), while an unverified purchase does not.
+const confirmAppleTip = confirmOnDeviceIOS({
+  grant: async () => {
+    appStorageService.hasTipped.set(true);
+  },
+});
 
 export async function confirmTipPurchase(
   purchase: Purchase,
@@ -32,6 +39,9 @@ export async function confirmTipPurchase(
   if (purchase.store !== 'google' || !purchase.purchaseToken) {
     throw new Error('Missing Google Play purchase token');
   }
+
+  // NOTE: Same mark as the Apple grant above: after the token check, before finishing.
+  appStorageService.hasTipped.set(true);
 
   return { status: 'entitled', alreadyGranted: false };
 }

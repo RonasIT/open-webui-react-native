@@ -48,6 +48,7 @@ interface AppState {
   isInitialLoadingFinished: boolean;
   setIsOfflineMode: (isConnected: boolean) => void;
   isOfflineMode: boolean;
+  isVoiceModeOpen: boolean;
   locale: LanguageCode;
   setLocale: (locale: LanguageCode) => void;
   markdownRenderer: MarkdownRenderer;
@@ -87,6 +88,7 @@ export const appState$: Observable<AppState> = observable<AppState>({
   },
   isInitialLoadingFinished: false,
   isOfflineMode: false,
+  isVoiceModeOpen: false,
   locale: getInitialLocale(),
   markdownRenderer: getInitialMarkdownRenderer(),
   isHapticFeedbackEnabled: getInitialHapticFeedbackEnabled(),
