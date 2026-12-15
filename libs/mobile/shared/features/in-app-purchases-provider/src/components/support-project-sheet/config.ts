@@ -1,0 +1,16 @@
+import { TipProductKind } from '../../enums';
+
+export const tipProductPresentation: Record<TipProductKind, { labelKey: string; descriptionKey: string }> = {
+  [TipProductKind.SMALL]: {
+    labelKey: 'TEXT_TIP_SMALL',
+    descriptionKey: 'TEXT_TIP_SMALL_DESCRIPTION',
+  },
+  [TipProductKind.MEDIUM]: {
+    labelKey: 'TEXT_TIP_MEDIUM',
+    descriptionKey: 'TEXT_TIP_MEDIUM_DESCRIPTION',
+  },
+  [TipProductKind.LARGE]: {
+    labelKey: 'TEXT_TIP_LARGE',
+    descriptionKey: 'TEXT_TIP_LARGE_DESCRIPTION',
+  },
+};
