@@ -1,7 +1,7 @@
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { ForwardedRef, ReactElement, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { ForwardedRef, ReactElement, ReactNode, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import Modal, { ModalProps } from 'react-native-modal';
 import { useCreateNewChat } from '@open-webui-react-native/mobile/chat/features/use-create-new-chat';
 import { useSendMessage } from '@open-webui-react-native/mobile/chat/features/use-send-message';
@@ -32,6 +32,7 @@ import { showOfflineToast } from '@open-webui-react-native/shared/features/netwo
 import { parseResponseMessageContent } from '@open-webui-react-native/shared/utils/strings';
 import { ImageSourceSheet, Loader, SpeechListener } from './components';
 import { voiceModeModalConfig } from './config';
+import { voiceModeState$ } from './state';
 
 export type VoiceModeModalMethods = {
   present: ({ chatId, modelId }: { chatId?: string; modelId: string }) => Promise<void>;
@@ -42,12 +43,16 @@ export type VoiceModeModalRef = ForwardedRef<VoiceModeModalMethods>;
 
 export interface VoiceModeModalProps extends Partial<ModalProps> {
   onChatCreated?: (id: string) => void;
+  // NOTE: A sheet of the chat screen sits under this modal, which covers the whole screen, so a sheet the person
+  // must answer (an MCP question) has to be drawn inside it. `chatId` is the chat voice mode talks in; none yet for
+  // a new chat until it is created.
+  renderOverlay?: (params: { chatId?: string }) => ReactNode;
   ref?: VoiceModeModalRef;
 }
 
 const { meteringSilenceThreshold, meteringSilenceDuration } = voiceModeModalConfig;
 
-export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalProps): ReactElement {
+export function VoiceModeModal({ onChatCreated, renderOverlay, ref, ...props }: VoiceModeModalProps): ReactElement {
   const translate = useTranslation('CHAT.VOICE_MODE_MODAL');
   const { isDarkColorScheme } = useColorScheme();
 
@@ -56,7 +61,7 @@ export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalP
   const shouldResumeListeningRef = useRef(false);
   const isVisibleRef = useRef(false);
 
-  const [isVisible, setIsVisible] = useState(false);
+  const isVisible = useSelector(voiceModeState$.isVisible);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
 
   const [isUserSpeaking, setIsUserSpeaking] = useState(false);
@@ -143,7 +148,7 @@ export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalP
     setIsAiSpeaking(false);
     setIsWaitingNewMessage(false);
     setIsReceivingNewMessage(false);
-    setIsVisible(false);
+    voiceModeState$.isVisible.set(false);
     await stopSpeakingPromise;
     await stopSpeechRecording();
   };
@@ -167,7 +172,7 @@ export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalP
           return;
         }
 
-        setIsVisible(true);
+        voiceModeState$.isVisible.set(true);
       },
       close,
     }),
@@ -372,6 +377,7 @@ export function VoiceModeModal({ onChatCreated, ref, ...props }: VoiceModeModalP
             </View>
           </AppSafeAreaView>
         </View>
+        {renderOverlay?.({ chatId })}
       </BottomSheetModalProvider>
       <AppToast />
     </Modal>

@@ -11,6 +11,7 @@ import { SuggestChangeInput } from '@open-webui-react-native/mobile/chat/feature
 import { useEditMessage } from '@open-webui-react-native/mobile/chat/features/use-edit-message';
 import { useSendMessage } from '@open-webui-react-native/mobile/chat/features/use-send-message';
 import { useSuggestChange } from '@open-webui-react-native/mobile/chat/features/use-suggest-change';
+import { voiceModeState$ } from '@open-webui-react-native/mobile/chat/features/voice-mode-modal';
 import { speechStreamingService } from '@open-webui-react-native/mobile/shared/data-access/speech-streaming-service';
 import { useAttachedFiles } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
@@ -27,10 +28,12 @@ import {
   chatApi,
   ChatGenerationOption,
   chatQueriesKeys,
+  leaveElicitationChat,
   createMessagesList,
   getPendingToolCall,
   isFeaturePermitted,
   isTemporaryChatId,
+  setElicitationChatOnScreen,
   usersApi,
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
@@ -39,6 +42,7 @@ import { useSubscribeToQueryCache } from '@open-webui-react-native/shared/data-a
 import { webSocketConfig, webSocketState$ } from '@open-webui-react-native/shared/data-access/websocket';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { useAppStateChange } from '@open-webui-react-native/shared/utils/use-app-state-change';
+import { ElicitationSheet } from './components/elicitation-sheet';
 import { ActiveInputMode } from './enums';
 import { patchNewChat, requestStoreReview } from './utils';
 
@@ -61,6 +65,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const speakingMessageId = useSelector(speechStreamingService.speakingMessageId$);
   const isSocketConnected = useSelector(webSocketState$.isSocketConnected);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
+  const isVoiceModeVisible = useSelector(voiceModeState$.isVisible);
   const { data: userSettings } = usersApi.useGetUserSettings();
   const isMessageQueueEnabled = userSettings?.ui.enableMessageQueue ?? true;
 
@@ -176,6 +181,15 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       }
     },
   });
+
+  // NOTE: As on the web, leaving the chat cancels its questions; on focus, since pushed screens keep it mounted.
+  useFocusEffect(
+    useCallback(() => {
+      setElicitationChatOnScreen(chatId);
+
+      return () => leaveElicitationChat(chatId);
+    }, [chatId]),
+  );
 
   // NOTE: Pushed screens keep the chat mounted, so reading aloud stops on blur too
   useFocusEffect(useCallback(() => () => void speechStreamingService.stopContentSpeaking(), [chatId]));
@@ -403,6 +417,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
           )}
         </View>
       </AppKeyboardStickyView>
+      {/* NOTE: Voice mode covers the screen and shows the question in its own sheet. */}
+      {!isVoiceModeVisible && <ElicitationSheet chatId={chatId} />}
     </Fragment>
   );
 }
