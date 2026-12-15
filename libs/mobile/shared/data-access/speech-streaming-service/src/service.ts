@@ -267,7 +267,7 @@ class SpeechStreamingService {
 
     try {
       await setAudioModeAsync({ playsInSilentMode: true });
-      let file = parts[0] ? await this.fetchSpeechFile(parts[0], voice, generation, 0) : undefined;
+      let file = parts[0] && isCurrent() ? await this.fetchSpeechFile(parts[0], voice, generation, 0) : undefined;
 
       for (let index = 1; file; index++) {
         // NOTE: A failed request for the next piece waits for the current one to finish playing
