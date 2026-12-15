@@ -2,8 +2,8 @@ import { cssInterop } from 'nativewind';
 import { Ref, ReactElement } from 'react';
 import {
   TouchableHighlight as RNTouchableHighlight,
+  TouchableHighlightInstance,
   TouchableHighlightProps as RNTouchableHighlightProps,
-  View,
 } from 'react-native';
 
 const CustomizedTouchableHighlight = cssInterop(RNTouchableHighlight, {
@@ -16,7 +16,7 @@ const CustomizedTouchableHighlight = cssInterop(RNTouchableHighlight, {
   },
 });
 export interface TouchableHighlightProps extends RNTouchableHighlightProps {
-  ref?: Ref<View>;
+  ref?: Ref<TouchableHighlightInstance>;
   className?: string;
   underlayColorClassName?: string;
 }

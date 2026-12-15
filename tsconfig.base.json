@@ -13,7 +13,7 @@
     "sourceMap": true,
     "declaration": false,
     "moduleResolution": "bundler",
-    "customConditions": ["react-native", "react-native-legacy-deep-imports"],
+    "customConditions": ["react-native"],
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "importHelpers": true,

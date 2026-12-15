@@ -1,11 +1,10 @@
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
-import { FlashList } from '@shopify/flash-list';
+import { FlashListRef } from '@shopify/flash-list';
 import { delay } from 'lodash-es';
-import React, {
+import {
   ForwardedRef,
   Fragment,
   ReactElement,
-  Ref,
   useCallback,
   useImperativeHandle,
   useRef,
@@ -58,7 +57,7 @@ export function FullScreenSearchModal<Item extends FullScreenSearchListItem>({
   ref,
   areItemsInactive,
 }: FullScreenSearchModalProps<Item>): ReactElement {
-  const listRef = useRef<React.ComponentRef<typeof FlashList<Item>>>(null);
+  const listRef = useRef<FlashListRef<Item>>(null);
   const bottomInset = useBottomInset();
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -155,7 +154,7 @@ export function FullScreenSearchModal<Item extends FullScreenSearchListItem>({
             {isAnimationCompleted && (
               <AnimatedView className='flex-1'>
                 <AppFlashList
-                  ref={listRef as Ref<React.ComponentRef<typeof FlashList<Item>>>}
+                  ref={listRef}
                   extraData={query}
                   contentContainerClassName='pt-24'
                   contentContainerStyle={{ paddingBottom: bottomInset }}

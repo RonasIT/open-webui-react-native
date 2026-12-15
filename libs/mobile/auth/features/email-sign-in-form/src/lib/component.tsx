@@ -2,7 +2,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ReactElement, useRef } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { TextInput } from 'react-native';
+import { TextInputInstance } from 'react-native';
 import { useMfaNavigation } from '@open-webui-react-native/mobile/auth/features/use-mfa-navigation';
 import {
   AppButton,
@@ -36,7 +36,7 @@ export function EmailSignInForm({
 }: EmailSignInFormProps): ReactElement {
   const translate = useTranslation('AUTH.SIGN_IN.EMAIL_FORM');
   const { openStep } = useMfaNavigation();
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
   const isLdap = mode === SignInMode.LDAP;
   const validationSchema = SignInFormSchema.validationSchema({ isLdap });
@@ -86,6 +86,7 @@ export function EmailSignInForm({
       emailSignIn.mutate({ email: form.email, password: form.password });
     }
   };
+  const submit = handleSubmit(onSubmit);
 
   return (
     <View className='w-full gap-8'>
@@ -138,7 +139,7 @@ export function EmailSignInForm({
         disabled={!isValid}
         isLoading={isPending}
         className='mt-16'
-        onPress={handleSubmit(onSubmit)}
+        onPress={() => submit()}
       />
       {canSwitchMode && (
         <AppPressable

@@ -49,7 +49,7 @@ export function MfaRecovery(): ReactElement {
         text={translate('BUTTON_CONTINUE')}
         disabled={!isValid}
         isLoading={isPending}
-        onPress={submit} />
+        onPress={() => submit()} />
       <AppButton
         text={translate('BUTTON_BACK_TO_SIGN_IN')}
         variant='ghost'

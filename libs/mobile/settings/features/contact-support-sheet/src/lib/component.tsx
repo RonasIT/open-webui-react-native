@@ -5,7 +5,7 @@ import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import Constants from 'expo-constants';
 import { ForwardedRef, ReactElement, useEffect, useImperativeHandle, useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { Platform, TextInput } from 'react-native';
+import { Platform, TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   imagePickerService,
@@ -45,7 +45,7 @@ export function ContactSupportSheet({ ref, ...props }: ContactSupportSheetProps)
   const { bottom } = useSafeAreaInsets();
 
   const sheetRef = useRef<BottomSheetModal>(null);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
 
   const { data: profile } = authApi.useGetProfile();

@@ -3,7 +3,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ReactElement, Ref, useImperativeHandle, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { TextInput } from 'react-native';
+import { TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AppBottomSheet,
@@ -31,7 +31,7 @@ export function HeaderSheet({ headers, onSave, ref }: HeaderSheetProps): ReactEl
   const translate = useTranslation('AUTH.CUSTOM_HEADERS.HEADER_SHEET');
   const { bottom } = useSafeAreaInsets();
   const sheetRef = useRef<BottomSheetModal>(null);
-  const nameInputRef = useRef<TextInput>(null);
+  const nameInputRef = useRef<TextInputInstance>(null);
 
   const [editedName, setEditedName] = useState<string>();
 

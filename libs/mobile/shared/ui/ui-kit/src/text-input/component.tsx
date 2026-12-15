@@ -1,6 +1,6 @@
 import { BottomSheetTextInput as BottomSheetTextInputComponent } from '@gorhom/bottom-sheet';
-import { ComponentRef, ReactElement, Ref } from 'react';
-import { Platform, TextInput, TextInputProps, View } from 'react-native';
+import { ComponentProps, ReactElement, Ref } from 'react';
+import { Platform, TextInput, TextInputInstance, TextInputProps, View } from 'react-native';
 import { cn, colors } from '@open-webui-react-native/mobile/shared/ui/styles';
 
 export type AppInputProps = {
@@ -11,7 +11,7 @@ export type AppInputProps = {
   maxHeight?: number;
   className?: string;
   textClassName?: string;
-  ref?: Ref<TextInput>;
+  ref?: Ref<TextInputInstance>;
 } & TextInputProps;
 
 const baseClasses = {
@@ -55,7 +55,7 @@ export const AppTextInput = ({
   );
 };
 
-export type BottomSheetTextInputRef = ComponentRef<typeof BottomSheetTextInputComponent>;
+export type BottomSheetTextInputRef = TextInputInstance;
 
 export type BottomSheetTextInputProps = Omit<AppInputProps, 'ref'> & {
   ref?: Ref<BottomSheetTextInputRef>;
@@ -83,7 +83,9 @@ export const BottomSheetTextInput = ({
       <View className={`flex-row gap-12 items-center max-h-[${maxHeight}]`}>
         {accessoryLeft}
         <BottomSheetTextInputComponent
-          ref={ref}
+          // NOTE: @gorhom/bottom-sheet types its ref as gesture-handler's TextInput component instead of
+          // RN's TextInputInstance, though it forwards to the native TextInput.
+          ref={ref as unknown as ComponentProps<typeof BottomSheetTextInputComponent>['ref']}
           className={cn(baseClasses.textClasses, isIos && '!leading-[0]', textClassName)}
           placeholderTextColor={colors.textSecondary}
           onFocus={onFocus}

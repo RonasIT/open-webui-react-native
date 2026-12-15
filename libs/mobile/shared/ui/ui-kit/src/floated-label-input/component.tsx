@@ -1,5 +1,5 @@
 import { ReactElement, Ref, useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, TextInput, TextInputProps } from 'react-native';
+import { Platform, Pressable, TextInput, TextInputInstance, TextInputProps } from 'react-native';
 import { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { IconButton } from '../icon-button';
@@ -15,7 +15,7 @@ export type FloatedLabelInputProps = {
   className?: string;
   textClassName?: string;
   accessoryRight?: ReactElement;
-  ref?: Ref<TextInput>;
+  ref?: Ref<TextInputInstance>;
 } & TextInputProps;
 
 const baseClasses = {
@@ -41,7 +41,7 @@ export const FloatedLabelInput = ({
   ...inputProps
 }: FloatedLabelInputProps): ReactElement => {
   const isIos = Platform.OS === 'ios';
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
 
   const labelTop = useSharedValue(16);
   const labelLeft = useSharedValue(0);
@@ -82,7 +82,7 @@ export const FloatedLabelInput = ({
     }
   };
 
-  const setInputRef = (instance: TextInput | null): void => {
+  const setInputRef = (instance: TextInputInstance | null): void => {
     inputRef.current = instance;
 
     if (typeof ref === 'function') {

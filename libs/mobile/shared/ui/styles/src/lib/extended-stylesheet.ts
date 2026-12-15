@@ -39,4 +39,3 @@ export interface MediaQuery {
 export const createStyles = <T = EStyleSet>(styles: EStyleSet<T>): StyleSet<T> =>
   EStyleSheet.create(styles) as StyleSet<T>;
 export const styleValue = (key: string, prop?: string) => EStyleSheet.value(key, prop);
-export const flattenStyle = (style: AnyStyle): AnyStyle => EStyleSheet.flatten(style);
