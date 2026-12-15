@@ -270,14 +270,20 @@ class SpeechStreamingService {
       let file = parts[0] ? await this.fetchSpeechFile(parts[0], voice, generation, 0) : undefined;
 
       for (let index = 1; file; index++) {
-        const [nextFile] = await Promise.all([
+        // NOTE: A failed request for the next piece waits for the current one to finish playing
+        const [nextFile] = await Promise.allSettled([
           isCurrent() && index < parts.length
             ? this.fetchSpeechFile(parts[index], voice, generation, index)
             : undefined,
           isCurrent() ? this.playServerAudio(file.uri) : undefined,
         ]);
         file.delete();
-        file = nextFile;
+
+        if (nextFile.status === 'rejected') {
+          throw nextFile.reason;
+        }
+
+        file = nextFile.value;
       }
     } catch (error) {
       // NOTE: The api-client has already shown and reported a failed request; the rest of the reply is not requested
