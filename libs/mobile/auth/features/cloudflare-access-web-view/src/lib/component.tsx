@@ -26,6 +26,14 @@ const accessPassReadInterval = 500;
 
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
+// NOTE: WebKit serves a cached copy of the page for a URL it has already loaded, so every open gets its own query.
+const getFreshWebViewUrl = (serverUrl: string): string => {
+  const url = new URL(serverUrl);
+  url.searchParams.set('_', `${Date.now()}`);
+
+  return url.toString();
+};
+
 // NOTE: A normal WebView on the default store: incognito or a disabled cache on iOS hides the cookie from native code.
 export function CloudflareAccessWebView({
   isVisible,
@@ -43,6 +51,7 @@ export function CloudflareAccessWebView({
   const [isPageLoading, setIsPageLoading] = useState(true);
   // NOTE: Like the OAuth WebView, the spinner is hidden on the Access login page: Android may not end its load.
   const [isOnLoginPage, setIsOnLoginPage] = useState(false);
+  const [webViewUrl, setWebViewUrl] = useState<string>();
 
   // NOTE: The WebView store may write the cookie a moment after the page loads, so it is read a few times.
   // Reading stops early when the page leaves the server, e.g. on its way to the Access login page.
@@ -92,11 +101,14 @@ export function CloudflareAccessWebView({
     isOpen.current = isVisible;
 
     if (isVisible) {
+      setWebViewUrl(getFreshWebViewUrl(serverUrl));
       isAccessPassTaken.current = false;
       setIsPageLoading(true);
       setIsOnLoginPage(false);
+    } else {
+      setWebViewUrl(undefined);
     }
-  }, [isVisible]);
+  }, [isVisible, serverUrl]);
 
   return (
     <FullScreenModal isVisible={isVisible}>
@@ -111,10 +123,9 @@ export function CloudflareAccessWebView({
         </View>
         <View className='h-full'>
           {isPageLoading && !isOnLoginPage && <AppSpinner size='large' isFullScreen />}
-          {isVisible && (
+          {isVisible && webViewUrl && (
             <WebView
-              // NOTE: A cached server page would open without reaching Access, so no pass is ever set.
-              source={{ uri: serverUrl, headers: { 'Cache-Control': 'no-cache' } }}
+              source={{ uri: webViewUrl, headers: { 'Cache-Control': 'no-cache' } }}
               cacheMode='LOAD_NO_CACHE'
               style={commonStyle.fullFlex}
               onLoadStart={() => setIsPageLoading(true)}
