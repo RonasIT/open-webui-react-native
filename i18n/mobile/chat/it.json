@@ -136,7 +136,7 @@
       "TEXT_COPY": "Copia",
       "TEXT_READ_ALOUD": "Leggi ad alta voce",
       "TEXT_STOP_READING_ALOUD": "Ferma",
-      "TEXT_CONTINUE_RESPONSE": "Continua risposta",
+      "TEXT_CONTINUE_RESPONSE": "Continua la risposta",
       "TEXT_REGENERATE": "Rigenera",
       "TEXT_DELETE": "Elimina",
       "REGENERATE_MESSAGE_ACTION_SHEET": {
@@ -172,7 +172,7 @@
     },
     "VOICE_MODE_MODAL": {
       "TEXT_LISTENING": "In ascolto...",
-      "TEXT_THINKING": "Ragionamento...",
+      "TEXT_THINKING": "Sto ragionando...",
       "TEXT_TAP_TO_INTERRUPT": "Tocca per interrompere",
       "IMAGE_SOURCE_SHEET": {
         "TEXT_TAKE_PHOTO": "Scatta foto",
@@ -196,7 +196,7 @@
         "TEXT_SAVE_FAILED": "Impossibile salvare il file"
       },
       "REASONING_CARD": {
-        "TEXT_THINKING": "Ragionamento…",
+        "TEXT_THINKING": "Sto ragionando…",
         "TEXT_THOUGHT": "Ragionamento",
         "TEXT_THOUGHT_FOR_LESS_THAN_SECOND": "Ragionamento in meno di un secondo",
         "TEXT_THOUGHT_FOR_SECONDS": {
@@ -230,8 +230,8 @@
       "TEXT_SAVE_FAILED": "Impossibile salvare i controlli del modello. Riprova.",
       "MODEL_CONTROL_ROW": {
         "TEXT_DEFAULT": "Predefinito",
-        "TEXT_RESET_TO_DEFAULT": "Reimposta predefinito",
-        "TEXT_RESET_TO_DEFAULT_WITH_OPTION": "Reimposta predefinito ({{option}})"
+        "TEXT_RESET_TO_DEFAULT": "Ripristina predefiniti",
+        "TEXT_RESET_TO_DEFAULT_WITH_OPTION": "Ripristina predefiniti ({{option}})"
       },
       "MODEL_CONTROL_MENU_SHEET": {
         "TEXT_DEFAULT": "Predefinito",
@@ -239,9 +239,9 @@
       }
     },
     "ATTACH_KNOWLEDGE_SHEET": {
-      "TEXT_TITLE": "Conoscenza",
-      "TEXT_SEARCH_KNOWLEDGE": "Cerca conoscenza",
-      "TEXT_NO_KNOWLEDGE": "Non c'è conoscenza.",
+      "TEXT_TITLE": "Base di conoscenza",
+      "TEXT_SEARCH_KNOWLEDGE": "Cerca nelle basi di conoscenza",
+      "TEXT_NO_KNOWLEDGE": "Non c'è nessuna base di conoscenza.",
       "TEXT_SEARCH_FILES": "Cerca file",
       "TEXT_NO_FILES": "Nessun file in questa base di conoscenza."
     },
