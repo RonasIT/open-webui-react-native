@@ -1,4 +1,5 @@
 import { Expose } from 'class-transformer';
+import { TtsSplitOn } from '../../enums';
 
 export class AudioTTS {
   @Expose()
@@ -8,7 +9,7 @@ export class AudioTTS {
   public voice: string;
 
   @Expose({ name: 'split_on' })
-  public splitOn: string;
+  public splitOn: TtsSplitOn;
 
   constructor(partial: Partial<AudioTTS>) {
     Object.assign(this, partial);
