@@ -114,6 +114,7 @@ class SpeechStreamingService {
         .getQueryData<Array<AIModel>>(modelsApiConfig.getModelsQueryKey)
         ?.find(({ id }) => id === modelId)?.info?.meta?.tts?.voice;
 
+      // NOTE: `||`, not `??`: an empty model voice must fall back to the admin's default, not be sent as is
       await this.speakWithServer(text, modelVoice || tts.voice, tts.splitOn, generation);
 
       return;
