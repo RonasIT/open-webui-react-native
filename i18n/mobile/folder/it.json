@@ -39,16 +39,16 @@
       "TEXT_COLLECTION": "Collezione",
       "TEXT_FOLDER_NAME_PLACEHOLDER": "es. La mia cartella",
       "TEXT_SYSTEM_PROMPT": "Prompt di sistema",
-      "TEXT_KNOWLEDGE": "Conoscenza",
-      "BUTTON_SELECT_KNOWLEDGE": "Seleziona conoscenza",
+      "TEXT_KNOWLEDGE": "Base di conoscenza",
+      "BUTTON_SELECT_KNOWLEDGE": "Seleziona basi di conoscenza",
       "BUTTON_UPLOAD_FILES": "Carica file",
       "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Non puoi caricare un file vuoto.",
       "TEXT_UNSUPPORTED_TYPE": "Tipo non supportato."
     },
     "SELECT_KNOWLEDGE_SHEET": {
-      "TEXT_SEARCH_KNOWLEDGE": "Cerca conoscenza",
-      "TEXT_SELECT_KNOWLEDGE": "Seleziona conoscenza",
-      "TEXT_NO_KNOWLEDGE": "Non c'è conoscenza.",
+      "TEXT_SEARCH_KNOWLEDGE": "Cerca nelle basi di conoscenza",
+      "TEXT_SELECT_KNOWLEDGE": "Seleziona basi di conoscenza",
+      "TEXT_NO_KNOWLEDGE": "Non c'è nessuna base di conoscenza.",
       "TEXT_COLLECTIONS": "Collezioni",
       "TEXT_FILES": "File",
       "TEXT_NO_FILES": "Non ci sono file."
