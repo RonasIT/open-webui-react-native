@@ -128,6 +128,9 @@
         "one": "L'option sélectionnée pour {{controls}} n'est plus disponible — l'option par défaut est utilisée",
         "other": "Les options sélectionnées pour {{controls}} ne sont plus disponibles — les options par défaut sont utilisées"
       }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "Impossible de lire la réponse à voix haute"
     }
   }
 }

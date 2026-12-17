@@ -1,4 +1,5 @@
 import { observable } from '@legendapp/state';
+import { i18n } from '@ronas-it/react-native-common-modules/i18n';
 import * as Sentry from '@sentry/react-native';
 import { isAxiosError } from 'axios';
 import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
@@ -13,8 +14,10 @@ import {
   UserSettings,
   usersApiConfig,
 } from '@open-webui-react-native/shared/data-access/api';
+import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
+import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { SpeechStreamingServiceEvent } from './enums';
 import { getServerSpeechParts } from './get-server-speech-parts';
 import { prepareSpeakableText } from './prepare-speakable-text';
@@ -286,9 +289,17 @@ class SpeechStreamingService {
         file = nextFile.value;
       }
     } catch (error) {
-      // NOTE: The api-client has already shown and reported a failed request; the rest of the reply is not requested
+      // NOTE: The api-client has already reported a failed request; the rest of the reply is not requested
       if (!isAxiosError(error)) {
         Sentry.captureException(error);
+      }
+
+      // NOTE: A reply stopped or replaced while its request was in flight gets no toast
+      if (isCurrent()) {
+        const detail = isAxiosError<ApiErrorData>(error) ? error.response?.data?.detail : undefined;
+        ToastService.showError(
+          typeof detail === 'string' ? detail : i18n.t('SHARED.SPEECH_STREAMING_SERVICE.TEXT_CANNOT_READ_ALOUD'),
+        );
       }
     } finally {
       if (isCurrent()) {

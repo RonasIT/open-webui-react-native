@@ -127,6 +127,9 @@
       "TEXT_STALE_CHOICE": {
         "other": "{{controls}}的所选选项已不可用 — 将使用默认选项"
       }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "无法朗读回复"
     }
   }
 }
