@@ -1,10 +1,10 @@
 import { Ref, ReactElement } from 'react';
-import { View as RNView, ViewProps as RNViewProps } from 'react-native';
+import { View as RNView, ViewInstance, ViewProps as RNViewProps } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 
 export interface ViewProps extends RNViewProps {
-  ref?: Ref<RNView>;
+  ref?: Ref<ViewInstance>;
   className?: string;
 }
 

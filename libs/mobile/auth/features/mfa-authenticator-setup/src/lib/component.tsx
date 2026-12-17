@@ -109,7 +109,7 @@ export function MfaAuthenticatorSetup(): ReactElement {
         text={translate('BUTTON_CONTINUE')}
         disabled={!isValid || !enrollment}
         isLoading={isPending}
-        onPress={submit}
+        onPress={() => submit()}
       />
       <AppButton
         text={translate('BUTTON_BACK_TO_SIGN_IN')}

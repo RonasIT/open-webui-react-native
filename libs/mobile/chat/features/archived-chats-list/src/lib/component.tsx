@@ -95,7 +95,14 @@ export function ArchivedChatsList({
             <DateSectionList
               data={data || []}
               onEndReached={fetchNextPage}
-              refreshControl={<AppRefreshControl onRefresh={refetchChats} refreshing={isChatsRefetching} />}
+              refreshControl={
+                <AppRefreshControl
+                  onRefresh={() => {
+                    refetchChats();
+                  }}
+                  refreshing={isChatsRefetching}
+                />
+              }
               ListHeaderComponent={
                 <ArchivedChatsFiltersSheet
                   filters={filters}

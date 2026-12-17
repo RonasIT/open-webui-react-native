@@ -104,7 +104,14 @@ export default function ChatScreen(): ReactElement {
                   selectedItemId={modelId}
                   onSelectItem={onSelectModel}
                   searchPlaceholder={translate('TEXT_SELECT_A_MODEL')}
-                  refreshControl={<AppRefreshControl onRefresh={refetchModels} refreshing={isModelsRefetching} />}
+                  refreshControl={
+                    <AppRefreshControl
+                      onRefresh={() => {
+                        refetchModels();
+                      }}
+                      refreshing={isModelsRefetching}
+                    />
+                  }
                 />
               </View>
             )

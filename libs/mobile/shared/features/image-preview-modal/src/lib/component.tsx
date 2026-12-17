@@ -1,5 +1,5 @@
-import { FlashList, ListRenderItem, ViewToken } from '@shopify/flash-list';
-import React, { ReactElement, useCallback, useEffect, useRef, useState } from 'react';
+import { FlashListRef, ListRenderItem, ViewToken } from '@shopify/flash-list';
+import { ReactElement, useCallback, useEffect, useRef, useState } from 'react';
 import { GestureResponderEvent, Modal, ModalProps, Platform } from 'react-native';
 import { GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useImageDownloader } from '@open-webui-react-native/mobile/shared/data-access/media-library-service';
@@ -31,7 +31,7 @@ export function ImagePreviewModal({
   ...modalProps
 }: ImagePreviewModalProps): ReactElement {
   const isAndroid = Platform.OS === 'android';
-  const listRef = useRef<React.ComponentRef<typeof FlashList<AttachedImageWithIndex>>>(null);
+  const listRef = useRef<FlashListRef<AttachedImageWithIndex>>(null);
   const activeIndexRef = useRef<number>(initialIndex ?? 0);
   const [isScrollEnabled, setIsScrollEnabled] = useState(true);
 

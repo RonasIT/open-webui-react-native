@@ -1,8 +1,6 @@
-import { FlashList, FlashListProps } from '@shopify/flash-list';
+import { FlashList, FlashListProps, FlashListRef } from '@shopify/flash-list';
 import { cssInterop } from 'nativewind';
-import React, { ReactElement, Ref } from 'react';
-
-type FlashListInstance<T> = React.ComponentRef<typeof FlashList<T>>;
+import { ReactElement, Ref } from 'react';
 
 const CustomizedFlashList = cssInterop(FlashList, {
   className: 'style',
@@ -14,7 +12,7 @@ const CustomizedFlashList = cssInterop(FlashList, {
 export interface AppFlashListProps<TItem> extends FlashListProps<TItem> {
   className?: string;
   contentContainerClassName?: string;
-  ref?: Ref<FlashListInstance<TItem>>;
+  ref?: Ref<FlashListRef<TItem>>;
 }
 
 export function AppFlashList<TItem>(props: AppFlashListProps<TItem>): ReactElement {

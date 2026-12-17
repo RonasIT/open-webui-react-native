@@ -9,7 +9,6 @@ export interface MarkdownTextProps
     | 'minimumFontScale'
     | 'numberOfLines'
     | 'ellipsizeMode'
-    | 'lineBreakMode'
     | 'adjustsFontSizeToFit'
     | 'testID'
     | 'accessible'

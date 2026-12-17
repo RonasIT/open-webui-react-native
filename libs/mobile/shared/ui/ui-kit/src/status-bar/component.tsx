@@ -1,7 +1,7 @@
-import { ReactElement } from 'react';
-import { StatusBar as RNStatusBar, StatusBarProps } from 'react-native';
+import { ComponentProps, ReactElement } from 'react';
+import { StatusBar as RNStatusBar } from 'react-native';
 
-const StatusBar = (props: StatusBarProps): ReactElement => <RNStatusBar {...props} />;
+const StatusBar = (props: ComponentProps<typeof RNStatusBar>): ReactElement => <RNStatusBar {...props} />;
 
 StatusBar.displayName = 'StatusBar';
 export { StatusBar };

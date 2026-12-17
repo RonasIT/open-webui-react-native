@@ -3,7 +3,7 @@ import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ForwardedRef, ReactElement, useImperativeHandle, useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { TextInput } from 'react-native';
+import { TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AppBottomSheet,
@@ -38,7 +38,7 @@ export function DefaultSystemPromptSheet({
   const translate = useTranslation('APP.SETTINGS_SCREEN.DEFAULT_SYSTEM_PROMPT_SHEET');
   const { bottom } = useSafeAreaInsets();
   const sheetRef = useRef<BottomSheetModal>(null);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
 
   const { control, handleSubmit, reset } = useForm({
