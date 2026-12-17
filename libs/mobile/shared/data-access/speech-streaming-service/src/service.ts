@@ -272,10 +272,15 @@ class SpeechStreamingService {
       let file = parts[0] && isCurrent() ? await this.fetchSpeechFile(parts[0], voice, generation, 0) : undefined;
 
       for (let index = 1; file; index++) {
-        // NOTE: A failed request for the next piece waits for the current one to finish playing
+        // NOTE: A failed request for the next piece stops the piece that plays: no sound after the failure
         const [nextFile] = await Promise.allSettled([
           isCurrent() && index < parts.length
-            ? this.fetchSpeechFile(parts[index], voice, generation, index)
+            ? this.fetchSpeechFile(parts[index], voice, generation, index).catch((error) => {
+                if (isCurrent()) {
+                  this.stopServerAudio?.();
+                }
+                throw error;
+              })
             : undefined,
           isCurrent() ? this.playServerAudio(file.uri) : undefined,
         ]);
