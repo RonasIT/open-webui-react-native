@@ -127,6 +127,9 @@
       "TEXT_STALE_CHOICE": {
         "other": "{{controls}}の選択肢は利用できなくなりました — デフォルトのオプションが使用されます"
       }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "返信を読み上げられませんでした"
     }
   }
 }

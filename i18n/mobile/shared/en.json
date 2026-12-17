@@ -128,6 +128,9 @@
         "one": "The selected option for {{controls}} is no longer available — the default option is used",
         "other": "The selected options for {{controls}} are no longer available — the default options are used"
       }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "Couldn't read the reply aloud"
     }
   }
 }

@@ -129,6 +129,9 @@
         "few": "Opțiunile selectate pentru {{controls}} nu mai sunt disponibile — se folosesc opțiunile implicite",
         "other": "Opțiunile selectate pentru {{controls}} nu mai sunt disponibile — se folosesc opțiunile implicite"
       }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "Răspunsul nu a putut fi citit cu voce tare"
     }
   }
 }

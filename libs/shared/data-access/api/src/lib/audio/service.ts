@@ -12,8 +12,9 @@ export class AudioService {
 
   // NOTE: The server answers with the audio file itself (MP3 for the OpenAI engine), and an error with JSON: it is
   // decoded so the api-client reads its detail and status as for any other request
-  public async createSpeech(request: CreateSpeechRequest): Promise<ArrayBuffer> {
+  public async createSpeech(request: CreateSpeechRequest, signal?: AbortSignal): Promise<ArrayBuffer> {
     return getApiService().post<ArrayBuffer>(`${audioApiConfig.route}/speech`, instanceToPlain(request), {
+      signal,
       responseType: 'arraybuffer',
       transformResponse: (data: ArrayBuffer, headers) =>
         String(headers['content-type']).includes('json') ? JSON.parse(new TextDecoder().decode(data)) : data,
