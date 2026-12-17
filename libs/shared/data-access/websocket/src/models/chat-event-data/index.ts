@@ -8,3 +8,5 @@ export * from './chat-status-data';
 export * from './chat-message-error-data';
 export * from './chat-files-data';
 export * from './chat-message-follow-ups-data';
+export * from './elicitation-request-data';
+export * from './interaction-done-data';

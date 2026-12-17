@@ -11,7 +11,9 @@ import { SuggestChangeInput } from '@open-webui-react-native/mobile/chat/feature
 import { useEditMessage } from '@open-webui-react-native/mobile/chat/features/use-edit-message';
 import { useSendMessage } from '@open-webui-react-native/mobile/chat/features/use-send-message';
 import { useSuggestChange } from '@open-webui-react-native/mobile/chat/features/use-suggest-change';
+import { voiceModeState$ } from '@open-webui-react-native/mobile/chat/features/voice-mode-modal';
 import { speechStreamingService } from '@open-webui-react-native/mobile/shared/data-access/speech-streaming-service';
+import { useInAppPurchasesContext } from '@open-webui-react-native/mobile/shared/features/in-app-purchases-provider';
 import { useAttachedFiles } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
@@ -27,10 +29,12 @@ import {
   chatApi,
   ChatGenerationOption,
   chatQueriesKeys,
+  leaveElicitationChat,
   createMessagesList,
   getPendingToolCall,
   isFeaturePermitted,
   isTemporaryChatId,
+  setElicitationChatOnScreen,
   usersApi,
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
@@ -39,6 +43,7 @@ import { useSubscribeToQueryCache } from '@open-webui-react-native/shared/data-a
 import { webSocketConfig, webSocketState$ } from '@open-webui-react-native/shared/data-access/websocket';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { useAppStateChange } from '@open-webui-react-native/shared/utils/use-app-state-change';
+import { ElicitationSheet } from './components/elicitation-sheet';
 import { ActiveInputMode } from './enums';
 import { patchNewChat, requestStoreReview } from './utils';
 
@@ -54,6 +59,7 @@ interface ChatProps {
 export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: ChatProps): ReactElement {
   const translate = useTranslation('CHAT.CHAT');
   const translateRegeneratePrompt = useTranslation('CHAT.AI_MESSAGE_ACTIONS.REGENERATE_MESSAGE_ACTION_SHEET');
+  const { handleNewChatReplyFinished } = useInAppPurchasesContext();
 
   const [isInputFocusing, setIsInputFocusing] = useState(false); //NOTE: Needs to avoid ChatBottomButton jumping when auto-scrolling after focus
 
@@ -61,6 +67,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const speakingMessageId = useSelector(speechStreamingService.speakingMessageId$);
   const isSocketConnected = useSelector(webSocketState$.isSocketConnected);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
+  const isVoiceModeVisible = useSelector(voiceModeState$.isVisible);
   const { data: userSettings } = usersApi.useGetUserSettings();
   const isMessageQueueEnabled = userSettings?.ui.enableMessageQueue ?? true;
 
@@ -176,6 +183,15 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       }
     },
   });
+
+  // NOTE: As on the web, leaving the chat cancels its questions; on focus, since pushed screens keep it mounted.
+  useFocusEffect(
+    useCallback(() => {
+      setElicitationChatOnScreen(chatId);
+
+      return () => leaveElicitationChat(chatId);
+    }, [chatId]),
+  );
 
   // NOTE: Pushed screens keep the chat mounted, so reading aloud stops on blur too
   useFocusEffect(useCallback(() => () => void speechStreamingService.stopContentSpeaking(), [chatId]));
@@ -312,12 +328,16 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     }
   }, [isFocused, speakingMessageId, messages]);
 
+  // NOTE: A failed reply also ends with `done`, but it must not count as the new chat here:
+  // asking for support (or a store review) right after an error, and spending the one showing
+  // on it, is the wrong moment. A successful retry in this chat still reports, once.
   useEffect(() => {
-    if (isNewChat && !firstMessageGeneratedRef.current && isAssistantMessage && currentMessage.done) {
+    if (isNewChat && !firstMessageGeneratedRef.current && isAssistantMessage && currentMessage.done && !hasFailed) {
       firstMessageGeneratedRef.current = true;
       requestStoreReview(chatId);
+      handleNewChatReplyFinished(chatId);
     }
-  }, [isNewChat, chatId, currentMessage?.done, isAssistantMessage]);
+  }, [isNewChat, chatId, currentMessage?.done, isAssistantMessage, hasFailed, handleNewChatReplyFinished]);
 
   return (
     <Fragment>
@@ -403,6 +423,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
           )}
         </View>
       </AppKeyboardStickyView>
+      {/* NOTE: Voice mode covers the screen and shows the question in its own sheet. */}
+      {!isVoiceModeVisible && <ElicitationSheet chatId={chatId} />}
     </Fragment>
   );
 }
