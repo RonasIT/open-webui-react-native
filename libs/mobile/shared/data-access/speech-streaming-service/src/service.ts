@@ -48,6 +48,8 @@ class SpeechStreamingService {
   private voiceLanguage?: string;
   private voices?: Array<Speech.Voice>;
   private stopServerAudio?: () => void;
+  // NOTE: Aborts the speech request in flight, so a reply stopped or replaced gets no api-client toast
+  private abortServerSpeech?: () => void;
 
   constructor() {
     this.spokenText = '';
@@ -88,6 +90,7 @@ class SpeechStreamingService {
     this.spokenText = '';
     this.queue = [];
     this.stopServerAudio?.();
+    this.abortServerSpeech?.();
     await Speech.stop();
     this.isProcessingQueue = false;
   };
@@ -257,7 +260,7 @@ class SpeechStreamingService {
   };
 
   // NOTE: The next piece is requested while the current one plays, so it is ready when the current one ends; a stop
-  // lets the request in flight finish but sends no new one
+  // aborts the request in flight
   private speakWithServer = async (
     text: string,
     voice: string,
@@ -266,16 +269,20 @@ class SpeechStreamingService {
   ): Promise<void> => {
     const parts = getServerSpeechParts(prepareSpeakableText(text), splitOn);
     const isCurrent = (): boolean => generation === this.speechGeneration;
+    const abortController = new AbortController();
+    this.abortServerSpeech = () => abortController.abort();
+    const fetchPart = (index: number): Promise<File> =>
+      this.fetchSpeechFile(parts[index], voice, generation, index, abortController.signal);
 
     try {
       await setAudioModeAsync({ playsInSilentMode: true });
-      let file = parts[0] && isCurrent() ? await this.fetchSpeechFile(parts[0], voice, generation, 0) : undefined;
+      let file = parts[0] && isCurrent() ? await fetchPart(0) : undefined;
 
       for (let index = 1; file; index++) {
         // NOTE: A failed request for the next piece stops the piece that plays: no sound after the failure
         const [nextFile] = await Promise.allSettled([
           isCurrent() && index < parts.length
-            ? this.fetchSpeechFile(parts[index], voice, generation, index).catch((error) => {
+            ? fetchPart(index).catch((error) => {
                 if (isCurrent()) {
                   this.stopServerAudio?.();
                 }
@@ -311,8 +318,14 @@ class SpeechStreamingService {
   };
 
   // NOTE: Named by the reply and the piece, so the next piece never overwrites the one that plays
-  private fetchSpeechFile = async (input: string, voice: string, generation: number, index: number): Promise<File> => {
-    const audio = await audioService.createSpeech(new CreateSpeechRequest({ input, voice }));
+  private fetchSpeechFile = async (
+    input: string,
+    voice: string,
+    generation: number,
+    index: number,
+    signal: AbortSignal,
+  ): Promise<File> => {
+    const audio = await audioService.createSpeech(new CreateSpeechRequest({ input, voice }), signal);
     // NOTE: Always .mp3, which the OpenAI engine returns; an engine that answers in another format may need the
     // response's content type here
     const file = new File(Paths.cache, `speech-${generation}-${index}.mp3`);
