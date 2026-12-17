@@ -308,8 +308,7 @@ class SpeechStreamingService {
     }
   };
 
-  // NOTE: Named by the reply and the piece, so the next piece never overwrites the one that plays
-  // NOTE: As the web app: the model's voice, then the person's, then the admin's
+  // NOTE: The web app's order: model, person, admin; another order reads with a different voice than the web
   private getServerVoice(modelId: string, adminVoice: string): string {
     const modelVoice = queryClient
       .getQueryData<Array<AIModel>>(modelsApiConfig.getModelsQueryKey)
@@ -318,13 +317,14 @@ class SpeechStreamingService {
     // NOTE: A Kokoro voice is not the server's; a voice chosen before the admin changed the default no longer applies
     const userVoice =
       userTts?.engine !== UserTtsEngine.BROWSER_KOKORO && userTts?.defaultVoice === adminVoice
-        ? userTts.voice
+        ? userTts?.voice
         : undefined;
 
     // NOTE: `||`, not `??`: an empty voice must fall back to the next one, not be sent as is
     return modelVoice || userVoice || adminVoice;
   }
 
+  // NOTE: Named by the reply and the piece, so the next piece never overwrites the one that plays
   private fetchSpeechFile = async (input: string, voice: string, generation: number, index: number): Promise<File> => {
     const audio = await audioService.createSpeech(new CreateSpeechRequest({ input, voice }));
     // NOTE: Always .mp3, which the OpenAI engine returns; an engine that answers in another format may need the
