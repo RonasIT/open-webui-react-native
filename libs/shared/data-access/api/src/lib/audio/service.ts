@@ -11,10 +11,9 @@ export class AudioService {
   }
 
   // NOTE: The server answers with the audio file itself (MP3 for the OpenAI engine), and an error with JSON: it is
-  // decoded so its detail can be read. `skipToast` because read aloud shows one toast per reply
+  // decoded so the api-client reads its detail and status as for any other request
   public async createSpeech(request: CreateSpeechRequest): Promise<ArrayBuffer> {
     return getApiService().post<ArrayBuffer>(`${audioApiConfig.route}/speech`, instanceToPlain(request), {
-      params: { skipToast: true },
       responseType: 'arraybuffer',
       transformResponse: (data: ArrayBuffer, headers) =>
         String(headers['content-type']).includes('json') ? JSON.parse(new TextDecoder().decode(data)) : data,

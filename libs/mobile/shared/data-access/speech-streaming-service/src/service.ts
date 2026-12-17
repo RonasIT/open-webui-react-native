@@ -14,7 +14,6 @@ import {
   UserSettings,
   usersApiConfig,
 } from '@open-webui-react-native/shared/data-access/api';
-import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
@@ -289,17 +288,15 @@ class SpeechStreamingService {
         file = nextFile.value;
       }
     } catch (error) {
-      // NOTE: The api-client has already reported a failed request; the rest of the reply is not requested
+      // NOTE: The api-client has already shown and reported a failed request that got an answer; the rest of the reply
+      // is not requested
       if (!isAxiosError(error)) {
         Sentry.captureException(error);
       }
 
-      // NOTE: A reply stopped or replaced while its request was in flight gets no toast
-      if (isCurrent()) {
-        const detail = isAxiosError<ApiErrorData>(error) ? error.response?.data?.detail : undefined;
-        ToastService.showError(
-          typeof detail === 'string' ? detail : i18n.t('SHARED.SPEECH_STREAMING_SERVICE.TEXT_CANNOT_READ_ALOUD'),
-        );
+      // NOTE: With no answer the api-client shows nothing; a reply stopped or replaced meanwhile gets no toast
+      if (isCurrent() && !(isAxiosError(error) && error.response)) {
+        ToastService.showError(i18n.t('SHARED.SPEECH_STREAMING_SERVICE.TEXT_CANNOT_READ_ALOUD'));
       }
     } finally {
       if (isCurrent()) {
