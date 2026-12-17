@@ -51,7 +51,7 @@ export function useOauthNativeJar({
         await cookieService.setAccessPass(apiUrl, accessPassValue);
 
         if (writeGeneration !== androidWriteGeneration.current) {
-          await cookieService.clearOauthJar();
+          await cookieService.clearNativeJar();
 
           return;
         }
@@ -59,7 +59,7 @@ export function useOauthNativeJar({
         const stored = await cookieService.getAccessPass(apiUrl);
 
         if (writeGeneration !== androidWriteGeneration.current) {
-          await cookieService.clearOauthJar();
+          await cookieService.clearNativeJar();
 
           return;
         }
@@ -96,11 +96,11 @@ export function useOauthNativeJar({
       }
 
       shouldClearJarOnClose.current = false;
-      void cookieService.clearOauthJar();
+      void cookieService.clearNativeJar();
 
       // NOTE: iOS copies the WebView jar back into the native one from an async callback that can
-      // land after the first clear. Repeat so a later socket reconnect finds the jar empty.
-      const clearTimer = setInterval(() => void cookieService.clearOauthJar(), 100);
+      // land after the first clear, even between the socket's own clear and its handshake. Repeat for a while.
+      const clearTimer = setInterval(() => void cookieService.clearNativeJar(), 100);
       const stopTimer = setTimeout(() => clearInterval(clearTimer), 500);
 
       return () => {
@@ -122,7 +122,7 @@ export function useOauthNativeJar({
         }
 
         if (isCancelled) {
-          await cookieService.clearOauthJar();
+          await cookieService.clearNativeJar();
 
           return;
         }
@@ -148,7 +148,7 @@ export function useOauthNativeJar({
   useEffect(() => {
     function clearJarIfStillOpen(): void {
       if (shouldClearJarOnClose.current) {
-        void cookieService.clearOauthJar();
+        void cookieService.clearNativeJar();
       }
     }
 

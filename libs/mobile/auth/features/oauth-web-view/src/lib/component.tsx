@@ -59,7 +59,8 @@ export function OauthWebView({
   onMfaChallenge,
 }: OauthWebViewProps): ReactElement {
   const translate = useTranslation('AUTH.SIGN_IN.OAUTH_WEB_VIEW_MODAL');
-  const webViewRef = useRef<WebView>(null);
+  // NOTE: react-native-webview 14 defaults the generic to `undefined`, which makes its props `never`.
+  const webViewRef = useRef<WebView<object>>(null);
   const isTokenCaptured = useRef(false);
   const captureTokenTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -249,9 +250,7 @@ export function OauthWebView({
       setIsPageLoading(true);
       setIsProcessing(false);
       setIsOnProviderPage(false);
-      setWebViewSource(
-        buildWebViewSource(startsOnAndroidBlankPage ? 'about:blank' : loginUrl, serverHeaders),
-      );
+      setWebViewSource(buildWebViewSource(startsOnAndroidBlankPage ? 'about:blank' : loginUrl, serverHeaders));
     }
 
     return clearCaptureTimeout;

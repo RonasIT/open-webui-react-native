@@ -3,6 +3,7 @@ import {
   AccessPermission,
   Group,
   PrincipalType,
+  TeamInfo,
   UserInfo,
 } from '@open-webui-react-native/shared/data-access/api';
 import { AccessListItem } from '../types';
@@ -10,20 +11,24 @@ import { AccessListItem } from '../types';
 interface BuildAccessListArgs {
   grants: Array<AccessGrant>;
   groups: Array<Group>;
+  teams: Array<TeamInfo>;
   users: Array<UserInfo>;
 }
 
 const getPrincipalName = (
   { principalType, principalId }: AccessGrant,
-  groups: Array<Group>,
-  users: Array<UserInfo>,
-): string => {
-  const principals = principalType === PrincipalType.GROUP ? groups : users;
+  { groups, teams, users }: Omit<BuildAccessListArgs, 'grants'>,
+): string | undefined => {
+  const principalsByType: Partial<Record<PrincipalType, Array<Group | TeamInfo | UserInfo>>> = {
+    [PrincipalType.GROUP]: groups,
+    [PrincipalType.TEAM]: teams,
+    [PrincipalType.USER]: users,
+  };
 
-  return principals.find((principal) => principal.id === principalId)?.name ?? principalId;
+  return (principalsByType[principalType] ?? []).find((principal) => principal.id === principalId)?.name;
 };
 
-export const buildAccessList = ({ grants, groups, users }: BuildAccessListArgs): Array<AccessListItem> => {
+export const buildAccessList = ({ grants, ...principals }: BuildAccessListArgs): Array<AccessListItem> => {
   const items: Array<AccessListItem> = [];
 
   grants.forEach((grant) => {
@@ -41,9 +46,17 @@ export const buildAccessList = ({ grants, groups, users }: BuildAccessListArgs):
       return;
     }
 
+    const name = getPrincipalName(grant, principals);
+
+    // NOTE: A team the server no longer returns (Teams turned off, or the team deleted) is hidden,
+    // as the web folder overview does; its grant is kept and saved back untouched.
+    if (!name && grant.principalType === PrincipalType.TEAM) {
+      return;
+    }
+
     items.push({
       id: grant.principalId,
-      name: getPrincipalName(grant, groups, users),
+      name: name ?? grant.principalId,
       principalType: grant.principalType,
       permission: grant.permission,
     });

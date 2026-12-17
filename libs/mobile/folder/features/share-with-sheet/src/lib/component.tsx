@@ -51,7 +51,7 @@ export function ShareWithSheet({ onAdd, ref, ...props }: ShareWithSheetProps): R
 
   const { query, setQuery, debouncedQuery } = useDebouncedQuery({ delay: 300 });
 
-  // NOTE: Open WebUI drops (0.10.0–0.12.3) or rejects with 403 (0.12.4+) grants to an audience these deny.
+  // NOTE: Open WebUI drops (0.12.0–0.12.3) or rejects with 403 (0.12.4+) grants to an audience these deny.
   const canShareWithGroups = isFeaturePermitted('accessGrants', 'allowGroups', true);
   const canShareWithUsers = isFeaturePermitted('accessGrants', 'allowUsers', true);
 

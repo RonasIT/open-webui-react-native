@@ -53,7 +53,7 @@ class CookieService {
 
   // NOTE: The whole jar: a sign-in WebView can leave any server cookie here, and iOS adds jar cookies to every
   // socket connect's Cookie header after a comma, which breaks the pass.
-  public async clearOauthJar(): Promise<void> {
+  public async clearNativeJar(): Promise<void> {
     try {
       await NitroCookies.clearAll();
 
@@ -62,7 +62,7 @@ class CookieService {
       }
     } catch (error) {
       Sentry.withScope((scope) => {
-        scope.setTag('cookie.operation', 'clearOauthJar');
+        scope.setTag('cookie.operation', 'clearNativeJar');
         Sentry.captureException(error);
       });
     }

@@ -1,5 +1,5 @@
-import { ReactElement, Ref, useState, useEffect } from 'react';
-import { Platform, TextInput, TextInputProps } from 'react-native';
+import { ReactElement, Ref, useEffect, useRef, useState } from 'react';
+import { Platform, Pressable, TextInput, TextInputProps } from 'react-native';
 import { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { IconButton } from '../icon-button';
@@ -41,6 +41,7 @@ export const FloatedLabelInput = ({
   ...inputProps
 }: FloatedLabelInputProps): ReactElement => {
   const isIos = Platform.OS === 'ios';
+  const inputRef = useRef<TextInput>(null);
 
   const labelTop = useSharedValue(16);
   const labelLeft = useSharedValue(0);
@@ -73,6 +74,24 @@ export const FloatedLabelInput = ({
     onBlur?.(e);
   };
 
+  // NOTE: Android's native text input ignores hitSlop, so the label and the padding above the text
+  // are not tappable; the container focuses the input instead.
+  const handleContainerPress = (): void => {
+    if (!disabled) {
+      inputRef.current?.focus();
+    }
+  };
+
+  const setInputRef = (instance: TextInput | null): void => {
+    inputRef.current = instance;
+
+    if (typeof ref === 'function') {
+      ref(instance);
+    } else if (ref) {
+      ref.current = instance;
+    }
+  };
+
   useEffect(() => {
     labelTop.value = withTiming(isLabelFloated ? 4 : 16, { duration: 180 });
     labelLeft.value = withTiming(isLabelFloated ? 4 : 0, { duration: 180 });
@@ -93,7 +112,9 @@ export const FloatedLabelInput = ({
           </AppText>
         </AnimatedView>
       )}
-      <View
+      <Pressable
+        accessible={false}
+        onPress={handleContainerPress}
         className={cn(
           baseClasses.containerClasses,
           isFocused && 'border-brand-primary bg-background-primary',
@@ -102,7 +123,7 @@ export const FloatedLabelInput = ({
           className,
         )}>
         <TextInput
-          ref={ref}
+          ref={setInputRef}
           value={value}
           className={cn(
             baseClasses.textClasses,
@@ -116,11 +137,10 @@ export const FloatedLabelInput = ({
           placeholder={isLabelFloated ? placeholder : undefined}
           onFocus={handleFocus}
           onBlur={handleBlur}
-          hitSlop={{ top: 40 }}
           {...inputProps}
         />
         {accessoryRightComponent}
-      </View>
+      </Pressable>
       {(error || helperText) && (
         <AppText className={cn('text-sm-sm sm:text-sm', error ? 'text-status-danger' : 'text-text-secondary')}>
           {error || helperText}

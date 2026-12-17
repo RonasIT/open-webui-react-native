@@ -20,7 +20,7 @@ export function resolveDefaultGenerationOptions({
   availableOptions,
 }: ResolveDefaultGenerationOptionsArgs): Array<ChatGenerationOption> {
   const meta = model?.info?.meta;
-  // NOTE: Open WebUI 0.10.0–0.12.4 needs the capability set explicitly, 0.12.5+ counts an unset one
+  // NOTE: Open WebUI 0.12.0–0.12.4 needs the capability set explicitly, 0.12.5+ counts an unset one
   // as supported; remove with 0.12.4 support.
   const isUnsetCapabilitySupported = isServerVersionAtLeast('0.12.5');
 

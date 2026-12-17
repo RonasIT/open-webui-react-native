@@ -252,7 +252,7 @@
     },
     "ATTACHED_CHAT_ITEMS": {
       "TEXT_FILE": "File",
-      "TEXT_UPLOAD_FAILED": "Upload failed",
+      "TEXT_ATTACH_FAILED": "Failed to attach",
       "ATTACHED_CONTEXT_ITEM": {
         "TEXT_COLLECTION": "Collection",
         "TEXT_WEBPAGE": "Webpage",
@@ -262,6 +262,30 @@
     },
     "ATTACHED_IMAGE_ITEM": {
       "TEXT_UPLOAD_FAILED": "Upload failed"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "Input requested",
+      "TEXT_REQUIRED": "required",
+      "TEXT_UNSUPPORTED_INPUT_FORMAT": "Unsupported input format",
+      "BUTTON_SUBMIT": "Submit",
+      "BUTTON_DECLINE": "Decline",
+      "BUTTON_CANCEL": "Cancel",
+      "TEXT_OPEN_LINK": "Open this link to continue:"
+    },
+    "ELICITATION_FIELD_ERROR": {
+      "ERROR_REQUIRED": "This field is required",
+      "ERROR_TOO_SHORT": {
+        "one": "At least {{count}} character",
+        "other": "At least {{count}} characters"
+      },
+      "ERROR_INVALID_EMAIL": "Enter an email address",
+      "ERROR_INVALID_DATE": "Enter a date as YYYY-MM-DD",
+      "ERROR_BELOW_MINIMUM": "Must be at least {{value}}",
+      "ERROR_ABOVE_MAXIMUM": "Must be at most {{value}}",
+      "ERROR_NOT_A_NUMBER": "Enter a number",
+      "ERROR_NOT_A_WHOLE_NUMBER": "Enter a whole number",
+      "ERROR_TOO_FEW_CHOICES": "Choose at least {{count}}",
+      "ERROR_TOO_MANY_CHOICES": "Choose at most {{count}}"
     }
   }
 }

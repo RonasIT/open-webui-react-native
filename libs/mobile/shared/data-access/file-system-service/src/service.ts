@@ -103,7 +103,7 @@ export class FileSystemService {
 
   private createTemporaryFile(fileName: string, content: string, extension: FileExtension): string {
     const file = new File(this._cacheDirectory, `${fileName}.${extension}`);
-    file.write(content);
+    file.writeSync(content);
 
     return file.uri;
   }

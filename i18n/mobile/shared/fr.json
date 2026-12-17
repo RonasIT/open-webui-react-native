@@ -50,9 +50,6 @@
       "TEXT_COPIED_TO_CLIPBOARD": "Copié dans le presse-papiers",
       "TEXT_COPY": "Copier"
     },
-    "SOCKET_SERVICE": {
-      "TEXT_CONNECTION_ERROR": "Erreur de connexion"
-    },
     "IMAGE_PICKER_SERVICE": {
       "TEXT_ACCESS_DENIED": "Accès refusé"
     },

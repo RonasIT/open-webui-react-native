@@ -88,7 +88,7 @@ export function AttachedChatItems({
           <AttachedFileItem
             key={item.file.id}
             file={item.file}
-            subtitle={isProcessFailed ? translate('TEXT_UPLOAD_FAILED') : subtitle}
+            subtitle={isProcessFailed ? translate('TEXT_ATTACH_FAILED') : subtitle}
             isLoading={processStatus === FileProcessStatus.PENDING || processStatus === FileProcessStatus.PROCESSING}
             hasError={isProcessFailed}
             onDeleteFilePress={onDeleteItemPress}

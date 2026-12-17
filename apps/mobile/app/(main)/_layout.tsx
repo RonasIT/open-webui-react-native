@@ -8,7 +8,7 @@ import { ReactElement } from 'react';
 
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export const unstable_settings = {
-  initialRouteName: navigationConfig.main.chat.index,
+  anchor: navigationConfig.main.chat.index,
 };
 
 export default function MainLayout(): ReactElement {

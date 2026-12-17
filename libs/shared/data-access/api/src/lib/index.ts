@@ -13,3 +13,4 @@ export * from './retrieval';
 export * from './tasks';
 export * from './supabase';
 export * from './tools';
+export * from './teams';

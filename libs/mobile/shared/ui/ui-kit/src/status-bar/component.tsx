@@ -1,12 +1,5 @@
 import { ReactElement } from 'react';
-import { StatusBar as RNStatusBar, StatusBarProps as RNStatusBarProps } from 'react-native';
-import { withClassNameInterop } from '@open-webui-react-native/mobile/shared/ui/styles';
-
-withClassNameInterop(RNStatusBar, ['backgroundColor']);
-
-export interface StatusBarProps extends RNStatusBarProps {
-  className?: string;
-}
+import { StatusBar as RNStatusBar, StatusBarProps } from 'react-native';
 
 const StatusBar = (props: StatusBarProps): ReactElement => <RNStatusBar {...props} />;
 

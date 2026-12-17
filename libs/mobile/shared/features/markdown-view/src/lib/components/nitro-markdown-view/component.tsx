@@ -4,8 +4,9 @@ import { CitationPrefix } from '@open-webui-react-native/mobile/chat/features/us
 import { CodeBlock } from '@open-webui-react-native/mobile/shared/ui/code-block';
 import { colors, rem, useColorScheme } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { MathSvg, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { AppMarkdownViewProps } from '../../types/app-markdown-view-props';
-import { getDiagramLanguage, getOpenFenceBody, isOpenFenceContent, normalizeMathDelimiters, openLink } from '../../utils';
+import { getDiagramLanguage, getOpenFenceBody, isOpenFenceContent, normalizeMathDelimiters } from '../../utils';
 import { DiagramBlock } from '../diagram-block';
 import { MarkdownImage } from '../markdown-image';
 import { MathBlock } from '../math-block';

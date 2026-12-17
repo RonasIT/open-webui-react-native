@@ -50,9 +50,6 @@
       "TEXT_COPIED_TO_CLIPBOARD": "已复制到剪贴板",
       "TEXT_COPY": "复制"
     },
-    "SOCKET_SERVICE": {
-      "TEXT_CONNECTION_ERROR": "连接错误"
-    },
     "IMAGE_PICKER_SERVICE": {
       "TEXT_ACCESS_DENIED": "访问被拒绝"
     },

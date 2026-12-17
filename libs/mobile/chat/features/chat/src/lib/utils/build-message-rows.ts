@@ -34,7 +34,7 @@ const buildReasoningView = (
   text: getPartsText(item.summary?.length ? item.summary : item.content).trim(),
 });
 
-// NOTE: Rows come from `output` (Open WebUI 0.11.0+); `<details>` blocks in the text are the fallback for older chats.
+// NOTE: Rows come from `output`; `<details>` blocks in the text are the fallback for chats saved by older servers.
 export const buildMessageRows = (
   message: Message,
   detailsBlocks: Array<DetailsBlock>,

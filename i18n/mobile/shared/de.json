@@ -50,9 +50,6 @@
       "TEXT_COPIED_TO_CLIPBOARD": "In die Zwischenablage kopiert",
       "TEXT_COPY": "Kopieren"
     },
-    "SOCKET_SERVICE": {
-      "TEXT_CONNECTION_ERROR": "Verbindungsfehler"
-    },
     "IMAGE_PICKER_SERVICE": {
       "TEXT_ACCESS_DENIED": "Zugriff verweigert"
     },

@@ -1,6 +1,6 @@
 import { FlashList, ListRenderItem, ViewToken } from '@shopify/flash-list';
-import React, { ReactElement, useCallback, useEffect, useRef } from 'react';
-import { Modal, ModalProps, Platform } from 'react-native';
+import React, { ReactElement, useCallback, useEffect, useRef, useState } from 'react';
+import { GestureResponderEvent, Modal, ModalProps, Platform } from 'react-native';
 import { GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useImageDownloader } from '@open-webui-react-native/mobile/shared/data-access/media-library-service';
 import { useSwipeToClose } from '@open-webui-react-native/mobile/shared/features/use-swipe-to-close';
@@ -33,6 +33,12 @@ export function ImagePreviewModal({
   const isAndroid = Platform.OS === 'android';
   const listRef = useRef<React.ComponentRef<typeof FlashList<AttachedImageWithIndex>>>(null);
   const activeIndexRef = useRef<number>(initialIndex ?? 0);
+  const [isScrollEnabled, setIsScrollEnabled] = useState(true);
+
+  // NOTE: on Android the list's native scroll takes a pinch from the zoom, so it is off while two fingers are down.
+  const handleTouchesChange = ({ nativeEvent }: GestureResponderEvent): void => {
+    setIsScrollEnabled(nativeEvent.touches.length < 2);
+  };
 
   const handleViewableItemsChanged = useCallback(
     ({ viewableItems }: { viewableItems: Array<ViewToken<AttachedImageWithIndex>> }) => {
@@ -81,7 +87,11 @@ export function ImagePreviewModal({
       {...modalProps}>
       <GestureHandlerRootView>
         <GestureDetector gesture={panGesture}>
-          <AnimatedView style={animatedOpacityStyles} className='flex-1 bg-black'>
+          <AnimatedView
+            style={animatedOpacityStyles}
+            className='flex-1 bg-black'
+            onTouchStart={handleTouchesChange}
+            onTouchEnd={handleTouchesChange}>
             <View
               className={cn(
                 'absolute flex-row w-full left-0 right-0 top-safe px-16 items-center justify-between z-10',
@@ -108,7 +118,7 @@ export function ImagePreviewModal({
               renderItem={renderItem}
               horizontal
               pagingEnabled
-              scrollEnabled
+              scrollEnabled={isScrollEnabled}
               initialScrollIndex={initialIndex}
               showsHorizontalScrollIndicator={false}
               onViewableItemsChanged={handleViewableItemsChanged}

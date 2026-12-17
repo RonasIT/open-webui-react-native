@@ -50,9 +50,6 @@
       "TEXT_COPIED_TO_CLIPBOARD": "Copiado para a área de transferência",
       "TEXT_COPY": "Copiar"
     },
-    "SOCKET_SERVICE": {
-      "TEXT_CONNECTION_ERROR": "Erro de conexão"
-    },
     "IMAGE_PICKER_SERVICE": {
       "TEXT_ACCESS_DENIED": "Acesso negado"
     },

@@ -6,3 +6,8 @@ export * from './tool-call-resolve-action';
 export * from './tool-call-status';
 export * from './tool-call-state';
 export * from './built-in-tool-name';
+export * from './elicitation-action';
+export * from './elicitation-field-kind';
+export * from './elicitation-text-format';
+export * from './elicitation-option-key';
+export * from './elicitation-value-error';

@@ -3,6 +3,7 @@ import { LanguageCode, MarkdownRenderer } from './enums';
 export const constants = {
   defaultLocale: LanguageCode.ENGLISH,
   defaultMarkdownRenderer: MarkdownRenderer.DEFAULT,
+  privacyPolicyUrl: 'https://github.com/RonasIT/open-webui-react-native/blob/main/PRIVACY_POLICY.md',
   supportEmail: 'openmobileui@ronasit.com',
 };
 

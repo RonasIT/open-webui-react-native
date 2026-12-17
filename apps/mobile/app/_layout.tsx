@@ -2,6 +2,8 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useSelector } from '@legendapp/state/react';
 import { AccessPassExpiredSheet } from '@open-webui-react-native/mobile/auth/features/access-pass-expired-sheet';
 import { CustomHeadersRejectedSheet } from '@open-webui-react-native/mobile/auth/features/custom-headers-rejected-sheet';
+import { ServerUpdateNeededSheet } from '@open-webui-react-native/mobile/auth/features/server-update-needed-sheet';
+import { InAppPurchasesProvider } from '@open-webui-react-native/mobile/shared/features/in-app-purchases-provider';
 import { DiagramRenderer } from '@open-webui-react-native/mobile/shared/features/markdown-view';
 import { ToastProvider } from '@open-webui-react-native/mobile/shared/features/toast';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
@@ -140,7 +142,7 @@ SplashScreen.preventAutoHideAsync();
 
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export const unstable_settings = {
-  initialRouteName: 'index',
+  anchor: 'index',
 };
 
 function App(): ReactElement | null {
@@ -175,11 +177,7 @@ function App(): ReactElement | null {
   return (
     <ThemeProvider value={navigationTheme}>
       <View className='bg-background-primary flex-1'>
-        <StatusBar
-          className='bg-background-primary'
-          barStyle={isDarkColorScheme ? 'light-content' : 'dark-content'}
-          translucent
-        />
+        <StatusBar barStyle={isDarkColorScheme ? 'light-content' : 'dark-content'} />
         <Stack>
           <Stack.Screen
             name='index'
@@ -193,6 +191,7 @@ function App(): ReactElement | null {
         <DiagramRenderer />
         <AccessPassExpiredSheet />
         <CustomHeadersRejectedSheet />
+        <ServerUpdateNeededSheet />
       </View>
     </ThemeProvider>
   );
@@ -236,7 +235,9 @@ function RootLayout(): ReactElement | null {
             }}>
             <ToastProvider>
               <BottomSheetModalProvider>
-                <App key={locale} />
+                <InAppPurchasesProvider>
+                  <App key={locale} />
+                </InAppPurchasesProvider>
               </BottomSheetModalProvider>
             </ToastProvider>
           </PersistQueryClientProvider>

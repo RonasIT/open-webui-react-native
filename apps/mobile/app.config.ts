@@ -67,7 +67,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
       playStoreUrl: `https://play.google.com/store/apps/details?id=${playStoreAppId}`,
       versionCode: appEnv.select({
         default: 15,
-        production: 59,
+        production: 60,
       }),
       adaptiveIcon: {
         foregroundImage: './assets/adaptive-icon.png',
@@ -115,6 +115,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
         {
           savePhotosPermission:
             'Open MobileUI saves photos to your library when you download images shared in chat conversations.',
+          granularPermissions: [],
         },
       ],
       [
@@ -134,6 +135,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
           project: 'react-native',
         },
       ],
+      'expo-iap',
       [
         'expo-build-properties',
         {
@@ -145,7 +147,6 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
         },
       ],
     ]),
-    newArchEnabled: true,
     extra,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } as any;

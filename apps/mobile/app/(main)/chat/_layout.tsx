@@ -1,3 +1,4 @@
+import { ElicitationSheet } from '@open-webui-react-native/mobile/chat/features/chat';
 import {
   VoiceModeModal,
   VoiceModeModalMethods,
@@ -11,7 +12,7 @@ import { ReactElement, useRef } from 'react';
 
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export const unstable_settings = {
-  initialRouteName: 'create',
+  anchor: navigationConfig.main.chat.create,
 };
 
 export default function ChatLayout(): ReactElement {
@@ -38,7 +39,11 @@ export default function ChatLayout(): ReactElement {
           options={{ animation: 'fade_from_bottom', animationDuration: 100 }}
         />
       </Stack>
-      <VoiceModeModal ref={voiceModeModalRef} onChatCreated={handleChatCreated} />
+      <VoiceModeModal
+        ref={voiceModeModalRef}
+        onChatCreated={handleChatCreated}
+        renderOverlay={({ chatId }) => !!chatId && <ElicitationSheet chatId={chatId} />}
+      />
     </VoiceModeModalContext.Provider>
   );
 }

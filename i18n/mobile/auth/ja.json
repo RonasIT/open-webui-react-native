@@ -7,6 +7,7 @@
       "BUTTON_CONTINUE": "続行",
       "TEXT_SERVER_UNREACHABLE": "サーバーに接続できません。アドレスと接続を確認してください。ローカル HTTP サーバーの場合は、アドレスの先頭に http:// を付けてください。",
       "TEXT_NOT_OPEN_WEBUI_SERVER": "サーバーは応答しましたが、Open WebUI サーバーではありません。アドレスを確認してください。",
+      "TEXT_SERVER_TOO_OLD": "このサーバーは Open WebUI {{version}} で動作しています。アプリには {{minVersion}} 以降が必要です。サーバーの更新を管理者に依頼してください。",
       "TEXT_CUSTOM_HEADERS_REJECTED": "サーバーがカスタムリクエストヘッダーを拒否しました。名前と値を確認してください。",
       "TEXT_SSO_MISCONFIGURED": "このサーバーではサインインが設定されていません。管理者にお問い合わせください。",
       "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "このサインイン方法はまだアプリでサポートされていません。別のサインイン方法をお試しください。",
@@ -145,6 +146,11 @@
       "TEXT_TITLE": "サーバーがリクエストを拒否しました",
       "TEXT_DESCRIPTION": "ヘッダーを確認してもう一度お試しください。Open WebUI へのサインインは維持されます。",
       "BUTTON_EDIT_HEADERS": "ヘッダーを編集",
+      "BUTTON_SIGN_OUT": "サインアウト"
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "TEXT_TITLE": "サーバーの更新が必要です",
+      "TEXT_DESCRIPTION": "このサーバーは Open WebUI {{version}} で動作しています。アプリには {{minVersion}} 以降が必要です。サーバーの更新を管理者に依頼してください。",
       "BUTTON_SIGN_OUT": "サインアウト"
     }
   }

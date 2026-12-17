@@ -10,7 +10,7 @@ export class ResponseStreamResponse {
   public output?: Array<ChatCompletionOutputItem>;
 }
 
-// NOTE: Payload of the `response:completion` socket event (Open WebUI 0.11.1+). It mirrors a
+// NOTE: Payload of the `response:completion` socket event. It mirrors a
 // Responses-API streaming event: `response.output_text.delta`, `response.output_item.added`,
 // `response.completed`, etc. Only the fields affecting the visible answer and reasoning are modelled —
 // the authoritative full `output` still arrives with the terminal `chat:completion` done event.

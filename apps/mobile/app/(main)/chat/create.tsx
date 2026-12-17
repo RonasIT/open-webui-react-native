@@ -15,7 +15,7 @@ import { withOfflineGuard } from '@open-webui-react-native/shared/features/netwo
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { router } from 'expo-router';
 import { ReactElement, useRef } from 'react';
-import { Keyboard, InteractionManager } from 'react-native';
+import { Keyboard } from 'react-native';
 
 export default function CreateChatScreen(): ReactElement {
   const translate = useTranslation('CHAT.CREATE_CHAT');
@@ -23,7 +23,7 @@ export default function CreateChatScreen(): ReactElement {
 
   const handleChatCreated = (id: string): void => {
     Keyboard.dismiss();
-    InteractionManager.runAfterInteractions(() => {
+    requestIdleCallback(() => {
       router.push(navigationConfig.main.chat.view({ id, isNewChat: 'true' }));
     });
   };

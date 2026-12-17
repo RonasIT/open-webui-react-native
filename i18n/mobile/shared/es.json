@@ -50,9 +50,6 @@
       "TEXT_COPIED_TO_CLIPBOARD": "Copiado al portapapeles",
       "TEXT_COPY": "Copiar"
     },
-    "SOCKET_SERVICE": {
-      "TEXT_CONNECTION_ERROR": "Error de conexión"
-    },
     "IMAGE_PICKER_SERVICE": {
       "TEXT_ACCESS_DENIED": "Acceso denegado"
     },

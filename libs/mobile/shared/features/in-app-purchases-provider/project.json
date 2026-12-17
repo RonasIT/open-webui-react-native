@@ -1,0 +1,9 @@
+{
+  "name": "mobile-shared-features-in-app-purchases-provider",
+  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/mobile/shared/features/in-app-purchases-provider/src",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:features", "app:mobile"],
+  "// targets": "to see all targets run: nx show project mobile-shared-features-in-app-purchases-provider --web",
+  "targets": {}
+}

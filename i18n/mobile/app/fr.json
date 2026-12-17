@@ -20,6 +20,7 @@
       "TEXT_LOGOUT": "Déconnexion",
       "TEXT_REPORT_A_BUG": "Signaler un bug",
       "TEXT_RATE_APP": "Noter l'application",
+      "TEXT_SUPPORT_THE_PROJECT": "Soutenir le projet",
       "TEXT_ARCHIVED_CHATS": "Discussions archivées",
       "TEXT_EXPORT_ALL_CHATS": "Exporter toutes les discussions",
       "TEXT_ARCHIVE_ALL": "Tout archiver",
@@ -75,12 +76,31 @@
         "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Joindre des captures d'écran ou une vidéo",
         "TEXT_ATTACHMENTS_LIMIT_REACHED": "Vous pouvez joindre jusqu'à {{count}} fichiers"
       },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Soutenir le projet",
+        "TEXT_THANK_YOU": "Merci de vouloir soutenir Open Mobile UI ! Même le plus petit pourboire compte beaucoup.",
+        "TEXT_PAYMENT_PENDING": "Le paiement est en attente de confirmation.",
+        "TEXT_TIP_RESTORED": "Votre pourboire précédent a été rétabli.",
+        "TEXT_TIP_RECOVERY_FAILED": "Impossible de rétablir votre pourboire précédent. Réessayez plus tard.",
+        "TEXT_SELECT_TIP": "Choisissez le pourboire qui vous convient le mieux",
+        "TEXT_TIP_SMALL": "Petit pourboire",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Un café pour l'équipe. Merci !",
+        "TEXT_TIP_MEDIUM": "Pourboire moyen",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Un déjeuner pour l'équipe. Merci !",
+        "TEXT_TIP_LARGE": "Gros pourboire",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Un grand merci à l'équipe.",
+        "TEXT_LOAD_ERROR": "Impossible de charger les options. Veuillez réessayer plus tard.",
+        "BUTTON_TRY_AGAIN": "Réessayer",
+        "BUTTON_NOT_THIS_TIME": "Pas cette fois",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Merci pour votre soutien !"
+      },
       "LANGUAGE_SHEET": {
         "TEXT_TITLE": "Langue"
       },
       "MARKDOWN_RENDERER_SHEET": {
         "TEXT_TITLE": "Moteur de rendu Markdown"
       },
+      "TEXT_PRIVACY_POLICY": "Politique de confidentialité",
       "TEXT_DELETE_ACCOUNT": "Supprimer le compte",
       "TEXT_DELETE_ACCOUNT_TITLE": "Voulez-vous vraiment supprimer votre compte ?",
       "TEXT_DELETE_ACCOUNT_MESSAGE": "Cette action entraînera une perte permanente de données si nous n’avons pas de nouvelles de votre part dans les 30 prochains jours.",
