@@ -75,12 +75,14 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const [isChatVisible, setIsChatVisible] = useState(false);
   const [activeInputMode, setActiveInputMode] = useState<ActiveInputMode | null>(null);
   const [inputRerenderKey, setInputRerenderKey] = useState(0);
-  const [queuedMessage, setQueuedMessage] = useState<{
-    inputValue: string;
-    options: Array<ChatGenerationOption>;
-    attachedItems: Array<AttachedListItem>;
-    attachedImages: Array<ImageData>;
-  } | null>(null);
+  const [queuedMessages, setQueuedMessages] = useState<
+    Array<{
+      inputValue: string;
+      options: Array<ChatGenerationOption>;
+      attachedItems: Array<AttachedListItem>;
+      attachedImages: Array<ImageData>;
+    }>
+  >([]);
 
   const isTemporaryChat = isTemporaryChatId(chatId);
 
@@ -145,7 +147,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     isAssistantMessage && !currentMessage.done && !isAwaitingToolApproval && !hasFailed && !isOfflineMode;
 
   // NOTE: With message queueing enabled, a generating response no longer force-disables the text input —
-  // the user can keep typing and submit the next message immediately (queued via `queuedMessage`). The
+  // the user can keep typing and submit the next message immediately (queued via `queuedMessages`). The
   // Stop button (isResponseGenerating prop below) still renders regardless, alongside the send button.
   const isComposerBlockedByGeneration = isResponseGenerating && !isMessageQueueEnabled;
 
@@ -263,12 +265,15 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       if (isResponseGenerating && isMessageQueueEnabled) {
         // NOTE: Snapshot attachments now — they're cleared by resetAttachments() below and must not
         // be re-read live when this queued message is flushed later.
-        setQueuedMessage({
-          inputValue,
-          options,
-          attachedItems: attachedItems.get(),
-          attachedImages: attachedImages.get(),
-        });
+        setQueuedMessages((queue) => [
+          ...queue,
+          {
+            inputValue,
+            options,
+            attachedItems: attachedItems.get(),
+            attachedImages: attachedImages.get(),
+          },
+        ]);
         ToastService.show(translate('TEXT_MESSAGE_QUEUED'));
       } else {
         sendMessage(inputValue, selectedModelId, options, attachedItems.get(), attachedImages.get());
@@ -309,17 +314,42 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   }, [isNewChat, isSuccess, chatId]);
 
   useEffect(() => {
-    if (!isResponseGenerating && !isOfflineMode && queuedMessage && selectedModelId) {
-      sendMessage(
-        queuedMessage.inputValue,
-        selectedModelId,
-        queuedMessage.options,
-        queuedMessage.attachedItems,
-        queuedMessage.attachedImages,
-      );
-      setQueuedMessage(null);
+    if (
+      isResponseGenerating ||
+      isAwaitingToolApproval ||
+      !isSocketConnected ||
+      isOfflineMode ||
+      isSending ||
+      !selectedModelId ||
+      !chat ||
+      queuedMessages.length === 0
+    ) {
+      return;
     }
-  }, [isResponseGenerating, isOfflineMode, queuedMessage, selectedModelId, sendMessage]);
+
+    const [queuedMessage, ...remainingQueuedMessages] = queuedMessages;
+
+    // NOTE: One message per reply: sendMessage patches an unfinished assistant placeholder, so
+    // isResponseGenerating turns true again and the rest wait for this reply to finish.
+    sendMessage(
+      queuedMessage.inputValue,
+      selectedModelId,
+      queuedMessage.options,
+      queuedMessage.attachedItems,
+      queuedMessage.attachedImages,
+    );
+    setQueuedMessages(remainingQueuedMessages);
+  }, [
+    isResponseGenerating,
+    isAwaitingToolApproval,
+    isSocketConnected,
+    isOfflineMode,
+    isSending,
+    queuedMessages,
+    selectedModelId,
+    chat,
+    sendMessage,
+  ]);
 
   // NOTE: Deleting, regenerating or switching a branch removes the message being read
   useEffect(() => {
