@@ -11,7 +11,7 @@ export const normalizeCitations = (sources: Array<MessageSource> = []): Array<Ci
       const distance = source.distances?.[index];
 
       const id = replace(
-        decodeURIComponent(metadata?.source ?? source.source?.id ?? 'N/A').replace(/\p{Emoji}/gu, ''),
+        (metadata?.source ?? source.source?.id ?? 'N/A').replace(/\p{Emoji}/gu, ''),
         /\s+/g,
         '',
       );

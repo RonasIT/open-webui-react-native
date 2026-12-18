@@ -9,7 +9,7 @@ export const prepareTextWithCitations = (text: string, citations: Array<Citation
 
     if (!citation) return match;
 
-    const filename = decodeURIComponent(citation.source.name ?? `${CitationPrefix.CITATION} ${index + 1}`);
+    const filename = citation.source.name ?? `${CitationPrefix.CITATION} ${index + 1}`;
 
     return `[${filename}](${CitationPrefix.CITATION}${citation.id})`;
   });
