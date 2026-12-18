@@ -15,6 +15,8 @@ class AppStorageService {
   // NOTE: The id of a renewal whose answer was lost: the same token is sent again only with the same id, or the server
   // takes it for a stolen token and ends the session.
   public refreshRequestId = new StorageItem('refreshRequestId', storage);
+  // NOTE: When the token expires, in seconds of this device's clock, which may differ from the server's.
+  public tokenExpiresAt = new StorageItem('tokenExpiresAt', storage);
   // NOTE: The Cloudflare Access pass with its server, as JSON; `authState$.accessPass` owns it.
   public accessPass = new StorageItem('accessPass', storage);
   // NOTE: The custom request headers with their server, as JSON; `authState$.customHeaders` owns it.

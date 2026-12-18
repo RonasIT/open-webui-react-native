@@ -4,7 +4,10 @@ import { isCloudflareAccessError } from './is-cloudflare-access-error';
 import { isOpenWebUiUnauthorized } from './is-open-webui-unauthorized';
 import type { AxiosError } from 'axios';
 
-const requestSentCustomHeaders = (config: InternalAxiosRequestConfig | undefined, headers: Array<CustomHeader>): boolean => {
+const requestSentCustomHeaders = (
+  config: InternalAxiosRequestConfig | undefined,
+  headers: Array<CustomHeader>,
+): boolean => {
   if (!config?.headers || !headers.length) {
     return false;
   }

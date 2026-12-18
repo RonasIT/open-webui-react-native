@@ -8,7 +8,7 @@ import {
   oauthProvidersConfig,
   SupportedOauthProvider,
 } from '@open-webui-react-native/shared/data-access/api';
-import { sessionService } from '@open-webui-react-native/shared/data-access/api-client';
+import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { oauthProviderIcons } from './config';
 
 interface OauthSignInProps {
@@ -38,7 +38,7 @@ export function OauthSignIn({ provider, providerName, onSuccess }: OauthSignInPr
   const handleToken = async (token: string): Promise<void> => {
     handleCloseModal();
 
-    await sessionService.signIn(token);
+    authState$.signIn(token);
     // NOTE: Lets `Stack.Protected` add the signed-in routes; a reset before that finds no `(main)` and fails.
     await new Promise<void>((resolve) => setTimeout(resolve, 100));
     onSuccess?.();

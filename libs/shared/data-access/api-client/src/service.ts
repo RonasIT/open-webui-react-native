@@ -1,6 +1,6 @@
 import { ApiService } from '@ronas-it/axios-api-client';
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
-import { AxiosError, AxiosHeaders, HttpStatusCode } from 'axios';
+import axios, { AxiosError, AxiosHeaders, HttpStatusCode, InternalAxiosRequestConfig } from 'axios';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { UserRole } from '@open-webui-react-native/shared/data-access/common';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
@@ -79,13 +79,16 @@ const onCustomHeadersRejected = (error: AxiosError): void => {
   authState$.isCustomHeadersRejected.set(true);
 };
 
+const readBearerToken = (config: InternalAxiosRequestConfig): string | undefined =>
+  AxiosHeaders.from(config.headers)
+    .get('Authorization')
+    ?.toString()
+    .replace(/^Bearer /, '');
+
 const setupInterceptors = (service: ApiService, apiUrl: string): void => {
   service.useInterceptors({
     // NOTE: Axios runs request interceptors last registered first: the renewal runs before the headers take the token.
-    request: [
-      [requestHeadersInterceptor(apiUrl)],
-      [sessionRenewalInterceptor(() => sessionService.renewExpiredSession())],
-    ],
+    request: [[requestHeadersInterceptor(apiUrl)], [sessionRenewalInterceptor(() => sessionService.renewIfExpiring())]],
     response: [
       [null, sentryErrorCatcherInterceptor()],
       [
@@ -93,8 +96,9 @@ const setupInterceptors = (service: ApiService, apiUrl: string): void => {
         unauthorizedInterceptor({
           publicEndpoints: apiConfig.auth.unauthorizedRoutes,
           hasToken: () => Boolean(appStorageService.token.get()),
-          renewExpiredSession: () => sessionService.renewExpiredSession(),
-          retry: (config) => service.httpClient.request(config),
+          renewAfterUnauthorized: (config) => sessionService.renewAfterUnauthorized(readBearerToken(config)),
+          // NOTE: Plain axios, so a failed retry is reported once, by the interceptors after this one.
+          retry: (config) => axios.request(requestHeadersInterceptor(apiUrl)(config)),
           checkSession: () => checkSession(service),
           onSessionExpired,
           onAccessPassExpired,
