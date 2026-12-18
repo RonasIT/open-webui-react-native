@@ -3,10 +3,12 @@ import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { getApiService } from '@open-webui-react-native/shared/data-access/api-client';
 import { EntityPromiseService } from '@open-webui-react-native/shared/data-access/base-entity';
 import { LocalChat, localDbService, LocalFolder } from '@open-webui-react-native/shared/data-access/local-db';
+import { isServerVersionAtLeast } from '../app-configuration/utils/is-server-version-at-least';
 import { ChatResponse } from '../chats/models/chat-response';
 import { saveChatLocally } from '../chats/service';
 import { BackgroundRequestOptions, getBackgroundRequestConfig } from '../chats/utils/background-request';
 import { foldersApiConfig } from './config';
+import { AccessPermission } from './enums/access-permission';
 import {
   CreateFolderRequest,
   FolderListItem,
@@ -18,6 +20,8 @@ import {
   UpdateFolderAccessRequest,
   UpdateFolderRequest,
 } from './models';
+import { FolderNameIdResponse } from './types';
+import { getOrFetchProfile } from './utils';
 
 class FoldersService extends EntityPromiseService<FolderResponse> {
   constructor() {
@@ -71,9 +75,12 @@ class FoldersService extends EntityPromiseService<FolderResponse> {
     const { params, options } = getBackgroundRequestConfig(background);
     const generation = localDbService.getGeneration();
     const response = await getApiService().get<Array<LocalFolder>>(foldersApiConfig.listRoute, params, options);
-    void localDbService.replaceFolders(response, generation);
+    // NOTE: Open WebUI 0.14.1+ lists the folders shared with the user here too; remove with 0.14.0 support.
+    const profile = isServerVersionAtLeast('0.14.1') ? await getOrFetchProfile() : undefined;
+    const folders = profile ? response.filter((folder) => folder.user_id === profile.id) : response;
+    void localDbService.replaceFolders(folders, generation);
 
-    return response;
+    return folders;
   }
 
   // NOTE: The backend deletes the subfolders and every chat in them too (`delete_contents` defaults to true).
@@ -83,9 +90,25 @@ class FoldersService extends EntityPromiseService<FolderResponse> {
     void localDbService.deleteFolder(id, generation);
   }
 
-  // NOTE: Folders shared with the current user do not come from `GET /folders/`, which only lists
-  // the ones they own.
   public async getSharedFolders(): Promise<Array<SharedFolderListItem>> {
+    // NOTE: Open WebUI 0.14.1+ has no `/folders/shared`: `GET /folders/` lists own and shared folders,
+    // with `write_access` in place of `permission`; remove with 0.14.0 support.
+    if (isServerVersionAtLeast('0.14.1')) {
+      const [folders, profile] = await Promise.all([
+        getApiService().get<Array<FolderNameIdResponse>>(foldersApiConfig.listRoute),
+        getOrFetchProfile(),
+      ]);
+
+      return folders
+        .filter((folder) => folder.user_id !== profile.id)
+        .map((folder) =>
+          plainToInstance(SharedFolderListItem, {
+            ...folder,
+            permission: folder.write_access ? AccessPermission.WRITE : AccessPermission.READ,
+          }),
+        );
+    }
+
     const response = await getApiService().get<Array<SharedFolderListItem>>(`${foldersApiConfig.route}/shared`);
 
     return response.map((item) => plainToInstance(SharedFolderListItem, item));
