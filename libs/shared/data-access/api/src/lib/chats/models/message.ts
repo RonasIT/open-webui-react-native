@@ -1,5 +1,5 @@
 import { BaseEntity } from '@ronas-it/rtkq-entity-api';
-import { Expose, Type } from 'class-transformer';
+import { Expose, Transform, Type } from 'class-transformer';
 import {
   AttachedChat,
   AttachedFile,
@@ -92,7 +92,12 @@ export class Message extends BaseEntity<string> {
   @Expose()
   public socketStatusData?: ChatStatusData;
 
-  @Expose({ name: 'follow_ups' })
+  // NOTE: The server persists suggestions as `followUps` in saved messages; only the live socket
+  // event sends `follow_ups` (ChatMessageFollowUpsData). Exposing any other name here drops the
+  // saved suggestions when a chat is reopened. The transform also reads `follow_ups` because older
+  // app versions wrote it into local chat rows via instanceToPlain.
+  @Expose()
+  @Transform(({ obj }) => obj.followUps ?? obj.follow_ups, { toClassOnly: true })
   public followUps?: Array<string>;
 
   constructor(message: Partial<Message>) {
