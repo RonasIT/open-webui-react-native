@@ -154,7 +154,7 @@ class SessionService {
     appStorageService.token.set(token);
     appStorageService.refreshToken.set(refreshToken);
     appStorageService.refreshRequestId.remove();
-    appStorageService.tokenExpiresAt.set(Date.now() / 1000 + expiresAt - issuedAt);
+    appStorageService.tokenExpiresAt.set(String(Date.now() / 1000 + expiresAt - issuedAt));
     this.scheduleRenewal();
     this._listeners.forEach((listener) => listener(token));
   }
