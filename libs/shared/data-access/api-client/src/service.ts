@@ -13,6 +13,7 @@ import {
   profileNotFoundInterceptor,
   requestHeadersInterceptor,
   sentryErrorCatcherInterceptor,
+  sessionRenewalInterceptor,
   unauthorizedInterceptor,
 } from './interceptors';
 import { sessionService } from './session';
@@ -80,7 +81,11 @@ const onCustomHeadersRejected = (error: AxiosError): void => {
 
 const setupInterceptors = (service: ApiService, apiUrl: string): void => {
   service.useInterceptors({
-    request: [[requestHeadersInterceptor(apiUrl)]],
+    // NOTE: Axios runs request interceptors last registered first: the renewal runs before the headers take the token.
+    request: [
+      [requestHeadersInterceptor(apiUrl)],
+      [sessionRenewalInterceptor(() => sessionService.renewExpiredSession())],
+    ],
     response: [
       [null, sentryErrorCatcherInterceptor()],
       [
