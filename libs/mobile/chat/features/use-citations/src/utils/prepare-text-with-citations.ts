@@ -10,7 +10,8 @@ export const prepareTextWithCitations = (text: string, citations: Array<Citation
     if (!citation) return match;
 
     const filename = citation.source.name ?? `${CitationPrefix.CITATION} ${index + 1}`;
+    const label = filename.replace(/[\\[\]]/g, '\\$&');
 
-    return `[${filename}](${CitationPrefix.CITATION}${citation.id})`;
+    return `[${label}](${CitationPrefix.CITATION}${citation.id})`;
   });
 };
