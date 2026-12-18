@@ -604,7 +604,7 @@ function useShareChat({
     mutationFn: (chatId) => chatService.shareChat(chatId),
     onSuccess: (response, chatId, _onMutateResult, context) => {
       onSuccess?.(response, chatId, _onMutateResult, context);
-      patchChatQueryData(chatId, { shareId: response.id });
+      patchChatQueryData(chatId, { shareId: response.shareId });
     },
     ...options,
   });

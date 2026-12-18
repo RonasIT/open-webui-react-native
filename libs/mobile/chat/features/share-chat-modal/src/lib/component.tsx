@@ -24,13 +24,19 @@ export function ShareChatModal({ chatId, ref }: ShareChatModalProps): ReactEleme
 
   const { mutate: deleteShareChatLink, isPending: isDeleting } = chatApi.useDeleteShareChatLink();
 
-  const handleCopyLink = async (shareId: string): Promise<void> => {
+  const handleCopyLink = async (shareId?: string | null): Promise<void> => {
+    if (!shareId) {
+      ToastService.showError();
+
+      return;
+    }
+
     await Clipboard.setStringAsync(getShareChatLink(shareId));
     ToastService.showSuccess(translate('TEXT_LINK_COPIED'));
   };
 
   const { mutate: shareChat, isPending: isSharing } = chatApi.useShareChat({
-    onSuccess: (data) => handleCopyLink(data.id),
+    onSuccess: (data) => void handleCopyLink(data.shareId),
   });
   const isShared = !!chat?.shareId;
 
