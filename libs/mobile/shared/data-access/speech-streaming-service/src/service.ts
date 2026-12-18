@@ -6,10 +6,12 @@ import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { File, Paths } from 'expo-file-system';
 import * as Speech from 'expo-speech';
 import {
+  AIModel,
   appConfigurationApiConfig,
   audioService,
   Configuration,
   CreateSpeechRequest,
+  modelsApiConfig,
   TtsSplitOn,
   UserSettings,
   usersApiConfig,
@@ -95,7 +97,7 @@ class SpeechStreamingService {
     this.isProcessingQueue = false;
   };
 
-  public speakMessage = async (messageId: string, text: string): Promise<void> => {
+  public speakMessage = async (messageId: string, text: string, modelId: string): Promise<void> => {
     const stopPromise = this.stopContentSpeaking();
     const generation = this.speechGeneration;
     await stopPromise;
@@ -111,7 +113,12 @@ class SpeechStreamingService {
     const tts = queryClient.getQueryData<Configuration>(appConfigurationApiConfig.getConfigQueryKey)?.audio?.tts;
 
     if (tts?.engine) {
-      await this.speakWithServer(text, tts.voice, tts.splitOn, generation);
+      const modelVoice = queryClient
+        .getQueryData<Array<AIModel>>(modelsApiConfig.getModelsQueryKey)
+        ?.find(({ id }) => id === modelId)?.info?.meta?.tts?.voice;
+
+      // NOTE: `||`, not `??`: an empty model voice must fall back to the admin's default, not be sent as is
+      await this.speakWithServer(text, modelVoice || tts.voice, tts.splitOn, generation);
 
       return;
     }
