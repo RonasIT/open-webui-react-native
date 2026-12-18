@@ -15,6 +15,7 @@ import {
   sentryErrorCatcherInterceptor,
   unauthorizedInterceptor,
 } from './interceptors';
+import { sessionService } from './session';
 import { ApiErrorData } from './types';
 import { isCloudflareAccessError } from './utils/is-cloudflare-access-error';
 import { isCurrentCustomHeadersRejection, isCustomHeadersRejection } from './utils/is-custom-headers-rejection';
@@ -87,6 +88,8 @@ const setupInterceptors = (service: ApiService, apiUrl: string): void => {
         unauthorizedInterceptor({
           publicEndpoints: apiConfig.auth.unauthorizedRoutes,
           hasToken: () => Boolean(appStorageService.token.get()),
+          renewExpiredSession: () => sessionService.renewExpiredSession(),
+          retry: (config) => service.httpClient.request(config),
           checkSession: () => checkSession(service),
           onSessionExpired,
           onAccessPassExpired,

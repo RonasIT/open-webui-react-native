@@ -24,9 +24,9 @@ export function MfaRecoveryCodes(): ReactElement {
     ToastService.showSuccess(i18n.t('SHARED.COMMON.TEXT_COPIED_TO_CLIPBOARD'));
   };
 
-  const handleContinue = (): void => {
+  const handleContinue = async (): Promise<void> => {
     if (sessionToken) {
-      completeSignIn(sessionToken);
+      await completeSignIn(sessionToken);
     }
   };
 

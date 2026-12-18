@@ -6,6 +6,7 @@ import { checkSession, getApiService, getRequestHeaders } from '@open-webui-reac
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { cookieService } from '@open-webui-react-native/shared/data-access/cookie';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
+import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { webSocketConfig } from './config';
 import { SocketState, WebSocketEventName } from './enums';
@@ -45,14 +46,15 @@ export class SocketService {
   private _reconnectAttempts = 0;
   private _isWaitingForAccessPass = false;
 
-  public init(token: string, onConnect: () => void, onDisconnect: () => void): void {
+  public init(onConnect: () => void, onDisconnect: () => void): void {
     if (this._socket) return;
 
     this._socket = io(getApiUrl(), {
       path: webSocketConfig.path,
       transports: webSocketConfig.transports,
       tryAllTransports: webSocketConfig.tryAllTransports,
-      auth: { token },
+      // NOTE: Read at every connect, so a reconnect takes the renewed token.
+      auth: (callback) => callback({ token: appStorageService.token.get() }),
       extraHeaders: this.getHeaders(),
       autoConnect: false,
       reconnection: false,
@@ -117,6 +119,16 @@ export class SocketService {
 
     if (!this._socket.connected) {
       this._socket.disconnect();
+      void this.connect();
+    }
+  }
+
+  // NOTE: Open WebUI checks the connection's token on every heartbeat and drops it once expired, so a live connection
+  // gets the renewed one; a dropped one connects again with it.
+  public applyRenewedToken(token: string): void {
+    if (this._socket?.connected) {
+      this._socket.emit(WebSocketEventName.USER_JOIN, { auth: { token } });
+    } else if (this._socket) {
       void this.connect();
     }
   }

@@ -1,4 +1,4 @@
-import { AxiosError, HttpStatusCode } from 'axios';
+import { AxiosError, AxiosResponse, HttpStatusCode, InternalAxiosRequestConfig } from 'axios';
 import { ApiErrorData } from '../types';
 import { isCloudflareAccessError } from '../utils/is-cloudflare-access-error';
 import { isCustomHeadersRejection } from '../utils/is-custom-headers-rejection';
@@ -7,6 +7,9 @@ import { isGetProfileRequest } from '../utils/is-get-profile-request';
 type UnauthorizedInterceptorOptions = {
   publicEndpoints: Array<string>;
   hasToken: () => boolean;
+  // Resolves to true only when an expired token was renewed.
+  renewExpiredSession: () => Promise<boolean>;
+  retry: (config: InternalAxiosRequestConfig) => Promise<AxiosResponse>;
   // Resolves to false only when the session itself is invalid.
   checkSession: () => Promise<boolean>;
   onSessionExpired: () => void;
@@ -21,13 +24,15 @@ export const unauthorizedInterceptor =
   ({
     publicEndpoints,
     hasToken,
+    renewExpiredSession,
+    retry,
     checkSession,
     onSessionExpired,
     onAccessPassExpired,
     onCustomHeadersRejected,
     onError,
   }: UnauthorizedInterceptorOptions) =>
-  async (error: AxiosError<ApiErrorData>): Promise<never> => {
+  async (error: AxiosError<ApiErrorData>): Promise<AxiosResponse> => {
     // NOTE: Cloudflare Access, not Open WebUI, answered: the Open WebUI session is kept and only the pass is renewed.
     if (isCloudflareAccessError(error) && hasToken()) {
       onAccessPassExpired(error);
@@ -49,6 +54,12 @@ export const unauthorizedInterceptor =
       !hasToken()
     ) {
       return Promise.reject(error);
+    }
+
+    // NOTE: Open WebUI 0.14.2+ tokens live 15 minutes. The request is sent once more with the renewed token; the renewed
+    // token is not expired, so a second 401 goes on to the session check below.
+    if (error.config && (await renewExpiredSession())) {
+      return retry(error.config);
     }
 
     const isSessionExpired = isGetProfileRequest(error.config) || !(await checkSession());

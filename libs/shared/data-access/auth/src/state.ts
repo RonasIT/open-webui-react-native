@@ -74,6 +74,8 @@ export const authState$: Observable<AuthState> = observable<AuthState>({
   customHeaders: readSavedCustomHeaders() ?? emptyCustomHeaders,
   logout: () => {
     appStorageService.token.set(null);
+    appStorageService.refreshToken.remove();
+    appStorageService.refreshRequestId.remove();
     authState$.isAuthenticated.set(false);
     authState$.isUnauthorized.set(false);
     authState$.isAccessPassExpired.set(false);

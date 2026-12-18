@@ -10,6 +10,11 @@ export const storage = new MMKV({
 
 class AppStorageService {
   public token = new StorageItem('token', storage);
+  // NOTE: Open WebUI 0.14.2+ renews a native session only with this token; `sessionService` owns it.
+  public refreshToken = new StorageItem('refreshToken', storage);
+  // NOTE: The id of a renewal whose answer was lost: the same token is sent again only with the same id, or the server
+  // takes it for a stolen token and ends the session.
+  public refreshRequestId = new StorageItem('refreshRequestId', storage);
   // NOTE: The Cloudflare Access pass with its server, as JSON; `authState$.accessPass` owns it.
   public accessPass = new StorageItem('accessPass', storage);
   // NOTE: The custom request headers with their server, as JSON; `authState$.customHeaders` owns it.
