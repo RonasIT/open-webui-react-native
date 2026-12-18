@@ -4,6 +4,7 @@ import { queryClient } from '@open-webui-react-native/shared/data-access/query-c
 import {
   ChatEventBase,
   ChatCompletionChunk,
+  ChatMessageError,
   getOutputText,
   seedResponseStreamState,
 } from '@open-webui-react-native/shared/data-access/websocket';
@@ -19,6 +20,7 @@ import {
   resetChatStreamBuffer,
   scheduleChatStreamFlush,
 } from './chat-stream-buffers';
+import { finishMessageWithError } from './finish-message-with-error';
 
 // NOTE: `chat:completion` always carries a *snapshot* of the response so far, so its payload
 // replaces the buffered content rather than being appended to it. The text streams as deltas via
@@ -28,6 +30,14 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
   const { chatId, messageId } = socketResponse;
 
   const chatCompletionData = plainToInstance(ChatCompletionChunk, socketResponse.data.data);
+
+  // NOTE: A provider error has no `done`; finish before touching the buffer to keep cached text.
+  if (chatCompletionData.error) {
+    finishMessageWithError(chatId, messageId, new ChatMessageError({ content: chatCompletionData.error }));
+
+    return;
+  }
+
   const buffer = getChatStreamBuffer(chatId, messageId);
 
   if (chatCompletionData.sources) {
