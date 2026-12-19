@@ -1,5 +1,6 @@
 import { useSelector } from '@legendapp/state/react';
 import { useEffect } from 'react';
+import { sessionService } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { socketService } from './service';
@@ -22,10 +23,8 @@ export const useSocket = ({ isAuthenticated, isOfflineMode }: UseSocketArgs): vo
 
   useEffect(() => {
     if (isAuthenticated && !isOfflineMode) {
-      const token = appStorageService.token.get();
-
-      if (token) {
-        socketService.init(token, onSocketConnectionHandler(true), onSocketConnectionHandler(false));
+      if (appStorageService.token.get()) {
+        socketService.init(onSocketConnectionHandler(true), onSocketConnectionHandler(false));
 
         return () => {
           socketService.disconnect();
@@ -33,6 +32,8 @@ export const useSocket = ({ isAuthenticated, isOfflineMode }: UseSocketArgs): vo
       }
     }
   }, [isAuthenticated, isOfflineMode]);
+
+  useEffect(() => sessionService.subscribe((token) => socketService.applyRenewedToken(token)), []);
 
   useEffect(() => {
     socketService.reconnectWithNewHeaders();
