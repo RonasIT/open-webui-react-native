@@ -15,16 +15,11 @@ import {
   StartSignInRequest,
   StartSignInResponse,
 } from './models';
+import { ExchangeSsoSignInCodeParams, PendingSsoSignIn } from './types';
 import { createSignInSecrets } from './utils/create-sign-in-secrets';
 import { readTokenClaim } from './utils/read-token-claim';
 
 type SessionRenewalListener = (token: string) => void;
-
-export interface PendingSsoSignIn {
-  sessionId: string;
-  state: string;
-  codeVerifier: string;
-}
 
 // NOTE: Not through the api-client's interceptors: a renewal must not start another renewal on its own 401, and the
 // caller decides what a failure means. `withCredentials: false` keeps the native jar's cookies out, as in the api-client.
@@ -73,18 +68,20 @@ class SessionService {
   }
 
   // NOTE: Saves the renewable session and returns its token; the caller still checks the token and signs the person in.
-  public async completeSsoSignIn({ sessionId, state, codeVerifier }: PendingSsoSignIn, redirectUrl: string): Promise<string> {
+  public async exchangeSsoSignInCode({ pendingSignIn, redirectUrl }: ExchangeSsoSignInCodeParams): Promise<string> {
+    const { sessionId, state, codeVerifier } = pendingSignIn;
     const params = new URL(redirectUrl).searchParams;
+    const code = params.get('code');
 
-    if (params.get('state') !== state) {
-      throw new Error('The SSO sign-in answer belongs to another request.');
+    if (!code || params.get('state') !== state) {
+      throw new Error('The SSO sign-in answer has no code or belongs to another request.');
     }
 
     const response = await postSessionRequest(
       sessionApiConfig.exchangeRoute,
       new ExchangeSignInCodeRequest({
         sessionId,
-        code: params.get('code') ?? '',
+        code,
         codeVerifier,
         redirectUri: sessionApiConfig.redirectUri,
       }),

@@ -13,10 +13,10 @@ import {
   FullScreenModal,
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
-import { authService, MfaChallenge, Provider } from '@open-webui-react-native/shared/data-access/api';
+import { authApi, authService, MfaChallenge, Provider } from '@open-webui-react-native/shared/data-access/api';
 import {
+  isSsoSignInRedirect,
   PendingSsoSignIn,
-  sessionApiConfig,
   sessionService,
 } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$, getServerCustomHeaders, toRequestHeaders } from '@open-webui-react-native/shared/data-access/auth';
@@ -77,11 +77,14 @@ export function OauthWebView({
   const accessPass = useSelector(authState$.accessPass);
   const accessPassValue = accessPass?.serverUrl === apiUrl ? accessPass.value : undefined;
   const serverHeaders = customHeaders.length ? toRequestHeaders(customHeaders) : undefined;
+  const { mutateAsync: exchangeSsoSignInCode } = authApi.useExchangeSsoSignInCode();
   const { isWebViewReady, isAndroidPassSet, writeAndroidPass } = useOauthNativeJar({
     isVisible,
     apiUrl,
     accessPassValue,
   });
+  // NOTE: Without a sign-in request (Open WebUI 0.12.0–0.13.0) the token is read from the page; remove with 0.13.0
+  // support, together with `tokenCaptureScript` and `mfaChallengeCaptureScript`.
   const loginUrl = pendingSignIn
     ? `${apiUrl}/auth/sessions/${pendingSignIn.sessionId}?provider=${provider}`
     : `${apiUrl}/oauth/${provider}/login`;
@@ -122,7 +125,7 @@ export function OauthWebView({
   // NOTE: iOS only for the headers. WKWebView can cancel a top-frame load and reload the same URL with
   // `source.headers`; Access pass uses cookies instead and does not set `serverHeaders`.
   const handleShouldStartLoadWithRequest = (request: ShouldStartLoadRequest): boolean => {
-    if (pendingSignIn && request.url.startsWith(sessionApiConfig.redirectUri)) {
+    if (pendingSignIn && isSsoSignInRedirect(request.url)) {
       handleSignInCode(request.url);
 
       return false;
@@ -168,7 +171,7 @@ export function OauthWebView({
     }
 
     // NOTE: A fallback if a platform does not ask `onShouldStartLoadWithRequest` about the page's own navigation.
-    if (pendingSignIn && state.url.startsWith(sessionApiConfig.redirectUri)) {
+    if (pendingSignIn && isSsoSignInRedirect(state.url)) {
       webViewRef.current?.stopLoading();
       handleSignInCode(state.url);
 
@@ -244,7 +247,7 @@ export function OauthWebView({
 
     try {
       setIsProcessing(true);
-      await handleToken(await sessionService.completeSsoSignIn(pendingSignIn, redirectUrl));
+      await handleToken(await exchangeSsoSignInCode({ pendingSignIn, redirectUrl }));
     } catch {
       handleFailOauthFlow();
     }
