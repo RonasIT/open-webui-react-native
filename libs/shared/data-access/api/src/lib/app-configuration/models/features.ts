@@ -4,6 +4,10 @@ export class Features {
   @Expose()
   public auth: boolean;
 
+  // NOTE: Open WebUI 0.13.1+ sends it: `true` when an app can sign in through a renewable session.
+  @Expose({ name: 'auth_sessions' })
+  public authSessions?: boolean;
+
   @Expose({ name: 'auth_trusted_header' })
   public authTrustedHeader: boolean;
 

@@ -70,7 +70,8 @@
         "TEXT_ACCOUNT_PENDING_APPROVAL": "您的账户正在等待管理员审批。"
       },
       "OAUTH_SIGN_IN": {
-        "BUTTON_CONTINUE_WITH": "使用 {{provider}} 继续"
+        "BUTTON_CONTINUE_WITH": "使用 {{provider}} 继续",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "此登录方式不可用。请使用其他方式继续。"
       },
       "OAUTH_WEB_VIEW_MODAL": {
         "BUTTON_CLOSE": "关闭",

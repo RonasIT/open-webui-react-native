@@ -14,6 +14,11 @@ import {
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { authService, MfaChallenge, Provider } from '@open-webui-react-native/shared/data-access/api';
+import {
+  PendingSsoSignIn,
+  sessionApiConfig,
+  sessionService,
+} from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$, getServerCustomHeaders, toRequestHeaders } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { getApiUrl, getHost } from '@open-webui-react-native/shared/utils/config';
@@ -46,6 +51,7 @@ const getPath = (url: string): string =>
 export type OauthWebViewProps = {
   isVisible: boolean;
   provider: Provider;
+  pendingSignIn: PendingSsoSignIn | null;
   onClose: () => void;
   onGetToken: (token: string) => void;
   onMfaChallenge: (challenge: MfaChallenge) => void;
@@ -54,6 +60,7 @@ export type OauthWebViewProps = {
 export function OauthWebView({
   isVisible,
   provider,
+  pendingSignIn,
   onClose,
   onGetToken,
   onMfaChallenge,
@@ -75,7 +82,9 @@ export function OauthWebView({
     apiUrl,
     accessPassValue,
   });
-  const loginUrl = `${apiUrl}/oauth/${provider}/login`;
+  const loginUrl = pendingSignIn
+    ? `${apiUrl}/auth/sessions/${pendingSignIn.sessionId}?provider=${provider}`
+    : `${apiUrl}/oauth/${provider}/login`;
   // NOTE: `onNavigationStateChange` fires more than once per redirect_url; the ref avoids reloading the same URL
   // in a loop when we set `webViewSource` with custom headers after a proxy gateway page.
   const androidProxyRedirectHandled = useRef<string | null>(null);
@@ -106,12 +115,19 @@ export function OauthWebView({
     setIsProcessing(false);
     ToastService.showError(translate('TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE'));
     appStorageService.token.set(null);
+    sessionService.clear();
     onClose();
   };
 
-  // NOTE: iOS only. WKWebView can cancel a top-frame load and reload the same URL with `source.headers`; Access pass
-  // uses cookies instead and does not set `serverHeaders`.
+  // NOTE: iOS only for the headers. WKWebView can cancel a top-frame load and reload the same URL with
+  // `source.headers`; Access pass uses cookies instead and does not set `serverHeaders`.
   const handleShouldStartLoadWithRequest = (request: ShouldStartLoadRequest): boolean => {
+    if (pendingSignIn && request.url.startsWith(sessionApiConfig.redirectUri)) {
+      handleSignInCode(request.url);
+
+      return false;
+    }
+
     if (Platform.OS !== 'ios' || !serverHeaders || !request.isTopFrame || request.url === 'about:blank') {
       return true;
     }
@@ -151,6 +167,14 @@ export function OauthWebView({
       }
     }
 
+    // NOTE: A fallback if a platform does not ask `onShouldStartLoadWithRequest` about the page's own navigation.
+    if (pendingSignIn && state.url.startsWith(sessionApiConfig.redirectUri)) {
+      webViewRef.current?.stopLoading();
+      handleSignInCode(state.url);
+
+      return;
+    }
+
     if (state.loading || isTokenCaptured.current) {
       return;
     }
@@ -172,6 +196,11 @@ export function OauthWebView({
     if (/[?&]error=/.test(state.url)) {
       handleFailOauthFlow();
 
+      return;
+    }
+
+    // NOTE: With a sign-in request the page itself finishes the sign-in, MFA included, and hands over a code.
+    if (pendingSignIn) {
       return;
     }
 
@@ -201,6 +230,21 @@ export function OauthWebView({
       await authService.getProfile();
       setIsProcessing(false);
       onGetToken(token);
+    } catch {
+      handleFailOauthFlow();
+    }
+  };
+
+  const handleSignInCode = async (redirectUrl: string): Promise<void> => {
+    if (!pendingSignIn || isTokenCaptured.current) {
+      return;
+    }
+
+    isTokenCaptured.current = true;
+
+    try {
+      setIsProcessing(true);
+      await handleToken(await sessionService.completeSsoSignIn(pendingSignIn, redirectUrl));
     } catch {
       handleFailOauthFlow();
     }
@@ -270,7 +314,7 @@ export function OauthWebView({
             <WebView
               ref={webViewRef}
               source={webViewSource}
-              injectedJavaScriptBeforeContentLoaded={mfaChallengeCaptureScript}
+              injectedJavaScriptBeforeContentLoaded={pendingSignIn ? undefined : mfaChallengeCaptureScript}
               userAgent={mobileUserAgent}
               incognito
               sharedCookiesEnabled={Platform.OS === 'ios' && !!accessPassValue}
@@ -282,7 +326,9 @@ export function OauthWebView({
               onLoadStart={() => setIsPageLoading(true)}
               onLoadEnd={handleLoadEnd}
               onNavigationStateChange={handleNavigationStateChange}
-              onShouldStartLoadWithRequest={serverHeaders ? handleShouldStartLoadWithRequest : undefined}
+              onShouldStartLoadWithRequest={
+                serverHeaders || pendingSignIn ? handleShouldStartLoadWithRequest : undefined
+              }
             />
           )}
         </View>
