@@ -25,7 +25,7 @@ import { getApiUrl, getHost } from '@open-webui-react-native/shared/utils/config
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { WebViewMessageType } from './enums';
 import { useOauthNativeJar } from './hooks';
-import { mfaChallengeCaptureScript, mobileUserAgent, tokenCaptureScript } from './script';
+import { buildSignInPageScaleScript, mfaChallengeCaptureScript, mobileUserAgent, tokenCaptureScript } from './script';
 import {
   buildOauthServerUrl,
   buildWebViewSource,
@@ -317,7 +317,9 @@ export function OauthWebView({
             <WebView
               ref={webViewRef}
               source={webViewSource}
-              injectedJavaScriptBeforeContentLoaded={pendingSignIn ? undefined : mfaChallengeCaptureScript}
+              injectedJavaScriptBeforeContentLoaded={
+                pendingSignIn ? buildSignInPageScaleScript(apiHost) : mfaChallengeCaptureScript
+              }
               userAgent={mobileUserAgent}
               incognito
               sharedCookiesEnabled={Platform.OS === 'ios' && !!accessPassValue}
