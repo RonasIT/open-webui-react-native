@@ -61,3 +61,12 @@ export const tokenCaptureScript = `(function() {
   tryCapture();
   true;
 })();`;
+
+// NOTE: The server's sign-in and approval pages are sized for a desktop window; Open WebUI sizes everything in `rem`,
+// so a larger root font scales the whole page. Provider pages (another host) keep their own size.
+export const buildSignInPageScaleScript = (apiHost: string): string => `(function() {
+  if (location.host.toLowerCase() === ${JSON.stringify(apiHost)}) {
+    document.documentElement.style.fontSize = '125%';
+  }
+  true;
+})();`;

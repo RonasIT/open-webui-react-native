@@ -1,5 +1,5 @@
 import axios, { HttpStatusCode, isAxiosError } from 'axios';
-import { instanceToPlain, plainToInstance } from 'class-transformer';
+import { ClassConstructor, instanceToPlain, plainToInstance } from 'class-transformer';
 import { randomUUID } from 'expo-crypto';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
@@ -7,14 +7,23 @@ import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { apiConfig } from '../config';
 import { getRequestHeaders } from '../utils/get-request-headers';
 import { sessionApiConfig } from './config';
-import { CreateSessionRequest, RefreshSessionRequest, SessionTokensResponse } from './models';
+import {
+  CreateSessionRequest,
+  ExchangeSignInCodeRequest,
+  RefreshSessionRequest,
+  SessionTokensResponse,
+  StartSignInRequest,
+  StartSignInResponse,
+} from './models';
+import { ExchangeSsoSignInCodeParams, PendingSsoSignIn } from './types';
+import { createSignInSecrets } from './utils/create-sign-in-secrets';
 import { readTokenClaim } from './utils/read-token-claim';
 
 type SessionRenewalListener = (token: string) => void;
 
 // NOTE: Not through the api-client's interceptors: a renewal must not start another renewal on its own 401, and the
 // caller decides what a failure means. `withCredentials: false` keeps the native jar's cookies out, as in the api-client.
-const postSessionRequest = async (route: string, request: object): Promise<SessionTokensResponse> => {
+const postSessionRequest = async <T>(route: string, request: object, response: ClassConstructor<T>): Promise<T> => {
   const url = `${getApiUrl()}/api/${route}`;
   const { data } = await axios.post<object>(url, instanceToPlain(request), {
     headers: getRequestHeaders(url),
@@ -22,7 +31,7 @@ const postSessionRequest = async (route: string, request: object): Promise<Sessi
     timeout: apiConfig.initRequestTimeout,
   });
 
-  return plainToInstance(SessionTokensResponse, data, {
+  return plainToInstance(response, data, {
     excludeExtraneousValues: true,
     enableImplicitConversion: true,
   });
@@ -43,6 +52,44 @@ class SessionService {
     appStorageService.token.set(token);
     await this.startRenewableSession();
     authState$.signIn(appStorageService.token.get() ?? token);
+  }
+
+  // NOTE: Open WebUI 0.13.1+ signs an app in through SSO with a sign-in request: the person signs in at the provider
+  // and approves the app on the server's page, which then hands a one-time code to `redirectUri`.
+  public async startSsoSignIn(): Promise<PendingSsoSignIn> {
+    const { state, codeVerifier, codeChallenge } = await createSignInSecrets();
+    const { sessionId } = await postSessionRequest(
+      sessionApiConfig.signInRequestRoute,
+      new StartSignInRequest({ name: sessionApiConfig.name, redirectUri: sessionApiConfig.redirectUri, state, codeChallenge }),
+      StartSignInResponse,
+    );
+
+    return { sessionId, state, codeVerifier };
+  }
+
+  // NOTE: Saves the renewable session and returns its token; the caller still checks the token and signs the person in.
+  public async exchangeSsoSignInCode({ pendingSignIn, redirectUrl }: ExchangeSsoSignInCodeParams): Promise<string> {
+    const { sessionId, state, codeVerifier } = pendingSignIn;
+    const params = new URL(redirectUrl).searchParams;
+    const code = params.get('code');
+
+    if (!code || params.get('state') !== state) {
+      throw new Error('The SSO sign-in answer has no code or belongs to another request.');
+    }
+
+    const response = await postSessionRequest(
+      sessionApiConfig.exchangeRoute,
+      new ExchangeSignInCodeRequest({
+        sessionId,
+        code,
+        codeVerifier,
+        redirectUri: sessionApiConfig.redirectUri,
+      }),
+      SessionTokensResponse,
+    );
+    this.saveSessionTokens(response);
+
+    return response.token;
   }
 
   public resume(): void {
@@ -107,6 +154,7 @@ class SessionService {
       const response = await postSessionRequest(
         sessionApiConfig.refreshRoute,
         new RefreshSessionRequest({ refreshToken, requestId }),
+        SessionTokensResponse,
       );
 
       // NOTE: The person may have signed out, or signed in again, while the request was in flight.
@@ -134,7 +182,11 @@ class SessionService {
   private async startRenewableSession(): Promise<void> {
     try {
       this.saveSessionTokens(
-        await postSessionRequest(sessionApiConfig.route, new CreateSessionRequest({ name: sessionApiConfig.name })),
+        await postSessionRequest(
+          sessionApiConfig.route,
+          new CreateSessionRequest({ name: sessionApiConfig.name }),
+          SessionTokensResponse,
+        ),
       );
     } catch {
       // NOTE: The sign-in already succeeded, so a failure keeps its token: an older server has no such endpoint, and
