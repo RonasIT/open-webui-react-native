@@ -328,7 +328,10 @@ export function OauthWebView({
               domStorageEnabled
               style={commonStyle.fullFlex}
               onMessage={handleMessage}
-              onLoadStart={() => setIsPageLoading(true)}
+              // NOTE: Android also fires this for a page changing its own address without a load (Open WebUI moves to
+              // the SSO approval page this way); `loading` is false then and no `onLoadEnd` follows. iOS fires it
+              // before the load starts, while `loading` still describes the previous page.
+              onLoadStart={(event) => setIsPageLoading(Platform.OS === 'ios' || event.nativeEvent.loading)}
               onLoadEnd={handleLoadEnd}
               onNavigationStateChange={handleNavigationStateChange}
               onShouldStartLoadWithRequest={
