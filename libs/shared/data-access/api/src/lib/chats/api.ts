@@ -758,7 +758,8 @@ function invalidateAllChatListsQueries(): void {
   // NOTE: Invalidate all folders chat lists regardless of folderId
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatListQueryKeyPrefix, exact: false });
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatsQueryKeyPrefix, exact: false });
-  invalidateArchivedChatListQuery();
+  // NOTE: Invalidation alone can reuse the first page still loading from before the bulk action.
+  queryClient.resetQueries({ queryKey: archivedChatListQueryKey.searchInfinite().queryKey });
 }
 
 // NOTE: Temporary chats only exist in this cache and are unaffected by server operations.
