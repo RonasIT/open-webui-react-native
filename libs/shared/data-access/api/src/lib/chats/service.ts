@@ -341,22 +341,15 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
     return data;
   }
 
-  public async getAllArchivedChats(): Promise<Array<ChatListItem>> {
-    const response = await getApiService().get<Array<ChatListItem>>(`${chatServiceConfig.versionedRoute}/all/archived`);
-
-    return response.map((item) =>
-      plainToInstance(ChatListItem, item, {
-        excludeExtraneousValues: true,
-        enableImplicitConversion: true,
-      }),
-    );
-  }
-
   // NOTE: Archived chats are not part of the synced list, so they leave the local DB like deleted ones.
   public async archiveAllChats(): Promise<void> {
     const generation = localDbService.getGeneration();
     await getApiService().post<void>(`${chatServiceConfig.versionedRoute}/archive/all`);
     void localDbService.deleteAllChats(generation);
+  }
+
+  public async unarchiveAllChats(): Promise<void> {
+    await getApiService().post<void>(`${chatServiceConfig.versionedRoute}/unarchive/all`);
   }
 
   public async deleteAllChats(): Promise<void> {

@@ -657,15 +657,6 @@ function useArchiveChat(
         return draft.filter((item) => item.id !== id);
       });
 
-      // useGetAllArchivedChatsJson query
-      queryClient.setQueryData<Array<ChatListItem>>(chatServiceConfig.getAllArchivedChatsQueryKey, (draft) => {
-        if (!draft) {
-          return undefined;
-        }
-
-        return [new ChatListItem({ id }), ...draft];
-      });
-
       // useGetFolders query
       if (folderId) {
         queryClient.setQueryData<InfiniteData<Array<ChatListItem>, number>>(
@@ -706,27 +697,16 @@ function useArchiveChat(
 }
 
 function useUnarchiveChat(
-  isSingleChat: boolean = true,
   options?: UseMutationOptions<ChatResponse, AxiosError, string>,
 ): UseMutationResult<ChatResponse, AxiosError, string> {
   return useMutation<ChatResponse, AxiosError, string, unknown>({
     mutationFn: (chatId) => chatService.archiveChat(chatId),
     onSuccess: (chat, chatId) => {
-      if (!isSingleChat) return;
-
       // useGet query
       queryClient.setQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey, (draft) => {
         return draft ? { ...draft, archived: false } : undefined;
       });
 
-      // useGetAllArchivedChatsJson query
-      queryClient.setQueryData<Array<ChatListItem>>(chatServiceConfig.getAllArchivedChatsQueryKey, (draft) => {
-        if (!draft) {
-          return undefined;
-        }
-
-        return draft.filter((item) => item.id !== chatId);
-      });
       invalidateArchivedChatListQuery();
       queryClient.invalidateQueries({ queryKey: chatServiceConfig.getChatListQueryKey });
       queryClient.invalidateQueries({ queryKey: chatServiceConfig.getPinnedChatListQueryKey });
@@ -769,29 +749,18 @@ function useGetArchivedChatList(
   return result as UseInfiniteQueryResult<Array<ChatListItem>, AxiosError<ApiErrorData>>;
 }
 
-export function useGetAllArchivedChatsJson(): UseQueryResult<Array<ChatListItem>, AxiosError<ApiErrorData>> {
-  return useQuery({
-    queryKey: chatServiceConfig.getAllArchivedChatsQueryKey,
-    queryFn: chatService.getAllArchivedChats,
-  });
-}
-
 function invalidateAllChatListsQueries(): void {
   queryClient.invalidateQueries({ queryKey: chatServiceConfig.getChatListQueryKey });
   queryClient.invalidateQueries({ queryKey: chatServiceConfig.getPinnedChatListQueryKey });
   // NOTE: Invalidate all folders chat lists regardless of folderId
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatListQueryKeyPrefix, exact: false });
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatsQueryKeyPrefix, exact: false });
-  // NOTE: Also invalidates chatServiceConfig.getAllArchivedChatsQueryKey
   invalidateArchivedChatListQuery();
 
-  // NOTE: Bulk archive/delete doesn't tell us which chat ids were affected — clear every individually
+  // NOTE: A bulk operation doesn't tell us which chat ids were affected — clear every individually
   // cached chat (mirroring useDelete's single-chat cache clear) so a screen still holding one of them
-  // notices via useSubscribeToQueryCache('removed') instead of rendering stale, now-gone data.
-  queryClient
-    .getQueryCache()
-    .findAll({ queryKey: chatQueriesKeys.get._def })
-    .forEach((query) => queryClient.setQueryData(query.queryKey, undefined));
+  // notices via useSubscribeToQueryCache('removed') instead of rendering stale data.
+  queryClient.removeQueries({ queryKey: chatQueriesKeys.get._def });
 }
 
 export function useArchiveAllChats(
@@ -799,6 +768,18 @@ export function useArchiveAllChats(
 ): UseMutationResult<void, AxiosError<ApiErrorData>, void> {
   return useMutation({
     mutationFn: () => chatService.archiveAllChats(),
+    onSuccess: () => {
+      invalidateAllChatListsQueries();
+    },
+    ...options,
+  });
+}
+
+export function useUnarchiveAllChats(
+  options?: UseMutationOptions<void, AxiosError<ApiErrorData>, void>,
+): UseMutationResult<void, AxiosError<ApiErrorData>, void> {
+  return useMutation({
+    mutationFn: () => chatService.unarchiveAllChats(),
     onSuccess: () => {
       invalidateAllChatListsQueries();
     },
@@ -854,9 +835,9 @@ export const chatApi = {
   useArchiveChat,
   useUnarchiveChat,
   useGetArchivedChatList,
-  useGetAllArchivedChatsJson,
   useUpdateChatFolder,
   useArchiveAllChats,
+  useUnarchiveAllChats,
   useDeleteAllChats,
   useResolveToolCall,
 };
