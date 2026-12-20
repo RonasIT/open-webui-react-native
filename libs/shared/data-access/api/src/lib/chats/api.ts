@@ -18,6 +18,7 @@ import { getNextPageParam } from '@open-webui-react-native/shared/data-access/co
 import { refetchOnMountWithStaleCheck } from '@open-webui-react-native/shared/data-access/persist-query-helpers';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { useSubscribeToEvent, WebSocketEventName } from '@open-webui-react-native/shared/data-access/websocket';
+import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { modelsApiConfig } from '../ai-models/config';
 import { foldersApiConfig } from '../folders';
 import { archivedChatListQueryKey } from './archived-chat-list-query-keys';
@@ -767,47 +768,57 @@ function isCachedServerChat({ queryKey }: Query): boolean {
   return isChatByIdQuery(queryKey) && typeof chatId === 'string' && !isTemporaryChatId(chatId);
 }
 
-export function useArchiveAllChats(
-  options?: UseMutationOptions<void, AxiosError<ApiErrorData>, void>,
-): UseMutationResult<void, AxiosError<ApiErrorData>, void> {
-  return useMutation({
-    mutationFn: () => chatService.archiveAllChats(),
-    onSuccess: () => {
-      invalidateAllChatListsQueries();
-      queryClient.removeQueries({ predicate: isCachedServerChat });
-    },
-    ...options,
-  });
-}
+type BulkChatOptions = UseMutationOptions<boolean, AxiosError<ApiErrorData>, void>;
+type BulkChatResult = UseMutationResult<boolean, AxiosError<ApiErrorData>, void>;
 
-export function useUnarchiveAllChats(
-  options?: UseMutationOptions<void, AxiosError<ApiErrorData>, void>,
-): UseMutationResult<void, AxiosError<ApiErrorData>, void> {
+function useBulkChatMutation(
+  mutationFn: () => Promise<boolean>,
+  updateCachedChats: () => void,
+  options?: BulkChatOptions,
+): BulkChatResult {
   return useMutation({
-    mutationFn: () => chatService.unarchiveAllChats(),
     ...options,
+    mutationFn,
     onSuccess: (...args) => {
+      // NOTE: A 200 response can contain false on failure or a proxy login page instead of true.
+      const [succeeded] = args;
+
+      if (!succeeded) {
+        ToastService.showError();
+
+        return;
+      }
+
       invalidateAllChatListsQueries();
-      queryClient.setQueriesData<ChatResponse>({ predicate: isCachedServerChat }, (chat) =>
-        chat?.archived ? new ChatResponse({ ...chat, archived: false }) : undefined,
-      );
+      updateCachedChats();
 
       return options?.onSuccess?.(...args);
     },
   });
 }
 
-export function useDeleteAllChats(
-  options?: UseMutationOptions<void, AxiosError<ApiErrorData>, void>,
-): UseMutationResult<void, AxiosError<ApiErrorData>, void> {
-  return useMutation({
-    mutationFn: () => chatService.deleteAllChats(),
-    onSuccess: () => {
-      invalidateAllChatListsQueries();
-      queryClient.removeQueries({ predicate: isCachedServerChat });
+function removeCachedChats(): void {
+  queryClient.removeQueries({ predicate: isCachedServerChat });
+}
+
+export function useArchiveAllChats(options?: BulkChatOptions): BulkChatResult {
+  return useBulkChatMutation(() => chatService.archiveAllChats(), removeCachedChats, options);
+}
+
+export function useUnarchiveAllChats(options?: BulkChatOptions): BulkChatResult {
+  return useBulkChatMutation(
+    () => chatService.unarchiveAllChats(),
+    () => {
+      queryClient.setQueriesData<ChatResponse>({ predicate: isCachedServerChat }, (chat) =>
+        chat?.archived ? new ChatResponse({ ...chat, archived: false }) : undefined,
+      );
     },
-    ...options,
-  });
+    options,
+  );
+}
+
+export function useDeleteAllChats(options?: BulkChatOptions): BulkChatResult {
+  return useBulkChatMutation(() => chatService.deleteAllChats(), removeCachedChats, options);
 }
 
 // NOTE: The endpoint restarts generation on the backend, so there is nothing to patch here — the
