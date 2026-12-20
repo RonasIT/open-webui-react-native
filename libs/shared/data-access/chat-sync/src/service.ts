@@ -41,6 +41,9 @@ class ChatSyncService {
       return;
     }
 
+    // NOTE: A forced sync interrupted by backgrounding must still be due on return.
+    this.lastCompletedRunAt = 0;
+
     if (!this.canRun()) {
       return;
     }
