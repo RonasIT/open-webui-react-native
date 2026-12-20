@@ -39,6 +39,7 @@ import {
   handleChatSocketEvent,
   invalidateArchivedChatListQuery,
   invalidateSearchChatsQuery,
+  isTemporaryChatId,
   normalizeChatResponse,
   patchChatQueryData,
   resetChatStreamBuffer,
@@ -756,11 +757,38 @@ function invalidateAllChatListsQueries(): void {
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatListQueryKeyPrefix, exact: false });
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatsQueryKeyPrefix, exact: false });
   invalidateArchivedChatListQuery();
+}
 
-  // NOTE: A bulk operation doesn't tell us which chat ids were affected — clear every individually
-  // cached chat (mirroring useDelete's single-chat cache clear) so a screen still holding one of them
+// NOTE: A bulk operation doesn't tell us which chat ids were affected, so every individually cached
+// server chat needs the same treatment. Temporary chats are never on the server, so the bulk call
+// cannot affect them — keep them cached, they have no other copy.
+function forEachCachedServerChat(onChat: (chatId: string) => void): void {
+  queryClient
+    .getQueryCache()
+    .findAll({ queryKey: chatQueriesKeys.get._def })
+    .forEach((query) => {
+      const chatId = query.queryKey[2];
+
+      if (typeof chatId === 'string' && !isTemporaryChatId(chatId)) {
+        onChat(chatId);
+      }
+    });
+}
+
+function removeCachedChats(): void {
+  // NOTE: Mirroring useDelete's single-chat cache clear, so a screen still holding one of them
   // notices via useSubscribeToQueryCache('removed') instead of rendering stale data.
-  queryClient.removeQueries({ queryKey: chatQueriesKeys.get._def });
+  forEachCachedServerChat((chatId) => {
+    queryClient.removeQueries({ queryKey: chatQueriesKeys.get(chatId).queryKey });
+  });
+}
+
+function markCachedChatsUnarchived(): void {
+  // NOTE: Unlike archive/delete, the chats still exist — patch the flag in place, as a single-chat
+  // unarchive does, instead of removing the cache entry a screen may be showing.
+  forEachCachedServerChat((chatId) => {
+    patchChatQueryData(chatId, { archived: false });
+  });
 }
 
 export function useArchiveAllChats(
@@ -770,6 +798,7 @@ export function useArchiveAllChats(
     mutationFn: () => chatService.archiveAllChats(),
     onSuccess: () => {
       invalidateAllChatListsQueries();
+      removeCachedChats();
     },
     ...options,
   });
@@ -782,6 +811,7 @@ export function useUnarchiveAllChats(
     mutationFn: () => chatService.unarchiveAllChats(),
     onSuccess: () => {
       invalidateAllChatListsQueries();
+      markCachedChatsUnarchived();
     },
     ...options,
   });
@@ -794,6 +824,7 @@ export function useDeleteAllChats(
     mutationFn: () => chatService.deleteAllChats(),
     onSuccess: () => {
       invalidateAllChatListsQueries();
+      removeCachedChats();
     },
     ...options,
   });

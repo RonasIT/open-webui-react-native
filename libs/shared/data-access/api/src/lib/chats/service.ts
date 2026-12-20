@@ -1,5 +1,6 @@
 import { createEntityInstance, EntityPartial } from '@ronas-it/rtkq-entity-api';
 import { onlineManager } from '@tanstack/react-query';
+import { AxiosError } from 'axios';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { mapValues } from 'lodash-es';
 import { getApiService } from '@open-webui-react-native/shared/data-access/api-client';
@@ -344,17 +345,37 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
   // NOTE: Archived chats are not part of the synced list, so they leave the local DB like deleted ones.
   public async archiveAllChats(): Promise<void> {
     const generation = localDbService.getGeneration();
-    await getApiService().post<void>(`${chatServiceConfig.versionedRoute}/archive/all`);
+    const isArchived = await getApiService().post<boolean>(`${chatServiceConfig.versionedRoute}/archive/all`);
+
+    // NOTE: The endpoint answers 200 with `false` when its database update fails, so a successful
+    // request alone does not mean the chats were archived.
+    if (!isArchived) {
+      throw new AxiosError('Failed to archive all chats');
+    }
+
     void localDbService.deleteAllChats(generation);
   }
 
   public async unarchiveAllChats(): Promise<void> {
-    await getApiService().post<void>(`${chatServiceConfig.versionedRoute}/unarchive/all`);
+    const isUnarchived = await getApiService().post<boolean>(`${chatServiceConfig.versionedRoute}/unarchive/all`);
+
+    // NOTE: The endpoint answers 200 with `false` when its database update fails, so a successful
+    // request alone does not mean the chats were restored.
+    if (!isUnarchived) {
+      throw new AxiosError('Failed to unarchive all chats');
+    }
   }
 
   public async deleteAllChats(): Promise<void> {
     const generation = localDbService.getGeneration();
-    await getApiService().delete<void>(`${chatServiceConfig.versionedRoute}/`);
+    const isDeleted = await getApiService().delete<boolean>(`${chatServiceConfig.versionedRoute}/`);
+
+    // NOTE: The endpoint answers 200 with `false` when its database update fails, so a successful
+    // request alone does not mean the chats were deleted.
+    if (!isDeleted) {
+      throw new AxiosError('Failed to delete all chats');
+    }
+
     void localDbService.deleteAllChats(generation);
   }
 
