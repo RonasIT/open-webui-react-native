@@ -9,6 +9,7 @@ import {
   UseQueryResult,
   UseQueryOptions,
   InfiniteData,
+  Query,
 } from '@tanstack/react-query';
 import { AxiosError, HttpStatusCode } from 'axios';
 import { merge, uniqBy } from 'lodash-es';
@@ -759,41 +760,11 @@ function invalidateAllChatListsQueries(): void {
   invalidateArchivedChatListQuery();
 }
 
-// NOTE: A bulk operation doesn't tell us which chat ids were affected, so every individually cached
-// server chat needs the same treatment. Temporary chats are never on the server, so the bulk call
-// cannot affect them — keep them cached, they have no other copy.
-function forEachCachedServerChat(onChat: (chatId: string) => void): void {
-  queryClient
-    .getQueryCache()
-    .findAll({ queryKey: chatQueriesKeys.get._def })
-    .forEach((query) => {
-      const chatId = query.queryKey[2];
+// NOTE: Temporary chats only exist in this cache and are unaffected by server operations.
+function isCachedServerChat({ queryKey }: Query): boolean {
+  const chatId = queryKey[2];
 
-      if (typeof chatId === 'string' && !isTemporaryChatId(chatId)) {
-        onChat(chatId);
-      }
-    });
-}
-
-function removeCachedChats(): void {
-  // NOTE: Mirroring useDelete's single-chat cache clear, so a screen still holding one of them
-  // notices via useSubscribeToQueryCache('removed') instead of rendering stale data. One
-  // predicate call instead of a removeQueries per chat — each of those rescans the whole cache.
-  queryClient.removeQueries({
-    predicate: (query) => {
-      const chatId = query.queryKey[2];
-
-      return isChatByIdQuery(query.queryKey) && typeof chatId === 'string' && !isTemporaryChatId(chatId);
-    },
-  });
-}
-
-function markCachedChatsUnarchived(): void {
-  // NOTE: Unlike archive/delete, the chats still exist — patch the flag in place, as a single-chat
-  // unarchive does, instead of removing the cache entry a screen may be showing.
-  forEachCachedServerChat((chatId) => {
-    patchChatQueryData(chatId, { archived: false });
-  });
+  return isChatByIdQuery(queryKey) && typeof chatId === 'string' && !isTemporaryChatId(chatId);
 }
 
 export function useArchiveAllChats(
@@ -803,7 +774,7 @@ export function useArchiveAllChats(
     mutationFn: () => chatService.archiveAllChats(),
     onSuccess: () => {
       invalidateAllChatListsQueries();
-      removeCachedChats();
+      queryClient.removeQueries({ predicate: isCachedServerChat });
     },
     ...options,
   });
@@ -814,11 +785,15 @@ export function useUnarchiveAllChats(
 ): UseMutationResult<void, AxiosError<ApiErrorData>, void> {
   return useMutation({
     mutationFn: () => chatService.unarchiveAllChats(),
-    onSuccess: () => {
-      invalidateAllChatListsQueries();
-      markCachedChatsUnarchived();
-    },
     ...options,
+    onSuccess: (...args) => {
+      invalidateAllChatListsQueries();
+      queryClient.setQueriesData<ChatResponse>({ predicate: isCachedServerChat }, (chat) =>
+        chat?.archived ? new ChatResponse({ ...chat, archived: false }) : undefined,
+      );
+
+      return options?.onSuccess?.(...args);
+    },
   });
 }
 
@@ -829,7 +804,7 @@ export function useDeleteAllChats(
     mutationFn: () => chatService.deleteAllChats(),
     onSuccess: () => {
       invalidateAllChatListsQueries();
-      removeCachedChats();
+      queryClient.removeQueries({ predicate: isCachedServerChat });
     },
     ...options,
   });

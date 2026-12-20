@@ -34,6 +34,13 @@ import { BackgroundRequestOptions, getBackgroundRequestConfig } from './utils/ba
 import { normalizeChatResponse } from './utils/normalize-chat-response';
 import { prepareOutputForSave } from './utils/prepare-output-for-save';
 
+// NOTE: The server can return 200 with false on failure, and a proxy can return an HTML login page.
+const assertBulkChatSuccess = (result: unknown, action: string): void => {
+  if (result !== true) {
+    throw new AxiosError(`Failed to ${action} all chats`);
+  }
+};
+
 // NOTE: Converts on a copy — the query cache must keep the parsed `output` shape.
 const prepareChatForSave = (entity: ChatResponse): Record<string, unknown> => {
   const { chat } = entity;
@@ -347,11 +354,7 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
     const generation = localDbService.getGeneration();
     const isArchived = await getApiService().post<boolean>(`${chatServiceConfig.versionedRoute}/archive/all`);
 
-    // NOTE: The endpoint answers 200 with `false` when its database update fails, so a successful
-    // request alone does not mean the chats were archived.
-    if (!isArchived) {
-      throw new AxiosError('Failed to archive all chats');
-    }
+    assertBulkChatSuccess(isArchived, 'archive');
 
     void localDbService.deleteAllChats(generation);
   }
@@ -359,22 +362,14 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
   public async unarchiveAllChats(): Promise<void> {
     const isUnarchived = await getApiService().post<boolean>(`${chatServiceConfig.versionedRoute}/unarchive/all`);
 
-    // NOTE: The endpoint answers 200 with `false` when its database update fails, so a successful
-    // request alone does not mean the chats were restored.
-    if (!isUnarchived) {
-      throw new AxiosError('Failed to unarchive all chats');
-    }
+    assertBulkChatSuccess(isUnarchived, 'unarchive');
   }
 
   public async deleteAllChats(): Promise<void> {
     const generation = localDbService.getGeneration();
     const isDeleted = await getApiService().delete<boolean>(`${chatServiceConfig.versionedRoute}/`);
 
-    // NOTE: The endpoint answers 200 with `false` when its database update fails, so a successful
-    // request alone does not mean the chats were deleted.
-    if (!isDeleted) {
-      throw new AxiosError('Failed to delete all chats');
-    }
+    assertBulkChatSuccess(isDeleted, 'delete');
 
     void localDbService.deleteAllChats(generation);
   }

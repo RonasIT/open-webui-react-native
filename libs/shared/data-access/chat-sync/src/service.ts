@@ -28,14 +28,15 @@ const captureUnexpectedError = (error: unknown, operation: string): void => {
 
 class ChatSyncService {
   private isRunning = false;
-  private isRerunRequested = false;
+  private rerun?: 'ifDue' | 'immediate';
   // NOTE: Set only when every stale chat was attempted (failed ones count), not when canContinue stopped the run.
   private lastCompletedRunAt = 0;
 
   // NOTE: Never rejects; a stopped or failed run is resumed by the next call (stale chats stay stale).
   public async sync(): Promise<void> {
     if (this.isRunning) {
-      this.isRerunRequested = true;
+      // NOTE: A bulk restore can finish after the current run already fetched its list.
+      this.rerun = 'immediate';
 
       return;
     }
@@ -54,8 +55,12 @@ class ChatSyncService {
       this.isRunning = false;
     }
 
-    if (this.isRerunRequested) {
-      this.isRerunRequested = false;
+    const rerun = this.rerun;
+    this.rerun = undefined;
+
+    if (rerun === 'immediate') {
+      await this.sync();
+    } else if (rerun === 'ifDue') {
       await this.syncIfDue();
     }
   }
@@ -63,6 +68,12 @@ class ChatSyncService {
   // NOTE: Skipped within a minute after a completed run; a stopped run resumes right away.
   public async syncIfDue(): Promise<void> {
     if (Date.now() - this.lastCompletedRunAt < completedRunSyncIntervalMs) {
+      return;
+    }
+
+    if (this.isRunning) {
+      this.rerun ??= 'ifDue';
+
       return;
     }
 
