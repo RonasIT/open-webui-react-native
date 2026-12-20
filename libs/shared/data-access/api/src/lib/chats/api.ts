@@ -15,10 +15,10 @@ import { AxiosError, HttpStatusCode } from 'axios';
 import { merge, uniqBy } from 'lodash-es';
 import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
 import { getNextPageParam } from '@open-webui-react-native/shared/data-access/common';
+import { localDbService } from '@open-webui-react-native/shared/data-access/local-db';
 import { refetchOnMountWithStaleCheck } from '@open-webui-react-native/shared/data-access/persist-query-helpers';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { useSubscribeToEvent, WebSocketEventName } from '@open-webui-react-native/shared/data-access/websocket';
-import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { modelsApiConfig } from '../ai-models/config';
 import { foldersApiConfig } from '../folders';
 import { archivedChatListQueryKey } from './archived-chat-list-query-keys';
@@ -758,8 +758,43 @@ function invalidateAllChatListsQueries(): void {
   // NOTE: Invalidate all folders chat lists regardless of folderId
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatListQueryKeyPrefix, exact: false });
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatsQueryKeyPrefix, exact: false });
-  // NOTE: Invalidation alone can reuse the first page still loading from before the bulk action.
-  queryClient.resetQueries({ queryKey: archivedChatListQueryKey.searchInfinite().queryKey });
+}
+
+function invalidateChatsAfterRemoval(): void {
+  invalidateAllChatListsQueries();
+  invalidateArchivedChatListQuery();
+
+  // NOTE: Bulk archive/delete doesn't tell us which chat ids were affected — clear every individually
+  // cached chat (mirroring useDelete's single-chat cache clear) so a screen still holding one of them
+  // notices via useSubscribeToQueryCache('removed') instead of rendering stale, now-gone data.
+  queryClient
+    .getQueryCache()
+    .findAll({ queryKey: chatQueriesKeys.get._def })
+    .forEach((query) => queryClient.setQueryData(query.queryKey, undefined));
+}
+
+export function useArchiveAllChats(
+  options?: UseMutationOptions<void, AxiosError<ApiErrorData>, void>,
+): UseMutationResult<void, AxiosError<ApiErrorData>, void> {
+  return useMutation({
+    mutationFn: () => chatService.archiveAllChats(),
+    onSuccess: () => {
+      invalidateChatsAfterRemoval();
+    },
+    ...options,
+  });
+}
+
+export function useDeleteAllChats(
+  options?: UseMutationOptions<void, AxiosError<ApiErrorData>, void>,
+): UseMutationResult<void, AxiosError<ApiErrorData>, void> {
+  return useMutation({
+    mutationFn: () => chatService.deleteAllChats(),
+    onSuccess: () => {
+      invalidateChatsAfterRemoval();
+    },
+    ...options,
+  });
 }
 
 // NOTE: Temporary chats only exist in this cache and are unaffected by server operations.
@@ -769,57 +804,33 @@ function isCachedServerChat({ queryKey }: Query): boolean {
   return isChatByIdQuery(queryKey) && typeof chatId === 'string' && !isTemporaryChatId(chatId);
 }
 
-type BulkChatOptions = UseMutationOptions<boolean, AxiosError<ApiErrorData>, void>;
-type BulkChatResult = UseMutationResult<boolean, AxiosError<ApiErrorData>, void>;
-
-function useBulkChatMutation(
-  mutationFn: () => Promise<boolean>,
-  updateCachedChats: () => void,
-  options?: BulkChatOptions,
-): BulkChatResult {
+export function useUnarchiveAllChats(
+  options?: UseMutationOptions<void, AxiosError<ApiErrorData>, void, number>,
+): UseMutationResult<void, AxiosError<ApiErrorData>, void, number> {
   return useMutation({
     ...options,
-    mutationFn,
+    onMutate: () => localDbService.getGeneration(),
+    mutationFn: () => chatService.unarchiveAllChats(),
     onSuccess: (...args) => {
-      // NOTE: A 200 response can contain false on failure or a proxy login page instead of true.
-      const [succeeded] = args;
+      const [, , generation] = args;
 
-      if (!succeeded) {
-        ToastService.showError();
-
+      if (generation !== localDbService.getGeneration()) {
         return;
       }
 
+      // NOTE: Restart pending reads so an older response cannot put a restored chat back in the archive.
+      queryClient.cancelQueries({ predicate: isCachedServerChat });
+      queryClient.setQueriesData<ChatResponse>({ predicate: isCachedServerChat }, (chat) =>
+        chat?.archived ? new ChatResponse({ ...chat, archived: false }) : undefined,
+      );
+      queryClient.invalidateQueries({ predicate: isCachedServerChat, type: 'active' });
+      queryClient.resetQueries({ queryKey: archivedChatListQueryKey.searchInfinite().queryKey });
       invalidateAllChatListsQueries();
-      updateCachedChats();
+      invalidateSearchChatsQuery();
 
       return options?.onSuccess?.(...args);
     },
   });
-}
-
-function removeCachedChats(): void {
-  queryClient.removeQueries({ predicate: isCachedServerChat });
-}
-
-export function useArchiveAllChats(options?: BulkChatOptions): BulkChatResult {
-  return useBulkChatMutation(() => chatService.archiveAllChats(), removeCachedChats, options);
-}
-
-export function useUnarchiveAllChats(options?: BulkChatOptions): BulkChatResult {
-  return useBulkChatMutation(
-    () => chatService.unarchiveAllChats(),
-    () => {
-      queryClient.setQueriesData<ChatResponse>({ predicate: isCachedServerChat }, (chat) =>
-        chat?.archived ? new ChatResponse({ ...chat, archived: false }) : undefined,
-      );
-    },
-    options,
-  );
-}
-
-export function useDeleteAllChats(options?: BulkChatOptions): BulkChatResult {
-  return useBulkChatMutation(() => chatService.deleteAllChats(), removeCachedChats, options);
 }
 
 // NOTE: The endpoint restarts generation on the backend, so there is nothing to patch here — the

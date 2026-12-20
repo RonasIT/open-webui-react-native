@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 import { chatService, foldersService, GetChatListRequest } from '@open-webui-react-native/shared/data-access/api';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { localDbService } from '@open-webui-react-native/shared/data-access/local-db';
+import { SyncRerun } from './enums';
 
 const concurrency = 2;
 // NOTE: What gets stored locally is decided by chatService and foldersService; the sync only drives
@@ -28,7 +29,7 @@ const captureUnexpectedError = (error: unknown, operation: string): void => {
 
 class ChatSyncService {
   private isRunning = false;
-  private rerun?: 'ifDue' | 'immediate';
+  private rerun?: SyncRerun;
   // NOTE: Set only when every stale chat was attempted (failed ones count), not when canContinue stopped the run.
   private lastCompletedRunAt = 0;
 
@@ -36,7 +37,7 @@ class ChatSyncService {
   public async sync(): Promise<void> {
     if (this.isRunning) {
       // NOTE: A bulk restore can finish after the current run already fetched its list.
-      this.rerun = 'immediate';
+      this.rerun = SyncRerun.IMMEDIATE;
 
       return;
     }
@@ -61,9 +62,9 @@ class ChatSyncService {
     const rerun = this.rerun;
     this.rerun = undefined;
 
-    if (rerun === 'immediate') {
+    if (rerun === SyncRerun.IMMEDIATE) {
       await this.sync();
-    } else if (rerun === 'ifDue') {
+    } else if (rerun === SyncRerun.IF_DUE) {
       await this.syncIfDue();
     }
   }
@@ -75,7 +76,7 @@ class ChatSyncService {
     }
 
     if (this.isRunning) {
-      this.rerun ??= 'ifDue';
+      this.rerun ??= SyncRerun.IF_DUE;
 
       return;
     }

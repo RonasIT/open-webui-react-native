@@ -1,5 +1,6 @@
 import { createEntityInstance, EntityPartial } from '@ronas-it/rtkq-entity-api';
 import { onlineManager } from '@tanstack/react-query';
+import { AxiosError } from 'axios';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { mapValues } from 'lodash-es';
 import { getApiService } from '@open-webui-react-native/shared/data-access/api-client';
@@ -73,7 +74,7 @@ const isChatStreaming = (chat: LocalChat): boolean => {
 export const saveChatLocally = (chat: LocalChat, generation: number): Promise<void> => {
   const profile = queryClient.getQueryData<SignInResponse>(authApiConfig.getProfileQueryKey);
 
-  if (!profile || chat.user_id !== profile.id || isChatStreaming(chat)) {
+  if (!profile || chat.user_id !== profile.id || chat.archived || isChatStreaming(chat)) {
     return Promise.resolve();
   }
 
@@ -341,37 +342,29 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
     return data;
   }
 
-  // NOTE: Archived chats are not part of the synced list, so they leave the local DB like deleted ones.
-  public async archiveAllChats(): Promise<boolean> {
+  public async unarchiveAllChats(): Promise<void> {
     const generation = localDbService.getGeneration();
-    const isArchived = await getApiService().post<boolean>(`${chatServiceConfig.versionedRoute}/archive/all`);
-
-    if (isArchived !== true) {
-      return false;
-    }
-
-    void localDbService.deleteAllChats(generation);
-
-    return true;
-  }
-
-  public async unarchiveAllChats(): Promise<boolean> {
     const isUnarchived = await getApiService().post<boolean>(`${chatServiceConfig.versionedRoute}/unarchive/all`);
 
-    return isUnarchived === true;
-  }
-
-  public async deleteAllChats(): Promise<boolean> {
-    const generation = localDbService.getGeneration();
-    const isDeleted = await getApiService().delete<boolean>(`${chatServiceConfig.versionedRoute}/`);
-
-    if (isDeleted !== true) {
-      return false;
+    // NOTE: A 200 response can contain false or a proxy login page.
+    if (isUnarchived !== true) {
+      throw new AxiosError('Failed to restore archived chats');
     }
 
-    void localDbService.deleteAllChats(generation);
+    await localDbService.unarchiveAllChats(generation);
+  }
 
-    return true;
+  // NOTE: Archived chats are not part of the synced list, so they leave the local DB like deleted ones.
+  public async archiveAllChats(): Promise<void> {
+    const generation = localDbService.getGeneration();
+    await getApiService().post<void>(`${chatServiceConfig.versionedRoute}/archive/all`);
+    void localDbService.deleteAllChats(generation);
+  }
+
+  public async deleteAllChats(): Promise<void> {
+    const generation = localDbService.getGeneration();
+    await getApiService().delete<void>(`${chatServiceConfig.versionedRoute}/`);
+    void localDbService.deleteAllChats(generation);
   }
 
   // NOTE: The same shape as `get`, from the local database. A shared chat and a reply still streaming are not stored.
