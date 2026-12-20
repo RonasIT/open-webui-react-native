@@ -20,7 +20,7 @@ import { useSubscribeToEvent, WebSocketEventName } from '@open-webui-react-nativ
 import { modelsApiConfig } from '../ai-models/config';
 import { foldersApiConfig } from '../folders';
 import { archivedChatListQueryKey } from './archived-chat-list-query-keys';
-import { chatQueriesKeys } from './chat-queries-keys';
+import { chatQueriesKeys, isChatByIdQuery } from './chat-queries-keys';
 import { chatServiceConfig } from './configs';
 import {
   ChatListItem,
@@ -777,9 +777,14 @@ function forEachCachedServerChat(onChat: (chatId: string) => void): void {
 
 function removeCachedChats(): void {
   // NOTE: Mirroring useDelete's single-chat cache clear, so a screen still holding one of them
-  // notices via useSubscribeToQueryCache('removed') instead of rendering stale data.
-  forEachCachedServerChat((chatId) => {
-    queryClient.removeQueries({ queryKey: chatQueriesKeys.get(chatId).queryKey });
+  // notices via useSubscribeToQueryCache('removed') instead of rendering stale data. One
+  // predicate call instead of a removeQueries per chat — each of those rescans the whole cache.
+  queryClient.removeQueries({
+    predicate: (query) => {
+      const chatId = query.queryKey[2];
+
+      return isChatByIdQuery(query.queryKey) && typeof chatId === 'string' && !isTemporaryChatId(chatId);
+    },
   });
 }
 
