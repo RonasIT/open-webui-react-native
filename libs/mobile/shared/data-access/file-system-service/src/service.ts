@@ -69,6 +69,22 @@ export class FileSystemService {
     }
   }
 
+  public async downloadText(uri: string): Promise<string> {
+    const file = new File(this._cacheDirectory, `download-${Date.now()}`);
+
+    try {
+      const downloadedFile = await this.downloadFile(uri, file.uri);
+
+      if (downloadedFile.status < 200 || downloadedFile.status >= 300) {
+        throw new Error(`Failed to download file: HTTP ${downloadedFile.status}`);
+      }
+
+      return await file.text();
+    } finally {
+      this.deleteFile(file.uri);
+    }
+  }
+
   public async downloadAndShareFile(
     uri: string,
     fileName: string,
