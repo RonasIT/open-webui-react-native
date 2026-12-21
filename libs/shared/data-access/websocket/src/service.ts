@@ -195,6 +195,10 @@ export class SocketService {
 
     // NOTE: Nothing connects if the socket was disconnected or replaced while the jar was being cleared.
     if (socket && this._socket === socket && !socket.connected) {
+      // NOTE: Restart, not a bare `connect()`: while a handshake waits for the server, `connect()` sends a second
+      // CONNECT packet, which Open WebUI answers with an error that has no message. A handshake in flight also carries
+      // the old token; the restart reads the renewed one (`auth`).
+      socket.disconnect();
       socket.connect();
     }
   }
