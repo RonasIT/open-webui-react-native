@@ -281,6 +281,13 @@
       "ERROR_NOT_A_WHOLE_NUMBER": "请输入整数",
       "ERROR_TOO_FEW_CHOICES": "至少选择 {{count}} 项",
       "ERROR_TOO_MANY_CHOICES": "最多选择 {{count}} 项"
+    },
+    "FEEDBACK_ALERT": {
+      "TEXT_TITLE": "您的反馈很重要",
+      "TEXT_MESSAGE": "喜欢 Open MobileUI 吗？欢迎留下反馈或捐赠支持我们。",
+      "BUTTON_RATE_APP": "为应用评分",
+      "BUTTON_SUPPORT_US": "支持我们",
+      "BUTTON_MAYBE_LATER": "稍后再说"
     }
   }
 }

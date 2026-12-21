@@ -36,7 +36,8 @@
       "TEXT_FORBIDDEN_ERROR": "Non hai accesso a questa azione",
       "TEXT_PROXY_REJECTION": "Un proxy davanti al server ha bloccato questo dispositivo. Controlla la rete o la VPN, oppure contatta l'amministratore del server",
       "TEXT_INTERNAL_SERVER_ERROR": "Errore nel caricamento dei dati",
-      "TEXT_NOT_FOUND_ERROR": "Dati non trovati"
+      "TEXT_NOT_FOUND_ERROR": "Dati non trovati",
+      "TEXT_SERVER_CONNECTION_FAILED": "Connessione al server non riuscita"
     },
     "DATES": {
       "TEXT_TODAY": "Oggi",

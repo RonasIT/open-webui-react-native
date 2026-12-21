@@ -1,17 +1,16 @@
 import { Expose, Type } from 'class-transformer';
 
 export class ChatMessageError {
+  // NOTE: Raw server error (text or object), rendered via `getErrorMessage`.
   @Expose()
-  public content?: string;
+  public content?: unknown;
 
   constructor(error: Partial<ChatMessageError> = {}) {
     Object.assign(this, error);
   }
 }
 
-// NOTE: Payload of the `chat:message:error` socket event. It is the *only* signal the backend sends
-// when a provider request fails — no terminal `chat:completion` with `done` follows it, so the
-// client has to finish the message itself or it stays in the generating state forever.
+// NOTE: `chat:message:error` payload; no terminal `done` may follow it.
 export class ChatMessageErrorData {
   @Expose()
   @Type(() => ChatMessageError)

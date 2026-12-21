@@ -104,6 +104,10 @@ export class ChatCompletionChunk {
   @Expose()
   public done?: boolean;
 
+  // NOTE: Provider error (shape is the provider's); also saved to history as `error.content`.
+  @Expose()
+  public error?: unknown;
+
   @Expose()
   public title?: string;
 

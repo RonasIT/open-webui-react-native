@@ -82,7 +82,7 @@ export function UpsertFolderSheet({ ref, ...props }: UpsertFolderSheetProps): Re
       reset({ name: folder.name, systemPrompt: folder.data?.systemPrompt });
       resetKnowledge();
 
-      folder.data.files?.forEach((file) => {
+      folder.data?.files?.forEach((file) => {
         if (file instanceof AttachedFile) {
           handleItemAttached({ kind: FileType.FILE, file: file.file });
         } else {

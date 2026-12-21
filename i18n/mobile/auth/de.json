@@ -70,7 +70,8 @@
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Ihr Konto wartet auf die Freigabe durch einen Administrator."
       },
       "OAUTH_SIGN_IN": {
-        "BUTTON_CONTINUE_WITH": "Mit {{provider}} fortfahren"
+        "BUTTON_CONTINUE_WITH": "Mit {{provider}} fortfahren",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Diese Anmeldemethode ist nicht verfügbar. Bitte wählen Sie eine andere Option."
       },
       "OAUTH_WEB_VIEW_MODAL": {
         "BUTTON_CLOSE": "Schließen",

@@ -70,7 +70,8 @@
         "TEXT_ACCOUNT_PENDING_APPROVAL": "Votre compte est en attente d'approbation par un administrateur."
       },
       "OAUTH_SIGN_IN": {
-        "BUTTON_CONTINUE_WITH": "Continuer avec {{provider}}"
+        "BUTTON_CONTINUE_WITH": "Continuer avec {{provider}}",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Cette méthode de connexion est indisponible. Veuillez utiliser une autre option."
       },
       "OAUTH_WEB_VIEW_MODAL": {
         "BUTTON_CLOSE": "Fermer",

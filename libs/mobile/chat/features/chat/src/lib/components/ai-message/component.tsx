@@ -31,7 +31,7 @@ import { withOfflineGuard } from '@open-webui-react-native/shared/features/netwo
 import { formatDateTime } from '@open-webui-react-native/shared/utils/date';
 import { resolveServerUrl } from '@open-webui-react-native/shared/utils/files';
 import { parseResponseMessageContent } from '@open-webui-react-native/shared/utils/strings';
-import { buildMessageRows } from '../../utils';
+import { buildMessageRows, getErrorMessage } from '../../utils';
 import { ChatImagesGroup } from '../images';
 import { ReasoningCard } from '../reasoning-card';
 import { SkeletonMessage } from '../skeleton-message';
@@ -147,11 +147,11 @@ export function ChatAiMessage({
       {!!socketStatusData?.description && (
         <AppText className='mt-4 text-text-secondary'>{socketStatusData.description}</AppText>
       )}
-      {!!messageError?.content && (
+      {!!messageError && (
         <View className='mt-8 flex-row items-center gap-8 rounded-xl bg-background-secondary px-12 py-10'>
           <Icon name='alert' className='size-20 shrink-0 color-status-danger' />
           <AppText selectable className='text-sm-sm sm:text-sm min-w-0 flex-1 text-text-secondary'>
-            {messageError.content}
+            {getErrorMessage(messageError.content)}
           </AppText>
         </View>
       )}

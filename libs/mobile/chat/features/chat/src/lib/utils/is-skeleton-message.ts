@@ -8,4 +8,4 @@ export const isSkeletonMessage = (message: Message): boolean =>
   !getPendingToolCall(message) &&
   !getToolCalls(message).length &&
   !message.output?.some((item) => item.type === ChatCompletionOutputItemType.REASONING) &&
-  !message.error?.content;
+  !message.error;

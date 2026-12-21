@@ -1,6 +1,12 @@
 import { useMutation, UseMutationOptions, UseMutationResult, useQuery, UseQueryResult } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
-import { ApiErrorData, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
+import {
+  ApiErrorData,
+  ExchangeSsoSignInCodeParams,
+  PendingSsoSignIn,
+  RequestOptions,
+  sessionService,
+} from '@open-webui-react-native/shared/data-access/api-client';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { authApiConfig } from './config';
 import { SignInRequest, SignInWithLdapRequest, UpdatePasswordRequest, UpdateProfileRequest } from './models';
@@ -22,6 +28,18 @@ function useSignInWithLdap(
   return useMutation<SignInResponse, AxiosError<ApiErrorData>, SignInWithLdapRequest>({
     mutationFn: authService.signInWithLdap,
     ...props,
+  });
+}
+
+function useStartSsoSignIn(): UseMutationResult<PendingSsoSignIn, AxiosError<ApiErrorData>, void> {
+  return useMutation<PendingSsoSignIn, AxiosError<ApiErrorData>, void>({
+    mutationFn: () => sessionService.startSsoSignIn(),
+  });
+}
+
+function useExchangeSsoSignInCode(): UseMutationResult<string, AxiosError<ApiErrorData>, ExchangeSsoSignInCodeParams> {
+  return useMutation<string, AxiosError<ApiErrorData>, ExchangeSsoSignInCodeParams>({
+    mutationFn: (params) => sessionService.exchangeSsoSignInCode(params),
   });
 }
 
@@ -63,6 +81,8 @@ function useUpdatePassword(
 export const authApi = {
   useSignInWithEmailPassword,
   useSignInWithLdap,
+  useStartSsoSignIn,
+  useExchangeSsoSignInCode,
   useGetProfile,
   useUpdateProfile,
   useUpdatePassword,

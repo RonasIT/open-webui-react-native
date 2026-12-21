@@ -15,6 +15,7 @@ import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { MockFolderItemIds } from '@open-webui-react-native/shared/data-access/api';
+import { isSearchMatch } from '@open-webui-react-native/shared/utils/strings';
 import { useDebouncedQuery } from '@open-webui-react-native/shared/utils/use-debounced-query';
 import { AppFlashList } from '../flash-list';
 import { FullScreenModal } from '../full-screen-modal';
@@ -69,7 +70,7 @@ export function FullScreenSearchModal<Item extends FullScreenSearchListItem>({
     setIsOpen(false);
   };
 
-  const filteredData = (data ?? []).filter((item) => new RegExp(query, 'i').test(item.name));
+  const filteredData = (data ?? []).filter((item) => isSearchMatch(item.name, query));
 
   const combinedData = unfilteredData ? [...unfilteredData, ...filteredData] : filteredData;
 
