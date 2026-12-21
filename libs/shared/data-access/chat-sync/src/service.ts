@@ -100,7 +100,7 @@ class ChatSyncService {
     const listRequestedAt = Math.floor(Date.now() / 1000);
     // NOTE: Without `page` the server returns all non-archived chats. The services queue their writes,
     // and the DB runs them in order, so the deletion and the stale-chat read below see the fresh list.
-    const [chats] = await Promise.all([
+    const [list, ...metadata] = await Promise.allSettled([
       chatService.fetchChatList(
         new GetChatListRequest({ includeFolders: true, includePinned: true }),
         chatListBackground,
@@ -109,6 +109,18 @@ class ChatSyncService {
       foldersService.fetchFolders(background),
     ]);
 
+    // NOTE: Missing folder permissions or a failed pinned list must not block offline messages.
+    for (const result of metadata) {
+      if (result.status === 'rejected') {
+        captureUnexpectedError(result.reason, 'syncMetadata');
+      }
+    }
+
+    if (list.status === 'rejected') {
+      throw list.reason;
+    }
+
+    const chats = list.value;
     const maxCreatedAt = chats.reduce((max, chat) => Math.max(max, chat.created_at), listRequestedAt);
     const deletedCount = await localDbService.deleteChatsNotIn(
       chats.map(({ id }) => id),

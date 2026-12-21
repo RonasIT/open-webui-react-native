@@ -114,12 +114,15 @@ function useSearchInfinite(
   });
 }
 
-export const getChatQueryOptions = (
+export const getChatById = async (id: string): Promise<ChatResponse> =>
+  normalizeChatResponse(await chatService.get(id));
+
+const getChatQueryOptions = (
   id: string,
   options?: Omit<UseQueryOptions<ChatResponse, AxiosError<ApiErrorData>>, 'queryKey' | 'queryFn'>,
 ): UseQueryOptions<ChatResponse, AxiosError<ApiErrorData>> => ({
   queryKey: chatQueriesKeys.get(id).queryKey,
-  queryFn: async (): Promise<ChatResponse> => normalizeChatResponse(await chatService.get(id)),
+  queryFn: () => getChatById(id),
   staleTime: 5000,
   ...options,
   // NOTE: `online` would never run the query while offline, so the local database would not be read.
@@ -805,7 +808,7 @@ function isCachedServerChat({ queryKey }: Query): boolean {
 }
 
 export function useUnarchiveAllChats(
-  options?: UseMutationOptions<void, AxiosError<ApiErrorData>, void, number>,
+  options: Pick<UseMutationOptions<void, AxiosError<ApiErrorData>, void, number>, 'onSuccess' | 'onError'>,
 ): UseMutationResult<void, AxiosError<ApiErrorData>, void, number> {
   return useMutation({
     ...options,
@@ -828,7 +831,7 @@ export function useUnarchiveAllChats(
       invalidateAllChatListsQueries();
       invalidateSearchChatsQuery();
 
-      return options?.onSuccess?.(...args);
+      return options.onSuccess?.(...args);
     },
   });
 }
