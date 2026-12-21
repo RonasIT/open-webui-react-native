@@ -1,11 +1,30 @@
+import { i18n } from '@ronas-it/react-native-common-modules/i18n';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
+import { alertService } from '@open-webui-react-native/shared/utils/alert-service';
 import { storeReviewService } from '@open-webui-react-native/shared/utils/store-review-service';
 import { storeReviewConfig } from '../config';
 import { getNextOffsetWeeks } from './get-next-offset-weeks';
 
-const { weekInMs, initialIntervalsWeeks } = storeReviewConfig;
+const { weekInMs, initialIntervalsWeeks, feedbackAlertStartOffsetWeeks } = storeReviewConfig;
 
-export const requestStoreReview = async (chatId: string): Promise<void> => {
+const showFeedbackAlert = (onSupportUs: () => void): void => {
+  alertService.show({
+    title: i18n.t('CHAT.FEEDBACK_ALERT.TEXT_TITLE'),
+    message: i18n.t('CHAT.FEEDBACK_ALERT.TEXT_MESSAGE'),
+    buttons: [
+      {
+        text: i18n.t('CHAT.FEEDBACK_ALERT.BUTTON_RATE_APP'),
+        onPress: (): void => {
+          void storeReviewService.openStoreReview();
+        },
+      },
+      { text: i18n.t('CHAT.FEEDBACK_ALERT.BUTTON_SUPPORT_US'), onPress: onSupportUs },
+      { text: i18n.t('CHAT.FEEDBACK_ALERT.BUTTON_MAYBE_LATER'), style: 'cancel' },
+    ],
+  });
+};
+
+export const requestFeedback = async (chatId: string, onSupportUs: () => void): Promise<void> => {
   const date = Date.now();
   const firstTriggeredAt = Number(appStorageService.storeReviewFirstTriggeredAt.get());
 
@@ -37,9 +56,14 @@ export const requestStoreReview = async (chatId: string): Promise<void> => {
     return;
   }
 
-  await storeReviewService.requestStoreReview();
-
   const currentOffsetWeeks = Math.round((nextAttemptAt - firstTriggeredAt) / weekInMs);
+
+  if (currentOffsetWeeks >= feedbackAlertStartOffsetWeeks) {
+    showFeedbackAlert(onSupportUs);
+  } else {
+    await storeReviewService.requestStoreReview();
+  }
+
   const nextOffsetWeeks = getNextOffsetWeeks(currentOffsetWeeks);
 
   appStorageService.storeReviewNextAttemptAt.set(String(firstTriggeredAt + nextOffsetWeeks * weekInMs));
