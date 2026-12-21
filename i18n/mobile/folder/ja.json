@@ -27,7 +27,9 @@
       "TEXT_GROUPS": "グループ",
       "TEXT_USERS": "ユーザー",
       "TEXT_NOBODY_TO_SHARE_WITH": "このフォルダを共有できる相手がいません。",
-      "TEXT_SELECTED_COUNT": "グループ {{groupsCount}}、ユーザー {{usersCount}}",
+      "TEXT_SELECTED_COUNT": "{{groups}}、{{users}}",
+      "TEXT_SELECTED_GROUPS": "グループ {{count}}",
+      "TEXT_SELECTED_USERS": "ユーザー {{count}}",
       "BUTTON_ADD_SELECTED": "選択した相手を追加"
     },
     "UPSERT_FOLDER_SHEET": {

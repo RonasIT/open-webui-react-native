@@ -1,4 +1,5 @@
 import { ReactElement } from 'react';
+import { StyleProp, TextStyle } from 'react-native';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { Icon, IconName } from '../icon';
 import { IconButton } from '../icon-button';
@@ -9,6 +10,7 @@ import { View } from '../view';
 
 interface AttachedItemProps extends AppPressableProps {
   title: string;
+  titleStyle?: StyleProp<TextStyle>;
   subTitle: string;
   iconName: IconName;
   onDeletePress?: () => void;
@@ -18,6 +20,7 @@ interface AttachedItemProps extends AppPressableProps {
 
 export function AttachedItem({
   title,
+  titleStyle,
   subTitle,
   iconName,
   className,
@@ -31,14 +34,14 @@ export function AttachedItem({
       className={cn('rounded-lg flex-row bg-background-secondary items-center py-6 px-12', className)}
       {...restProps}>
       {isLoading ? (
-        <View className='mr-16'>
+        <View className='me-16'>
           <AppSpinner size='small' />
         </View>
       ) : (
-        <Icon name={iconName} className={cn('mr-16', hasError ? 'color-status-danger' : 'color-text-primary')} />
+        <Icon name={iconName} className={cn('me-16', hasError ? 'color-status-danger' : 'color-text-primary')} />
       )}
       <View className='flex-1 flex-col justify-between'>
-        <AppText className='text-md-sm sm:text-md'>{title}</AppText>
+        <AppText style={titleStyle} className='text-md-sm sm:text-md'>{title}</AppText>
         <AppText className={cn('text-sm-sm sm:text-sm', hasError ? 'text-status-danger' : 'text-text-secondary')}>
           {subTitle}
         </AppText>

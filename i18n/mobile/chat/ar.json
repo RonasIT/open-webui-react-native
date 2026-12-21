@@ -1,0 +1,318 @@
+{
+  "CHAT": {
+    "CHAT_SCREEN": {
+      "TEXT_LOADING": "جارٍ التحميل...",
+      "TEXT_SELECT_A_MODEL": "اختر نموذجًا",
+      "TEXT_TEMPORARY_CHAT": "محادثة مؤقتة"
+    },
+    "CHAT": {
+      "TEXT_INPUT_PLACEHOLDER": "أرسل رسالة",
+      "TEXT_READ_ONLY": "للقراءة فقط",
+      "TEXT_MODEL_NOT_SELECTED": "لم يتم تحديد نموذج",
+      "TEXT_MESSAGE_QUEUED": "تمت إضافة الرسالة إلى قائمة الانتظار",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "هذه المحادثة غير متاحة دون اتصال بعد"
+    },
+    "CHAT_MENU_LIST": {
+      "PINNED_CHAT_LIST": {
+        "TEXT_PINNED": "مثبتة"
+      },
+      "TEXT_SHARED_WITH_ME": "تمت مشاركتها معي",
+      "TEXT_MY_FOLDERS": "مجلداتي",
+      "TEXT_NEW_CHAT": "دردشة جديدة",
+      "TEXT_SEARCH": "بحث",
+      "TEXT_THERE_ARE_NO_CHATS": "لا توجد محادثات"
+    },
+    "SEARCH_CHATS_LIST": {
+      "TEXT_THERE_ARE_NO_CHATS": "لا توجد محادثات"
+    },
+    "FORM_CHAT_INPUT": {
+      "TEXT_MODEL_NOT_SELECTED": "لم يتم تحديد نموذج",
+      "ATTACHMENTS_ACTIONS_POPUP": {
+        "TEXT_CAPTURE": "التقاط",
+        "TEXT_CHOOSE_FROM_GALLERY": "الاختيار من المعرض",
+        "TEXT_UPLOAD_FILES": "رفع ملفات",
+        "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "لا يمكنك رفع ملف فارغ.",
+        "TEXT_ATTACH_WEBPAGE": "إرفاق صفحة ويب",
+        "TEXT_ATTACH_KNOWLEDGE": "إرفاق معرفة",
+        "TEXT_REFERENCE_CHATS": "إرفاق محادثات كمرجع"
+      },
+      "ATTACH_WEBPAGE_SHEET": {
+        "TEXT_TITLE": "إرفاق صفحة ويب",
+        "TEXT_WEBPAGE_URLS": "عناوين URL لصفحات الويب",
+        "TEXT_INVALID_URL": "يُرجى إدخال عنوان URL صالح، مثل https://example.com"
+      },
+      "CHAT_SETTINGS_SHEET": {
+        "TEXT_SYSTEM_PROMPT": "مطالبة النظام",
+        "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "غير محدد",
+        "TEXT_MODEL_CONTROLS": "عناصر التحكم في النموذج",
+        "TEXT_TOOLS": "الأدوات",
+        "TEXT_FULL_ACCESS_FOR_TOOLS": "وصول كامل إلى الأدوات",
+        "BUTTON_CLOSE": "إغلاق"
+      },
+      "TOOLS_SHEET": {
+        "TEXT_TITLE": "الأدوات",
+        "TEXT_SEARCH_TOOLS": "البحث في الأدوات",
+        "TEXT_NO_TOOLS_AVAILABLE": "لا توجد أدوات متاحة",
+        "TEXT_NOTHING_FOUND": "لم يتم العثور على شيء",
+        "TEXT_SIGN_IN_REQUIRED": "{{name}} — سجّل الدخول على الويب"
+      },
+      "SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "مطالبة النظام",
+        "TEXT_PLACEHOLDER": "أدخل مطالبة نظام لهذه المحادثة"
+      }
+    },
+    "SHARE_CHAT_MODAL": {
+      "TEXT_SHARE_CHAT": "مشاركة المحادثة",
+      "TEXT_DESCRIPTION_NOT_SHARED": "لن تتم مشاركة الرسائل التي ترسلها بعد إنشاء الرابط. سيتمكن المستخدمون الذين لديهم عنوان URL من عرض المحادثة المشتركة.",
+      "TEXT_DESCRIPTION_SHARED_1": "لقد شاركت هذه المحادثة",
+      "TEXT_BEFORE_LINK": "قبل",
+      "TEXT_DESCRIPTION_SHARED_2": "انقر هنا لـ",
+      "TEXT_DELETE_LINK": "حذف هذا الرابط",
+      "TEXT_DESCRIPTION_SHARED_3": "وإنشاء رابط مشاركة جديد.",
+      "BUTTON_COPY_LINK": "نسخ الرابط",
+      "BUTTON_UPDATE_AND_COPY_LINK": "تحديث ونسخ الرابط",
+      "TEXT_LINK_COPIED": "تم نسخ الرابط إلى الحافظة"
+    },
+    "CREATE_CHAT": {
+      "TEXT_NEW_CHAT": "دردشة جديدة",
+      "TEXT_PLACEHOLDER": "كيف يمكنني مساعدتك اليوم؟",
+      "TEXT_MODEL_NOT_SELECTED": "لم يتم تحديد نموذج",
+      "TEXT_SELECT_A_MODEL": "اختر نموذجًا",
+      "SEARCH_MODEL_VIEW": {
+        "TEXT_SELECT_A_MODEL": "اختر نموذجًا",
+        "TEXT_SEARCH_MODEL": "البحث عن نموذج"
+      },
+      "SEARCH_FOLDER_VIEW": {
+        "TEXT_SEARCH_FOLDER": "البحث عن مجلد",
+        "TEXT_NO_FOLDER": "بلا مجلد",
+        "TEXT_CREATE_NEW_FOLDER": "إنشاء مجلد جديد"
+      },
+      "SUGGESTIONS_LIST": {
+        "TEXT_SUGGESTED": "مقترحات"
+      }
+    },
+    "ATTACHED_FILE_ITEM": {
+      "FILE_INFO_MODAL": {
+        "TEXT_FORMATTING_DISCLAIMER": "قد يكون التنسيق غير متطابق مع المصدر.",
+        "TEXT_NO_PREVIEW_AVAILABLE": "لا تتوفر معاينة",
+        "TEXT_EXTRACTED_LINES": {
+          "zero": "لم يتم استخراج أي سطر",
+          "one": "سطر واحد مستخرج",
+          "two": "سطران مستخرجان",
+          "few": "{{count}} أسطر مستخرجة",
+          "many": "{{count}} سطرًا مستخرجًا",
+          "other": "{{count}} سطر مستخرج"
+        }
+      }
+    },
+    "SOURCE_CITATION_MODAL": {
+      "TEXT_CITATION": "اقتباس",
+      "TEXT_SOURCE": "المصدر",
+      "TEXT_RELEVANCE": "الصلة",
+      "TEXT_CONTENT": "المحتوى",
+      "TEXT_NO_PREVIEW_AVAILABLE": "لا تتوفر معاينة"
+    },
+    "ARCHIVED_CHATS_LIST": {
+      "TEXT_ARCHIVED_CHATS": "المحادثات المؤرشفة",
+      "TEXT_NO_CHATS": "لا توجد محادثات مؤرشفة.",
+      "CHAT_ITEM": {
+        "TEXT_DELETE_CHAT": "حذف المحادثة؟",
+        "TEXT_THIS_WILL_DELETE": "سيؤدي هذا إلى حذف {{name}}",
+        "TEXT_RESTORE": "استعادة",
+        "TEXT_EXPORT": "تصدير",
+        "TEXT_DELETE": "حذف",
+        "TEXT_KEEP": "الاحتفاظ"
+      },
+      "ARCHIVED_CHATS_ACTIONS_SHEET": {
+        "TEXT_UNARCHIVE_CHATS": "إلغاء أرشفة جميع المحادثات؟",
+        "TEXT_ARE_YOU_SURE": "هل أنت متأكد من رغبتك في إلغاء أرشفة جميع المحادثات المؤرشفة؟",
+        "BUTTON_RESTORE_ALL_CHATS": "استعادة جميع المحادثات",
+        "BUTTON_EXPORT_ALL_CHATS": "تصدير جميع المحادثات"
+      }
+    },
+    "USER_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "تعديل",
+      "TEXT_COPY": "نسخ",
+      "TEXT_DELETE": "حذف"
+    },
+    "AI_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "تعديل",
+      "TEXT_COPY": "نسخ",
+      "TEXT_READ_ALOUD": "أقراء لي",
+      "TEXT_STOP_READING_ALOUD": "إيقاف",
+      "TEXT_CONTINUE_RESPONSE": "متابعة الرد",
+      "TEXT_REGENERATE": "تجديد",
+      "TEXT_DELETE": "حذف",
+      "REGENERATE_MESSAGE_ACTION_SHEET": {
+        "TEXT_SUGGEST_A_CHANGE": "اقترح تغييرًا",
+        "TEXT_TRY_AGAIN": "إعادة المحاولة",
+        "TEXT_ADD_DETAILS": "إضافة تفاصيل",
+        "TEXT_MORE_CONCISE": "أكثر إيجازًا"
+      }
+    },
+    "USE_DELETE_MESSAGE": {
+      "TEXT_DELETE_MESSAGE": "حذف الرسالة؟",
+      "TEXT_CANNOT_BE_UNDONE": "لا يمكن التراجع عن هذا الإجراء. هل ترغب في المتابعة؟",
+      "BUTTON_DELETE": "حذف"
+    },
+    "EDIT_MESSAGE_INPUT": {
+      "TEXT_EDIT_MESSAGE": "تعديل الرسالة",
+      "BUTTON_SAVE": "حفظ",
+      "BUTTON_SAVE_AS_COPY": "حفظ كنسخة",
+      "BUTTON_SEND": "إرسال",
+      "BUTTON_CANCEL": "إلغاء"
+    },
+    "SUGGEST_CHANGE_INPUT": {
+      "TEXT_SUGGEST_A_CHANGE": "اقترح تغييرًا",
+      "BUTTON_CANCEL": "إلغاء"
+    },
+    "ARCHIVED_CHATS_FILTERS_SHEET": {
+      "USE_SEARCH_FILTERS": {
+        "TEXT_MOST_RECENT": "الأحدث",
+        "TEXT_OLDEST": "الأقدم",
+        "TEXT_A-Z": "أ-ي",
+        "TEXT_Z-A": "ي-أ"
+      }
+    },
+    "VOICE_MODE_MODAL": {
+      "TEXT_LISTENING": "جارٍ الاستماع...",
+      "TEXT_THINKING": "جارٍ التفكير...",
+      "TEXT_TAP_TO_INTERRUPT": "اضغط للمقاطعة",
+      "IMAGE_SOURCE_SHEET": {
+        "TEXT_TAKE_PHOTO": "التقاط صورة",
+        "TEXT_CHOOSE_FROM_GALLERY": "الاختيار من المعرض"
+      }
+    },
+    "MESSAGE_FOLLOW_UPS": {
+      "TEXT_FOLLOW_UP": "متابعة"
+    },
+    "AI_MESSAGE": {
+      "TOOL_OUTPUT_SHEET": {
+        "TEXT_INPUT": "إدخال",
+        "TEXT_OUTPUT": "المخرجات"
+      },
+      "TOOL_CALL_CARD": {
+        "TEXT_PREPARING_PREFIX": "جارٍ التحضير",
+        "TEXT_EXECUTING_PREFIX": "جارٍ التنفيذ",
+        "TEXT_VIEW_RESULT_PREFIX": "عرض النتيجة من",
+        "TEXT_FAILED_PREFIX": "فشل",
+        "TEXT_REJECTED_PREFIX": "تم الرفض",
+        "TEXT_SAVE_FAILED": "تعذّر حفظ الملف"
+      },
+      "REASONING_CARD": {
+        "TEXT_THINKING": "جارٍ التفكير…",
+        "TEXT_THOUGHT": "تم التفكير",
+        "TEXT_THOUGHT_FOR_LESS_THAN_SECOND": "استغرق التفكير أقل من ثانية",
+        "TEXT_THOUGHT_FOR_SECONDS": {
+          "zero": "فكّر لمدة {{count}} ثانية",
+          "one": "فكّر لمدة ثانية واحدة",
+          "two": "فكّر لمدة ثانيتين",
+          "few": "فكّر لمدة {{count}} ثوانٍ",
+          "many": "فكّر لمدة {{count}} ثانية",
+          "other": "فكّر لمدة {{count}} ثانية"
+        },
+        "TEXT_THOUGHT_FOR_MINUTES": {
+          "zero": "فكّر لمدة {{count}} دقيقة",
+          "one": "فكّر لمدة دقيقة واحدة",
+          "two": "فكّر لمدة دقيقتين",
+          "few": "فكّر لمدة {{count}} دقائق",
+          "many": "فكّر لمدة {{count}} دقيقة",
+          "other": "فكّر لمدة {{count}} دقيقة"
+        },
+        "TEXT_THOUGHT_FOR_HOURS": {
+          "zero": "فكّر لمدة {{count}} ساعة",
+          "one": "فكّر لمدة ساعة واحدة",
+          "two": "فكّر لمدة ساعتين",
+          "few": "فكّر لمدة {{count}} ساعات",
+          "many": "فكّر لمدة {{count}} ساعة",
+          "other": "فكّر لمدة {{count}} ساعة"
+        }
+      },
+      "TOOL_APPROVAL_CARD": {
+        "TEXT_ALLOW_PREFIX": "السماح",
+        "BUTTON_ALLOW": "السماح",
+        "BUTTON_DENY": "رفض"
+      },
+      "ASK_USER_CARD": {
+        "TEXT_OTHER": "آخر",
+        "TEXT_OTHER_PLACEHOLDER": "اكتب إجابتك",
+        "BUTTON_NEXT": "التالي",
+        "BUTTON_SUBMIT": "إرسال",
+        "BUTTON_DENY": "تخطي"
+      }
+    },
+    "MODEL_CONTROLS_SHEET": {
+      "TEXT_TITLE": "عناصر التحكم في النموذج",
+      "TEXT_SAVE_FAILED": "تعذّر حفظ عناصر التحكم في النموذج. يُرجى المحاولة مرة أخرى.",
+      "MODEL_CONTROL_ROW": {
+        "TEXT_DEFAULT": "افتراضي",
+        "TEXT_RESET_TO_DEFAULT": "إعادة التعيين إلى الافتراضي",
+        "TEXT_RESET_TO_DEFAULT_WITH_OPTION": "إعادة التعيين إلى الافتراضي ({{option}})"
+      },
+      "MODEL_CONTROL_MENU_SHEET": {
+        "TEXT_DEFAULT": "افتراضي",
+        "TEXT_DEFAULT_WITH_OPTION": "افتراضي · {{option}}"
+      }
+    },
+    "ATTACH_KNOWLEDGE_SHEET": {
+      "TEXT_TITLE": "المعرفة",
+      "TEXT_SEARCH_KNOWLEDGE": "البحث في المعرفة",
+      "TEXT_NO_KNOWLEDGE": "لا توجد معرفة.",
+      "TEXT_SEARCH_FILES": "البحث في الملفات",
+      "TEXT_NO_FILES": "لا توجد ملفات في قاعدة المعرفة هذه."
+    },
+    "REFERENCE_CHATS_SHEET": {
+      "TEXT_TITLE": "المحادثات",
+      "TEXT_SEARCH_CHATS": "البحث في المحادثات",
+      "TEXT_NO_CHATS": "لم يتم العثور على محادثات"
+    },
+    "ATTACHED_CHAT_ITEMS": {
+      "TEXT_FILE": "ملف",
+      "TEXT_ATTACH_FAILED": "فشل الإرفاق",
+      "ATTACHED_CONTEXT_ITEM": {
+        "TEXT_COLLECTION": "المجموعة",
+        "TEXT_WEBPAGE": "صفحة ويب",
+        "TEXT_WEBPAGE_ERROR": "فشل الإرفاق",
+        "TEXT_CHAT": "محادثة"
+      }
+    },
+    "ATTACHED_IMAGE_ITEM": {
+      "TEXT_UPLOAD_FAILED": "فشل الرفع"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "مطلوب إدخال",
+      "TEXT_REQUIRED": "مطلوب",
+      "TEXT_UNSUPPORTED_INPUT_FORMAT": "صيغة إدخال غير مدعومة",
+      "BUTTON_SUBMIT": "إرسال",
+      "BUTTON_DECLINE": "رفض",
+      "BUTTON_CANCEL": "إلغاء",
+      "TEXT_OPEN_LINK": "افتح هذا الرابط للمتابعة:"
+    },
+    "ELICITATION_FIELD_ERROR": {
+      "ERROR_REQUIRED": "هذا الحقل مطلوب",
+      "ERROR_TOO_SHORT": {
+        "zero": "مطلوب حرف واحد على الأقل",
+        "one": "مطلوب حرف واحد على الأقل",
+        "two": "مطلوب حرفان على الأقل",
+        "few": "مطلوب {{count}} أحرف على الأقل",
+        "many": "مطلوب {{count}} حرفًا على الأقل",
+        "other": "مطلوب {{count}} حرف على الأقل"
+      },
+      "ERROR_INVALID_EMAIL": "أدخل عنوان بريد إلكتروني",
+      "ERROR_INVALID_DATE": "أدخل تاريخًا بصيغة YYYY-MM-DD",
+      "ERROR_BELOW_MINIMUM": "يجب أن يكون {{value}} على الأقل",
+      "ERROR_ABOVE_MAXIMUM": "يجب ألا يزيد على {{value}}",
+      "ERROR_NOT_A_NUMBER": "أدخل رقمًا",
+      "ERROR_NOT_A_WHOLE_NUMBER": "أدخل عددًا صحيحًا",
+      "ERROR_TOO_FEW_CHOICES": "اختر {{count}} على الأقل",
+      "ERROR_TOO_MANY_CHOICES": "اختر {{count}} كحد أقصى"
+    },
+    "FEEDBACK_ALERT": {
+      "TEXT_TITLE": "رأيك يهمنا",
+      "TEXT_MESSAGE": "هل تستمتع بـ Open MobileUI؟ فكّر في ترك تقييم أو تقديم تبرع.",
+      "BUTTON_RATE_APP": "تقييم التطبيق",
+      "BUTTON_SUPPORT_US": "دعمنا",
+      "BUTTON_MAYBE_LATER": "ربما لاحقًا"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "APP": {
+    "CHAT_LIST_SCREEN": {
+      "TEXT_CHATS": "المحادثات"
+    },
+    "SETTINGS_SCREEN": {
+      "TEXT_SETTINGS": "الملف الشخصي والإعدادات",
+      "TEXT_SECTION_GENERAL": "عام",
+      "TEXT_SECTION_PROFILE": "الملف الشخصي",
+      "TEXT_SECTION_FEEDBACK": "الملاحظات",
+      "TEXT_SECTION_CHATS": "المحادثات",
+      "TEXT_DEFAULT_MODEL": "النموذج الافتراضي",
+      "TEXT_DEFAULT_SYSTEM_PROMPT": "مطالبة النظام الافتراضية",
+      "TEXT_LANGUAGE": "اللغة",
+      "TEXT_NOT_SET": "غير محدد",
+      "TEXT_LOAD_ERROR": "فشل التحميل",
+      "TEXT_PROFILE_NAME": "اسم الملف الشخصي",
+      "TEXT_AVATAR": "الصورة الرمزية",
+      "TEXT_CHANGE_PASSWORD": "تغيير كلمة المرور",
+      "TEXT_LOGOUT": "تسجيل الخروج",
+      "TEXT_REPORT_A_BUG": "الإبلاغ عن خطأ",
+      "TEXT_RATE_APP": "تقييم التطبيق",
+      "TEXT_SUPPORT_THE_PROJECT": "دعم المشروع",
+      "TEXT_ARCHIVED_CHATS": "المحادثات المؤرشفة",
+      "TEXT_EXPORT_ALL_CHATS": "تصدير جميع المحادثات",
+      "TEXT_ARCHIVE_ALL": "أرشفة الكل",
+      "TEXT_ARCHIVE_ALL_CHATS_TITLE": "أرشفة جميع المحادثات",
+      "TEXT_ARCHIVE_ALL_CHATS_MESSAGE": "هل أنت متأكد من رغبتك في أرشفة جميع المحادثات؟ لا يمكن التراجع عن هذا الإجراء.",
+      "TEXT_DELETE_ALL": "حذف الكل",
+      "TEXT_DELETE_ALL_CHATS_TITLE": "حذف جميع المحادثات",
+      "TEXT_DELETE_ALL_CHATS_MESSAGE": "هل أنت متأكد من رغبتك في حذف جميع المحادثات؟ لا يمكن التراجع عن هذا الإجراء.",
+      "TEXT_ALWAYS_ON_WEB_SEARCH": "البحث على الويب دائمًا",
+      "TEXT_HAPTIC_FEEDBACK": "الاهتزاز اللمسي",
+      "TEXT_ENABLE_MESSAGE_QUEUE": "تفعيل قائمة انتظار الرسائل",
+      "TEXT_CHAT_BUBBLE_UI": "واجهة فقاعات المحادثة",
+      "TEXT_TEMPORARY_CHAT_BY_DEFAULT": "محادثة مؤقتة افتراضيًا",
+      "TEXT_RENDER_MARKDOWN_IN_USER_MESSAGE": "عرض تنسيق Markdown في رسالة المستخدم",
+      "TEXT_MARKDOWN_RENDERER": "عارض Markdown",
+      "TEXT_MARKDOWN_RENDERER_DEFAULT": "افتراضي",
+      "TEXT_MARKDOWN_RENDERER_NITRO": "تجريبي",
+      "TEXT_APP_VERSION": "إصدار Open MobileUI {{version}}",
+      "TEXT_APP_AUTHOR": "من Ronas IT",
+      "PROFILE_AVATAR_SHEET": {
+        "TEXT_TITLE": "الصورة الرمزية للملف الشخصي",
+        "BUTTON_UPLOAD_PROFILE_IMAGE": "رفع صورة الملف الشخصي",
+        "BUTTON_RESTORE_DEFAULT_AVATAR": "استعادة الصورة الرمزية الافتراضية",
+        "TEXT_IMAGE_TOO_LARGE": "هذه الصورة كبيرة جدًا. يُرجى اختيار صورة أصغر",
+        "TEXT_UPLOAD_FAILED": "فشلت معالجة الصورة. يُرجى تجربة صورة أخرى"
+      },
+      "PROFILE_NAME_SHEET": {
+        "TEXT_TITLE": "اسم الملف الشخصي",
+        "TEXT_PROFILE_NAME": "اسم الملف الشخصي"
+      },
+      "CHANGE_PASSWORD_SHEET": {
+        "TEXT_TITLE": "تغيير كلمة المرور",
+        "TEXT_CURRENT_PASSWORD": "كلمة المرور الحالية",
+        "TEXT_ENTER_CURRENT_PASSWORD": "أدخل كلمة المرور الحالية",
+        "TEXT_NEW_PASSWORD": "كلمة المرور الجديدة",
+        "TEXT_ENTER_NEW_PASSWORD": "أدخل كلمة المرور الجديدة",
+        "TEXT_CONFIRM_NEW_PASSWORD": "تأكيد كلمة المرور الجديدة",
+        "TEXT_ENTER_CONFIRM_NEW_PASSWORD": "أعد إدخال كلمة المرور الجديدة",
+        "TEXT_PASSWORD_CHANGED": "تم تحديث كلمة المرور. يُرجى تسجيل الدخول مرة أخرى."
+      },
+      "DEFAULT_MODEL_MODAL": {
+        "TEXT_SEARCH_MODEL": "البحث عن نموذج"
+      },
+      "DEFAULT_SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "مطالبة النظام الافتراضية",
+        "TEXT_LABEL": "مطالبة النظام الافتراضية"
+      },
+      "CONTACT_SUPPORT_SHEET": {
+        "TEXT_REPORT_BUG": "الإبلاغ عن خطأ",
+        "TEXT_YOUR_EMAIL": "بريدك الإلكتروني",
+        "TEXT_YOUR_MESSAGE": "رسالتك",
+        "TEXT_MESSAGE_SENT": "شكرًا على ملاحظاتك! تم إرسال رسالتك بنجاح",
+        "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "إرفاق لقطات شاشة أو فيديو",
+        "TEXT_ATTACHMENTS_LIMIT_REACHED": {
+          "zero": "لا يمكنك إرفاق أي ملفات",
+          "one": "يمكنك إرفاق حتى ملف واحد",
+          "two": "يمكنك إرفاق حتى ملفين",
+          "few": "يمكنك إرفاق حتى {{count}} ملفات",
+          "many": "يمكنك إرفاق حتى {{count}} ملفًا",
+          "other": "يمكنك إرفاق حتى {{count}} ملف"
+        }
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "دعم المشروع",
+        "TEXT_THANK_YOU": "شكرًا لاهتمامك بدعم Open Mobile UI. حتى أصغر تبرع يُحدث فرقًا كبيرًا.",
+        "TEXT_PAYMENT_PENDING": "الدفع بانتظار التأكيد.",
+        "TEXT_TIP_RESTORED": "تمت استعادة تبرعك السابق.",
+        "TEXT_TIP_RECOVERY_FAILED": "تعذّرت استعادة تبرعك السابق. حاول مرة أخرى لاحقًا.",
+        "TEXT_SELECT_TIP": "اختر مبلغ التبرع الذي يناسبك أكثر",
+        "TEXT_TIP_SMALL": "تبرع صغير",
+        "TEXT_TIP_SMALL_DESCRIPTION": "قهوة للفريق. شكرًا!",
+        "TEXT_TIP_MEDIUM": "تبرع متوسط",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "غداء للفريق. شكرًا!",
+        "TEXT_TIP_LARGE": "تبرع كبير",
+        "TEXT_TIP_LARGE_DESCRIPTION": "شكر كبير للفريق.",
+        "TEXT_LOAD_ERROR": "تعذّر تحميل الخيارات. حاول مرة أخرى لاحقًا.",
+        "BUTTON_TRY_AGAIN": "إعادة المحاولة",
+        "BUTTON_NOT_THIS_TIME": "ليس هذه المرة",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "شكرًا على دعمك!"
+      },
+      "LANGUAGE_SHEET": {
+        "TEXT_TITLE": "اللغة"
+      },
+      "MARKDOWN_RENDERER_SHEET": {
+        "TEXT_TITLE": "عارض Markdown"
+      },
+      "TEXT_PRIVACY_POLICY": "سياسة الخصوصية",
+      "TEXT_DELETE_ACCOUNT": "حذف الحساب",
+      "TEXT_DELETE_ACCOUNT_TITLE": "هل أنت متأكد من رغبتك في حذف حسابك؟",
+      "TEXT_DELETE_ACCOUNT_MESSAGE": "سيؤدي هذا الإجراء إلى فقدان البيانات نهائيًا إذا لم نسمع منك خلال الثلاثين يومًا القادمة.",
+      "BUTTON_DELETE_ACCOUNT": "نعم، احذف حسابي",
+      "BUTTON_DONT_DELETE": "عدم الحذف",
+      "TEXT_ACCOUNT_DELETION_REQUEST": "تم إرسال طلب حذف حسابك.",
+      "TEXT_LOGOUT_TITLE": "تسجيل الخروج؟",
+      "TEXT_LOGOUT_MESSAGE": "هل أنت متأكد من رغبتك في تسجيل الخروج؟",
+      "BUTTON_LOGOUT": "تسجيل الخروج",
+      "BUTTON_CANCEL": "إلغاء"
+    }
+  }
+}

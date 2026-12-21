@@ -1,5 +1,5 @@
 import { ReactElement, useEffect, useState } from 'react';
-import { LayoutChangeEvent } from 'react-native';
+import { I18nManager, LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -17,6 +17,7 @@ export interface OptionSliderProps {
 }
 
 export function OptionSlider({ options, choice, defaultOptionKey, onOptionChange }: OptionSliderProps): ReactElement {
+  const isRtl = I18nManager.isRTL;
   const optionKeys = Object.keys(options);
   const stepCount = optionKeys.length;
   const currentIndex = optionKeys.indexOf(choice ?? defaultOptionKey ?? '');
@@ -73,7 +74,8 @@ export function OptionSlider({ options, choice, defaultOptionKey, onOptionChange
       scheduleOnRN(setDragIndex, selectedIndex);
     })
     .onUpdate((event) => {
-      const offset = Math.min(Math.max(dragStartOffset.value + event.translationX, 0), maxOffset);
+      const translation = event.translationX * (isRtl ? -1 : 1);
+      const offset = Math.min(Math.max(dragStartOffset.value + translation, 0), maxOffset);
       const index = Math.round(offset / stepWidth);
       dragOffset.value = offset;
 
@@ -92,7 +94,8 @@ export function OptionSlider({ options, choice, defaultOptionKey, onOptionChange
 
   const tapGesture = Gesture.Tap().onEnd((event) => {
     droppedIndex.value = -1;
-    const offset = Math.min(Math.max(event.x - thumbSize / 2, 0), maxOffset);
+    const xFromStart = isRtl ? trackWidth - event.x : event.x;
+    const offset = Math.min(Math.max(xFromStart - thumbSize / 2, 0), maxOffset);
     scheduleOnRN(selectIndex, Math.round(offset / stepWidth));
   });
 
@@ -107,7 +110,7 @@ export function OptionSlider({ options, choice, defaultOptionKey, onOptionChange
   }, [selectedIndex, selectedOffset]);
 
   const thumbStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: thumbPosition.value }],
+    transform: [{ translateX: isRtl ? -thumbPosition.value : thumbPosition.value }],
   }));
 
   const rangeStyle = useAnimatedStyle(() => ({
@@ -116,11 +119,14 @@ export function OptionSlider({ options, choice, defaultOptionKey, onOptionChange
 
   // Centred over the thumb, but kept inside the track so the sheet does not clip it at the ends.
   const tooltipStyle = useAnimatedStyle(() => {
-    const centredOffset = dragOffset.value + thumbSize / 2 - tooltipWidth.value / 2;
+    const offset = dragOffset.value + thumbSize / 2 - tooltipWidth.value / 2;
+    const translateX = isRtl ? -offset : offset;
+    const minTranslateX = isRtl ? -(trackWidth - tooltipWidth.value) : 0;
+    const maxTranslateX = isRtl ? 0 : trackWidth - tooltipWidth.value;
 
     return {
       opacity: withTiming(isDragging.value ? 1 : 0, { duration: animationDuration }),
-      transform: [{ translateX: Math.min(Math.max(centredOffset, 0), trackWidth - tooltipWidth.value) }],
+      transform: [{ translateX: Math.min(Math.max(translateX, minTranslateX), maxTranslateX) }],
     };
   });
 

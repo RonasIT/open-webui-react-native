@@ -1,4 +1,4 @@
-import { Dimensions } from 'react-native';
+import { Dimensions, TextStyle, ViewStyle } from 'react-native';
 import EStyleSheet from 'react-native-extended-stylesheet';
 import { createStyles } from './extended-stylesheet';
 import { spacings } from './variables';
@@ -30,3 +30,17 @@ export const commonStyle = createStyles({
     width: '100%',
   },
 });
+
+// NOTE: NativeWind has no utilities for text or layout direction, so these shared styles set the bidi base direction.
+export const ltrTextStyle: TextStyle = {
+  writingDirection: 'ltr',
+};
+
+export const ltrLayoutStyle: ViewStyle = {
+  direction: 'ltr',
+};
+
+export const ltrLayoutTextStyle: TextStyle = {
+  ...ltrTextStyle,
+  ...ltrLayoutStyle,
+};

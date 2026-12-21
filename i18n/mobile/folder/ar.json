@@ -1,0 +1,73 @@
+{
+  "FOLDER": {
+    "CHATS_LIST": {
+      "TEXT_NO_CHATS": "لا توجد محادثات في هذا المجلد."
+    },
+    "FOLDER_ACTIONS_SHEET": {
+      "TEXT_EDIT": "تعديل",
+      "TEXT_SHARE": "مشاركة",
+      "TEXT_EXPORT_MY_CHATS": "تصدير محادثاتي",
+      "TEXT_DELETE": "حذف",
+      "TEXT_KEEP": "الاحتفاظ",
+      "TEXT_DELETE_FOLDER": "حذف المجلد؟",
+      "TEXT_THIS_WILL_DELETE": "سيؤدي هذا إلى حذف {{name}}"
+    },
+    "SHARE_FOLDER_SHEET": {
+      "TEXT_SHARE_FOLDER": "مشاركة المجلد",
+      "TEXT_PRIVATE": "خاص",
+      "TEXT_PRIVATE_DESCRIPTION": "يمكن للمستخدمين والمجموعات المحددين فقط ممن لديهم إذن الوصول",
+      "TEXT_ACCESS_LIST": "المجموعات والمستخدمون الذين لديهم وصول",
+      "TEXT_READ": "قراءة",
+      "TEXT_WRITE": "كتابة",
+      "BUTTON_ADD": "إضافة"
+    },
+    "SHARE_WITH_SHEET": {
+      "TEXT_SHARE_WITH": "مشاركة مع...",
+      "TEXT_SEARCH": "بحث",
+      "TEXT_GROUPS": "المجموعات",
+      "TEXT_USERS": "المستخدمون",
+      "TEXT_NOBODY_TO_SHARE_WITH": "لم يتبقَّ أحد لمشاركة هذا المجلد معه.",
+      "TEXT_SELECTED_COUNT": "{{groups}}، {{users}}",
+      "TEXT_SELECTED_GROUPS": {
+        "zero": "لا مجموعات",
+        "one": "مجموعة واحدة",
+        "two": "مجموعتان",
+        "few": "{{count}} مجموعات",
+        "many": "{{count}} مجموعة",
+        "other": "{{count}} مجموعة"
+      },
+      "TEXT_SELECTED_USERS": {
+        "zero": "لا مستخدمين",
+        "one": "مستخدم واحد",
+        "two": "مستخدمان",
+        "few": "{{count}} مستخدمين",
+        "many": "{{count}} مستخدمًا",
+        "other": "{{count}} مستخدم"
+      },
+      "BUTTON_ADD_SELECTED": "إضافة المحددين"
+    },
+    "UPSERT_FOLDER_SHEET": {
+      "TEXT_NEW_FOLDER": "مجلد جديد",
+      "TEXT_EDIT_FOLDER": "تعديل المجلد",
+      "TEXT_FOLDER_NAME": "اسم المجلد",
+      "TEXT_DOCUMENT": "مستند",
+      "TEXT_FILE": "ملف",
+      "TEXT_COLLECTION": "مجموعة",
+      "TEXT_FOLDER_NAME_PLACEHOLDER": "مثال: مجلدي",
+      "TEXT_SYSTEM_PROMPT": "مطالبة النظام",
+      "TEXT_KNOWLEDGE": "المعرفة",
+      "BUTTON_SELECT_KNOWLEDGE": "اختيار المعرفة",
+      "BUTTON_UPLOAD_FILES": "رفع الملفات",
+      "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "لا يمكنك رفع ملف فارغ.",
+      "TEXT_UNSUPPORTED_TYPE": "نوع غير مدعوم."
+    },
+    "SELECT_KNOWLEDGE_SHEET": {
+      "TEXT_SEARCH_KNOWLEDGE": "البحث في المعرفة",
+      "TEXT_SELECT_KNOWLEDGE": "اختيار المعرفة",
+      "TEXT_NO_KNOWLEDGE": "لا توجد معرفة.",
+      "TEXT_COLLECTIONS": "المجموعات",
+      "TEXT_FILES": "الملفات",
+      "TEXT_NO_FILES": "لا توجد ملفات."
+    }
+  }
+}

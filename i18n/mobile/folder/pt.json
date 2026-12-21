@@ -27,7 +27,9 @@
       "TEXT_GROUPS": "Grupos",
       "TEXT_USERS": "Usuários",
       "TEXT_NOBODY_TO_SHARE_WITH": "Não há mais ninguém para compartilhar esta pasta.",
-      "TEXT_SELECTED_COUNT": "{{groupsCount}} grupos, {{usersCount}} usuários",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "{{count}} grupos",
+      "TEXT_SELECTED_USERS": "{{count}} usuários",
       "BUTTON_ADD_SELECTED": "Adicionar selecionados"
     },
     "UPSERT_FOLDER_SHEET": {

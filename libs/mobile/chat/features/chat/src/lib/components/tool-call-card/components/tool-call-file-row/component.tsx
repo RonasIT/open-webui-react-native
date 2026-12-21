@@ -1,6 +1,7 @@
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ReactElement, useState } from 'react';
 import { fileSystemService } from '@open-webui-react-native/mobile/shared/data-access/file-system-service';
+import { ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppPressable, AppSpinner, AppText, Icon, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { ToolCallFile } from '../../../../utils';
@@ -35,7 +36,10 @@ export function ToolCallFileRow({ file }: ToolCallFileRowProps): ReactElement {
       className='flex-row items-center gap-8 rounded-xl bg-background-secondary px-12 py-10 active:opacity-70'>
       <Icon name='file' className='size-20 shrink-0 color-text-secondary' />
       <View className='min-w-0 flex-1'>
-        <AppText numberOfLines={1} className='text-sm-sm sm:text-sm font-mono text-text-primary'>
+        <AppText
+          numberOfLines={1}
+          style={ltrTextStyle}
+          className='text-sm-sm sm:text-sm font-mono text-text-primary'>
           {file.name}
         </AppText>
       </View>

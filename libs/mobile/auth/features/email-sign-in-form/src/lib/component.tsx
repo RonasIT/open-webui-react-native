@@ -4,6 +4,7 @@ import { ReactElement, useRef } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { TextInputInstance } from 'react-native';
 import { useMfaNavigation } from '@open-webui-react-native/mobile/auth/features/use-mfa-navigation';
+import { ltrLayoutTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppButton,
   AppPressable,
@@ -101,6 +102,7 @@ export function EmailSignInForm({
           secureTextEntry={false}
           returnKeyType='next'
           label={translate('TEXT_USERNAME')}
+          style={ltrLayoutTextStyle}
           onSubmitEditing={() => passwordRef.current?.focus()}
           enablesReturnKeyAutomatically={true}
         />
@@ -117,6 +119,7 @@ export function EmailSignInForm({
           keyboardType='email-address'
           placeholder={emailFormConfig.emailPlaceholder}
           label={translate('TEXT_EMAIL_ADDRESS')}
+          style={ltrLayoutTextStyle}
           onSubmitEditing={() => passwordRef.current?.focus()}
           enablesReturnKeyAutomatically={true}
         />
@@ -131,6 +134,7 @@ export function EmailSignInForm({
         returnKeyType='done'
         placeholder={translate('TEXT_ENTER_YOUR_PASSWORD')}
         label={translate('TEXT_PASSWORD')}
+        style={ltrLayoutTextStyle}
         isPassword
       />
       <AppButton

@@ -42,7 +42,7 @@ export function ReasoningCard({ reasoning }: ReasoningCardProps): ReactElement {
       </AppPressable>
       {isExpanded && hasText && (
         <View
-          className='mx-12 mb-12 border-l-2 pl-10'
+          className='mx-12 mb-12 border-s-2 ps-10'
           style={{ borderColor: isDarkColorScheme ? colors.gray500 : colors.textTertiary }}>
           <AppMarkdownView isContentReady={isDone} textColor={textColor}>
             {text}

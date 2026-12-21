@@ -27,7 +27,9 @@
       "TEXT_GROUPS": "Группы",
       "TEXT_USERS": "Пользователи",
       "TEXT_NOBODY_TO_SHARE_WITH": "Больше некому дать доступ к этой папке.",
-      "TEXT_SELECTED_COUNT": "Групп: {{groupsCount}}, пользователей: {{usersCount}}",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "Групп: {{count}}",
+      "TEXT_SELECTED_USERS": "пользователей: {{count}}",
       "BUTTON_ADD_SELECTED": "Добавить выбранные"
     },
     "UPSERT_FOLDER_SHEET": {

@@ -37,7 +37,7 @@ export function AttachedImageItem({ image, onImagePress, onDeleteImagePress }: A
       <IconButton
         iconName='close'
         onPress={() => onDeleteImagePress(image.uri)}
-        className='absolute active:opacity-1 active:bg-background-secondary bg-background-primary border border-text-secondary p-0 rounded-full items-center justify-center w-[20] h-[20] top-[-6] right-[-6]'
+        className='absolute active:opacity-1 active:bg-background-secondary bg-background-primary border border-text-secondary p-0 rounded-full items-center justify-center w-[20] h-[20] top-[-6] end-[-6]'
         iconProps={{ className: 'color-text-primary', width: 12 }}
       />
     </AppPressable>

@@ -65,7 +65,7 @@ export function SearchFolderView({
       className='flex-row items-center px-content-offset'
       onPress={onPress}
       disabled={disabled}>
-      <AppText numberOfLines={1} className='text-h3-sm sm:text-h3 font-medium mr-8 max-w-[90%]'>
+      <AppText numberOfLines={1} className='text-h3-sm sm:text-h3 font-medium me-8 max-w-[90%]'>
         {selectedFolderName || translate('TEXT_NO_FOLDER')}
       </AppText>
       {!disabled && <Icon name='chevronDown' />}

@@ -27,7 +27,9 @@
       "TEXT_GROUPS": "Grupuri",
       "TEXT_USERS": "Utilizatori",
       "TEXT_NOBODY_TO_SHARE_WITH": "Nu mai există nimeni cu care să partajezi acest folder.",
-      "TEXT_SELECTED_COUNT": "{{groupsCount}} grupuri, {{usersCount}} utilizatori",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "{{count}} grupuri",
+      "TEXT_SELECTED_USERS": "{{count}} utilizatori",
       "BUTTON_ADD_SELECTED": "Adaugă selecția"
     },
     "UPSERT_FOLDER_SHEET": {

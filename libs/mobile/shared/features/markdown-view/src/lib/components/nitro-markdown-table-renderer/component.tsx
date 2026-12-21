@@ -138,8 +138,8 @@ export function NitroMarkdownTableRenderer({ node, Renderer }: NitroMarkdownTabl
       StyleSheet.create({
         bodyCell: {
           alignItems: 'flex-start',
-          borderRightColor: isDarkColorScheme ? colors.gray700 : colors.gray200,
-          borderRightWidth: 1,
+          borderEndColor: isDarkColorScheme ? colors.gray700 : colors.gray200,
+          borderEndWidth: 1,
           flexShrink: 0,
           justifyContent: 'center',
           paddingHorizontal: 12,
@@ -152,8 +152,8 @@ export function NitroMarkdownTableRenderer({ node, Renderer }: NitroMarkdownTabl
         },
         headerCell: {
           alignItems: 'flex-start',
-          borderRightColor: isDarkColorScheme ? colors.gray700 : colors.gray200,
-          borderRightWidth: 1,
+          borderEndColor: isDarkColorScheme ? colors.gray700 : colors.gray200,
+          borderEndWidth: 1,
           flexShrink: 0,
           paddingHorizontal: 12,
           paddingVertical: 10,
@@ -168,7 +168,7 @@ export function NitroMarkdownTableRenderer({ node, Renderer }: NitroMarkdownTabl
           borderBottomWidth: 0,
         },
         lastCell: {
-          borderRightWidth: 0,
+          borderEndWidth: 0,
         },
         scrollContainer: {
           alignSelf: 'stretch',

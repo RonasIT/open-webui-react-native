@@ -5,7 +5,7 @@ import React, { ReactElement, ReactNode, useCallback, useMemo } from 'react';
 import Markdown, { ASTNode, MarkdownProps, RenderRules } from 'react-native-markdown-display';
 import { CitationPrefix } from '@open-webui-react-native/mobile/chat/features/use-citations';
 import { CodeBlock } from '@open-webui-react-native/mobile/shared/ui/code-block';
-import { colors, createStyles, useColorScheme, rem } from '@open-webui-react-native/mobile/shared/ui/styles';
+import { colors, createStyles, ltrTextStyle, useColorScheme, rem } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppText, MathSvg, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { MarkdownStyles } from '../../types';
@@ -114,7 +114,7 @@ export function DefaultMarkdownView({
                 return (
                   <AppText
                     key={index}
-                    style={[styles.link]}
+                    style={[styles.link, ltrTextStyle]}
                     onPress={() => openLink(normalized)}>
                     {`\u00A0${part}\u00A0`}
                   </AppText>
@@ -177,7 +177,7 @@ export function DefaultMarkdownView({
       code_inline: (node: ASTNode, children: any, parent: any, styles: MarkdownStyles, inheritedStyles = {}) => (
         <AppText
           key={`code_inline-${node.key}`}
-          style={[styles.code_inline, inheritedStyles, markdownStyles.code_inline_color]}
+          style={[styles.code_inline, inheritedStyles, markdownStyles.code_inline_color, ltrTextStyle]}
           {...textProps}>
           {`\u00A0${node.content}\u00A0`}
         </AppText>

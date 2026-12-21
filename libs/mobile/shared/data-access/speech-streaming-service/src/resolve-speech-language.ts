@@ -3,6 +3,7 @@ import { LanguageCode } from '@open-webui-react-native/shared/utils/config';
 const latinPattern = /\p{Script=Latin}/gu;
 const cyrillicPattern = /\p{Script=Cyrillic}/gu;
 const cjkPattern = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
+const arabicPattern = /\p{Script=Arabic}/gu;
 const kanaPattern = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const minLetterCount = 20;
 
@@ -11,6 +12,7 @@ const languagePatterns: Partial<Record<string, RegExp>> = {
   [LanguageCode.RUSSIAN]: cyrillicPattern,
   [LanguageCode.CHINESE]: cjkPattern,
   [LanguageCode.JAPANESE]: cjkPattern,
+  [LanguageCode.ARABIC]: arabicPattern,
 };
 
 const countLetters = (text: string, pattern: RegExp): number => text.match(pattern)?.length ?? 0;
@@ -23,17 +25,22 @@ const getDominantScriptLanguage = (text: string): LanguageCode | undefined => {
   const latinCount = countLetters(text, latinPattern);
   const cyrillicCount = countLetters(text, cyrillicPattern);
   const cjkCount = countLetters(text, cjkPattern);
+  const arabicCount = countLetters(text, arabicPattern);
 
-  if (!latinCount && !cyrillicCount && !cjkCount) {
+  if (!latinCount && !cyrillicCount && !cjkCount && !arabicCount) {
     return undefined;
   }
 
-  if (latinCount >= cyrillicCount && latinCount >= cjkCount) {
+  if (latinCount >= cyrillicCount && latinCount >= cjkCount && latinCount >= arabicCount) {
     return LanguageCode.ENGLISH;
   }
 
-  if (cyrillicCount >= cjkCount) {
+  if (cyrillicCount >= cjkCount && cyrillicCount >= arabicCount) {
     return LanguageCode.RUSSIAN;
+  }
+
+  if (arabicCount >= cjkCount) {
+    return LanguageCode.ARABIC;
   }
 
   return kanaPattern.test(text) ? LanguageCode.JAPANESE : LanguageCode.CHINESE;

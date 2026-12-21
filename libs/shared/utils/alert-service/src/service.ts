@@ -1,21 +1,38 @@
+import { observable } from '@legendapp/state';
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
-import { compact } from 'lodash';
 import { Alert, AlertButton, AlertOptions, Platform } from 'react-native';
+import { isRtlLocale } from '@open-webui-react-native/shared/utils/config';
+
+export interface AlertConfig {
+  title: string;
+  message?: string;
+  buttons: Array<AlertButton>;
+}
+
+export const alertState$ = observable<AlertConfig | null>(null);
 
 class AlertService {
   public show({
     title,
     message,
     buttons,
+    options,
   }: {
     title: string;
     message?: string;
     buttons?: Array<AlertButton>;
+    options?: AlertOptions;
   }): void {
+    if (isRtlLocale(i18n.locale)) {
+      alertState$.set({ title, message, buttons: buttons ?? [] });
+
+      return;
+    }
+
     if (Platform.OS === 'web') {
       alert(message);
     } else {
-      Alert.alert(title, message, buttons);
+      Alert.alert(title, message, buttons, options);
     }
   }
 
@@ -40,23 +57,29 @@ class AlertService {
     options?: AlertOptions;
     cancelButtonShown?: boolean;
   }): void {
-    Alert.alert(
-      title,
-      message,
-      compact([
-        cancelButtonShown && {
-          text: cancelButtonText || i18n.t('SHARED.COMMON.BUTTON_CANCEL'),
-          onPress: onCancel,
-          style: 'cancel',
-        },
-        {
-          text: confirmButtonText || i18n.t('SHARED.COMMON.BUTTON_CONFIRM'),
-          onPress: onConfirm,
-          style: confirmButtonStyle,
-        },
-      ]),
-      options,
-    );
+    const buttons: Array<AlertButton> = [];
+
+    if (cancelButtonShown) {
+      buttons.push({
+        text: cancelButtonText || i18n.t('SHARED.COMMON.BUTTON_CANCEL'),
+        onPress: onCancel,
+        style: 'cancel',
+      });
+    }
+
+    buttons.push({
+      text: confirmButtonText || i18n.t('SHARED.COMMON.BUTTON_CONFIRM'),
+      onPress: onConfirm,
+      style: confirmButtonStyle,
+    });
+
+    if (isRtlLocale(i18n.locale)) {
+      alertState$.set({ title, message, buttons });
+
+      return;
+    }
+
+    Alert.alert(title, message, buttons, options);
   }
 }
 

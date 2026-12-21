@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form';
 import { TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
+import { ltrLayoutTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppBottomSheet,
   AppBottomSheetKeyboardAwareScrollView,
@@ -111,6 +112,7 @@ export function ChangePasswordSheet({ ref, ...props }: ChangePasswordSheetProps)
                 label={translate('TEXT_CURRENT_PASSWORD')}
                 placeholder={translate('TEXT_ENTER_CURRENT_PASSWORD')}
                 onSubmitEditing={() => newPasswordRef.current?.focus()}
+                style={ltrLayoutTextStyle}
                 isPassword
               />
               <FormFloatedLabelInput
@@ -124,6 +126,7 @@ export function ChangePasswordSheet({ ref, ...props }: ChangePasswordSheetProps)
                 label={translate('TEXT_NEW_PASSWORD')}
                 placeholder={translate('TEXT_ENTER_NEW_PASSWORD')}
                 onSubmitEditing={() => confirmPasswordRef.current?.focus()}
+                style={ltrLayoutTextStyle}
                 isPassword
               />
               <FormFloatedLabelInput
@@ -137,6 +140,7 @@ export function ChangePasswordSheet({ ref, ...props }: ChangePasswordSheetProps)
                 label={translate('TEXT_CONFIRM_NEW_PASSWORD')}
                 placeholder={translate('TEXT_ENTER_CONFIRM_NEW_PASSWORD')}
                 onSubmitEditing={() => handleConfirmPress()}
+                style={ltrLayoutTextStyle}
                 isPassword
               />
             </View>

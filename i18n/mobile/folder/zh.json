@@ -27,7 +27,9 @@
       "TEXT_GROUPS": "群组",
       "TEXT_USERS": "用户",
       "TEXT_NOBODY_TO_SHARE_WITH": "没有其他可共享此文件夹的对象。",
-      "TEXT_SELECTED_COUNT": "{{groupsCount}} 个群组，{{usersCount}} 位用户",
+      "TEXT_SELECTED_COUNT": "{{groups}}，{{users}}",
+      "TEXT_SELECTED_GROUPS": "{{count}} 个群组",
+      "TEXT_SELECTED_USERS": "{{count}} 位用户",
       "BUTTON_ADD_SELECTED": "添加所选"
     },
     "UPSERT_FOLDER_SHEET": {

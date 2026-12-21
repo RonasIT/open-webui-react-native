@@ -100,13 +100,13 @@ export function ImagePreviewModal({
               <IconButton
                 onPress={onClosePress}
                 iconName='close'
-                className='p-0 pr-16 pb-16'
+                className='p-0 pe-16 pb-16'
                 iconProps={{ className: 'color-white' }}
               />
               <IconButton
                 onPress={handleDownloadPress}
                 iconName='download'
-                className='p-0 pl-16 pb-16'
+                className='p-0 ps-16 pb-16'
                 iconProps={{ className: 'color-white' }}
                 isLoading={isDownloading}
               />

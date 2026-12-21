@@ -1,4 +1,5 @@
 import { Fragment, ReactElement, useRef } from 'react';
+import { ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppModalHandle, AppPressableProps, AttachedItem } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { FileData } from '@open-webui-react-native/shared/data-access/common';
 import { FileInfoModal } from './components';
@@ -30,6 +31,7 @@ export function AttachedFileItem({
     <Fragment>
       <AttachedItem
         title={file.filename}
+        titleStyle={ltrTextStyle}
         subTitle={subtitle}
         iconName='file'
         className={className}

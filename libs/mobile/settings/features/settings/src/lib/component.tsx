@@ -2,7 +2,6 @@ import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { compact } from 'lodash-es';
 import { ReactElement, useMemo, useRef } from 'react';
-import { Alert } from 'react-native';
 import {
   ContactSupportSheet,
   ContactSupportSheetMethods,
@@ -11,6 +10,7 @@ import { SettingsSection, SettingsSectionOption } from '@open-webui-react-native
 import { useInAppPurchasesContext } from '@open-webui-react-native/mobile/shared/features/in-app-purchases-provider';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { useSetSelectedModel } from '@open-webui-react-native/mobile/shared/features/use-set-selected-model';
+import { ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppButton,
   Avatar,
@@ -147,17 +147,17 @@ export function Settings(): ReactElement {
   );
 
   const handleRequestDeleteAccountPress = (): void => {
-    Alert.alert(
-      translate('TEXT_DELETE_ACCOUNT_TITLE'),
-      translate('TEXT_DELETE_ACCOUNT_MESSAGE'),
-      [
+    alertService.show({
+      title: translate('TEXT_DELETE_ACCOUNT_TITLE'),
+      message: translate('TEXT_DELETE_ACCOUNT_MESSAGE'),
+      buttons: [
         { text: translate('BUTTON_DELETE_ACCOUNT'), style: 'destructive', onPress: handleDeleteAccountPress },
         { text: translate('BUTTON_DONT_DELETE'), style: 'cancel' },
       ],
-      {
+      options: {
         userInterfaceStyle: 'dark',
       },
-    );
+    });
   };
 
   const handleDeleteAccountPress = (): void => {
@@ -171,17 +171,17 @@ export function Settings(): ReactElement {
   };
 
   const handleRequestLogoutPress = (): void => {
-    Alert.alert(
-      translate('TEXT_LOGOUT_TITLE'),
-      translate('TEXT_LOGOUT_MESSAGE'),
-      [
+    alertService.show({
+      title: translate('TEXT_LOGOUT_TITLE'),
+      message: translate('TEXT_LOGOUT_MESSAGE'),
+      buttons: [
         { text: translate('BUTTON_LOGOUT'), style: 'destructive', onPress: handleLogoutPress },
         { text: translate('BUTTON_CANCEL'), style: 'cancel' },
       ],
-      {
+      options: {
         userInterfaceStyle: 'dark',
       },
-    );
+    });
   };
 
   const createChatActionHandler = ({
@@ -431,6 +431,7 @@ export function Settings(): ReactElement {
       <FullScreenSearchModal
         ref={defaultModelModalRef}
         data={selectableModels}
+        itemTextStyle={ltrTextStyle}
         selectedItemId={defaultModelId}
         onSelectItem={handleDefaultModelChange}
         searchPlaceholder={translate('DEFAULT_MODEL_MODAL.TEXT_SEARCH_MODEL')}

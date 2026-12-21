@@ -12,7 +12,7 @@ import {
   useImagePreview,
 } from '@open-webui-react-native/mobile/shared/features/image-preview-modal';
 import { AppMarkdownView } from '@open-webui-react-native/mobile/shared/features/markdown-view';
-import { colors } from '@open-webui-react-native/mobile/shared/ui/styles';
+import { colors, ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppText, Icon, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import {
   AskUserDraftAnswers,
@@ -139,7 +139,7 @@ export function ChatAiMessage({
   return (
     <View>
       <View className='flex-row justify-between'>
-        <AppText className='text-sm-sm sm:text-sm font-medium'>{displayModelName}</AppText>
+        <AppText style={ltrTextStyle} className='text-sm-sm sm:text-sm font-medium'>{displayModelName}</AppText>
         <AppText className='text-sm-sm sm:text-sm text-text-secondary'>
           {formatDateTime(timestamp, 'chat-relative-time')}
         </AppText>
@@ -209,7 +209,7 @@ export function ChatAiMessage({
             {textWithCitations}
           </AppMarkdownView>
           {citations && (
-            <View className='flex-row flex-wrap space-x-12 space-y-6'>
+            <View className='flex-row flex-wrap gap-x-12 gap-y-6'>
               {citations.map((citation, index) => (
                 <SourceCitationItem
                   key={index}

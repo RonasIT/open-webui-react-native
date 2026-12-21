@@ -1,0 +1,148 @@
+{
+  "SHARED": {
+    "VALIDATION": {
+      "TEXT_INVALID_EMAIL": "يُرجى إدخال عنوان بريد إلكتروني صالح",
+      "TEXT_REQUIRED_EMAIL": "يُرجى إدخال بريدك الإلكتروني",
+      "TEXT_REQUIRED_USERNAME": "يُرجى إدخال اسم المستخدم",
+      "TEXT_REQUIRED_PASSWORD": "يُرجى إدخال كلمة المرور",
+      "TEXT_INVALID_URL": "يُرجى إدخال عنوان URL صالح للخادم، مثل https://your.domain أو http://192.168.1.10:3000",
+      "TEXT_REQUIRED_FOLDER_NAME": "يُرجى إدخال اسم المجلد",
+      "TEXT_REQUIRED_MESSAGE": "يُرجى إدخال رسالة",
+      "TEXT_REQUIRED_PROFILE_NAME": "يُرجى إدخال اسم الملف الشخصي",
+      "TEXT_REQUIRED_CURRENT_PASSWORD": "يُرجى إدخال كلمة المرور الحالية",
+      "TEXT_REQUIRED_NEW_PASSWORD": "يُرجى إدخال كلمة مرور جديدة",
+      "TEXT_REQUIRED_CONFIRM_PASSWORD": "يُرجى تأكيد كلمة المرور الجديدة",
+      "TEXT_PASSWORDS_DO_NOT_MATCH": "كلمتا المرور غير متطابقتين",
+      "TEXT_PASSWORD_TOO_SHORT": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"
+    },
+    "COMMON": {
+      "TEXT_FEATURE_NOT_IMPLEMENTED_YET": "الميزة غير منفذة بعد.",
+      "TEXT_NEW_CHAT": "دردشة جديدة",
+      "BUTTON_CANCEL": "إلغاء",
+      "BUTTON_CONFIRM": "تأكيد",
+      "BUTTON_OPEN_SETTINGS": "فتح الإعدادات",
+      "TEXT_UNABLE_TO_OPEN_SETTINGS": "تعذّر فتح الإعدادات",
+      "TEXT_UNABLE_TO_OPEN_LINK": "تعذّر فتح الرابط",
+      "TEXT_SETTINGS": "الإعدادات",
+      "TEXT_DISABLED_IN_OFFLINE_MODE": "معطّل في وضع عدم الاتصال",
+      "ACTIONS_BOTTOM_SHEET": {
+        "BUTTON_CANCEL": "إلغاء"
+      },
+      "TEXT_COPIED_TO_CLIPBOARD": "تم النسخ إلى الحافظة"
+    },
+    "API_ERRORS": {
+      "TEXT_SOMETHING_WENT_WRONG": "حدث خطأ ما",
+      "TEXT_YOUR_SESSION_HAS_EXPIRED": "انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى",
+      "TEXT_FORBIDDEN_ERROR": "ليس لديك إذن للقيام بهذا الإجراء",
+      "TEXT_PROXY_REJECTION": "حجب وكيل أمام الخادم هذا الجهاز. تحقق من شبكتك أو VPN، أو اسأل مسؤول الخادم",
+      "TEXT_INTERNAL_SERVER_ERROR": "خطأ في تحميل البيانات",
+      "TEXT_NOT_FOUND_ERROR": "لم يتم العثور على البيانات",
+      "TEXT_SERVER_CONNECTION_FAILED": "فشل الاتصال بالخادم"
+    },
+    "DATES": {
+      "TEXT_TODAY": "اليوم",
+      "TEXT_YESTERDAY": "أمس",
+      "TEXT_LAST_DAYS": {
+        "zero": "آخر {{days}} يوم",
+        "one": "آخر يوم",
+        "two": "آخر يومين",
+        "few": "آخر {{days}} أيام",
+        "many": "آخر {{days}} يومًا",
+        "other": "آخر {{days}} يوم"
+      },
+      "TEXT_AT_TIME": "الساعة {{time}}",
+      "TEXT_TODAY_TIME": "اليوم {{time}}",
+      "TEXT_YESTERDAY_TIME": "أمس {{time}}"
+    },
+    "CODE_BLOCK": {
+      "TEXT_COPIED_TO_CLIPBOARD": "تم النسخ إلى الحافظة",
+      "TEXT_COPY": "نسخ"
+    },
+    "IMAGE_PICKER_SERVICE": {
+      "TEXT_ACCESS_DENIED": "تم رفض الوصول"
+    },
+    "ACTION_BUTTONS_MODAL": {
+      "BUTTON_CONFIRM": "تأكيد",
+      "BUTTON_CANCEL": "إلغاء",
+      "TEXT_TITLE_CAN_NOT_BE_EMPTY": "لا يمكن أن يكون العنوان فارغًا"
+    },
+    "MEDIA_LIBRARY_SERVICE": {
+      "TEXT_SUCCESSFULLY_SAVED": "تم حفظ الصورة بنجاح",
+      "TEXT_ERROR_DURING_SAVING": "حدث خطأ أثناء حفظ الصورة",
+      "TEXT_SETTINGS": "الإعدادات",
+      "TEXT_SETTINGS_MESSAGE": "اسمح بالوصول إلى الكاميرا من الإعدادات. الإعدادات > Open Web UI > الصور > كل الصور"
+    },
+    "FILE_SYSTEM_SERVICE": {
+      "TEXT_SHARE": "مشاركة {{fileName}}",
+      "TEXT_SHARING_IS_NOT_AVAILABLE": "المشاركة غير متاحة على هذا الجهاز"
+    },
+    "USE_AUDIO_RECORDER": {
+      "TEXT_NO_ACCESS": "لا يوجد وصول",
+      "TEXT_APP_NEEDS_ACCESS": "يحتاج التطبيق إلى الوصول إلى ميكروفون جهازك"
+    },
+    "NO_CONNECTION_BANNER": {
+      "TEXT_YOU_ARE_OFFLINE": "أنت غير متصل!"
+    },
+    "PRESSABLE_SEARCH_INPUT": {
+      "TEXT_SEARCH_CHATS": "البحث في المحادثات"
+    },
+    "CHAT_ACTIONS_MENU_SHEET": {
+      "TEXT_PIN": "تثبيت",
+      "TEXT_UNPIN": "إزالة التثبيت",
+      "TEXT_RENAME": "إعادة تسمية",
+      "TEXT_CLONE": "استنساخ",
+      "TEXT_ARCHIVE": "أرشفة",
+      "TEXT_RESTORE": "استعادة",
+      "TEXT_SHARE": "مشاركة",
+      "TEXT_DOWNLOAD": "تحميل",
+      "TEXT_DELETE": "حذف",
+      "TEXT_KEEP": "الاحتفاظ",
+      "TEXT_RENAME_CHAT": "إعادة تسمية المحادثة",
+      "TEXT_DELETE_CHAT": "حذف المحادثة؟",
+      "TEXT_THIS_WILL_DELETE": "سيؤدي هذا إلى حذف {{name}}",
+      "TEXT_CLONE_OF": "نسخة من {{title}}",
+      "TEXT_MOVE_TO_FOLDER": "نقل إلى مجلد",
+      "TEXT_CHAT_MOVED": "تم نقل المحادثة بنجاح",
+      "DOWNLOAD_CHAT_OPTIONS_SHEET": {
+        "TEXT_EXPORT_CHAT_JSON": "تصدير المحادثة (.json)",
+        "TEXT_PLAIN_TEXT": "نص عادي (.txt)"
+      },
+      "MOVE_CHAT_TO_FOLDER_MODAL": {
+        "TEXT_SEARCH_FOLDER": "البحث عن مجلد",
+        "TEXT_CREATE_NEW_FOLDER": "إنشاء مجلد",
+        "TEXT_NO_FOLDER": "بلا مجلد"
+      }
+    },
+    "SEARCH_INPUT": {
+      "BUTTON_CANCEL": "إلغاء",
+      "TEXT_SEARCH_CHATS": "البحث في المحادثات"
+    },
+    "USE_ATTACHED_FILES": {
+      "TEXT_IMAGE_UPLOAD_FAILED": "تعذّر رفع الصورة. تحقق من اتصالك وحاول مرة أخرى"
+    },
+    "MARKDOWN_VIEW": {
+      "DIAGRAM_BLOCK": {
+        "BUTTON_CODE": "كود",
+        "BUTTON_DIAGRAM": "مخطط",
+        "TEXT_SHOW_CODE": "عرض الكود",
+        "TEXT_SHOW_DIAGRAM": "عرض المخطط",
+        "TEXT_OPEN_FULLSCREEN": "فتح المخطط بملء الشاشة"
+      }
+    },
+    "MODEL_CONTROLS": {
+      "TEXT_CONTROL_NAME": "“{{control}}”",
+      "TEXT_CONTROLS_SEPARATOR": "، ",
+      "TEXT_STALE_CHOICE": {
+        "zero": "الخيارات المحددة لـ {{controls}} لم تعد متاحة — تُستخدم الخيارات الافتراضية",
+        "one": "الخيار المحدد لـ {{controls}} لم يعد متاحًا — يُستخدم الخيار الافتراضي",
+        "two": "الخياران المحددان لـ {{controls}} لم يعودا متاحين — يُستخدم الخيار الافتراضي",
+        "few": "الخيارات المحددة لـ {{controls}} لم تعد متاحة — تُستخدم الخيارات الافتراضية",
+        "many": "الخيارات المحددة لـ {{controls}} لم تعد متاحة — تُستخدم الخيارات الافتراضية",
+        "other": "الخيارات المحددة لـ {{controls}} لم تعد متاحة — تُستخدم الخيارات الافتراضية"
+      }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "تعذّرت قراءة الرد بصوت عالٍ"
+    }
+  }
+}
