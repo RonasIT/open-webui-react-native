@@ -17,6 +17,13 @@ export const useExportAllChats = (): UseExportAllChatsResult => {
 
     try {
       const responseText = await fileSystemService.downloadText(exportAllChatsApiURL);
+
+      if (responseText === null) {
+        ToastService.showError();
+
+        return;
+      }
+
       // NOTE: `/api/v1/chats/all` streams one chat per line (NDJSON); the web client's import expects a JSON array.
       const chats = responseText
         .split('\n')
