@@ -6,7 +6,13 @@ import { colors, rem, useColorScheme } from '@open-webui-react-native/mobile/sha
 import { MathSvg, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { AppMarkdownViewProps } from '../../types/app-markdown-view-props';
-import { getDiagramLanguage, getOpenFenceBody, isOpenFenceContent, normalizeMathDelimiters } from '../../utils';
+import {
+  getContentDirectionStyle,
+  getDiagramLanguage,
+  getOpenFenceBody,
+  isOpenFenceContent,
+  normalizeMathDelimiters,
+} from '../../utils';
 import { DiagramBlock } from '../diagram-block';
 import { MarkdownImage } from '../markdown-image';
 import { MathBlock } from '../math-block';
@@ -74,11 +80,22 @@ export function NitroMarkdownView({
         );
       },
       paragraph({ node, children }) {
-        if (!node.children?.some((child) => child.type === 'image')) return undefined;
+        const style = { marginBottom: defaultMarkdownTheme.spacing.l };
 
         // NOTE: The package renders a paragraph as Text, where an image gets no height on iOS. The children come
         // already split into Text runs and image blocks, so only the wrapper has to be a View.
-        return <View style={{ marginBottom: defaultMarkdownTheme.spacing.l }}>{children}</View>;
+        if (node.children?.some((child) => child.type === 'image')) return <View style={style}>{children}</View>;
+
+        // NOTE: Display math inside a sentence splits it into a row, which needs the direction of that sentence.
+        if (node.children?.some((child) => child.type === 'math_block')) {
+          return (
+            <View className='flex-row flex-wrap w-full' style={[style, getContentDirectionStyle(node)]}>
+              {children}
+            </View>
+          );
+        }
+
+        return undefined;
       },
       image({ url, alt }) {
         if (!url) return null;
