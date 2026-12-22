@@ -16,7 +16,13 @@ import { AppText, MathSvg, View } from '@open-webui-react-native/mobile/shared/u
 import { openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { MarkdownStyles } from '../../types';
 import { AppMarkdownViewProps } from '../../types/app-markdown-view-props';
-import { getDiagramLanguage, getOpenFenceBody, isOpenFenceContent, isolateLeftToRight } from '../../utils';
+import {
+  getDiagramLanguage,
+  getOpenFenceBody,
+  isOpenFenceContent,
+  isolateLeftToRight,
+  splitByBareUrls,
+} from '../../utils';
 import { DiagramBlock } from '../diagram-block';
 import { MarkdownImage } from '../markdown-image';
 import { MarkdownTableRenderer } from '../markdown-table-renderer';
@@ -103,8 +109,7 @@ export function DefaultMarkdownView({
     return {
       fence,
       text: (node: ASTNode, children: any, parent: any, styles: MarkdownStyles, inheritedStyles = {}) => {
-        const urlRegex = /(https?:\/\/[^\s]+)|(www\.[^\s]+)/gi;
-        const parts = node.content.split(urlRegex).filter(Boolean);
+        const parts = splitByBareUrls(node.content);
 
         return (
           <AppText
@@ -112,7 +117,7 @@ export function DefaultMarkdownView({
             style={[styles.text, inheritedStyles]}
             {...textProps}>
             {parts.map((part, index) => {
-              const isUrl = urlRegex.test(part);
+              const isUrl = index % 2 === 1;
 
               if (isUrl) {
                 const normalized = part.startsWith('http') ? part : `https://${part}`;
