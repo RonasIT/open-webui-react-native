@@ -24,7 +24,12 @@ class AlertService {
     options?: AlertOptions;
   }): void {
     if (isRtlLocale(i18n.locale)) {
-      alertState$.set({ title, message, buttons: buttons ?? [] });
+      // NOTE: Alert.alert adds this button itself, without it the custom alert cannot be closed.
+      alertState$.set({
+        title,
+        message,
+        buttons: buttons?.length ? buttons : [{ text: i18n.t('SHARED.COMMON.BUTTON_OK') }],
+      });
 
       return;
     }
