@@ -7,8 +7,9 @@ import {
   type TableCellAlign,
   useMarkdownContext,
 } from 'react-native-nitro-markdown';
-import { colors, useColorScheme } from '@open-webui-react-native/mobile/shared/ui/styles';
+import { colors, ltrLayoutStyle, useColorScheme } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { isLtrContent } from '../../utils';
 
 const DEFAULT_MIN_COLUMN_WIDTH = 80;
 const COLUMN_PADDING = 24;
@@ -101,7 +102,7 @@ function NitroMarkdownTableCell({ node, Renderer }: NitroMarkdownTableCellProps)
   }
 
   return (
-    <View className='flex-row flex-wrap items-center'>
+    <View className='flex-row flex-wrap items-center' style={isLtrContent(node) ? ltrLayoutStyle : undefined}>
       {node.children.map((child, index) => (
         <Renderer
           key={child.beg ?? `${child.type}-${index}`}
