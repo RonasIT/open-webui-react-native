@@ -101,7 +101,7 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
 
     const response = await this.fetchChat(id);
 
-    return createEntityInstance<ChatResponse>(ChatResponse, response);
+    return normalizeChatResponse(createEntityInstance(ChatResponse, response));
   }
 
   // NOTE: Raw server JSON; the background sync calls it directly, so the local DB rules stay in this service.
@@ -348,7 +348,7 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
 
     // NOTE: A 200 response can contain false or a proxy login page.
     if (isUnarchived !== true) {
-      throw new AxiosError('Failed to restore archived chats');
+      throw new AxiosError(undefined, AxiosError.ERR_BAD_RESPONSE);
     }
 
     await localDbService.unarchiveAllChats(generation);

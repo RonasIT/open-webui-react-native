@@ -2,7 +2,7 @@ import {
   FileExtension,
   fileSystemService,
 } from '@open-webui-react-native/mobile/shared/data-access/file-system-service';
-import { chatQueriesKeys, ChatResponse, getChatById } from '@open-webui-react-native/shared/data-access/api';
+import { chatQueriesKeys, ChatResponse, chatService } from '@open-webui-react-native/shared/data-access/api';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { getChatAsText } from '@open-webui-react-native/shared/features/get-chat-as-text';
 
@@ -22,7 +22,7 @@ export const createChatDownloadHandlers = ({
 }: CreateChatDownloadHandlersParams): ChatDownloadHandlers => {
   // NOTE: Bulk restore cancels pending chat queries. A download must be able to finish independently.
   const getChat = async (): Promise<ChatResponse> =>
-    queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey) ?? getChatById(chatId);
+    queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey) ?? chatService.get(chatId);
 
   const downloadJson = async (): Promise<void> => {
     try {
