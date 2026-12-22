@@ -40,6 +40,10 @@ export const ltrLayoutStyle: ViewStyle = {
   direction: 'ltr',
 };
 
+export const rtlLayoutStyle: ViewStyle = {
+  direction: 'rtl',
+};
+
 export const ltrLayoutTextStyle: TextStyle = {
   ...ltrTextStyle,
   ...ltrLayoutStyle,

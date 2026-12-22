@@ -1,5 +1,5 @@
 import { ViewStyle } from 'react-native';
-import { ltrLayoutStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
+import { ltrLayoutStyle, rtlLayoutStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 
 interface ContentNode {
   type: string;
@@ -21,12 +21,12 @@ const getProseText = (node: ContentNode): string => {
   return (node.children ?? []).map(getProseText).join('');
 };
 
-// NOTE: a row is split around its formulas, so an RTL layout reverses the word order of an LTR sentence.
+// NOTE: a row is split around its formulas, so a layout against the sentence direction reverses its word order.
 // The majority of letters decides: an Arabic sentence often starts with a Latin product name.
-export const getContentDirectionStyle = (node: ContentNode): ViewStyle | undefined => {
+export const getContentDirectionStyle = (node: ContentNode): ViewStyle => {
   const text = getProseText(node);
   const rtlCount = text.match(rtlLetterPattern)?.length ?? 0;
   const ltrCount = text.match(ltrLetterPattern)?.length ?? 0;
 
-  return rtlCount > ltrCount ? undefined : ltrLayoutStyle;
+  return rtlCount > ltrCount ? rtlLayoutStyle : ltrLayoutStyle;
 };
