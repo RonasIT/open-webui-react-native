@@ -64,7 +64,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "图片保存成功",
       "TEXT_ERROR_DURING_SAVING": "保存图片时出错",
       "TEXT_SETTINGS": "设置",
-      "TEXT_SETTINGS_MESSAGE": "请在设置中允许相机访问。Settings > Open Web UI > Photos > All Photos"
+      "TEXT_SETTINGS_MESSAGE": "请在设置中允许访问照片。Settings > Open Web UI > Photos > All Photos"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "分享 {{fileName}}",

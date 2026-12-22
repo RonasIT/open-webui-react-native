@@ -64,7 +64,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "Immagine salvata con successo",
       "TEXT_ERROR_DURING_SAVING": "Si è verificato un errore durante il salvataggio dell'immagine",
       "TEXT_SETTINGS": "Impostazioni",
-      "TEXT_SETTINGS_MESSAGE": "Consenti l'accesso alla fotocamera dalle impostazioni. Impostazioni > Open Web UI > Foto > Tutte le foto"
+      "TEXT_SETTINGS_MESSAGE": "Consenti l'accesso alle foto dalle impostazioni. Impostazioni > Open Web UI > Foto > Tutte le foto"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "Condividi {{fileName}}",

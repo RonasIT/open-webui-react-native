@@ -71,7 +71,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "تم حفظ الصورة بنجاح",
       "TEXT_ERROR_DURING_SAVING": "حدث خطأ أثناء حفظ الصورة",
       "TEXT_SETTINGS": "الإعدادات",
-      "TEXT_SETTINGS_MESSAGE": "اسمح بالوصول إلى الكاميرا من الإعدادات. الإعدادات > Open Web UI > الصور > كل الصور"
+      "TEXT_SETTINGS_MESSAGE": "اسمح بالوصول إلى الصور من الإعدادات. الإعدادات > Open Web UI > الصور > كل الصور"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "مشاركة {{fileName}}",
