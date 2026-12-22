@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 import { chatService, foldersService, GetChatListRequest } from '@open-webui-react-native/shared/data-access/api';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { localDbService } from '@open-webui-react-native/shared/data-access/local-db';
+import { SyncRerun } from './enums';
 
 const concurrency = 2;
 // NOTE: What gets stored locally is decided by chatService and foldersService; the sync only drives
@@ -28,17 +29,21 @@ const captureUnexpectedError = (error: unknown, operation: string): void => {
 
 class ChatSyncService {
   private isRunning = false;
-  private isRerunRequested = false;
+  private rerun?: SyncRerun;
   // NOTE: Set only when every stale chat was attempted (failed ones count), not when canContinue stopped the run.
   private lastCompletedRunAt = 0;
 
   // NOTE: Never rejects; a stopped or failed run is resumed by the next call (stale chats stay stale).
   public async sync(): Promise<void> {
     if (this.isRunning) {
-      this.isRerunRequested = true;
+      // NOTE: A bulk restore can finish after the current run already fetched its list.
+      this.rerun = SyncRerun.IMMEDIATE;
 
       return;
     }
+
+    // NOTE: A forced sync interrupted by backgrounding must still be due on return.
+    this.lastCompletedRunAt = 0;
 
     if (!this.canRun()) {
       return;
@@ -54,8 +59,12 @@ class ChatSyncService {
       this.isRunning = false;
     }
 
-    if (this.isRerunRequested) {
-      this.isRerunRequested = false;
+    const rerun = this.rerun;
+    this.rerun = undefined;
+
+    if (rerun === SyncRerun.IMMEDIATE) {
+      await this.sync();
+    } else if (rerun === SyncRerun.IF_DUE) {
       await this.syncIfDue();
     }
   }
@@ -63,6 +72,12 @@ class ChatSyncService {
   // NOTE: Skipped within a minute after a completed run; a stopped run resumes right away.
   public async syncIfDue(): Promise<void> {
     if (Date.now() - this.lastCompletedRunAt < completedRunSyncIntervalMs) {
+      return;
+    }
+
+    if (this.isRunning) {
+      this.rerun ??= SyncRerun.IF_DUE;
+
       return;
     }
 
@@ -85,7 +100,7 @@ class ChatSyncService {
     const listRequestedAt = Math.floor(Date.now() / 1000);
     // NOTE: Without `page` the server returns all non-archived chats. The services queue their writes,
     // and the DB runs them in order, so the deletion and the stale-chat read below see the fresh list.
-    const [chats] = await Promise.all([
+    const [list, ...metadata] = await Promise.allSettled([
       chatService.fetchChatList(
         new GetChatListRequest({ includeFolders: true, includePinned: true }),
         chatListBackground,
@@ -94,6 +109,18 @@ class ChatSyncService {
       foldersService.fetchFolders(background),
     ]);
 
+    // NOTE: Missing folder permissions or a failed pinned list must not block offline messages.
+    for (const result of metadata) {
+      if (result.status === 'rejected') {
+        captureUnexpectedError(result.reason, 'syncMetadata');
+      }
+    }
+
+    if (list.status === 'rejected') {
+      throw list.reason;
+    }
+
+    const chats = list.value;
     const maxCreatedAt = chats.reduce((max, chat) => Math.max(max, chat.created_at), listRequestedAt);
     const deletedCount = await localDbService.deleteChatsNotIn(
       chats.map(({ id }) => id),
