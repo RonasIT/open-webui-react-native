@@ -5,12 +5,18 @@ import React, { ReactElement, ReactNode, useCallback, useMemo } from 'react';
 import Markdown, { ASTNode, MarkdownProps, RenderRules } from 'react-native-markdown-display';
 import { CitationPrefix } from '@open-webui-react-native/mobile/chat/features/use-citations';
 import { CodeBlock } from '@open-webui-react-native/mobile/shared/ui/code-block';
-import { colors, createStyles, ltrTextStyle, useColorScheme, rem } from '@open-webui-react-native/mobile/shared/ui/styles';
+import {
+  colors,
+  createStyles,
+  ltrTextStyle,
+  useColorScheme,
+  rem,
+} from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppText, MathSvg, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { MarkdownStyles } from '../../types';
 import { AppMarkdownViewProps } from '../../types/app-markdown-view-props';
-import { getDiagramLanguage, getOpenFenceBody, isOpenFenceContent } from '../../utils';
+import { getDiagramLanguage, getOpenFenceBody, isOpenFenceContent, isolateLeftToRight } from '../../utils';
 import { DiagramBlock } from '../diagram-block';
 import { MarkdownImage } from '../markdown-image';
 import { MarkdownTableRenderer } from '../markdown-table-renderer';
@@ -116,7 +122,7 @@ export function DefaultMarkdownView({
                     key={index}
                     style={[styles.link, ltrTextStyle]}
                     onPress={() => openLink(normalized)}>
-                    {`\u00A0${part}\u00A0`}
+                    {`\u00A0${isolateLeftToRight(part)}\u00A0`}
                   </AppText>
                 );
               }
@@ -179,7 +185,7 @@ export function DefaultMarkdownView({
           key={`code_inline-${node.key}`}
           style={[styles.code_inline, inheritedStyles, markdownStyles.code_inline_color, ltrTextStyle]}
           {...textProps}>
-          {`\u00A0${node.content}\u00A0`}
+          {`\u00A0${isolateLeftToRight(node.content)}\u00A0`}
         </AppText>
       ),
       // eslint-disable-next-line @typescript-eslint/naming-convention

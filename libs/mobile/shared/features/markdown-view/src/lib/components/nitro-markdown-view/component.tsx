@@ -1,5 +1,12 @@
 import { ReactElement, useCallback, useMemo } from 'react';
-import { Markdown, darkMarkdownTheme, defaultMarkdownTheme, type MarkdownRenderers } from 'react-native-nitro-markdown';
+import {
+  InlineCode,
+  Link,
+  Markdown,
+  darkMarkdownTheme,
+  defaultMarkdownTheme,
+  type MarkdownRenderers,
+} from 'react-native-nitro-markdown';
 import { CitationPrefix } from '@open-webui-react-native/mobile/chat/features/use-citations';
 import { CodeBlock } from '@open-webui-react-native/mobile/shared/ui/code-block';
 import { colors, rem, useColorScheme } from '@open-webui-react-native/mobile/shared/ui/styles';
@@ -11,6 +18,7 @@ import {
   getDiagramLanguage,
   getOpenFenceBody,
   isOpenFenceContent,
+  isolateLeftToRight,
   normalizeMathDelimiters,
 } from '../../utils';
 import { DiagramBlock } from '../diagram-block';
@@ -96,6 +104,18 @@ export function NitroMarkdownView({
         }
 
         return undefined;
+      },
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      code_inline({ content }) {
+        return <InlineCode>{isolateLeftToRight(content ?? '')}</InlineCode>;
+      },
+      link({ href, node }) {
+        const text = node.children?.[0]?.content ?? '';
+
+        // NOTE: Only a bare address is forced left to right, a link with a title keeps the direction of its words.
+        if (node.children?.length !== 1 || !/^(https?:\/\/|www\.)/i.test(text)) return undefined;
+
+        return <Link href={href}>{isolateLeftToRight(text)}</Link>;
       },
       image({ url, alt }) {
         if (!url) return null;
