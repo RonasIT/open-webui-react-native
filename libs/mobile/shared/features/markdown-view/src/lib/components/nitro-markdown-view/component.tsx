@@ -17,6 +17,7 @@ import {
   getContentDirectionStyle,
   getDiagramLanguage,
   getOpenFenceBody,
+  isolateByFirstLetter,
   isOpenFenceContent,
   isolateLeftToRight,
   normalizeMathDelimiters,
@@ -125,12 +126,14 @@ export function NitroMarkdownView({
       code_inline({ content }) {
         return <InlineCode>{isolateLeftToRight(content ?? '')}</InlineCode>;
       },
-      link({ href, node }) {
+      link({ href, node, children }) {
         const [before, url, after] = splitByBareUrls(node.children?.[0]?.content ?? '');
 
-        // NOTE: Only a bare address is forced left to right, a link with a title keeps the direction of its words. The
+        // NOTE: Only a bare address is forced left to right, a link with a title takes the direction of its words. The
         // parser takes the punctuation that ends a sentence into the address, so it is moved back out of the link.
-        if (node.children?.length !== 1 || before || !url || /[\p{L}\p{N}\s]/u.test(after)) return undefined;
+        if (node.children?.length !== 1 || before || !url || /[\p{L}\p{N}\s]/u.test(after)) {
+          return <Link href={href}>{isolateByFirstLetter(children)}</Link>;
+        }
 
         return (
           <Fragment>

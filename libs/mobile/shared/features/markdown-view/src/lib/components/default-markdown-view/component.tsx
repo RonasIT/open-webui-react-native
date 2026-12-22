@@ -20,6 +20,7 @@ import {
   getDiagramLanguage,
   getOpenFenceBody,
   isOpenFenceContent,
+  isolateByFirstLetter,
   isolateLeftToRight,
   splitByBareUrls,
 } from '../../utils';
@@ -224,7 +225,9 @@ export function DefaultMarkdownView({
               key={`link-${node.key}`}
               style={[styles.link, markdownStyles.citation_link]}
               onPress={() => onCitationPress?.(id)}>
-              {`\u00A0${content}\u00A0`}
+              {'\u00A0'}
+              {isolateByFirstLetter(content)}
+              {'\u00A0'}
             </AppText>
           );
         }
@@ -235,7 +238,7 @@ export function DefaultMarkdownView({
             style={[styles.link]}
             onPress={onOpenLink}
             {...textProps}>
-            {children}
+            {isolateByFirstLetter(children)}
           </AppText>
         );
       },
