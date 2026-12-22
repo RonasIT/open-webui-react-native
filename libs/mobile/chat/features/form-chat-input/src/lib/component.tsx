@@ -372,6 +372,9 @@ export function FormChatInput<T extends FieldValues>({
                       tools={tools ?? []}
                       selectedToolIds={selectedToolIds}
                       onApplyToolIds={onApplyToolIds}
+                      terminals={availableTerminals}
+                      selectedTerminal={selectedTerminal}
+                      onSelectTerminal={onSelectTerminal}
                       chat={chat}
                       model={model}
                       isToolPermissionsEnabled={config?.features.enableToolPermissions}

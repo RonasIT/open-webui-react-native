@@ -53,6 +53,7 @@
         "TEXT_CHANGE_TERMINAL": "Schimbă terminalul",
         "TEXT_CURRENT_MACHINE": "Calculator curent",
         "TEXT_CHANGE_MACHINE": "Schimbă calculatorul",
+        "TEXT_TERMINAL_NOT_SET": "Nesetat",
         "BUTTON_CLOSE": "Închide"
       },
       "TOOLS_SHEET": {

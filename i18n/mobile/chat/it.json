@@ -53,6 +53,7 @@
         "TEXT_CHANGE_TERMINAL": "Cambia terminale",
         "TEXT_CURRENT_MACHINE": "Macchina attuale",
         "TEXT_CHANGE_MACHINE": "Cambia macchina",
+        "TEXT_TERMINAL_NOT_SET": "Non impostato",
         "BUTTON_CLOSE": "Chiudi"
       },
       "TOOLS_SHEET": {

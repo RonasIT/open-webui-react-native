@@ -53,6 +53,7 @@
         "TEXT_CHANGE_TERMINAL": "Сменить терминал",
         "TEXT_CURRENT_MACHINE": "Текущая машина",
         "TEXT_CHANGE_MACHINE": "Сменить машину",
+        "TEXT_TERMINAL_NOT_SET": "Не задано",
         "BUTTON_CLOSE": "Закрыть"
       },
       "TOOLS_SHEET": {
