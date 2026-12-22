@@ -1,11 +1,10 @@
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
-import { FlashList } from '@shopify/flash-list';
+import { FlashListRef } from '@shopify/flash-list';
 import { delay } from 'lodash-es';
-import React, {
+import {
   ForwardedRef,
   Fragment,
   ReactElement,
-  Ref,
   useCallback,
   useImperativeHandle,
   useRef,
@@ -16,6 +15,7 @@ import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { MockFolderItemIds } from '@open-webui-react-native/shared/data-access/api';
+import { isSearchMatch } from '@open-webui-react-native/shared/utils/strings';
 import { useDebouncedQuery } from '@open-webui-react-native/shared/utils/use-debounced-query';
 import { AppFlashList } from '../flash-list';
 import { FullScreenModal } from '../full-screen-modal';
@@ -58,7 +58,7 @@ export function FullScreenSearchModal<Item extends FullScreenSearchListItem>({
   ref,
   areItemsInactive,
 }: FullScreenSearchModalProps<Item>): ReactElement {
-  const listRef = useRef<React.ComponentRef<typeof FlashList<Item>>>(null);
+  const listRef = useRef<FlashListRef<Item>>(null);
   const bottomInset = useBottomInset();
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -70,7 +70,7 @@ export function FullScreenSearchModal<Item extends FullScreenSearchListItem>({
     setIsOpen(false);
   };
 
-  const filteredData = (data ?? []).filter((item) => new RegExp(query, 'i').test(item.name));
+  const filteredData = (data ?? []).filter((item) => isSearchMatch(item.name, query));
 
   const combinedData = unfilteredData ? [...unfilteredData, ...filteredData] : filteredData;
 
@@ -155,7 +155,7 @@ export function FullScreenSearchModal<Item extends FullScreenSearchListItem>({
             {isAnimationCompleted && (
               <AnimatedView className='flex-1'>
                 <AppFlashList
-                  ref={listRef as Ref<React.ComponentRef<typeof FlashList<Item>>>}
+                  ref={listRef}
                   extraData={query}
                   contentContainerClassName='pt-24'
                   contentContainerStyle={{ paddingBottom: bottomInset }}

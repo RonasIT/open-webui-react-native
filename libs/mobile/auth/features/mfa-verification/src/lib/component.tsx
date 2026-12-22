@@ -34,7 +34,7 @@ export function MfaVerification(): ReactElement {
       const response = await mutateAsync(
         new VerifyMfaRequest({ challengeToken, code: code.trim(), recovery: isRecoveryCode }),
       );
-      completeSignIn(response.token);
+      await completeSignIn(response.token);
     } catch (error) {
       handleError(error);
     }
@@ -66,7 +66,7 @@ export function MfaVerification(): ReactElement {
         text={translate('BUTTON_CONTINUE')}
         disabled={!isValid}
         isLoading={isPending}
-        onPress={submit} />
+        onPress={() => submit()} />
       <AppButton
         text={translate(isRecoveryCode ? 'BUTTON_USE_AUTHENTICATOR_CODE' : 'BUTTON_USE_RECOVERY_CODE')}
         variant='ghost'

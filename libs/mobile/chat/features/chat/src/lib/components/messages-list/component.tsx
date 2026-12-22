@@ -1,8 +1,8 @@
 import { useSelector } from '@legendapp/state/react';
-import { FlashList } from '@shopify/flash-list';
+import { FlashListRef } from '@shopify/flash-list';
 import { useLocalSearchParams } from 'expo-router';
 import { delay } from 'lodash-es';
-import React, { ReactElement, useCallback, useRef } from 'react';
+import { ReactElement, useCallback, useRef } from 'react';
 import { GestureResponderEvent, NativeScrollEvent, NativeSyntheticEvent, ScrollViewProps } from 'react-native';
 import { useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -63,7 +63,7 @@ export default function ChatMessagesList({
   isResponseGenerating,
   canDeleteMessages,
 }: ChatMessagesListProps): ReactElement {
-  const listRef = useRef<React.ComponentRef<typeof FlashList<Message>>>(null);
+  const listRef = useRef<FlashListRef<Message>>(null);
   const isScrollToBottomAvailable = useRef(false);
   const isScrollToBottomAvailableTimeout = useRef<NodeJS.Timeout | null | number>(null); //NOTE: number needs to fix pipeline lint error
   const isScrollToBottomVisible = useSharedValue(0);

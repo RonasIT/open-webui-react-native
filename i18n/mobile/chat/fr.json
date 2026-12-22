@@ -286,6 +286,13 @@
       "ERROR_NOT_A_WHOLE_NUMBER": "Saisissez un nombre entier",
       "ERROR_TOO_FEW_CHOICES": "Choisissez au moins {{count}}",
       "ERROR_TOO_MANY_CHOICES": "Choisissez au plus {{count}}"
+    },
+    "FEEDBACK_ALERT": {
+      "TEXT_TITLE": "Votre avis compte",
+      "TEXT_MESSAGE": "Vous appréciez Open MobileUI ? Pensez à laisser un avis ou à faire un don.",
+      "BUTTON_RATE_APP": "Noter l'application",
+      "BUTTON_SUPPORT_US": "Nous soutenir",
+      "BUTTON_MAYBE_LATER": "Plus tard"
     }
   }
 }

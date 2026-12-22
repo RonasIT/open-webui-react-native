@@ -10,7 +10,7 @@ import {
   AppBottomSheetFlashList,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 
-export interface DateSectionListProps<TItem> extends Omit<AppFlashListProps<TItem>, 'ref'> {
+export interface DateSectionListProps<TItem> extends AppFlashListProps<TItem> {
   renderItem: (
     info: { item: TItem; index: number } & { isFirstInSection?: boolean } & { isLastInSection?: boolean },
   ) => ReactElement;
@@ -20,7 +20,6 @@ export interface DateSectionListProps<TItem> extends Omit<AppFlashListProps<TIte
   accessoryTop?: ReactElement;
   inverted?: boolean;
   isInModal?: boolean;
-  ref?: React.RefObject<React.FC<object>> | any;
 }
 
 export function DateSectionList<TItem>({

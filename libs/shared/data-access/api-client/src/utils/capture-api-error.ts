@@ -5,7 +5,7 @@ import { ApiErrorData } from '../types';
 
 const MAX_STRING_LENGTH = 500;
 const MAX_ARRAY_ITEMS = 20;
-const REDACTED_TEXT_KEYS = new Set(['content', 'message', 'text', 'prompt']);
+const REDACTED_TEXT_KEYS = new Set(['content', 'message', 'text', 'prompt', 'input']);
 const REDACTED_SECRET_KEYS = new Set([
   'password',
   'new_password',
@@ -15,7 +15,15 @@ const REDACTED_SECRET_KEYS = new Set([
   'recovery_codes',
 ]);
 // NOTE: `user` is the LDAP sign-in username, often an email.
-const REDACTED_PERSONAL_KEYS = new Set(['email', 'user', 'name', 'bio', 'gender', 'date_of_birth', 'profile_image_url']);
+const REDACTED_PERSONAL_KEYS = new Set([
+  'email',
+  'user',
+  'name',
+  'bio',
+  'gender',
+  'date_of_birth',
+  'profile_image_url',
+]);
 
 const redactText = (value: string): string => `[redacted:${value.length} chars]`;
 

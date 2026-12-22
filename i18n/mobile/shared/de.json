@@ -36,7 +36,8 @@
       "TEXT_FORBIDDEN_ERROR": "Sie haben keinen Zugriff auf diese Aktion",
       "TEXT_PROXY_REJECTION": "Ein Proxy vor dem Server hat dieses Gerät blockiert. Prüfen Sie Ihr Netzwerk oder VPN oder wenden Sie sich an den Administrator des Servers",
       "TEXT_INTERNAL_SERVER_ERROR": "Fehler beim Laden der Daten",
-      "TEXT_NOT_FOUND_ERROR": "Daten nicht gefunden"
+      "TEXT_NOT_FOUND_ERROR": "Daten nicht gefunden",
+      "TEXT_SERVER_CONNECTION_FAILED": "Verbindung zum Server fehlgeschlagen"
     },
     "DATES": {
       "TEXT_TODAY": "Heute",
@@ -128,6 +129,9 @@
         "one": "Die ausgewählte Option für {{controls}} ist nicht mehr verfügbar — die Standardoption wird verwendet",
         "other": "Die ausgewählten Optionen für {{controls}} sind nicht mehr verfügbar — die Standardoptionen werden verwendet"
       }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "Die Antwort konnte nicht vorgelesen werden"
     }
   }
 }

@@ -36,7 +36,8 @@
       "TEXT_FORBIDDEN_ERROR": "No tienes acceso a esta acción",
       "TEXT_PROXY_REJECTION": "Un proxy delante del servidor ha bloqueado este dispositivo. Comprueba tu red o VPN, o consulta al administrador del servidor",
       "TEXT_INTERNAL_SERVER_ERROR": "Error al cargar los datos",
-      "TEXT_NOT_FOUND_ERROR": "Datos no encontrados"
+      "TEXT_NOT_FOUND_ERROR": "Datos no encontrados",
+      "TEXT_SERVER_CONNECTION_FAILED": "Error de conexión con el servidor"
     },
     "DATES": {
       "TEXT_TODAY": "Hoy",
@@ -128,6 +129,9 @@
         "one": "La opción seleccionada para {{controls}} ya no está disponible — se usa la opción predeterminada",
         "other": "Las opciones seleccionadas para {{controls}} ya no están disponibles — se usan las opciones predeterminadas"
       }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "No se pudo leer la respuesta en voz alta"
     }
   }
 }

@@ -13,14 +13,19 @@ import {
   FullScreenModal,
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
-import { authService, MfaChallenge, Provider } from '@open-webui-react-native/shared/data-access/api';
+import { authApi, authService, MfaChallenge, Provider } from '@open-webui-react-native/shared/data-access/api';
+import {
+  isSsoSignInRedirect,
+  PendingSsoSignIn,
+  sessionService,
+} from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$, getServerCustomHeaders, toRequestHeaders } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
 import { getApiUrl, getHost } from '@open-webui-react-native/shared/utils/config';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { WebViewMessageType } from './enums';
 import { useOauthNativeJar } from './hooks';
-import { mfaChallengeCaptureScript, mobileUserAgent, tokenCaptureScript } from './script';
+import { buildSignInPageScaleScript, mfaChallengeCaptureScript, mobileUserAgent, tokenCaptureScript } from './script';
 import {
   buildOauthServerUrl,
   buildWebViewSource,
@@ -46,6 +51,7 @@ const getPath = (url: string): string =>
 export type OauthWebViewProps = {
   isVisible: boolean;
   provider: Provider;
+  pendingSignIn: PendingSsoSignIn | null;
   onClose: () => void;
   onGetToken: (token: string) => void;
   onMfaChallenge: (challenge: MfaChallenge) => void;
@@ -54,6 +60,7 @@ export type OauthWebViewProps = {
 export function OauthWebView({
   isVisible,
   provider,
+  pendingSignIn,
   onClose,
   onGetToken,
   onMfaChallenge,
@@ -70,12 +77,17 @@ export function OauthWebView({
   const accessPass = useSelector(authState$.accessPass);
   const accessPassValue = accessPass?.serverUrl === apiUrl ? accessPass.value : undefined;
   const serverHeaders = customHeaders.length ? toRequestHeaders(customHeaders) : undefined;
+  const { mutateAsync: exchangeSsoSignInCode } = authApi.useExchangeSsoSignInCode();
   const { isWebViewReady, isAndroidPassSet, writeAndroidPass } = useOauthNativeJar({
     isVisible,
     apiUrl,
     accessPassValue,
   });
-  const loginUrl = `${apiUrl}/oauth/${provider}/login`;
+  // NOTE: Without a sign-in request (Open WebUI 0.12.0–0.13.0) the token is read from the page; remove with 0.13.0
+  // support, together with `tokenCaptureScript` and `mfaChallengeCaptureScript`.
+  const loginUrl = pendingSignIn
+    ? `${apiUrl}/auth/sessions/${pendingSignIn.sessionId}?provider=${provider}`
+    : `${apiUrl}/oauth/${provider}/login`;
   // NOTE: `onNavigationStateChange` fires more than once per redirect_url; the ref avoids reloading the same URL
   // in a loop when we set `webViewSource` with custom headers after a proxy gateway page.
   const androidProxyRedirectHandled = useRef<string | null>(null);
@@ -106,12 +118,19 @@ export function OauthWebView({
     setIsProcessing(false);
     ToastService.showError(translate('TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE'));
     appStorageService.token.set(null);
+    sessionService.clear();
     onClose();
   };
 
-  // NOTE: iOS only. WKWebView can cancel a top-frame load and reload the same URL with `source.headers`; Access pass
-  // uses cookies instead and does not set `serverHeaders`.
+  // NOTE: iOS only for the headers. WKWebView can cancel a top-frame load and reload the same URL with
+  // `source.headers`; Access pass uses cookies instead and does not set `serverHeaders`.
   const handleShouldStartLoadWithRequest = (request: ShouldStartLoadRequest): boolean => {
+    if (pendingSignIn && isSsoSignInRedirect(request.url)) {
+      handleSignInCode(request.url);
+
+      return false;
+    }
+
     if (Platform.OS !== 'ios' || !serverHeaders || !request.isTopFrame || request.url === 'about:blank') {
       return true;
     }
@@ -151,6 +170,14 @@ export function OauthWebView({
       }
     }
 
+    // NOTE: A fallback if a platform does not ask `onShouldStartLoadWithRequest` about the page's own navigation.
+    if (pendingSignIn && isSsoSignInRedirect(state.url)) {
+      webViewRef.current?.stopLoading();
+      handleSignInCode(state.url);
+
+      return;
+    }
+
     if (state.loading || isTokenCaptured.current) {
       return;
     }
@@ -172,6 +199,11 @@ export function OauthWebView({
     if (/[?&]error=/.test(state.url)) {
       handleFailOauthFlow();
 
+      return;
+    }
+
+    // NOTE: With a sign-in request the page itself finishes the sign-in, MFA included, and hands over a code.
+    if (pendingSignIn) {
       return;
     }
 
@@ -201,6 +233,21 @@ export function OauthWebView({
       await authService.getProfile();
       setIsProcessing(false);
       onGetToken(token);
+    } catch {
+      handleFailOauthFlow();
+    }
+  };
+
+  const handleSignInCode = async (redirectUrl: string): Promise<void> => {
+    if (!pendingSignIn || isTokenCaptured.current) {
+      return;
+    }
+
+    isTokenCaptured.current = true;
+
+    try {
+      setIsProcessing(true);
+      await handleToken(await exchangeSsoSignInCode({ pendingSignIn, redirectUrl }));
     } catch {
       handleFailOauthFlow();
     }
@@ -270,7 +317,9 @@ export function OauthWebView({
             <WebView
               ref={webViewRef}
               source={webViewSource}
-              injectedJavaScriptBeforeContentLoaded={mfaChallengeCaptureScript}
+              injectedJavaScriptBeforeContentLoaded={
+                pendingSignIn ? buildSignInPageScaleScript(apiHost) : mfaChallengeCaptureScript
+              }
               userAgent={mobileUserAgent}
               incognito
               sharedCookiesEnabled={Platform.OS === 'ios' && !!accessPassValue}
@@ -279,10 +328,15 @@ export function OauthWebView({
               domStorageEnabled
               style={commonStyle.fullFlex}
               onMessage={handleMessage}
-              onLoadStart={() => setIsPageLoading(true)}
+              // NOTE: Android also fires this for a page changing its own address without a load (Open WebUI moves to
+              // the SSO approval page this way); `loading` is false then and no `onLoadEnd` follows. iOS fires it
+              // before the load starts, while `loading` still describes the previous page.
+              onLoadStart={(event) => setIsPageLoading(Platform.OS === 'ios' || event.nativeEvent.loading)}
               onLoadEnd={handleLoadEnd}
               onNavigationStateChange={handleNavigationStateChange}
-              onShouldStartLoadWithRequest={serverHeaders ? handleShouldStartLoadWithRequest : undefined}
+              onShouldStartLoadWithRequest={
+                serverHeaders || pendingSignIn ? handleShouldStartLoadWithRequest : undefined
+              }
             />
           )}
         </View>

@@ -1,5 +1,6 @@
 import { Expose, Type } from 'class-transformer';
 import { AIModelCapabilities } from './model-capabilities';
+import { AIModelTts } from './model-tts';
 
 export class AIModelMeta {
   @Expose()
@@ -15,4 +16,8 @@ export class AIModelMeta {
   @Expose()
   @Type(() => AIModelCapabilities)
   public capabilities?: AIModelCapabilities;
+
+  @Expose()
+  @Type(() => AIModelTts)
+  public tts?: AIModelTts;
 }

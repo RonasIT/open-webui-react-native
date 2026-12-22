@@ -291,6 +291,13 @@
       "ERROR_NOT_A_WHOLE_NUMBER": "Introduceți un număr întreg",
       "ERROR_TOO_FEW_CHOICES": "Alegeți cel puțin {{count}}",
       "ERROR_TOO_MANY_CHOICES": "Alegeți cel mult {{count}}"
+    },
+    "FEEDBACK_ALERT": {
+      "TEXT_TITLE": "Părerea ta contează",
+      "TEXT_MESSAGE": "Îți place Open MobileUI? Ia în considerare să lași o părere sau să faci o donație.",
+      "BUTTON_RATE_APP": "Evaluează aplicația",
+      "BUTTON_SUPPORT_US": "Susține-ne",
+      "BUTTON_MAYBE_LATER": "Poate mai târziu"
     }
   }
 }

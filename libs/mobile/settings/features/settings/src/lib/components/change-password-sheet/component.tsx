@@ -4,7 +4,7 @@ import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ForwardedRef, ReactElement, useImperativeHandle, useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { TextInput } from 'react-native';
+import { TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import {
@@ -35,9 +35,9 @@ export function ChangePasswordSheet({ ref, ...props }: ChangePasswordSheetProps)
   const translate = useTranslation('APP.SETTINGS_SCREEN.CHANGE_PASSWORD_SHEET');
   const { bottom } = useSafeAreaInsets();
   const sheetRef = useRef<BottomSheetModal>(null);
-  const currentPasswordRef = useRef<TextInput>(null);
-  const newPasswordRef = useRef<TextInput>(null);
-  const confirmPasswordRef = useRef<TextInput>(null);
+  const currentPasswordRef = useRef<TextInputInstance>(null);
+  const newPasswordRef = useRef<TextInputInstance>(null);
+  const confirmPasswordRef = useRef<TextInputInstance>(null);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
   const { logout } = useLogout();
 
@@ -136,7 +136,7 @@ export function ChangePasswordSheet({ ref, ...props }: ChangePasswordSheetProps)
                 enablesReturnKeyAutomatically
                 label={translate('TEXT_CONFIRM_NEW_PASSWORD')}
                 placeholder={translate('TEXT_ENTER_CONFIRM_NEW_PASSWORD')}
-                onSubmitEditing={handleConfirmPress}
+                onSubmitEditing={() => handleConfirmPress()}
                 isPassword
               />
             </View>

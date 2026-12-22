@@ -3,11 +3,19 @@ import { compact } from 'lodash';
 import { Alert, AlertButton, AlertOptions, Platform } from 'react-native';
 
 class AlertService {
-  public show({ title, message }: { title: string; message?: string }): void {
+  public show({
+    title,
+    message,
+    buttons,
+  }: {
+    title: string;
+    message?: string;
+    buttons?: Array<AlertButton>;
+  }): void {
     if (Platform.OS === 'web') {
       alert(message);
     } else {
-      Alert.alert(title, message);
+      Alert.alert(title, message, buttons);
     }
   }
 

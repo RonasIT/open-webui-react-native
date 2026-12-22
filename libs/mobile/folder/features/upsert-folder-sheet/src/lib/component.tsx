@@ -4,7 +4,7 @@ import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ForwardedRef, ReactElement, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { TextInput } from 'react-native';
+import { TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   SelectKnowledgeSheet,
@@ -52,7 +52,7 @@ export function UpsertFolderSheet({ ref, ...props }: UpsertFolderSheetProps): Re
   const translate = useTranslation('FOLDER.UPSERT_FOLDER_SHEET');
   const { bottom } = useSafeAreaInsets();
   const sheetRef = useRef<BottomSheetModal>(null);
-  const nameInputRef = useRef<TextInput>(null);
+  const nameInputRef = useRef<TextInputInstance>(null);
   const selectKnowledgeSheetRef = useRef<SelectKnowledgeSheetMethods>(null);
 
   const [folderId, setFolderId] = useState<string | null>(null);
@@ -82,7 +82,7 @@ export function UpsertFolderSheet({ ref, ...props }: UpsertFolderSheetProps): Re
       reset({ name: folder.name, systemPrompt: folder.data?.systemPrompt });
       resetKnowledge();
 
-      folder.data.files?.forEach((file) => {
+      folder.data?.files?.forEach((file) => {
         if (file instanceof AttachedFile) {
           handleItemAttached({ kind: FileType.FILE, file: file.file });
         } else {

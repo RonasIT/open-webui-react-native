@@ -1,8 +1,12 @@
 import { onlineManager } from '@tanstack/react-query';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { isUndefined, omitBy } from 'lodash-es';
-import { getApiService, getRequestHeaders, RequestOptions } from '@open-webui-react-native/shared/data-access/api-client';
-import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import {
+  getApiService,
+  getRequestHeaders,
+  RequestOptions,
+  sessionService,
+} from '@open-webui-react-native/shared/data-access/api-client';
 import { localDbService, LocalProfile } from '@open-webui-react-native/shared/data-access/local-db';
 import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { authApiConfig } from './config';
@@ -12,7 +16,7 @@ async function signIn(path: string, body: object): Promise<SignInResponse> {
   const response: SignInResponse = await getApiService().post(`${authApiConfig.route}/${path}`, body);
 
   if (response.token) {
-    authState$.signIn(response.token);
+    await sessionService.signIn(response.token);
   }
 
   return plainToInstance(SignInResponse, response);

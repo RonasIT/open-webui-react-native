@@ -57,7 +57,14 @@ export function ChatsList({ folderId, onChatPress }: FolderChatsListProps): Reac
         data={chats || []}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
-        refreshControl={<AppRefreshControl onRefresh={refetch} refreshing={isChatsRefetching} />}
+        refreshControl={
+          <AppRefreshControl
+            onRefresh={() => {
+              refetch();
+            }}
+            refreshing={isChatsRefetching}
+          />
+        }
         ListEmptyComponent={
           <View className='mt-16'>
             {isLoading ? <AppSpinner /> : <ListEmptyComponent description={translate('TEXT_NO_CHATS')} />}

@@ -26,6 +26,7 @@ import {
   PrincipalType,
   usersApi,
 } from '@open-webui-react-native/shared/data-access/api';
+import { isSearchMatch } from '@open-webui-react-native/shared/utils/strings';
 import { useDebouncedQuery } from '@open-webui-react-native/shared/utils/use-debounced-query';
 import { ShareWithItemType } from './enums';
 import { ShareWithListItem, ShareWithSelection } from './types';
@@ -72,7 +73,7 @@ export function ShareWithSheet({ onAdd, ref, ...props }: ShareWithSheetProps): R
   // NOTE: Groups come unpaginated, so they are filtered by the query locally; users are searched by the backend.
   const availableGroups = canShareWithGroups
     ? (groups ?? []).filter(
-        (group) => !hasGrant(PrincipalType.GROUP, group.id) && new RegExp(query, 'i').test(group.name),
+        (group) => !hasGrant(PrincipalType.GROUP, group.id) && isSearchMatch(group.name, query),
       )
     : [];
   const availableUsers = canShareWithUsers

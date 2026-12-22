@@ -3,7 +3,7 @@ import { HttpStatusCode, isAxiosError } from 'axios';
 import { useRouter } from 'expo-router';
 import { navigationConfig, useInitialNavigation } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { MfaChallenge, mfaState$ } from '@open-webui-react-native/shared/data-access/api';
-import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { sessionService } from '@open-webui-react-native/shared/data-access/api-client';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { stepRoutes } from './config';
 import { isExpiredMfaChallengeError } from './utils';
@@ -11,7 +11,7 @@ import { isExpiredMfaChallengeError } from './utils';
 interface UseMfaNavigationUsage {
   openStep: (challenge: MfaChallenge, shouldReplace?: boolean) => void;
   openRecoveryCodes: (sessionToken: string, recoveryCodes: Array<string>) => void;
-  completeSignIn: (sessionToken: string) => void;
+  completeSignIn: (sessionToken: string) => Promise<void>;
   backToSignIn: () => void;
   handleError: (error: unknown) => void;
 }
@@ -36,8 +36,8 @@ export function useMfaNavigation(): UseMfaNavigationUsage {
     router.replace(`/${navigationConfig.auth.mfa.recoveryCodes}`);
   };
 
-  const completeSignIn: UseMfaNavigationUsage['completeSignIn'] = (sessionToken) => {
-    authState$.signIn(sessionToken);
+  const completeSignIn: UseMfaNavigationUsage['completeSignIn'] = async (sessionToken) => {
+    await sessionService.signIn(sessionToken);
     //NOTE The main stack is registered only after the auth state re-renders the root layout.
     setTimeout(() => {
       resetToCreateChatScreen();

@@ -4,7 +4,7 @@ import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ForwardedRef, ReactElement, useImperativeHandle, useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { TextInput } from 'react-native';
+import { TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AppBottomSheet,
@@ -35,7 +35,7 @@ export function ProfileNameSheet({ name, avatarUrl, ref, ...props }: ProfileName
   const translate = useTranslation('APP.SETTINGS_SCREEN.PROFILE_NAME_SHEET');
   const { bottom } = useSafeAreaInsets();
   const sheetRef = useRef<BottomSheetModal>(null);
-  const nameInputRef = useRef<TextInput>(null);
+  const nameInputRef = useRef<TextInputInstance>(null);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
 
   const { mutate: updateProfile, isPending } = authApi.useUpdateProfile();

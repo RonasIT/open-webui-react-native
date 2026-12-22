@@ -39,7 +39,14 @@ export function SearchModelView({ selectedItemId, ...props }: SearchModelViewPro
         selectedItemId={selectedItemId}
         renderTrigger={renderTrigger}
         searchPlaceholder={translate('TEXT_SEARCH_MODEL')}
-        refreshControl={<AppRefreshControl onRefresh={refetch} refreshing={isRefetching} />}
+        refreshControl={
+          <AppRefreshControl
+            onRefresh={() => {
+              refetch();
+            }}
+            refreshing={isRefetching}
+          />
+        }
         {...props}
       />
     </View>

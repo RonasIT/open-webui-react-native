@@ -4,11 +4,16 @@ import { OauthWebView } from '@open-webui-react-native/mobile/auth/features/oaut
 import { useMfaNavigation } from '@open-webui-react-native/mobile/auth/features/use-mfa-navigation';
 import { AppButton } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import {
+  appConfigurationApi,
+  authApi,
   MfaChallenge,
   oauthProvidersConfig,
   SupportedOauthProvider,
 } from '@open-webui-react-native/shared/data-access/api';
+import { PendingSsoSignIn } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
+import { getApiUrl } from '@open-webui-react-native/shared/utils/config';
+import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { oauthProviderIcons } from './config';
 
 interface OauthSignInProps {
@@ -22,10 +27,29 @@ export function OauthSignIn({ provider, providerName, onSuccess }: OauthSignInPr
   const { name, hasServerName } = oauthProvidersConfig[provider];
   const displayName = (hasServerName && providerName) || name;
   const { openStep } = useMfaNavigation();
+  const { data: config } = appConfigurationApi.useGetServerConfiguration(getApiUrl(), { staleTime: Infinity });
+  const { mutateAsync: startSsoSignIn, isPending: isStarting } = authApi.useStartSsoSignIn();
 
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [pendingSignIn, setPendingSignIn] = useState<PendingSsoSignIn | null>(null);
 
-  const handleSignInPress = async (): Promise<void> => setIsModalVisible(true);
+  const handleSignInPress = async (): Promise<void> => {
+    // NOTE: Open WebUI 0.12.0–0.13.0 have no sign-in request, and the WebView reads the token from the page there;
+    // remove with 0.13.0 support.
+    if (!config?.features?.authSessions) {
+      setPendingSignIn(null);
+      setIsModalVisible(true);
+
+      return;
+    }
+
+    try {
+      setPendingSignIn(await startSsoSignIn());
+      setIsModalVisible(true);
+    } catch {
+      ToastService.showError(translate('TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE'));
+    }
+  };
 
   const handleCloseModal = (): void => setIsModalVisible(false);
 
@@ -50,11 +74,13 @@ export function OauthSignIn({ provider, providerName, onSuccess }: OauthSignInPr
         text={translate('BUTTON_CONTINUE_WITH', { provider: displayName })}
         iconName={oauthProviderIcons[provider]?.iconName}
         iconClassName={oauthProviderIcons[provider]?.iconClassName}
+        isLoading={isStarting}
         onPress={handleSignInPress}
       />
       <OauthWebView
         isVisible={isModalVisible}
         provider={provider}
+        pendingSignIn={pendingSignIn}
         onClose={handleCloseModal}
         onGetToken={handleToken}
         onMfaChallenge={handleMfaChallenge}

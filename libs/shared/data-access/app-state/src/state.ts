@@ -1,5 +1,6 @@
 import { observable, Observable } from '@legendapp/state';
 import { getLocales } from 'expo-localization';
+import { sessionService } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { cookieService } from '@open-webui-react-native/shared/data-access/cookie';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
@@ -65,6 +66,7 @@ export const appState$: Observable<AppState> = observable<AppState>({
     await cookieService.clearLegacyToken(getApiUrl());
 
     if (token) {
+      sessionService.resume();
       authState$.isAuthenticated.set(true);
     }
 

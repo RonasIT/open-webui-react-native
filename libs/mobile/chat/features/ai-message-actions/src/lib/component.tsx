@@ -81,7 +81,7 @@ export function AiMessageActions({
     if (isSpeaking) {
       void speechStreamingService.stopContentSpeaking();
     } else {
-      void speechStreamingService.speakMessage(message.id, answerText);
+      void speechStreamingService.speakMessage(message.id, answerText, message.model);
     }
     close();
   };

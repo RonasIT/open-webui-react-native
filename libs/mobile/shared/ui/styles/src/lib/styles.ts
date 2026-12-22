@@ -30,6 +30,3 @@ export const commonStyle = createStyles({
     width: '100%',
   },
 });
-
-export const getResponsiveWidth = (width: number) => screenWidth * (width / 100);
-export const getResponsiveHeight = (height: number) => screenHeight * (height / 100);

@@ -281,6 +281,13 @@
       "ERROR_NOT_A_WHOLE_NUMBER": "整数を入力してください",
       "ERROR_TOO_FEW_CHOICES": "{{count}}個以上選択してください",
       "ERROR_TOO_MANY_CHOICES": "{{count}}個まで選択してください"
+    },
+    "FEEDBACK_ALERT": {
+      "TEXT_TITLE": "ご意見をお聞かせください",
+      "TEXT_MESSAGE": "Open MobileUI を気に入っていただけましたか？フィードバックやご寄付をご検討ください。",
+      "BUTTON_RATE_APP": "アプリを評価",
+      "BUTTON_SUPPORT_US": "支援する",
+      "BUTTON_MAYBE_LATER": "後で"
     }
   }
 }
