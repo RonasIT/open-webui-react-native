@@ -3,12 +3,13 @@ import * as ImagePicker from 'expo-image-picker';
 import { Platform } from 'react-native';
 import { ImageMimeType } from '../enums';
 import { isDocumentAsset } from './is-document-asset';
+import { UploadFormData } from './upload-form-data';
 
 export const getDocumentFormData = (
   asset: DocumentPicker.DocumentPickerAsset | ImagePicker.ImagePickerAsset,
   fieldName = 'file',
 ): FormData => {
-  const formData = new FormData();
+  const formData = new UploadFormData();
 
   if (isDocumentAsset(asset)) {
     const { uri, mimeType: type, name } = asset;
@@ -28,7 +29,7 @@ export const getImageFormData = (
   image: { uri: string; mimeType?: string; fileName?: string },
   fieldName = 'file',
 ): FormData => {
-  const formData = new FormData();
+  const formData = new UploadFormData();
 
   const type = image.mimeType ?? ImageMimeType.JPEG;
   // NOTE: Camera shots and HEIC conversions carry no file name, and the backend needs one to store
