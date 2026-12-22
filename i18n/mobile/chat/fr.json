@@ -27,6 +27,8 @@
     },
     "FORM_CHAT_INPUT": {
       "TEXT_MODEL_NOT_SELECTED": "Modèle non sélectionné",
+      "TEXT_TERMINAL": "Terminal",
+      "TEXT_MACHINE": "Machine",
       "ATTACHMENTS_ACTIONS_POPUP": {
         "TEXT_CAPTURE": "Capturer",
         "TEXT_CHOOSE_FROM_GALLERY": "Choisir dans la galerie",
@@ -47,6 +49,10 @@
         "TEXT_MODEL_CONTROLS": "Contrôles du modèle",
         "TEXT_TOOLS": "Outils",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "Accès complet",
+        "TEXT_CURRENT_TERMINAL": "Terminal actuel",
+        "TEXT_CHANGE_TERMINAL": "Changer de terminal",
+        "TEXT_CURRENT_MACHINE": "Machine actuelle",
+        "TEXT_CHANGE_MACHINE": "Changer de machine",
         "BUTTON_CLOSE": "Fermer"
       },
       "TOOLS_SHEET": {
@@ -55,6 +61,14 @@
         "TEXT_NO_TOOLS_AVAILABLE": "Aucun outil disponible",
         "TEXT_NOTHING_FOUND": "Aucun résultat trouvé",
         "TEXT_SIGN_IN_REQUIRED": "{{name}} — connectez-vous sur la version web"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "Sélectionner un terminal",
+        "TEXT_TITLE_MACHINE": "Sélectionner une machine",
+        "TEXT_SEARCH_TERMINALS": "Rechercher des terminaux",
+        "TEXT_SEARCH_MACHINES": "Rechercher des machines",
+        "TEXT_TERMINALS": "Terminaux",
+        "TEXT_MACHINES": "Machines"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Invite système",

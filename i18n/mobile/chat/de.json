@@ -27,6 +27,8 @@
     },
     "FORM_CHAT_INPUT": {
       "TEXT_MODEL_NOT_SELECTED": "Kein Modell ausgewählt",
+      "TEXT_TERMINAL": "Terminal",
+      "TEXT_MACHINE": "Rechner",
       "ATTACHMENTS_ACTIONS_POPUP": {
         "TEXT_CAPTURE": "Aufnehmen",
         "TEXT_CHOOSE_FROM_GALLERY": "Aus Galerie wählen",
@@ -47,6 +49,10 @@
         "TEXT_MODEL_CONTROLS": "Modellsteuerung",
         "TEXT_TOOLS": "Tools",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "Vollzugriff",
+        "TEXT_CURRENT_TERMINAL": "Aktuelles Terminal",
+        "TEXT_CHANGE_TERMINAL": "Terminal wechseln",
+        "TEXT_CURRENT_MACHINE": "Aktueller Rechner",
+        "TEXT_CHANGE_MACHINE": "Rechner wechseln",
         "BUTTON_CLOSE": "Schließen"
       },
       "TOOLS_SHEET": {
@@ -55,6 +61,14 @@
         "TEXT_NO_TOOLS_AVAILABLE": "Keine Tools verfügbar",
         "TEXT_NOTHING_FOUND": "Nichts gefunden",
         "TEXT_SIGN_IN_REQUIRED": "{{name}} — im Web anmelden"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "Terminal auswählen",
+        "TEXT_TITLE_MACHINE": "Rechner auswählen",
+        "TEXT_SEARCH_TERMINALS": "Terminals durchsuchen",
+        "TEXT_SEARCH_MACHINES": "Rechner durchsuchen",
+        "TEXT_TERMINALS": "Terminals",
+        "TEXT_MACHINES": "Rechner"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Systemaufforderung",

@@ -27,6 +27,8 @@
     },
     "FORM_CHAT_INPUT": {
       "TEXT_MODEL_NOT_SELECTED": "モデルが選択されていません",
+      "TEXT_TERMINAL": "ターミナル",
+      "TEXT_MACHINE": "マシン",
       "ATTACHMENTS_ACTIONS_POPUP": {
         "TEXT_CAPTURE": "撮影",
         "TEXT_CHOOSE_FROM_GALLERY": "ギャラリーから選択",
@@ -47,6 +49,10 @@
         "TEXT_MODEL_CONTROLS": "モデルコントロール",
         "TEXT_TOOLS": "ツール",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "フルアクセス",
+        "TEXT_CURRENT_TERMINAL": "現在のターミナル",
+        "TEXT_CHANGE_TERMINAL": "ターミナルを変更",
+        "TEXT_CURRENT_MACHINE": "現在のマシン",
+        "TEXT_CHANGE_MACHINE": "マシンを変更",
         "BUTTON_CLOSE": "閉じる"
       },
       "TOOLS_SHEET": {
@@ -55,6 +61,14 @@
         "TEXT_NO_TOOLS_AVAILABLE": "利用できるツールがありません",
         "TEXT_NOTHING_FOUND": "見つかりません。",
         "TEXT_SIGN_IN_REQUIRED": "{{name}} — ウェブ版でログインしてください"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "ターミナルを選択",
+        "TEXT_TITLE_MACHINE": "マシンを選択",
+        "TEXT_SEARCH_TERMINALS": "ターミナルを検索",
+        "TEXT_SEARCH_MACHINES": "マシンを検索",
+        "TEXT_TERMINALS": "ターミナル",
+        "TEXT_MACHINES": "マシン"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "システムプロンプト",

@@ -27,6 +27,8 @@
     },
     "FORM_CHAT_INPUT": {
       "TEXT_MODEL_NOT_SELECTED": "Niciun model selectat",
+      "TEXT_TERMINAL": "Terminal",
+      "TEXT_MACHINE": "Calculator",
       "ATTACHMENTS_ACTIONS_POPUP": {
         "TEXT_CAPTURE": "Fotografiază",
         "TEXT_CHOOSE_FROM_GALLERY": "Alege din galerie",
@@ -47,6 +49,10 @@
         "TEXT_MODEL_CONTROLS": "Controale model",
         "TEXT_TOOLS": "Instrumente",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "Acces complet",
+        "TEXT_CURRENT_TERMINAL": "Terminal curent",
+        "TEXT_CHANGE_TERMINAL": "Schimbă terminalul",
+        "TEXT_CURRENT_MACHINE": "Calculator curent",
+        "TEXT_CHANGE_MACHINE": "Schimbă calculatorul",
         "BUTTON_CLOSE": "Închide"
       },
       "TOOLS_SHEET": {
@@ -55,6 +61,14 @@
         "TEXT_NO_TOOLS_AVAILABLE": "Niciun instrument disponibil",
         "TEXT_NOTHING_FOUND": "Nu s-a găsit nimic",
         "TEXT_SIGN_IN_REQUIRED": "{{name}} — conectează-te pe web"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "Selectează terminalul",
+        "TEXT_TITLE_MACHINE": "Selectează calculatorul",
+        "TEXT_SEARCH_TERMINALS": "Caută terminale",
+        "TEXT_SEARCH_MACHINES": "Caută calculatoare",
+        "TEXT_TERMINALS": "Terminale",
+        "TEXT_MACHINES": "Calculatoare"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Prompt de sistem",
