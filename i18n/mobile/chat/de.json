@@ -68,7 +68,9 @@
         "TEXT_SEARCH_TERMINALS": "Terminals durchsuchen",
         "TEXT_SEARCH_MACHINES": "Rechner durchsuchen",
         "TEXT_TERMINALS": "Terminals",
-        "TEXT_MACHINES": "Rechner"
+        "TEXT_MACHINES": "Rechner",
+        "TEXT_YOUR_DEVICES": "Ihre Geräte",
+        "TEXT_NOTHING_FOUND": "Nichts gefunden"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Systemaufforderung",

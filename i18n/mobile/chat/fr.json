@@ -68,7 +68,9 @@
         "TEXT_SEARCH_TERMINALS": "Rechercher des terminaux",
         "TEXT_SEARCH_MACHINES": "Rechercher des machines",
         "TEXT_TERMINALS": "Terminaux",
-        "TEXT_MACHINES": "Machines"
+        "TEXT_MACHINES": "Machines",
+        "TEXT_YOUR_DEVICES": "Vos appareils",
+        "TEXT_NOTHING_FOUND": "Aucun résultat trouvé"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Invite système",

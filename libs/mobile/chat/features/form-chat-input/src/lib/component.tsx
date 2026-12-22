@@ -30,6 +30,8 @@ import {
   resolveDefaultGenerationOptions,
   resolveDefaultToolIds,
   tasksApi,
+  Terminal,
+  terminalsApi,
   toolsApi,
   updateChatSelection,
   usersApi,
@@ -49,7 +51,14 @@ import { withOfflineGuard } from '@open-webui-react-native/shared/features/netwo
 import { FeatureID, isFeatureEnabled } from '@open-webui-react-native/shared/utils/feature-flag';
 import { toDataUrl } from '@open-webui-react-native/shared/utils/files';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
-import { AttachmentsMenuSheet, ChatInputBottomRow, ChatSettingsSheet, SelectOptionIcon } from './components';
+import {
+  AttachmentsMenuSheet,
+  ChatInputBottomRow,
+  ChatSettingsSheet,
+  SelectOptionIcon,
+  TerminalButton,
+} from './components';
+import { useTerminalLabels } from './hooks';
 import { preparePastedImage } from './utils';
 
 interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
@@ -62,6 +71,8 @@ interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   attachedImages: Observable<Array<ImageData>>;
   onImageUploaded: (image: PickedImageData) => void;
   onDeleteImagePress: (fileName: string) => void;
+  selectedTerminalId?: string;
+  onSelectTerminal: (id?: string) => void;
   chat?: ChatResponse;
   modelId?: string;
   onChatCreated?: (id: string) => void;
@@ -86,6 +97,8 @@ export function FormChatInput<T extends FieldValues>({
   attachedImages,
   onImageUploaded,
   onDeleteImagePress,
+  selectedTerminalId,
+  onSelectTerminal,
   chat,
   modelId,
   onChatCreated,
@@ -97,9 +110,14 @@ export function FormChatInput<T extends FieldValues>({
   ...restProps
 }: FormChatInputProps<T>): ReactElement {
   const translate = useTranslation('CHAT.FORM_CHAT_INPUT');
+  const terminalLabels = useTerminalLabels();
+  const isTerminalEnabled = isFeatureEnabled(FeatureID.TERMINAL);
 
   const { data: config } = appConfigurationApi.useGetAppConfiguration();
   const { data: tools } = toolsApi.useGetTools();
+  const { data: terminals, isError: isTerminalListFailed } = terminalsApi.useGetTerminals({
+    enabled: isTerminalEnabled,
+  });
   const { data: models } = modelsApi.useGetModels();
   const { data: userSettings } = usersApi.useGetUserSettings();
   const stopChatTasksMutation = tasksApi.useStopChatTasks();
@@ -160,6 +178,13 @@ export function FormChatInput<T extends FieldValues>({
 
   const model = models?.find(({ id }) => id === modelId);
 
+  // NOTE: With the flag off or after a failed request the Terminal is hidden, even with a list persisted earlier.
+  // As on the web, a row without an id is left out; one without a name gets the web's default and is searched by it.
+  const availableTerminals = (!isTerminalEnabled || isTerminalListFailed ? [] : (terminals ?? []))
+    .filter(({ id }) => id)
+    .map((terminal) => new Terminal({ ...terminal, name: terminal.name || terminalLabels.defaultName }));
+  const selectedTerminal = availableTerminals.find(({ id }) => id === selectedTerminalId);
+
   const defaultToolIds = useMemo(
     () => resolveDefaultToolIds({ model, tools, uiSettings: userSettings?.ui }),
     [model, tools, userSettings],
@@ -207,6 +232,11 @@ export function FormChatInput<T extends FieldValues>({
     }
     setIsMicrophonePreparing(true);
     await openVoiceModeModal({ chatId: chat?.id, modelId });
+
+    // NOTE: Voice mode creates the new chat itself, bypassing CreateChat's reset of the Terminal.
+    if (!chat) {
+      onSelectTerminal(undefined);
+    }
     setIsMicrophonePreparing(false);
   });
 
@@ -303,7 +333,7 @@ export function FormChatInput<T extends FieldValues>({
                 isSubmitInactive={isOfflineMode}
                 isLoading={isLoading || isMicrophonePreparing}>
                 <View className='flex-row flex-1 justify-between'>
-                  <View className='gap-16 flex-row '>
+                  <View className='gap-16 flex-row shrink'>
                     <AttachmentsMenuSheet
                       onItemAttached={onItemAttached}
                       disabled={isLoading}
@@ -327,6 +357,14 @@ export function FormChatInput<T extends FieldValues>({
                         iconName='web'
                         onPress={() => onGenerationOptionPress(ChatGenerationOption.WEB_SEARCH)}
                         isSelected={selectedGenerationOptions.includes(ChatGenerationOption.WEB_SEARCH)}
+                      />
+                    )}
+                    {availableTerminals.length > 0 && (
+                      <TerminalButton
+                        disabled={isLoading}
+                        terminals={availableTerminals}
+                        selectedTerminal={selectedTerminal}
+                        onSelectTerminal={onSelectTerminal}
                       />
                     )}
                     <ChatSettingsSheet

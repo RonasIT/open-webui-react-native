@@ -68,7 +68,9 @@
         "TEXT_SEARCH_TERMINALS": "搜索终端",
         "TEXT_SEARCH_MACHINES": "搜索机器",
         "TEXT_TERMINALS": "终端",
-        "TEXT_MACHINES": "机器"
+        "TEXT_MACHINES": "机器",
+        "TEXT_YOUR_DEVICES": "您的设备",
+        "TEXT_NOTHING_FOUND": "未找到结果"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "系统提示词",

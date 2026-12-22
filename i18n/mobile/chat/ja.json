@@ -68,7 +68,9 @@
         "TEXT_SEARCH_TERMINALS": "ターミナルを検索",
         "TEXT_SEARCH_MACHINES": "マシンを検索",
         "TEXT_TERMINALS": "ターミナル",
-        "TEXT_MACHINES": "マシン"
+        "TEXT_MACHINES": "マシン",
+        "TEXT_YOUR_DEVICES": "お使いのデバイス",
+        "TEXT_NOTHING_FOUND": "見つかりません。"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "システムプロンプト",

@@ -68,7 +68,9 @@
         "TEXT_SEARCH_TERMINALS": "Cerca terminali",
         "TEXT_SEARCH_MACHINES": "Cerca macchine",
         "TEXT_TERMINALS": "Terminali",
-        "TEXT_MACHINES": "Macchine"
+        "TEXT_MACHINES": "Macchine",
+        "TEXT_YOUR_DEVICES": "I tuoi dispositivi",
+        "TEXT_NOTHING_FOUND": "Nessun risultato"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Prompt di sistema",

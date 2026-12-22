@@ -68,7 +68,9 @@
         "TEXT_SEARCH_TERMINALS": "Caută terminale",
         "TEXT_SEARCH_MACHINES": "Caută calculatoare",
         "TEXT_TERMINALS": "Terminale",
-        "TEXT_MACHINES": "Calculatoare"
+        "TEXT_MACHINES": "Calculatoare",
+        "TEXT_YOUR_DEVICES": "Dispozitivele dumneavoastră",
+        "TEXT_NOTHING_FOUND": "Nu s-a găsit nimic"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Prompt de sistem",
