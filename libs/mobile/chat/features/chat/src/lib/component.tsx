@@ -45,7 +45,7 @@ import { ToastService } from '@open-webui-react-native/shared/utils/toast-servic
 import { useAppStateChange } from '@open-webui-react-native/shared/utils/use-app-state-change';
 import { ElicitationSheet } from './components/elicitation-sheet';
 import { ActiveInputMode } from './enums';
-import { patchNewChat, requestStoreReview } from './utils';
+import { patchNewChat, requestFeedback } from './utils';
 
 const LazyChatMessagesList = React.lazy(() => import('./components/messages-list/component'));
 
@@ -59,7 +59,7 @@ interface ChatProps {
 export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: ChatProps): ReactElement {
   const translate = useTranslation('CHAT.CHAT');
   const translateRegeneratePrompt = useTranslation('CHAT.AI_MESSAGE_ACTIONS.REGENERATE_MESSAGE_ACTION_SHEET');
-  const { handleNewChatReplyFinished } = useInAppPurchasesContext();
+  const { handleNewChatReplyFinished, openSupportSheet } = useInAppPurchasesContext();
 
   const [isInputFocusing, setIsInputFocusing] = useState(false); //NOTE: Needs to avoid ChatBottomButton jumping when auto-scrolling after focus
 
@@ -364,10 +364,10 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   useEffect(() => {
     if (isNewChat && !firstMessageGeneratedRef.current && isAssistantMessage && currentMessage.done && !hasFailed) {
       firstMessageGeneratedRef.current = true;
-      requestStoreReview(chatId);
+      requestFeedback(chatId, openSupportSheet);
       handleNewChatReplyFinished(chatId);
     }
-  }, [isNewChat, chatId, currentMessage?.done, isAssistantMessage, hasFailed, handleNewChatReplyFinished]);
+  }, [isNewChat, chatId, currentMessage?.done, isAssistantMessage, hasFailed, handleNewChatReplyFinished, openSupportSheet]);
 
   return (
     <Fragment>

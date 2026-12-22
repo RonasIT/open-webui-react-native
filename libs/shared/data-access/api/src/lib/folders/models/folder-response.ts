@@ -8,9 +8,10 @@ export class FolderResponse extends FolderListItem {
   @Expose({ name: 'user_id' })
   public userId: string;
 
+  // NOTE: The server returns `data: null` for a folder created without data (for example in the web client); reading its fields needs `?.`.
   @Expose()
   @Type(() => FolderData)
-  public data: FolderData;
+  public data: FolderData | null;
 
   @Expose()
   @Type(() => FolderMeta)
