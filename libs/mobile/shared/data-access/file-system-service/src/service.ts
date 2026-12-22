@@ -1,6 +1,6 @@
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
 import * as DocumentPicker from 'expo-document-picker';
-import { Directory, File, Paths } from 'expo-file-system';
+import { Directory, File, FileHandle, FileMode, Paths } from 'expo-file-system';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 
@@ -69,19 +69,25 @@ export class FileSystemService {
     }
   }
 
-  public async downloadText(uri: string): Promise<string | null> {
-    const file = new File(this._cacheDirectory, `download-${Date.now()}`);
+  public async downloadAndShareNdjsonAsJsonArray(uri: string, fileName: string): Promise<void> {
+    const source = new File(this._cacheDirectory, `download-${Date.now()}`);
+    const destination = new File(this._cacheDirectory, `${fileName}.${FileExtension.JSON}`);
 
     try {
-      const downloadedFile = await this.downloadFile(uri, file.uri);
+      const downloadedFile = await this.downloadFile(uri, source.uri);
 
       if (downloadedFile.status < 200 || downloadedFile.status >= 300) {
-        return null;
+        ToastService.showError();
+
+        return;
       }
 
-      return await file.text();
+      destination.create({ overwrite: true });
+      await this.convertNdjsonToJsonArray(source, destination);
+      await this.shareAsync(destination.uri, fileName, MimeType.JSON, UtiType.JSON);
     } finally {
-      this.deleteFile(file.uri);
+      this.deleteFile(source.uri);
+      this.deleteFile(destination.uri);
     }
   }
 
@@ -114,6 +120,71 @@ export class FileSystemService {
       await this.shareAsync(fileUri, fileName, options?.mimeType);
     } finally {
       this.deleteFile(fileUri);
+    }
+  }
+
+  private async convertNdjsonToJsonArray(source: File, destination: File): Promise<void> {
+    const reader = source.open(FileMode.ReadOnly);
+    let writer: FileHandle | undefined;
+
+    try {
+      writer = destination.open(FileMode.WriteOnly);
+      const chunkSize = 64 * 1024;
+      const output = new Uint8Array(chunkSize + 1);
+      const lineFeed = '\n'.charCodeAt(0);
+      const comma = ','.charCodeAt(0);
+      let atLineStart = true;
+      let hasRecord = false;
+
+      await writer.writeBytes(Uint8Array.of('['.charCodeAt(0)));
+
+      while (true) {
+        const chunk = await reader.readBytes(chunkSize);
+
+        if (!chunk.length) {
+          break;
+        }
+
+        // NOTE: A record may span chunks. Copy runs of UTF-8 bytes and only insert a comma
+        // when the next non-empty line starts, even if its newline was in the previous chunk.
+        let length = 0;
+        let start = 0;
+
+        while (start < chunk.length) {
+          if (atLineStart) {
+            while (start < chunk.length && chunk[start] <= 32) {
+              start++;
+            }
+
+            if (start === chunk.length) {
+              break;
+            }
+
+            if (hasRecord) {
+              output[length++] = comma;
+            }
+
+            hasRecord = true;
+          }
+
+          const newline = chunk.indexOf(lineFeed, start);
+          const end = newline === -1 ? chunk.length : newline;
+
+          output.set(chunk.subarray(start, end), length);
+          length += end - start;
+          atLineStart = newline !== -1;
+          start = end + 1;
+        }
+
+        if (length) {
+          await writer.writeBytes(output.slice(0, length));
+        }
+      }
+
+      await writer.writeBytes(Uint8Array.of(']'.charCodeAt(0)));
+    } finally {
+      reader.close();
+      writer?.close();
     }
   }
 
