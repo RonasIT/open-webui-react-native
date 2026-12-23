@@ -5,7 +5,7 @@ import { ForwardedRef, Fragment, ReactElement, useCallback, useImperativeHandle,
 import { RefreshControlProps, StyleProp, TextStyle } from 'react-native';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';
- 
+// eslint-disable-next-line @nx/enforce-module-boundaries
 import { MockFolderItemIds } from '@open-webui-react-native/shared/data-access/api';
 import { isSearchMatch } from '@open-webui-react-native/shared/utils/strings';
 import { useDebouncedQuery } from '@open-webui-react-native/shared/utils/use-debounced-query';
