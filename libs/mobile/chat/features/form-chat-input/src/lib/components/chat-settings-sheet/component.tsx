@@ -6,6 +6,7 @@ import {
   ModelControlsSheet,
   ModelControlsSheetMethods,
 } from '@open-webui-react-native/mobile/chat/features/model-controls-sheet';
+import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   ActionSheetItem,
   AppBottomSheet,
@@ -18,19 +19,24 @@ import {
   AIModel,
   ChatResponse,
   isModelControlsAvailable,
+  Terminal,
   Tool,
   ToolApprovalMode,
   toolApprovalState$,
 } from '@open-webui-react-native/shared/data-access/api';
-import { useChatSystemPrompt } from '../../hooks';
+import { useChatSystemPrompt, useTerminalLabels } from '../../hooks';
 import { SelectOptionIcon } from '../select-option-icon';
 import { SystemPromptSheet, SystemPromptSheetMethods } from '../system-prompt-sheet';
+import { TerminalSheet, TerminalSheetMethods } from '../terminal-sheet';
 import { ToolsSheet, ToolsSheetMethods } from '../tools-sheet';
 
 export interface ChatSettingsSheetProps {
   tools: Array<Tool>;
   selectedToolIds: Array<string>;
   onApplyToolIds: (toolIds: Array<string>) => void;
+  terminals: Array<Terminal>;
+  selectedTerminal?: Terminal;
+  onSelectTerminal: (id?: string) => void;
   chat?: ChatResponse;
   model?: AIModel;
   disabled?: boolean;
@@ -41,16 +47,21 @@ export function ChatSettingsSheet({
   tools,
   selectedToolIds,
   onApplyToolIds,
+  terminals,
+  selectedTerminal,
+  onSelectTerminal,
   chat,
   model,
   disabled,
   isToolPermissionsEnabled,
 }: ChatSettingsSheetProps): ReactElement {
   const translate = useTranslation('CHAT.FORM_CHAT_INPUT.CHAT_SETTINGS_SHEET');
+  const terminalLabels = useTerminalLabels();
   const modalRef = useRef<BottomSheetModal>(null);
   const systemPromptSheetRef = useRef<SystemPromptSheetMethods>(null);
   const modelControlsSheetRef = useRef<ModelControlsSheetMethods>(null);
   const toolsSheetRef = useRef<ToolsSheetMethods>(null);
+  const terminalSheetRef = useRef<TerminalSheetMethods>(null);
 
   const isModelControlsRowVisible = isModelControlsAvailable(model);
 
@@ -74,6 +85,11 @@ export function ChatSettingsSheet({
   const handleToolsRowPress = (): void => {
     closeMenu();
     toolsSheetRef.current?.present();
+  };
+
+  const handleTerminalRowPress = (): void => {
+    closeMenu();
+    terminalSheetRef.current?.present();
   };
 
   const handleFullAccessChange = (value: boolean): void => {
@@ -132,6 +148,28 @@ export function ChatSettingsSheet({
                   <AppSwitch value={isFullAccess} onValueChange={handleFullAccessChange} />
                 </View>
               )}
+              {terminals.length > 0 && (
+                <Fragment>
+                  <View className='bg-background-primary px-24 pt-20 pb-8 gap-4 flex-row items-center border-t border-background-tertiary'>
+                    <AppText className='shrink-0 text-sm-sm sm:text-sm text-text-secondary'>
+                      {terminalLabels.currentLabel}
+                    </AppText>
+                    <AppText
+                      numberOfLines={1}
+                      className={cn(
+                        'flex-1 text-right text-sm-sm sm:text-sm',
+                        !selectedTerminal && 'text-text-secondary',
+                      )}>
+                      {selectedTerminal?.name ?? translate('TEXT_TERMINAL_NOT_SET')}
+                    </AppText>
+                  </View>
+                  <ActionSheetItem
+                    title={selectedTerminal ? terminalLabels.changeLabel : terminalLabels.sheetTitle}
+                    iconName='monitorChange'
+                    onPress={handleTerminalRowPress}
+                  />
+                </Fragment>
+              )}
             </View>
             <ActionSheetItem
               isCentered
@@ -157,6 +195,13 @@ export function ChatSettingsSheet({
         tools={tools}
         selectedToolIds={selectedToolIds}
         onApplyToolIds={onApplyToolIds}
+        onDismiss={() => modalRef.current?.present()}
+      />
+      <TerminalSheet
+        ref={terminalSheetRef}
+        terminals={terminals}
+        selectedTerminalId={selectedTerminal?.id}
+        onSelectTerminal={onSelectTerminal}
         onDismiss={() => modalRef.current?.present()}
       />
     </Fragment>

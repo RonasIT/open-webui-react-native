@@ -27,6 +27,8 @@
     },
     "FORM_CHAT_INPUT": {
       "TEXT_MODEL_NOT_SELECTED": "未选择模型",
+      "TEXT_TERMINAL": "终端",
+      "TEXT_MACHINE": "机器",
       "ATTACHMENTS_ACTIONS_POPUP": {
         "TEXT_CAPTURE": "拍摄",
         "TEXT_CHOOSE_FROM_GALLERY": "从相册选择",
@@ -47,6 +49,11 @@
         "TEXT_MODEL_CONTROLS": "模型控制",
         "TEXT_TOOLS": "工具",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "完全访问",
+        "TEXT_CURRENT_TERMINAL": "当前终端",
+        "TEXT_CHANGE_TERMINAL": "更换终端",
+        "TEXT_CURRENT_MACHINE": "当前机器",
+        "TEXT_CHANGE_MACHINE": "更换机器",
+        "TEXT_TERMINAL_NOT_SET": "未设置",
         "BUTTON_CLOSE": "关闭"
       },
       "TOOLS_SHEET": {
@@ -55,6 +62,16 @@
         "TEXT_NO_TOOLS_AVAILABLE": "没有可用的工具",
         "TEXT_NOTHING_FOUND": "未找到结果",
         "TEXT_SIGN_IN_REQUIRED": "{{name}} — 请在网页版中登录"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "选择终端",
+        "TEXT_TITLE_MACHINE": "选择机器",
+        "TEXT_SEARCH_TERMINALS": "搜索终端",
+        "TEXT_SEARCH_MACHINES": "搜索机器",
+        "TEXT_TERMINALS": "终端",
+        "TEXT_MACHINES": "机器",
+        "TEXT_YOUR_DEVICES": "您的设备",
+        "TEXT_NOTHING_FOUND": "未找到结果"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "系统提示词",

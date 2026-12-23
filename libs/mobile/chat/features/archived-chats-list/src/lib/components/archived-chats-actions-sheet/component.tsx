@@ -10,7 +10,7 @@ import {
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { withOfflineGuard } from '@open-webui-react-native/shared/features/network';
 import { alertService } from '@open-webui-react-native/shared/utils/alert-service';
-import { useExportArchivedChats, useUnarchiveChats } from '../../hooks';
+import { useExportArchivedChats, useUnarchiveAllChats } from '../../hooks';
 
 interface ArchivedChatsActionsSheetProps {
   renderTrigger: ActionsBottomSheetProps['renderTrigger'];
@@ -22,7 +22,7 @@ export function ArchivedChatsActionsSheet({ renderTrigger }: ArchivedChatsAction
   const actionsSheetRef = useRef<BottomSheetModal>(null);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
 
-  const { unarchiveAllChats, isUnarchiving: isUnarchivingAllChats } = useUnarchiveChats();
+  const { mutate: unarchiveAllChats, isPending: isUnarchivingAllChats } = useUnarchiveAllChats();
 
   const showUnarchiveAllAlert = (): void => {
     alertService.confirm({
@@ -34,9 +34,10 @@ export function ArchivedChatsActionsSheet({ renderTrigger }: ArchivedChatsAction
 
   const { exportArchivedChats, isExporting } = useExportArchivedChats();
 
-  const handleConfirmUnarchiveAll = withOfflineGuard(async (): Promise<void> => {
-    await unarchiveAllChats();
-    actionsSheetRef.current?.close();
+  const handleConfirmUnarchiveAll = withOfflineGuard((): void => {
+    unarchiveAllChats(undefined, {
+      onSettled: () => actionsSheetRef.current?.close(),
+    });
   });
 
   const handleExportArchivedChats = async (): Promise<void> => {

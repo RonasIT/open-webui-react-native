@@ -9,6 +9,5 @@ export const chatServiceConfig = {
   getChatListQueryKey: ['chat-list'],
   getPinnedChatListQueryKey: ['pinned-chat-list'],
   searchChatsQueryKey: ['search-chats'],
-  getAllArchivedChatsQueryKey: ['archived-chats-list-all'],
   chatsPerPage: 60,
 };

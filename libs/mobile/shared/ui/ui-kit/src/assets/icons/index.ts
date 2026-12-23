@@ -49,6 +49,7 @@ import ronasLogoLight from './logos/ronas-logo-light.svg';
 import logout from './logout.svg';
 import message from './message.svg';
 import microphone from './microphone.svg';
+import monitorChange from './monitor-change.svg';
 import moreDotsInCircle from './more-dots-in-circle.svg';
 import moreDots from './more-dots.svg';
 import moreText from './more-text.svg';
@@ -66,6 +67,7 @@ import shieldTick from './shield-tick.svg';
 import star from './star.svg';
 import stop from './stop.svg';
 import strokeLeft from './stroke-left.svg';
+import terminalSquare from './terminal-square.svg';
 import tick from './tick.svg';
 import tools from './tools.svg';
 import trashCan from './trash-can.svg';
@@ -111,6 +113,7 @@ export const Icons = {
   cloudflare,
   coinsHand,
   console,
+  terminalSquare,
   headphones,
   history,
   link,
@@ -132,6 +135,7 @@ export const Icons = {
   folder,
   message,
   microphone,
+  monitorChange,
   moreDotsInCircle,
   unarchive,
   closeSM,

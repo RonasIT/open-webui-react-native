@@ -1,6 +1,5 @@
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { archivedChatListQueryKey } from '../archived-chat-list-query-keys';
-import { chatServiceConfig } from '../configs';
 
 export const invalidateArchivedChatListQuery = (): void => {
   const queryCache = queryClient.getQueryCache();
@@ -11,5 +10,4 @@ export const invalidateArchivedChatListQuery = (): void => {
     queryClient.invalidateQueries(query);
     queryClient.removeQueries({ queryKey: query.queryKey, type: 'inactive' });
   });
-  queryClient.invalidateQueries({ queryKey: chatServiceConfig.getAllArchivedChatsQueryKey });
 };

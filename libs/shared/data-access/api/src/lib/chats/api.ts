@@ -9,18 +9,20 @@ import {
   UseQueryResult,
   UseQueryOptions,
   InfiniteData,
+  Query,
 } from '@tanstack/react-query';
 import { AxiosError, HttpStatusCode } from 'axios';
 import { merge, uniqBy } from 'lodash-es';
 import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
 import { getNextPageParam } from '@open-webui-react-native/shared/data-access/common';
+import { localDbService } from '@open-webui-react-native/shared/data-access/local-db';
 import { refetchOnMountWithStaleCheck } from '@open-webui-react-native/shared/data-access/persist-query-helpers';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { useSubscribeToEvent, WebSocketEventName } from '@open-webui-react-native/shared/data-access/websocket';
 import { modelsApiConfig } from '../ai-models/config';
 import { foldersApiConfig } from '../folders';
 import { archivedChatListQueryKey } from './archived-chat-list-query-keys';
-import { chatQueriesKeys } from './chat-queries-keys';
+import { chatQueriesKeys, isChatByIdQuery } from './chat-queries-keys';
 import { chatServiceConfig } from './configs';
 import {
   ChatListItem,
@@ -39,6 +41,7 @@ import {
   handleChatSocketEvent,
   invalidateArchivedChatListQuery,
   invalidateSearchChatsQuery,
+  isTemporaryChatId,
   normalizeChatResponse,
   patchChatQueryData,
   resetChatStreamBuffer,
@@ -116,7 +119,7 @@ export const getChatQueryOptions = (
   options?: Omit<UseQueryOptions<ChatResponse, AxiosError<ApiErrorData>>, 'queryKey' | 'queryFn'>,
 ): UseQueryOptions<ChatResponse, AxiosError<ApiErrorData>> => ({
   queryKey: chatQueriesKeys.get(id).queryKey,
-  queryFn: async (): Promise<ChatResponse> => normalizeChatResponse(await chatService.get(id)),
+  queryFn: () => chatService.get(id),
   staleTime: 5000,
   ...options,
   // NOTE: `online` would never run the query while offline, so the local database would not be read.
@@ -657,15 +660,6 @@ function useArchiveChat(
         return draft.filter((item) => item.id !== id);
       });
 
-      // useGetAllArchivedChatsJson query
-      queryClient.setQueryData<Array<ChatListItem>>(chatServiceConfig.getAllArchivedChatsQueryKey, (draft) => {
-        if (!draft) {
-          return undefined;
-        }
-
-        return [new ChatListItem({ id }), ...draft];
-      });
-
       // useGetFolders query
       if (folderId) {
         queryClient.setQueryData<InfiniteData<Array<ChatListItem>, number>>(
@@ -706,27 +700,16 @@ function useArchiveChat(
 }
 
 function useUnarchiveChat(
-  isSingleChat: boolean = true,
   options?: UseMutationOptions<ChatResponse, AxiosError, string>,
 ): UseMutationResult<ChatResponse, AxiosError, string> {
   return useMutation<ChatResponse, AxiosError, string, unknown>({
     mutationFn: (chatId) => chatService.archiveChat(chatId),
     onSuccess: (chat, chatId) => {
-      if (!isSingleChat) return;
-
       // useGet query
       queryClient.setQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey, (draft) => {
         return draft ? { ...draft, archived: false } : undefined;
       });
 
-      // useGetAllArchivedChatsJson query
-      queryClient.setQueryData<Array<ChatListItem>>(chatServiceConfig.getAllArchivedChatsQueryKey, (draft) => {
-        if (!draft) {
-          return undefined;
-        }
-
-        return draft.filter((item) => item.id !== chatId);
-      });
       invalidateArchivedChatListQuery();
       queryClient.invalidateQueries({ queryKey: chatServiceConfig.getChatListQueryKey });
       queryClient.invalidateQueries({ queryKey: chatServiceConfig.getPinnedChatListQueryKey });
@@ -769,20 +752,16 @@ function useGetArchivedChatList(
   return result as UseInfiniteQueryResult<Array<ChatListItem>, AxiosError<ApiErrorData>>;
 }
 
-export function useGetAllArchivedChatsJson(): UseQueryResult<Array<ChatListItem>, AxiosError<ApiErrorData>> {
-  return useQuery({
-    queryKey: chatServiceConfig.getAllArchivedChatsQueryKey,
-    queryFn: chatService.getAllArchivedChats,
-  });
-}
-
 function invalidateAllChatListsQueries(): void {
   queryClient.invalidateQueries({ queryKey: chatServiceConfig.getChatListQueryKey });
   queryClient.invalidateQueries({ queryKey: chatServiceConfig.getPinnedChatListQueryKey });
   // NOTE: Invalidate all folders chat lists regardless of folderId
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatListQueryKeyPrefix, exact: false });
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatsQueryKeyPrefix, exact: false });
-  // NOTE: Also invalidates chatServiceConfig.getAllArchivedChatsQueryKey
+}
+
+function invalidateChatsAfterRemoval(): void {
+  invalidateAllChatListsQueries();
   invalidateArchivedChatListQuery();
 
   // NOTE: Bulk archive/delete doesn't tell us which chat ids were affected — clear every individually
@@ -800,7 +779,7 @@ export function useArchiveAllChats(
   return useMutation({
     mutationFn: () => chatService.archiveAllChats(),
     onSuccess: () => {
-      invalidateAllChatListsQueries();
+      invalidateChatsAfterRemoval();
     },
     ...options,
   });
@@ -812,9 +791,42 @@ export function useDeleteAllChats(
   return useMutation({
     mutationFn: () => chatService.deleteAllChats(),
     onSuccess: () => {
-      invalidateAllChatListsQueries();
+      invalidateChatsAfterRemoval();
     },
     ...options,
+  });
+}
+
+// NOTE: Temporary chats only exist in this cache and are unaffected by server operations.
+function isCachedServerChat({ queryKey }: Query): boolean {
+  const chatId = queryKey[2];
+
+  return isChatByIdQuery(queryKey) && typeof chatId === 'string' && !isTemporaryChatId(chatId);
+}
+
+export function useUnarchiveAllChats(
+  options: Pick<UseMutationOptions<void, AxiosError<ApiErrorData>, void, number>, 'onSuccess' | 'onError'>,
+): UseMutationResult<void, AxiosError<ApiErrorData>, void, number> {
+  return useMutation({
+    ...options,
+    onMutate: () => localDbService.getGeneration(),
+    mutationFn: () => chatService.unarchiveAllChats(),
+    onSuccess: (...args) => {
+      const [, , generation] = args;
+
+      if (generation !== localDbService.getGeneration()) {
+        return;
+      }
+
+      queryClient.setQueriesData<ChatResponse>({ predicate: isCachedServerChat }, (chat) =>
+        chat?.archived ? new ChatResponse({ ...chat, archived: false }) : undefined,
+      );
+      queryClient.resetQueries({ queryKey: archivedChatListQueryKey.searchInfinite().queryKey });
+      invalidateAllChatListsQueries();
+      invalidateSearchChatsQuery();
+
+      return options.onSuccess?.(...args);
+    },
   });
 }
 
@@ -854,9 +866,9 @@ export const chatApi = {
   useArchiveChat,
   useUnarchiveChat,
   useGetArchivedChatList,
-  useGetAllArchivedChatsJson,
   useUpdateChatFolder,
   useArchiveAllChats,
+  useUnarchiveAllChats,
   useDeleteAllChats,
   useResolveToolCall,
 };
