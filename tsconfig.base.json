@@ -69,8 +69,8 @@
       "@open-webui-react-native/mobile/auth/features/use-mfa-navigation": [
         "libs/mobile/auth/features/use-mfa-navigation/src/index.ts"
       ],
-      "@open-webui-react-native/mobile/auth/ui/mfa-layout": ["libs/mobile/auth/ui/mfa-layout/src/index.ts"],
       "@open-webui-react-native/mobile/auth/ui/blocking-sheet": ["libs/mobile/auth/ui/blocking-sheet/src/index.ts"],
+      "@open-webui-react-native/mobile/auth/ui/mfa-layout": ["libs/mobile/auth/ui/mfa-layout/src/index.ts"],
       "@open-webui-react-native/mobile/auth/ui/support-link": ["libs/mobile/auth/ui/support-link/src/index.ts"],
       "@open-webui-react-native/mobile/chat/data-access/archived-chats-filter-state": [
         "libs/mobile/chat/data-access/archived-chats-filter-state/src/index.ts"
@@ -215,6 +215,7 @@
       "@open-webui-react-native/mobile/shared/data-access/speech-streaming-service": [
         "libs/mobile/shared/data-access/speech-streaming-service/src/index.ts"
       ],
+      "@open-webui-react-native/mobile/shared/features/alert": ["libs/mobile/shared/features/alert/src/index.ts"],
       "@open-webui-react-native/mobile/shared/features/chat-actions-menu-sheet": [
         "libs/mobile/shared/features/chat-actions-menu-sheet/src/index.ts"
       ],
@@ -277,6 +278,9 @@
         "libs/mobile/shared/utils/use-bottom-inset/src/index.ts"
       ],
       "@open-webui-react-native/mobile/shared/utils/validation": ["libs/mobile/shared/utils/validation/src/index.ts"],
+      "@open-webui-react-native/shared/data-access/alert-service": [
+        "libs/shared/data-access/alert-service/src/index.ts"
+      ],
       "@open-webui-react-native/shared/data-access/api": ["libs/shared/data-access/api/src/index.ts"],
       "@open-webui-react-native/shared/data-access/api-client": ["libs/shared/data-access/api-client/src/index.ts"],
       "@open-webui-react-native/shared/data-access/app-state": ["libs/shared/data-access/app-state/src/index.ts"],
@@ -286,6 +290,9 @@
       "@open-webui-react-native/shared/data-access/common": ["libs/shared/data-access/common/src/index.ts"],
       "@open-webui-react-native/shared/data-access/cookie": ["libs/shared/data-access/cookie/src/index.ts"],
       "@open-webui-react-native/shared/data-access/local-db": ["libs/shared/data-access/local-db/src/index.ts"],
+      "@open-webui-react-native/shared/data-access/permission-alert": [
+        "libs/shared/data-access/permission-alert/src/index.ts"
+      ],
       "@open-webui-react-native/shared/data-access/persist-query-helpers": [
         "libs/shared/data-access/persist-query-helpers/src/index.ts"
       ],
@@ -303,7 +310,6 @@
       "@open-webui-react-native/shared/features/use-init-requests": [
         "libs/shared/features/use-init-requests/src/index.ts"
       ],
-      "@open-webui-react-native/shared/utils/alert-service": ["libs/shared/utils/alert-service/src/index.ts"],
       "@open-webui-react-native/shared/utils/app-env": ["libs/shared/utils/app-env/src/index.ts"],
       "@open-webui-react-native/shared/utils/config": ["libs/shared/utils/config/src/index.ts"],
       "@open-webui-react-native/shared/utils/date": ["libs/shared/utils/date/src/index.ts"],
@@ -315,7 +321,6 @@
       ],
       "@open-webui-react-native/shared/utils/navigation": ["libs/shared/utils/navigation/src/index.ts"],
       "@open-webui-react-native/shared/utils/objects": ["libs/shared/utils/objects/src/index.ts"],
-      "@open-webui-react-native/shared/utils/permission-alert": ["libs/shared/utils/permission-alert/src/index.ts"],
       "@open-webui-react-native/shared/utils/reactotron": ["libs/shared/utils/reactotron/src/index.ts"],
       "@open-webui-react-native/shared/utils/store-review-service": [
         "libs/shared/utils/store-review-service/src/index.ts"

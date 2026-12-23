@@ -4,8 +4,8 @@ import { AlertButton, Keyboard, Platform } from 'react-native';
 import Modal from 'react-native-modal';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { FullWindowOverlay } from 'react-native-screens';
-import { alertState$ } from '@open-webui-react-native/shared/utils/alert-service';
-import { AlertDialog } from './components';
+import { AlertDialog } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { alertState$ } from '@open-webui-react-native/shared/data-access/alert-service';
 
 const handleButtonPress = (button: AlertButton): void => {
   alertState$.set(null);
@@ -15,7 +15,7 @@ const handleButtonPress = (button: AlertButton): void => {
 export function AppAlert(): ReactElement | null {
   const alert = useSelector(alertState$);
 
-  const dialog = alert && <AlertDialog alert={alert} onButtonPress={handleButtonPress} />;
+  const dialog = alert && <AlertDialog {...alert} onButtonPress={handleButtonPress} />;
 
   useEffect(() => {
     // NOTE: the iOS overlay sits under the keyboard, which would cover the buttons.

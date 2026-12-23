@@ -1,6 +1,6 @@
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
 import { Linking } from 'react-native';
-import { alertService } from '@open-webui-react-native/shared/utils/alert-service';
+import { alertService } from '@open-webui-react-native/shared/data-access/alert-service';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 
 class PermissionAlertService {

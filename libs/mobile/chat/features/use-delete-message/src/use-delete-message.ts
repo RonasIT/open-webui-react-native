@@ -1,4 +1,5 @@
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
+import { alertService } from '@open-webui-react-native/shared/data-access/alert-service';
 import {
   Chat,
   chatApi,
@@ -8,7 +9,6 @@ import {
   isTemporaryChatId,
 } from '@open-webui-react-native/shared/data-access/api';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
-import { alertService } from '@open-webui-react-native/shared/utils/alert-service';
 
 interface UseDeleteMessageArgs {
   chatId: string;

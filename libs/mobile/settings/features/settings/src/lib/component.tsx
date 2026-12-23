@@ -19,6 +19,7 @@ import {
   View,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { navigationConfig, openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
+import { alertService } from '@open-webui-react-native/shared/data-access/alert-service';
 import {
   authApi,
   chatApi,
@@ -34,7 +35,6 @@ import {
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { withOfflineGuard } from '@open-webui-react-native/shared/features/network';
-import { alertService } from '@open-webui-react-native/shared/utils/alert-service';
 import {
   availableLanguages,
   availableMarkdownRenderers,

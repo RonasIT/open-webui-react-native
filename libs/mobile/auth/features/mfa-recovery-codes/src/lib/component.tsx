@@ -7,8 +7,8 @@ import { useMfaNavigation } from '@open-webui-react-native/mobile/auth/features/
 import { MfaLayout } from '@open-webui-react-native/mobile/auth/ui/mfa-layout';
 import { ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppButton, AppPressable, AppText, Checkbox, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { alertService } from '@open-webui-react-native/shared/data-access/alert-service';
 import { mfaState$ } from '@open-webui-react-native/shared/data-access/api';
-import { alertService } from '@open-webui-react-native/shared/utils/alert-service';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 
 export function MfaRecoveryCodes(): ReactElement {
