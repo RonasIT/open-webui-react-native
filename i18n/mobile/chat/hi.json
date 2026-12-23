@@ -27,6 +27,8 @@
     },
     "FORM_CHAT_INPUT": {
       "TEXT_MODEL_NOT_SELECTED": "मॉडल चयनित नहीं है",
+      "TEXT_TERMINAL": "टर्मिनल",
+      "TEXT_MACHINE": "मशीन",
       "ATTACHMENTS_ACTIONS_POPUP": {
         "TEXT_CAPTURE": "फ़ोटो लें",
         "TEXT_CHOOSE_FROM_GALLERY": "गैलरी से चुनें",
@@ -47,6 +49,11 @@
         "TEXT_MODEL_CONTROLS": "मॉडल नियंत्रण",
         "TEXT_TOOLS": "टूल",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "टूल के लिए पूर्ण पहुँच",
+        "TEXT_CURRENT_TERMINAL": "मौजूदा टर्मिनल",
+        "TEXT_CHANGE_TERMINAL": "टर्मिनल बदलें",
+        "TEXT_CURRENT_MACHINE": "मौजूदा मशीन",
+        "TEXT_CHANGE_MACHINE": "मशीन बदलें",
+        "TEXT_TERMINAL_NOT_SET": "सेट नहीं है",
         "BUTTON_CLOSE": "बंद करें"
       },
       "TOOLS_SHEET": {
@@ -55,6 +62,16 @@
         "TEXT_NO_TOOLS_AVAILABLE": "कोई टूल उपलब्ध नहीं है",
         "TEXT_NOTHING_FOUND": "कुछ नहीं मिला",
         "TEXT_SIGN_IN_REQUIRED": "{{name}} — वेब पर साइन इन करें"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "टर्मिनल चुनें",
+        "TEXT_TITLE_MACHINE": "मशीन चुनें",
+        "TEXT_SEARCH_TERMINALS": "टर्मिनल खोजें",
+        "TEXT_SEARCH_MACHINES": "मशीनें खोजें",
+        "TEXT_TERMINALS": "टर्मिनल",
+        "TEXT_MACHINES": "मशीनें",
+        "TEXT_YOUR_DEVICES": "आपके डिवाइस",
+        "TEXT_NOTHING_FOUND": "कुछ नहीं मिला"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "सिस्टम प्रॉम्प्ट",
