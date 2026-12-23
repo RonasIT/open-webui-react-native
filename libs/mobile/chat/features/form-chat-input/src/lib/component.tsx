@@ -25,6 +25,7 @@ import {
   ProcessStatusResponse,
   getAvailableGenerationOptions,
   getChatSelectionForModel,
+  getSelectableTerminals,
   isFeaturePermitted,
   modelsApi,
   NEW_CHAT_SELECTION_KEY,
@@ -182,11 +183,10 @@ export function FormChatInput<T extends FieldValues>({
 
   const model = models?.find(({ id }) => id === modelId);
 
-  // NOTE: With the flag off or after a failed request the Terminal is hidden, even with a list persisted earlier.
-  // As on the web, a row without an id is left out; one without a name gets the web's default and is searched by it.
-  const availableTerminals = (!isTerminalEnabled || isTerminalListFailed ? [] : (terminals ?? []))
-    .filter(({ id }) => id)
-    .map((terminal) => new Terminal({ ...terminal, name: terminal.name || terminalLabels.defaultName }));
+  // NOTE: As on the web, a row without a name gets the web's default and is searched by it.
+  const availableTerminals = getSelectableTerminals(terminals, isTerminalListFailed).map(
+    (terminal) => new Terminal({ ...terminal, name: terminal.name || terminalLabels.defaultName }),
+  );
   const selectedTerminal = availableTerminals.find(({ id }) => id === selectedTerminalId);
 
   const defaultToolIds = useMemo(
