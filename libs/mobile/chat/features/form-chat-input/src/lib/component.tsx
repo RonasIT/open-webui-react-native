@@ -235,7 +235,7 @@ export function FormChatInput<T extends FieldValues>({
       return ToastService.showError(translate('TEXT_MODEL_NOT_SELECTED'));
     }
     setIsMicrophonePreparing(true);
-    await openVoiceModeModal({ chatId: chat?.id, modelId });
+    await openVoiceModeModal({ chatId: chat?.id, modelId, terminalId: selectedTerminalId });
 
     // NOTE: Voice mode creates the new chat itself, bypassing CreateChat's reset of the Terminal.
     if (!chat) {

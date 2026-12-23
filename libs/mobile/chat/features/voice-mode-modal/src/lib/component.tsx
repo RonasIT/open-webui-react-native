@@ -33,9 +33,10 @@ import { parseResponseMessageContent } from '@open-webui-react-native/shared/uti
 import { ImageSourceSheet, Loader, SpeechListener } from './components';
 import { voiceModeModalConfig } from './config';
 import { voiceModeState$ } from './state';
+import { VoiceModePresentParams } from './types';
 
 export type VoiceModeModalMethods = {
-  present: ({ chatId, modelId }: { chatId?: string; modelId: string }) => Promise<void>;
+  present: (params: VoiceModePresentParams) => Promise<void>;
   close: () => Promise<void>;
 };
 
@@ -72,6 +73,7 @@ export function VoiceModeModal({ onChatCreated, renderOverlay, ref, ...props }: 
 
   const [chatId, setChatId] = useState<string | undefined>(undefined);
   const [modelId, setModelId] = useState<string>('');
+  const [terminalId, setTerminalId] = useState<string>();
 
   const chatIdRef = useRef(chatId);
   const modelIdRef = useRef(modelId);
@@ -89,8 +91,8 @@ export function VoiceModeModal({ onChatCreated, renderOverlay, ref, ...props }: 
   const { data: chat, isLoading } = chatApi.useGet(chatId as string, {
     enabled: !!chatId && !isTemporaryChatId(chatId),
   });
-  const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat });
-  const { startChatCreation, isLoading: isCreating } = useCreateNewChat({ onSuccess: handleChatCreated });
+  const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat, terminalId });
+  const { startChatCreation, isLoading: isCreating } = useCreateNewChat({ onSuccess: handleChatCreated, terminalId });
   const { mutate: stopChatTasks } = tasksApi.useStopChatTasks();
 
   const sendMessageRef = useRef(sendMessage);
@@ -156,12 +158,13 @@ export function VoiceModeModal({ onChatCreated, renderOverlay, ref, ...props }: 
   useImperativeHandle(
     ref,
     () => ({
-      present: async ({ chatId, modelId }: { chatId?: string; modelId: string }): Promise<void> => {
+      present: async ({ chatId, modelId, terminalId }: VoiceModePresentParams): Promise<void> => {
         pendingImageRef.current = null;
         isVisibleRef.current = true;
         // NOTE: If chat exists, we get its ID
         setChatId(chatId);
         setModelId(modelId);
+        setTerminalId(terminalId);
         // NOTE: A message may be read aloud from its actions, the mic must not pick it up
         await speechStreamingService.stopContentSpeaking();
         const hasStarted = await startSpeechRecording();

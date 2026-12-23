@@ -19,7 +19,7 @@ export default function ChatLayout(): ReactElement {
   const voiceModeModalRef = useRef<VoiceModeModalMethods>(null);
 
   const contextValue: VoiceModeModalContextMethods = {
-    present: async ({ chatId, modelId }) => await voiceModeModalRef.current?.present({ chatId, modelId }),
+    present: async (params) => await voiceModeModalRef.current?.present(params),
     close: async () => await voiceModeModalRef.current?.close(),
   };
 
