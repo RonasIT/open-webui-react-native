@@ -27,6 +27,8 @@
     },
     "FORM_CHAT_INPUT": {
       "TEXT_MODEL_NOT_SELECTED": "لم يتم تحديد نموذج",
+      "TEXT_TERMINAL": "الطرفية",
+      "TEXT_MACHINE": "الجهاز",
       "ATTACHMENTS_ACTIONS_POPUP": {
         "TEXT_CAPTURE": "التقاط",
         "TEXT_CHOOSE_FROM_GALLERY": "الاختيار من المعرض",
@@ -47,6 +49,11 @@
         "TEXT_MODEL_CONTROLS": "عناصر التحكم في النموذج",
         "TEXT_TOOLS": "الأدوات",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "وصول كامل إلى الأدوات",
+        "TEXT_CURRENT_TERMINAL": "الطرفية الحالية",
+        "TEXT_CHANGE_TERMINAL": "تغيير الطرفية",
+        "TEXT_CURRENT_MACHINE": "الجهاز الحالي",
+        "TEXT_CHANGE_MACHINE": "تغيير الجهاز",
+        "TEXT_TERMINAL_NOT_SET": "غير محدد",
         "BUTTON_CLOSE": "إغلاق"
       },
       "TOOLS_SHEET": {
@@ -55,6 +62,16 @@
         "TEXT_NO_TOOLS_AVAILABLE": "لا توجد أدوات متاحة",
         "TEXT_NOTHING_FOUND": "لم يتم العثور على شيء",
         "TEXT_SIGN_IN_REQUIRED": "{{name}} — سجّل الدخول على الويب"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "اختر الطرفية",
+        "TEXT_TITLE_MACHINE": "اختر الجهاز",
+        "TEXT_SEARCH_TERMINALS": "البحث في الطرفيات",
+        "TEXT_SEARCH_MACHINES": "البحث في الأجهزة",
+        "TEXT_TERMINALS": "الطرفيات",
+        "TEXT_MACHINES": "الأجهزة",
+        "TEXT_YOUR_DEVICES": "أجهزتك",
+        "TEXT_NOTHING_FOUND": "لم يتم العثور على شيء"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "مطالبة النظام",
