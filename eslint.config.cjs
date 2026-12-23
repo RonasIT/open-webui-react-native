@@ -49,5 +49,45 @@ module.exports = [
       '@stylistic/function-call-argument-newline': 'off',
     },
   },
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    ignores: ['libs/mobile/shared/ui/ui-kit/src/text/component.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'react-native',
+              importNames: ['Text'],
+              message: 'Use AppText from the ui-kit.',
+            },
+            {
+              name: 'react-native',
+              importNames: ['FlatList', 'SectionList'],
+              message: 'Use AppFlashList from the ui-kit or DateSectionList.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['libs/**/*.ts', 'libs/**/*.tsx'],
+    rules: {
+      'no-restricted-syntax': [
+        'warn',
+        {
+          selector: 'ExportDefaultDeclaration',
+          message: 'Use a named export. Only the route files in apps/mobile/app export default.',
+        },
+        {
+          selector:
+            "CallExpression[callee.name='createStyles'], CallExpression[callee.object.name='StyleSheet'][callee.property.name='create']",
+          message: 'Style new code with className and the theme token classes.',
+        },
+      ],
+    },
+  },
   eslintConfigPrettier,
 ];
