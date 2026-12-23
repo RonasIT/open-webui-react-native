@@ -7,6 +7,7 @@ import {
   ChatResponse,
   chatSelectionState$,
   chatSystemPromptState$,
+  chatTerminalState$,
   createMessagesList,
   createTemporaryChatId,
   isTemporaryChatEnforced,
@@ -63,6 +64,10 @@ export function useCreateNewChat({ onSuccess, terminalId }: UseCreateNewChatArgs
       if (pendingSelection) {
         chatSelectionState$[chatId].set(pendingSelection);
         chatSelectionState$[NEW_CHAT_SELECTION_KEY].delete();
+      }
+
+      if (terminalId) {
+        chatTerminalState$[chatId].set(terminalId);
       }
 
       // NOTE: The reply's questions can arrive before the chat screen takes focus and marks itself open.

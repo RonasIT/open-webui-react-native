@@ -29,6 +29,7 @@ import {
   chatApi,
   ChatGenerationOption,
   chatQueriesKeys,
+  chatTerminalState$,
   leaveElicitationChat,
   createMessagesList,
   getPendingToolCall,
@@ -75,7 +76,9 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const [isChatVisible, setIsChatVisible] = useState(false);
   const [activeInputMode, setActiveInputMode] = useState<ActiveInputMode | null>(null);
   const [inputRerenderKey, setInputRerenderKey] = useState(0);
-  const [selectedTerminalId, setSelectedTerminalId] = useState<string>();
+  const [selectedTerminalId, setSelectedTerminalId] = useState<string | undefined>(() =>
+    isNewChat ? chatTerminalState$[chatId].peek() : undefined,
+  );
   const [queuedMessages, setQueuedMessages] = useState<
     Array<{
       inputValue: string;
