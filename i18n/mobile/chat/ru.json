@@ -27,6 +27,8 @@
     },
     "FORM_CHAT_INPUT": {
       "TEXT_MODEL_NOT_SELECTED": "Модель не выбрана",
+      "TEXT_TERMINAL": "Терминал",
+      "TEXT_MACHINE": "Машина",
       "ATTACHMENTS_ACTIONS_POPUP": {
         "TEXT_CAPTURE": "Сделать снимок",
         "TEXT_CHOOSE_FROM_GALLERY": "Выбрать из галереи",
@@ -47,6 +49,11 @@
         "TEXT_MODEL_CONTROLS": "Параметры модели",
         "TEXT_TOOLS": "Инструменты",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "Полный доступ",
+        "TEXT_CURRENT_TERMINAL": "Текущий терминал",
+        "TEXT_CHANGE_TERMINAL": "Сменить терминал",
+        "TEXT_CURRENT_MACHINE": "Текущая машина",
+        "TEXT_CHANGE_MACHINE": "Сменить машину",
+        "TEXT_TERMINAL_NOT_SET": "Не задано",
         "BUTTON_CLOSE": "Закрыть"
       },
       "TOOLS_SHEET": {
@@ -55,6 +62,16 @@
         "TEXT_NO_TOOLS_AVAILABLE": "Инструменты недоступны",
         "TEXT_NOTHING_FOUND": "Ничего не найдено",
         "TEXT_SIGN_IN_REQUIRED": "{{name}} — войдите в веб-версии"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "Выберите терминал",
+        "TEXT_TITLE_MACHINE": "Выберите машину",
+        "TEXT_SEARCH_TERMINALS": "Поиск терминалов",
+        "TEXT_SEARCH_MACHINES": "Поиск машин",
+        "TEXT_TERMINALS": "Терминалы",
+        "TEXT_MACHINES": "Машины",
+        "TEXT_YOUR_DEVICES": "Ваши устройства",
+        "TEXT_NOTHING_FOUND": "Ничего не найдено"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Системный промпт",
