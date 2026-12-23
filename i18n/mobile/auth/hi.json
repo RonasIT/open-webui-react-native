@@ -1,0 +1,158 @@
+{
+  "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "साइन इन",
+      "TEXT_DESCRIPTION": "साइन इन करने के लिए अपने API सर्वर का URL दर्ज करें",
+      "TEXT_API_URL": "API URL",
+      "BUTTON_CONTINUE": "जारी रखें",
+      "TEXT_SERVER_UNREACHABLE": "सर्वर तक नहीं पहुँचा जा सका. पता और अपना कनेक्शन जाँचें. स्थानीय HTTP सर्वर के लिए पते की शुरुआत http:// से करें.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "सर्वर ने जवाब दिया, लेकिन यह Open WebUI सर्वर नहीं है. पता जाँचें.",
+      "TEXT_SERVER_TOO_OLD": "यह सर्वर Open WebUI {{version}} पर चल रहा है. ऐप को {{minVersion}} या उससे नया संस्करण चाहिए. अपने व्यवस्थापक से सर्वर अपडेट करने को कहें.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "सर्वर ने कस्टम अनुरोध हेडर अस्वीकार कर दिए. उनके नाम और मान जाँचें.",
+      "TEXT_SSO_MISCONFIGURED": "इस सर्वर पर साइन-इन कॉन्फ़िगर नहीं है. कृपया अपने व्यवस्थापक से संपर्क करें.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "यह साइन-इन तरीका अभी ऐप में समर्थित नहीं है. कृपया साइन-इन का कोई दूसरा विकल्प आज़माएँ.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "यह सर्वर Cloudflare Access से सुरक्षित है",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Cloudflare Access में साइन इन हो गया",
+      "TEXT_YOU_LOGGED_IN": "आप लॉग इन हो गए हैं.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "Cloudflare से साइन इन करें",
+        "TEXT_DESCRIPTION": "लगता है कि API सर्वर Cloudflare Access से सुरक्षित है. साइन इन जारी रखने के लिए कृपया Cloudflare से साइन इन करें.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Cloudflare से साइन इन करें"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "अतिरिक्त कनेक्शन सेटिंग्स",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "कस्टम अनुरोध हेडर",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Cloudflare Access या कस्टम HTTP हेडर माँगने वाली प्रॉक्सी के पीछे के सर्वर से जुड़ने के लिए सेट करें"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "कस्टम अनुरोध हेडर",
+      "TEXT_DESCRIPTION": "अगर आप ऐसी प्रॉक्सी या गेटवे के पीछे हैं जो केवल कुछ हेडर वाले अनुरोध को ही आगे जाने देता है, तो HTTP हेडर सेट करें.",
+      "TEXT_HEADERS_IN_USE": "इस्तेमाल हो रहे हेडर",
+      "TEXT_NO_HEADERS": "अभी कोई कस्टम अनुरोध हेडर नहीं जोड़ा गया है",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Cloudflare Access के लिए हेडर जोड़ें:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "संपादित करें",
+        "BUTTON_DELETE": "हटाएँ"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "कस्टम हेडर जोड़ें",
+        "TEXT_EDIT_TITLE": "कस्टम हेडर संपादित करें",
+        "LABEL_NAME": "नाम",
+        "PLACEHOLDER_NAME": "हेडर का नाम दर्ज करें",
+        "LABEL_VALUE": "मान",
+        "PLACEHOLDER_VALUE": "मान",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "हेडर का नाम दर्ज करें",
+          "TEXT_NAME_RESERVED": "यह हेडर ऐप सेट करता है और इसे बदला नहीं जा सकता",
+          "TEXT_NAME_TAKEN": "इस नाम का हेडर पहले से मौजूद है",
+          "TEXT_NAME_INVALID": "बिना स्पेस के लैटिन अक्षर, अंक और - या _ जैसे चिह्न इस्तेमाल करें",
+          "TEXT_VALUE_REQUIRED": "हेडर का मान दर्ज करें",
+          "TEXT_VALUE_INVALID": "केवल लैटिन अक्षर, अंक और सामान्य चिह्न इस्तेमाल करें"
+        }
+      }
+    },
+    "SIGN_IN": {
+      "TEXT_TITLE_EXTERNAL": "साइन इन",
+      "TEXT_TITLE_LDAP": "LDAP से साइन इन",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · Cloudflare Access के ज़रिए",
+      "TEXT_YOU_LOGGED_IN": "आप लॉग इन हो गए हैं.",
+      "EMAIL_FORM": {
+        "TEXT_EMAIL_ADDRESS": "ईमेल पता",
+        "TEXT_USERNAME": "उपयोगकर्ता नाम",
+        "TEXT_PASSWORD": "पासवर्ड",
+        "TEXT_ENTER_YOUR_PASSWORD": "अपना पासवर्ड दर्ज करें",
+        "BUTTON_SIGN_IN": "साइन इन",
+        "BUTTON_CONTINUE_WITH_EMAIL": "ईमेल से जारी रखें",
+        "BUTTON_CONTINUE_WITH_LDAP": "LDAP से जारी रखें",
+        "TEXT_ACCOUNT_PENDING_APPROVAL": "आपका खाता व्यवस्थापक की स्वीकृति की प्रतीक्षा में है."
+      },
+      "OAUTH_SIGN_IN": {
+        "BUTTON_CONTINUE_WITH": "{{provider}} से जारी रखें",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "यह साइन-इन तरीका उपलब्ध नहीं है. जारी रखने के लिए कृपया कोई दूसरा विकल्प इस्तेमाल करें."
+      },
+      "OAUTH_WEB_VIEW_MODAL": {
+        "BUTTON_CLOSE": "बंद करें",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "यह साइन-इन तरीका उपलब्ध नहीं है. जारी रखने के लिए कृपया कोई दूसरा विकल्प इस्तेमाल करें."
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "Cloudflare Access में साइन इन करें",
+        "BUTTON_CLOSE": "बंद करें",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Cloudflare Access में साइन इन नहीं हो सका. कृपया फिर से कोशिश करें."
+      }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "मदद चाहिए या कोई फ़ीडबैक देना है?",
+      "TEXT_EMAIL_RONAS_IT": "Ronas IT को ईमेल करें",
+      "TEXT_NO_EMAIL_APP_FOUND": "कोई ईमेल ऐप नहीं मिला. कृपया {{email}} पर लिखें."
+    },
+    "MFA_VERIFICATION": {
+      "TEXT_TITLE": "अपने साइन-इन की पुष्टि करें",
+      "TEXT_DESCRIPTION": "अपने ऑथेंटिकेटर ऐप से छह अंकों का कोड दर्ज करें.",
+      "TEXT_RECOVERY_CODE_DESCRIPTION": "अपने सहेजे गए रिकवरी कोड में से एक इस्तेमाल करें.",
+      "TEXT_AUTHENTICATOR_CODE": "ऑथेंटिकेटर कोड",
+      "TEXT_RECOVERY_CODE": "रिकवरी कोड",
+      "BUTTON_USE_RECOVERY_CODE": "रिकवरी कोड इस्तेमाल करें",
+      "BUTTON_USE_AUTHENTICATOR_CODE": "ऑथेंटिकेटर कोड इस्तेमाल करें",
+      "BUTTON_CONTINUE": "जारी रखें",
+      "BUTTON_BACK_TO_SIGN_IN": "साइन इन पर वापस जाएँ",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "कृपया कोड दर्ज करें"
+      }
+    },
+    "MFA_AUTHENTICATOR_SETUP": {
+      "TEXT_TITLE": "अपना ऑथेंटिकेटर सेट अप करें",
+      "TEXT_DESCRIPTION": "अपने ऑथेंटिकेटर ऐप में QR स्कैन करें या कुंजी दर्ज करें, फिर छह अंकों का कोड दर्ज करें.",
+      "TEXT_TAP_TO_COPY_KEY": "कुंजी कॉपी करने के लिए टैप करें",
+      "TEXT_FAILED_TO_LOAD_KEY": "ऑथेंटिकेटर कुंजी लोड नहीं हो सकी. कृपया फिर से कोशिश करें.",
+      "BUTTON_TRY_AGAIN": "फिर से कोशिश करें",
+      "TEXT_AUTHENTICATOR_CODE": "ऑथेंटिकेटर कोड",
+      "BUTTON_CONTINUE": "जारी रखें",
+      "BUTTON_BACK_TO_SIGN_IN": "साइन इन पर वापस जाएँ",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "कृपया कोड दर्ज करें"
+      }
+    },
+    "MFA_RECOVERY_CODES": {
+      "TEXT_TITLE": "अपने रिकवरी कोड सहेजें",
+      "TEXT_DESCRIPTION": "रिकवरी कोड किसी सुरक्षित जगह पर सहेजें. ये दोबारा नहीं दिखाए जाएँगे.\nहर कोड एक ही बार काम करता है.",
+      "TEXT_RECOVERY_CODES": "रिकवरी कोड",
+      "TEXT_TAP_TO_COPY_CODES": "कोड कॉपी करने के लिए टैप करें",
+      "TEXT_I_HAVE_SAVED_CODES": "मैंने अपने रिकवरी कोड सहेज लिए हैं",
+      "BUTTON_CONTINUE": "जारी रखें",
+      "BUTTON_BACK_TO_SIGN_IN": "साइन इन पर वापस जाएँ",
+      "TEXT_LEAVE_CONFIRM_TITLE": "कोड सहेजे बिना बाहर निकलें?",
+      "TEXT_LEAVE_CONFIRM_MESSAGE": "रिकवरी कोड दोबारा नहीं दिखाए जाएँगे.",
+      "BUTTON_LEAVE": "बाहर निकलें"
+    },
+    "MFA_RECOVERY": {
+      "TEXT_TITLE": "अपना ऑथेंटिकेटर पुनर्प्राप्त करें",
+      "TEXT_DESCRIPTION": "अपने व्यवस्थापक से मिला रिकवरी टोकन दर्ज करें.",
+      "TEXT_RECOVERY_TOKEN": "रिकवरी टोकन",
+      "BUTTON_CONTINUE": "जारी रखें",
+      "BUTTON_BACK_TO_SIGN_IN": "साइन इन पर वापस जाएँ",
+      "VALIDATION": {
+        "TEXT_REQUIRED_RECOVERY_TOKEN": "कृपया रिकवरी टोकन दर्ज करें"
+      }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "Cloudflare Access सत्र समाप्त हो गया",
+      "TEXT_DESCRIPTION": "जारी रखने के लिए Cloudflare Access में फिर से साइन इन करें. आप Open WebUI में साइन इन रहेंगे.",
+      "BUTTON_SIGN_IN": "साइन इन",
+      "BUTTON_SIGN_OUT": "साइन आउट"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "सर्वर ने अनुरोध अस्वीकार कर दिया",
+      "TEXT_DESCRIPTION": "अपने हेडर जाँचें और फिर से कोशिश करें. आप Open WebUI में साइन इन रहेंगे.",
+      "BUTTON_EDIT_HEADERS": "हेडर संपादित करें",
+      "BUTTON_SIGN_OUT": "साइन आउट"
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "TEXT_TITLE": "सर्वर को अपडेट करना ज़रूरी है",
+      "TEXT_DESCRIPTION": "यह सर्वर Open WebUI {{version}} पर चल रहा है. ऐप को {{minVersion}} या उससे नया संस्करण चाहिए. अपने व्यवस्थापक से सर्वर अपडेट करने को कहें.",
+      "BUTTON_SIGN_OUT": "साइन आउट"
+    }
+  }
+}

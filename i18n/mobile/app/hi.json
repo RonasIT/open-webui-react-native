@@ -1,0 +1,116 @@
+{
+  "APP": {
+    "CHAT_LIST_SCREEN": {
+      "TEXT_CHATS": "चैट"
+    },
+    "SETTINGS_SCREEN": {
+      "TEXT_SETTINGS": "प्रोफ़ाइल और सेटिंग्स",
+      "TEXT_SECTION_GENERAL": "सामान्य",
+      "TEXT_SECTION_PROFILE": "प्रोफ़ाइल",
+      "TEXT_SECTION_FEEDBACK": "फ़ीडबैक",
+      "TEXT_SECTION_CHATS": "चैट",
+      "TEXT_DEFAULT_MODEL": "डिफ़ॉल्ट मॉडल",
+      "TEXT_DEFAULT_SYSTEM_PROMPT": "डिफ़ॉल्ट सिस्टम प्रॉम्प्ट",
+      "TEXT_LANGUAGE": "भाषा",
+      "TEXT_NOT_SET": "सेट नहीं है",
+      "TEXT_LOAD_ERROR": "लोड करना विफल रहा",
+      "TEXT_PROFILE_NAME": "प्रोफ़ाइल नाम",
+      "TEXT_AVATAR": "अवतार",
+      "TEXT_CHANGE_PASSWORD": "पासवर्ड बदलें",
+      "TEXT_LOGOUT": "लॉग आउट",
+      "TEXT_REPORT_A_BUG": "बग की रिपोर्ट करें",
+      "TEXT_RATE_APP": "ऐप को रेट करें",
+      "TEXT_SUPPORT_THE_PROJECT": "प्रोजेक्ट को सहयोग दें",
+      "TEXT_ARCHIVED_CHATS": "संग्रहीत चैट",
+      "TEXT_EXPORT_ALL_CHATS": "सभी चैट निर्यात करें",
+      "TEXT_ARCHIVE_ALL": "सभी संग्रहीत करें",
+      "TEXT_ARCHIVE_ALL_CHATS_TITLE": "सभी चैट संग्रहीत करें",
+      "TEXT_ARCHIVE_ALL_CHATS_MESSAGE": "क्या आप वाकई सभी चैट संग्रह में रखना चाहते हैं? इस कार्रवाई को पूर्ववत नहीं किया जा सकता.",
+      "TEXT_DELETE_ALL": "सभी हटाएँ",
+      "TEXT_DELETE_ALL_CHATS_TITLE": "सभी चैट हटाएँ",
+      "TEXT_DELETE_ALL_CHATS_MESSAGE": "क्या आप वाकई सभी चैट हटाना चाहते हैं? इस कार्रवाई को पूर्ववत नहीं किया जा सकता.",
+      "TEXT_ALWAYS_ON_WEB_SEARCH": "वेब खोज हमेशा चालू",
+      "TEXT_HAPTIC_FEEDBACK": "हैप्टिक फ़ीडबैक",
+      "TEXT_ENABLE_MESSAGE_QUEUE": "संदेश कतार चालू करें",
+      "TEXT_CHAT_BUBBLE_UI": "चैट बबल UI",
+      "TEXT_TEMPORARY_CHAT_BY_DEFAULT": "डिफ़ॉल्ट रूप से अस्थायी चैट",
+      "TEXT_RENDER_MARKDOWN_IN_USER_MESSAGE": "उपयोगकर्ता संदेश में Markdown दिखाएँ",
+      "TEXT_MARKDOWN_RENDERER": "Markdown रेंडरर",
+      "TEXT_MARKDOWN_RENDERER_DEFAULT": "डिफ़ॉल्ट",
+      "TEXT_MARKDOWN_RENDERER_NITRO": "प्रायोगिक",
+      "TEXT_APP_VERSION": "Open MobileUI संस्करण {{version}}",
+      "TEXT_APP_AUTHOR": "Ronas IT द्वारा",
+      "PROFILE_AVATAR_SHEET": {
+        "TEXT_TITLE": "प्रोफ़ाइल अवतार",
+        "BUTTON_UPLOAD_PROFILE_IMAGE": "प्रोफ़ाइल चित्र अपलोड करें",
+        "BUTTON_RESTORE_DEFAULT_AVATAR": "डिफ़ॉल्ट अवतार वापस लाएँ",
+        "TEXT_IMAGE_TOO_LARGE": "यह चित्र बहुत बड़ा है. कृपया कोई छोटा चित्र चुनें",
+        "TEXT_UPLOAD_FAILED": "चित्र प्रोसेस करना विफल रहा. कृपया कोई दूसरा चित्र आज़माएँ"
+      },
+      "PROFILE_NAME_SHEET": {
+        "TEXT_TITLE": "प्रोफ़ाइल नाम",
+        "TEXT_PROFILE_NAME": "प्रोफ़ाइल नाम"
+      },
+      "CHANGE_PASSWORD_SHEET": {
+        "TEXT_TITLE": "पासवर्ड बदलें",
+        "TEXT_CURRENT_PASSWORD": "मौजूदा पासवर्ड",
+        "TEXT_ENTER_CURRENT_PASSWORD": "अपना मौजूदा पासवर्ड दर्ज करें",
+        "TEXT_NEW_PASSWORD": "नया पासवर्ड",
+        "TEXT_ENTER_NEW_PASSWORD": "अपना नया पासवर्ड दर्ज करें",
+        "TEXT_CONFIRM_NEW_PASSWORD": "नए पासवर्ड की पुष्टि करें",
+        "TEXT_ENTER_CONFIRM_NEW_PASSWORD": "अपना नया पासवर्ड दोबारा दर्ज करें",
+        "TEXT_PASSWORD_CHANGED": "पासवर्ड अपडेट हो गया. कृपया फिर से साइन इन करें."
+      },
+      "DEFAULT_MODEL_MODAL": {
+        "TEXT_SEARCH_MODEL": "मॉडल खोजें"
+      },
+      "DEFAULT_SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "डिफ़ॉल्ट सिस्टम प्रॉम्प्ट",
+        "TEXT_LABEL": "डिफ़ॉल्ट सिस्टम प्रॉम्प्ट"
+      },
+      "CONTACT_SUPPORT_SHEET": {
+        "TEXT_REPORT_BUG": "बग की रिपोर्ट करें",
+        "TEXT_YOUR_EMAIL": "आपका ईमेल",
+        "TEXT_YOUR_MESSAGE": "आपका संदेश",
+        "TEXT_MESSAGE_SENT": "आपके फ़ीडबैक के लिए धन्यवाद! आपका संदेश भेज दिया गया है",
+        "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "स्क्रीनशॉट या वीडियो संलग्न करें",
+        "TEXT_ATTACHMENTS_LIMIT_REACHED": "आप अधिकतम {{count}} फ़ाइलें संलग्न कर सकते हैं"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "प्रोजेक्ट को सहयोग दें",
+        "TEXT_THANK_YOU": "Open Mobile UI को सहयोग देने में रुचि के लिए धन्यवाद. छोटी से छोटी टिप भी बहुत मदद करती है.",
+        "TEXT_PAYMENT_PENDING": "भुगतान की पुष्टि होना बाकी है.",
+        "TEXT_TIP_RESTORED": "आपकी पिछली टिप वापस ला दी गई है.",
+        "TEXT_TIP_RECOVERY_FAILED": "आपकी पिछली टिप वापस नहीं लाई जा सकी. बाद में फिर से कोशिश करें.",
+        "TEXT_SELECT_TIP": "अपनी पसंद की टिप राशि चुनें",
+        "TEXT_TIP_SMALL": "छोटी टिप",
+        "TEXT_TIP_SMALL_DESCRIPTION": "टीम के लिए एक कॉफ़ी. धन्यवाद!",
+        "TEXT_TIP_MEDIUM": "मध्यम टिप",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "टीम के लिए एक लंच. धन्यवाद!",
+        "TEXT_TIP_LARGE": "बड़ी टिप",
+        "TEXT_TIP_LARGE_DESCRIPTION": "टीम को एक बड़ा धन्यवाद.",
+        "TEXT_LOAD_ERROR": "विकल्प लोड नहीं हो सके. बाद में फिर से कोशिश करें.",
+        "BUTTON_TRY_AGAIN": "फिर से कोशिश करें",
+        "BUTTON_NOT_THIS_TIME": "इस बार नहीं",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "आपके सहयोग के लिए धन्यवाद!"
+      },
+      "LANGUAGE_SHEET": {
+        "TEXT_TITLE": "भाषा"
+      },
+      "MARKDOWN_RENDERER_SHEET": {
+        "TEXT_TITLE": "Markdown रेंडरर"
+      },
+      "TEXT_PRIVACY_POLICY": "गोपनीयता नीति",
+      "TEXT_DELETE_ACCOUNT": "खाता हटाएँ",
+      "TEXT_DELETE_ACCOUNT_TITLE": "क्या आप वाकई अपना खाता हटाना चाहते हैं?",
+      "TEXT_DELETE_ACCOUNT_MESSAGE": "अगर अगले 30 दिनों में आप हमसे संपर्क नहीं करते, तो आपका डेटा हमेशा के लिए मिट जाएगा.",
+      "BUTTON_DELETE_ACCOUNT": "हाँ, मेरा खाता हटाएँ",
+      "BUTTON_DONT_DELETE": "न हटाएँ",
+      "TEXT_ACCOUNT_DELETION_REQUEST": "आपका खाता हटाने का अनुरोध भेज दिया गया है.",
+      "TEXT_LOGOUT_TITLE": "लॉग आउट करें?",
+      "TEXT_LOGOUT_MESSAGE": "क्या आप वाकई लॉग आउट करना चाहते हैं?",
+      "BUTTON_LOGOUT": "लॉग आउट",
+      "BUTTON_CANCEL": "रद्द करें"
+    }
+  }
+}

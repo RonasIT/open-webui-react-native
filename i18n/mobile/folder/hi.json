@@ -1,0 +1,57 @@
+{
+  "FOLDER": {
+    "CHATS_LIST": {
+      "TEXT_NO_CHATS": "इस फ़ोल्डर में कोई चैट नहीं है."
+    },
+    "FOLDER_ACTIONS_SHEET": {
+      "TEXT_EDIT": "संपादित करें",
+      "TEXT_SHARE": "साझा करें",
+      "TEXT_EXPORT_MY_CHATS": "मेरी चैट निर्यात करें",
+      "TEXT_DELETE": "हटाएँ",
+      "TEXT_KEEP": "रखें",
+      "TEXT_DELETE_FOLDER": "फ़ोल्डर हटाएँ?",
+      "TEXT_THIS_WILL_DELETE": "इससे {{name}} हट जाएगा"
+    },
+    "SHARE_FOLDER_SHEET": {
+      "TEXT_SHARE_FOLDER": "फ़ोल्डर साझा करें",
+      "TEXT_PRIVATE": "निजी",
+      "TEXT_PRIVATE_DESCRIPTION": "केवल अनुमति वाले चुने गए उपयोगकर्ता और समूह ही पहुँच सकते हैं",
+      "TEXT_ACCESS_LIST": "पहुँच वाले समूह और उपयोगकर्ता",
+      "TEXT_READ": "पढ़ें",
+      "TEXT_WRITE": "लिखें",
+      "BUTTON_ADD": "जोड़ें"
+    },
+    "SHARE_WITH_SHEET": {
+      "TEXT_SHARE_WITH": "इनके साथ साझा करें...",
+      "TEXT_SEARCH": "खोजें",
+      "TEXT_GROUPS": "समूह",
+      "TEXT_USERS": "उपयोगकर्ता",
+      "TEXT_NOBODY_TO_SHARE_WITH": "इस फ़ोल्डर को साझा करने के लिए अब कोई नहीं बचा है.",
+      "TEXT_SELECTED_COUNT": "{{groupsCount}} समूह, {{usersCount}} उपयोगकर्ता",
+      "BUTTON_ADD_SELECTED": "चुने हुए जोड़ें"
+    },
+    "UPSERT_FOLDER_SHEET": {
+      "TEXT_NEW_FOLDER": "नया फ़ोल्डर",
+      "TEXT_EDIT_FOLDER": "फ़ोल्डर संपादित करें",
+      "TEXT_FOLDER_NAME": "फ़ोल्डर का नाम",
+      "TEXT_DOCUMENT": "दस्तावेज़",
+      "TEXT_FILE": "फ़ाइल",
+      "TEXT_COLLECTION": "संग्रह",
+      "TEXT_FOLDER_NAME_PLACEHOLDER": "जैसे मेरा फ़ोल्डर",
+      "TEXT_SYSTEM_PROMPT": "सिस्टम प्रॉम्प्ट",
+      "TEXT_KNOWLEDGE": "ज्ञान",
+      "BUTTON_SELECT_KNOWLEDGE": "ज्ञान चुनें",
+      "BUTTON_UPLOAD_FILES": "फ़ाइलें अपलोड करें",
+      "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "आप खाली फ़ाइल अपलोड नहीं कर सकते.",
+      "TEXT_UNSUPPORTED_TYPE": "असमर्थित प्रकार."
+    },
+    "SELECT_KNOWLEDGE_SHEET": {
+      "TEXT_SEARCH_KNOWLEDGE": "ज्ञान खोजें",
+      "TEXT_SELECT_KNOWLEDGE": "ज्ञान चुनें",
+      "TEXT_NO_KNOWLEDGE": "कोई ज्ञान नहीं है.",
+      "TEXT_COLLECTIONS": "संग्रह",
+      "TEXT_FILES": "फ़ाइलें",
+      "TEXT_NO_FILES": "कोई फ़ाइल नहीं है."
+    }
+  }
+}

@@ -31,7 +31,7 @@ import Constants from 'expo-constants';
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider, useNavigationContainerRef } from 'expo-router';
 import { useMakePlural } from 'i18n-js';
-import { de, en, es, fr, it, ja, pt, ro, ru, zh } from 'make-plural';
+import { de, en, es, fr, hi, it, ja, pt, ro, ru, zh } from 'make-plural';
 import { ReactElement, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -126,9 +126,16 @@ const translations = {
     ...require('i18n/mobile/chat/it.json'),
     ...require('i18n/mobile/folder/it.json'),
   },
+  [LanguageCode.HINDI]: {
+    ...require('i18n/mobile/app/hi.json'),
+    ...require('i18n/mobile/shared/hi.json'),
+    ...require('i18n/mobile/auth/hi.json'),
+    ...require('i18n/mobile/chat/hi.json'),
+    ...require('i18n/mobile/folder/hi.json'),
+  },
 };
 
-Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro, it }).forEach(([locale, pluralizer]) => {
+Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro, it, hi }).forEach(([locale, pluralizer]) => {
   i18n.pluralization.register(locale, useMakePlural({ pluralizer }));
 });
 
