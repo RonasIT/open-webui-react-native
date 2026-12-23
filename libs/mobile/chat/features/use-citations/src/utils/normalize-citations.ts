@@ -1,6 +1,14 @@
 import { MessageSource, Source } from '@open-webui-react-native/shared/data-access/common';
 import { Citation } from '../types';
 
+const decodeCitationUrl = (url: string): string => {
+  try {
+    return decodeURIComponent(url);
+  } catch {
+    return url;
+  }
+};
+
 export const normalizeCitations = (sources: Array<MessageSource> = []): Array<Citation> => {
   const citationsBySource = new Map<string, Citation>();
 
@@ -33,7 +41,7 @@ export const normalizeCitations = (sources: Array<MessageSource> = []): Array<Ci
       }
 
       if (rawSource.startsWith('http://') || rawSource.startsWith('https://')) {
-        sourceData = { ...sourceData, name: rawSource, url: rawSource };
+        sourceData = { ...sourceData, name: decodeCitationUrl(rawSource), url: rawSource };
       }
 
       // NOTE: The id is the citation's position, not a name stripped of characters: a Markdown link
