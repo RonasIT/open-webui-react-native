@@ -63,7 +63,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "Image successfully saved",
       "TEXT_ERROR_DURING_SAVING": "An error occurred while saving the image",
       "TEXT_SETTINGS": "Settings",
-      "TEXT_SETTINGS_MESSAGE": "Allow camera access from settings. Settings > Open Web UI > Photos > All Photos"
+      "TEXT_SETTINGS_MESSAGE": "To save images, allow the app to add photos. Settings > Open MobileUI > Photos > Add Photos Only"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "Share {{fileName}}",

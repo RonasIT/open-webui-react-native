@@ -63,7 +63,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "Imaginea a fost salvată cu succes",
       "TEXT_ERROR_DURING_SAVING": "A apărut o eroare la salvarea imaginii",
       "TEXT_SETTINGS": "Setări",
-      "TEXT_SETTINGS_MESSAGE": "Permite accesul la cameră din setări. Settings > Open Web UI > Photos > All Photos"
+      "TEXT_SETTINGS_MESSAGE": "Pentru a salva imagini, permite aplicației să adauge poze. Setări > Open MobileUI > Poze > Doar pentru adăugarea pozelor"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "Partajează {{fileName}}",

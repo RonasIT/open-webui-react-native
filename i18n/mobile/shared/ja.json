@@ -63,7 +63,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "画像を保存しました",
       "TEXT_ERROR_DURING_SAVING": "画像の保存中にエラーが発生しました",
       "TEXT_SETTINGS": "設定",
-      "TEXT_SETTINGS_MESSAGE": "設定からカメラへのアクセスを許可してください。Settings > Open Web UI > Photos > All Photos"
+      "TEXT_SETTINGS_MESSAGE": "画像を保存するには、写真の追加を許可してください。設定 > Open MobileUI > 写真 > 写真の追加のみ"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "{{fileName}} を共有",
