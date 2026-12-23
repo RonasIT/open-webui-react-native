@@ -414,7 +414,7 @@ export function FormChatInput<T extends FieldValues>({
                       disabled={isLoading}
                       isInactive={isOfflineMode}
                       iconName='microphone'
-                      className='p-0 mr-16'
+                      className='p-0 me-16'
                       onPress={handleDictateModePress}
                     />
                   )}

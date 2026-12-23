@@ -20,6 +20,7 @@
       "TEXT_NEW_CHAT": "Nuevo chat",
       "BUTTON_CANCEL": "Cancelar",
       "BUTTON_CONFIRM": "Confirmar",
+      "BUTTON_OK": "Aceptar",
       "BUTTON_OPEN_SETTINGS": "Abrir ajustes",
       "TEXT_UNABLE_TO_OPEN_SETTINGS": "No se pueden abrir los ajustes",
       "TEXT_UNABLE_TO_OPEN_LINK": "No se puede abrir el enlace",
@@ -63,7 +64,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "Imagen guardada correctamente",
       "TEXT_ERROR_DURING_SAVING": "Se produjo un error al guardar la imagen",
       "TEXT_SETTINGS": "Ajustes",
-      "TEXT_SETTINGS_MESSAGE": "Permite el acceso a la cámara desde ajustes. Settings > Open Web UI > Photos > All Photos"
+      "TEXT_SETTINGS_MESSAGE": "Permite el acceso a las fotos desde ajustes. Settings > Open Web UI > Photos > All Photos"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "Compartir {{fileName}}",

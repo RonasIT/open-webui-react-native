@@ -20,6 +20,7 @@
       "TEXT_NEW_CHAT": "新しいチャット",
       "BUTTON_CANCEL": "キャンセル",
       "BUTTON_CONFIRM": "確認",
+      "BUTTON_OK": "OK",
       "BUTTON_OPEN_SETTINGS": "設定を開く",
       "TEXT_UNABLE_TO_OPEN_SETTINGS": "設定を開けません",
       "TEXT_UNABLE_TO_OPEN_LINK": "リンクを開けません",
@@ -63,7 +64,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "画像を保存しました",
       "TEXT_ERROR_DURING_SAVING": "画像の保存中にエラーが発生しました",
       "TEXT_SETTINGS": "設定",
-      "TEXT_SETTINGS_MESSAGE": "設定からカメラへのアクセスを許可してください。Settings > Open Web UI > Photos > All Photos"
+      "TEXT_SETTINGS_MESSAGE": "設定から写真へのアクセスを許可してください。Settings > Open Web UI > Photos > All Photos"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "{{fileName}} を共有",

@@ -183,8 +183,8 @@ export function ShareWithSheet({ onAdd, ref, ...props }: ShareWithSheetProps): R
           <AppSafeAreaView edges={['bottom']} className='gap-10 pt-8'>
             <AppText className='text-sm-sm sm:text-sm text-text-secondary text-center'>
               {translate('TEXT_SELECTED_COUNT', {
-                groupsCount: selectedGroupIds.length,
-                usersCount: selectedUserIds.length,
+                groups: translate('TEXT_SELECTED_GROUPS', { count: selectedGroupIds.length }),
+                users: translate('TEXT_SELECTED_USERS', { count: selectedUserIds.length }),
               })}
             </AppText>
             <AppButton

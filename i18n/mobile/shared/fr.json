@@ -20,6 +20,7 @@
       "TEXT_NEW_CHAT": "Nouvelle discussion",
       "BUTTON_CANCEL": "Annuler",
       "BUTTON_CONFIRM": "Confirmer",
+      "BUTTON_OK": "OK",
       "BUTTON_OPEN_SETTINGS": "Ouvrir les paramètres",
       "TEXT_UNABLE_TO_OPEN_SETTINGS": "Impossible d’ouvrir les paramètres",
       "TEXT_UNABLE_TO_OPEN_LINK": "Impossible d’ouvrir le lien",
@@ -63,7 +64,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "Image enregistrée avec succès",
       "TEXT_ERROR_DURING_SAVING": "Une erreur s’est produite lors de l’enregistrement de l’image",
       "TEXT_SETTINGS": "Paramètres",
-      "TEXT_SETTINGS_MESSAGE": "Autorisez l’accès à la caméra dans les paramètres. Settings > Open Web UI > Photos > All Photos"
+      "TEXT_SETTINGS_MESSAGE": "Autorisez l’accès aux photos dans les paramètres. Settings > Open Web UI > Photos > All Photos"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "Partager {{fileName}}",

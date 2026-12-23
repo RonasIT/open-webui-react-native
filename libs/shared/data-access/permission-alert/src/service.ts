@@ -1,5 +1,6 @@
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
-import { Alert, Linking } from 'react-native';
+import { Linking } from 'react-native';
+import { alertService } from '@open-webui-react-native/shared/data-access/alert-service';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 
 class PermissionAlertService {
@@ -20,7 +21,11 @@ class PermissionAlertService {
       },
     ];
 
-    Alert.alert(title || i18n.t('SHARED.COMMON.TEXT_SETTINGS'), message, alertOptions);
+    alertService.show({
+      title: title || i18n.t('SHARED.COMMON.TEXT_SETTINGS'),
+      message,
+      buttons: alertOptions,
+    });
   };
 }
 

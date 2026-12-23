@@ -1,12 +1,28 @@
-import { ReactElement, useCallback, useMemo } from 'react';
-import { Markdown, darkMarkdownTheme, defaultMarkdownTheme, type MarkdownRenderers } from 'react-native-nitro-markdown';
+import { Fragment, ReactElement, useCallback, useMemo } from 'react';
+import {
+  InlineCode,
+  Link,
+  Markdown,
+  darkMarkdownTheme,
+  defaultMarkdownTheme,
+  type MarkdownRenderers,
+} from 'react-native-nitro-markdown';
 import { CitationPrefix } from '@open-webui-react-native/mobile/chat/features/use-citations';
 import { CodeBlock } from '@open-webui-react-native/mobile/shared/ui/code-block';
 import { colors, rem, useColorScheme } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { MathSvg, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { AppMarkdownViewProps } from '../../types/app-markdown-view-props';
-import { getDiagramLanguage, getOpenFenceBody, isOpenFenceContent, normalizeMathDelimiters } from '../../utils';
+import {
+  getContentDirectionStyle,
+  getDiagramLanguage,
+  getOpenFenceBody,
+  isolateByFirstLetter,
+  isOpenFenceContent,
+  isolateLeftToRight,
+  normalizeMathDelimiters,
+  splitByBareUrls,
+} from '../../utils';
 import { DiagramBlock } from '../diagram-block';
 import { MarkdownImage } from '../markdown-image';
 import { MathBlock } from '../math-block';
@@ -42,8 +58,23 @@ export function NitroMarkdownView({
     [onCitationPress],
   );
 
+  // NOTE: The package does not tell a custom renderer that its paragraph is in a list item, where it has no margin.
+  const listItemChildren = useMemo(() => new WeakSet<object>(), []);
+
   const renderers: MarkdownRenderers = useMemo(
     () => ({
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      list_item({ node }) {
+        node.children?.forEach((child) => listItemChildren.add(child));
+
+        return undefined;
+      },
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      task_list_item({ node }) {
+        node.children?.forEach((child) => listItemChildren.add(child));
+
+        return undefined;
+      },
       // eslint-disable-next-line @typescript-eslint/naming-convention
       code_block({ content, language }) {
         const codeBlock = (
@@ -74,11 +105,44 @@ export function NitroMarkdownView({
         );
       },
       paragraph({ node, children }) {
-        if (!node.children?.some((child) => child.type === 'image')) return undefined;
+        const style = { marginBottom: listItemChildren.has(node) ? 0 : defaultMarkdownTheme.spacing.l };
 
         // NOTE: The package renders a paragraph as Text, where an image gets no height on iOS. The children come
         // already split into Text runs and image blocks, so only the wrapper has to be a View.
-        return <View style={{ marginBottom: defaultMarkdownTheme.spacing.l }}>{children}</View>;
+        if (node.children?.some((child) => child.type === 'image')) return <View style={style}>{children}</View>;
+
+        // NOTE: Display math inside a sentence splits it into a row, which needs the direction of that sentence.
+        if (node.children?.some((child) => child.type === 'math_block')) {
+          return (
+            <View className='flex-row flex-wrap w-full' style={[style, getContentDirectionStyle(node)]}>
+              {children}
+            </View>
+          );
+        }
+
+        return undefined;
+      },
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      code_inline({ content }) {
+        return <InlineCode>{isolateLeftToRight(content ?? '')}</InlineCode>;
+      },
+      link({ href, node, children }) {
+        const [before, url, after] = splitByBareUrls(node.children?.[0]?.content ?? '');
+
+        // NOTE: Only a bare address is forced left to right, a link with a title takes the direction of its words. The
+        // parser takes the punctuation that ends a sentence into the address, so it is moved back out of the link.
+        if (node.children?.length !== 1 || before || !url || /[\p{L}\p{N}\s]/u.test(after)) {
+          return <Link href={href}>{isolateByFirstLetter(children)}</Link>;
+        }
+
+        return (
+          <Fragment>
+            <Link href={after && href.endsWith(after) ? href.slice(0, -after.length) : href}>
+              {isolateLeftToRight(url)}
+            </Link>
+            {after}
+          </Fragment>
+        );
       },
       image({ url, alt }) {
         if (!url) return null;
@@ -108,7 +172,7 @@ export function NitroMarkdownView({
           isContentReady={isContentReady} />;
       },
     }),
-    [codeBlockWidth, isContentReady, openFenceBody],
+    [codeBlockWidth, isContentReady, listItemChildren, openFenceBody],
   );
 
   // NOTE: The native parser only knows `$`/`$$` math, so `\(…\)`/`\[…\]` are converted for parity with DefaultMarkdownView.

@@ -5,9 +5,10 @@ import { ReactElement, useEffect, useState } from 'react';
 import { BackHandler } from 'react-native';
 import { useMfaNavigation } from '@open-webui-react-native/mobile/auth/features/use-mfa-navigation';
 import { MfaLayout } from '@open-webui-react-native/mobile/auth/ui/mfa-layout';
+import { ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppButton, AppPressable, AppText, Checkbox, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { alertService } from '@open-webui-react-native/shared/data-access/alert-service';
 import { mfaState$ } from '@open-webui-react-native/shared/data-access/api';
-import { alertService } from '@open-webui-react-native/shared/utils/alert-service';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 
 export function MfaRecoveryCodes(): ReactElement {
@@ -52,7 +53,9 @@ export function MfaRecoveryCodes(): ReactElement {
       <AppPressable className='gap-12' onPress={handleCopyCodes}>
         <View className='bg-background-secondary rounded-xl px-12 py-6'>
           <AppText className='text-sm-sm sm:text-sm'>{translate('TEXT_RECOVERY_CODES')}</AppText>
-          <AppText className='text-md-sm sm:text-md'>{recoveryCodes.join('\n')}</AppText>
+          <AppText style={ltrTextStyle} className='text-md-sm sm:text-md'>
+            {recoveryCodes.join('\n')}
+          </AppText>
         </View>
         <AppText className='text-sm-sm sm:text-sm text-text-secondary text-center'>
           {translate('TEXT_TAP_TO_COPY_CODES')}

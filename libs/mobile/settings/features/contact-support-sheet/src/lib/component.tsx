@@ -12,6 +12,7 @@ import {
   ImagePickerSource,
 } from '@open-webui-react-native/mobile/shared/data-access/image-picker-service';
 import { useAttachedFiles } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
+import { ltrLayoutTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppBottomSheet,
   AppBottomSheetKeyboardAwareScrollView,
@@ -158,6 +159,7 @@ export function ContactSupportSheet({ ref, ...props }: ContactSupportSheetProps)
                 keyboardType='email-address'
                 returnKeyType='next'
                 label={translate('TEXT_YOUR_EMAIL')}
+                style={ltrLayoutTextStyle}
                 onSubmitEditing={() => inputRef.current?.focus()}
               />
               <FormFloatedLabelInput

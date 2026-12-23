@@ -7,6 +7,7 @@ import { isEqual } from 'lodash-es';
 import { ReactElement, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { SupportLink } from '@open-webui-react-native/mobile/auth/ui/support-link';
+import { ltrLayoutTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppButton,
   AppSafeAreaView,
@@ -217,6 +218,7 @@ export function SignInToApi(): ReactElement {
           keyboardType='url'
           placeholder={apiUrlPlaceholder}
           label={translate('TEXT_API_URL')}
+          style={ltrLayoutTextStyle}
           onSubmitEditing={() => handleContinue()}
           enablesReturnKeyAutomatically={true}
           error={getErrorText()}
