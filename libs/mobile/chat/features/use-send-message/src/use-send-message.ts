@@ -1,9 +1,11 @@
-import { EntityPartial } from '@ronas-it/rtkq-entity-api';
 import { useCallback } from 'react';
+
 import {
   ChatGenerationOption,
   ChatResponse,
   chatApi,
+  chatQueriesKeys,
+  chatServiceConfig,
   createMessagesList,
   isTemporaryChatId,
   patchChatQueryData,
@@ -11,6 +13,7 @@ import {
   prepareSendMessagePayload,
 } from '@open-webui-react-native/shared/data-access/api';
 import { AttachedListItem, ImageData } from '@open-webui-react-native/shared/data-access/common';
+import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { socketService } from '@open-webui-react-native/shared/data-access/websocket';
 
 interface UseSendMessageArgs {
@@ -18,24 +21,26 @@ interface UseSendMessageArgs {
 }
 
 export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result {
-  const socketSessionId = socketService.socketSessionId;
+  const mutationKey = chatServiceConfig.getSendMessageMutationKey(chatData?.id);
 
-  const { mutate: completeChat, isPending: isChatCompleting } = chatApi.useCompleteChat();
+  const { mutate: completeChat, isPending: isChatCompleting } = chatApi.useCompleteChat({ mutationKey });
 
-  const { mutate: updateChat, isPending: isChatUpdating } = chatApi.useUpdate({
+  const { mutateAsync: updateChat, isPending: isChatUpdating } = chatApi.useUpdate({
+    mutationKey,
     onMutate: (data) => {
       patchChatQueryData(data.id, data);
     },
   });
 
   const sendMessage = useCallback(
-    (
+    async (
       prompt: string,
       model: string,
       generationOptions?: Array<ChatGenerationOption>,
       attachedItems?: Array<AttachedListItem>,
       attachedImages?: Array<ImageData>,
-    ): void => {
+      isGenerationOptionsSnapshot = false,
+    ): Promise<void> => {
       if (!chatData) {
         return;
       }
@@ -48,33 +53,42 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
         attachedImages,
       });
 
-      const triggerCompletion = (data: EntityPartial<ChatResponse>): void => {
-        const completePayload = prepareCompleteChatPayload({
-          chatId: data.id!,
-          messageId: payload.chat!.history.currentId,
-          messages: createMessagesList(payload.chat!.history, payload.chat!.history.currentId),
-          sessionId: socketSessionId,
-          model,
-          generationOptions,
-        });
+      const chatId = chatData.id;
+      const history = payload.chat!.history;
 
-        completeChat(completePayload);
-      };
+      if (isTemporaryChatId(chatId)) {
+        patchChatQueryData(chatId, payload);
+      } else {
+        const queryKey = chatQueriesKeys.get(chatId).queryKey;
+        const chatQuery = queryClient.getQueryCache().find({ queryKey });
 
-      // NOTE: Temporary chats are never persisted (no POST /chats/{id}) — apply the same optimistic
-      // cache patch `useUpdate`'s onMutate would have done, then trigger completion directly.
-      if (isTemporaryChatId(payload.id)) {
-        patchChatQueryData(payload.id!, payload);
-        triggerCompletion(payload);
+        // NOTE: A per-call onSuccess is skipped if the person leaves the chat during the save.
+        try {
+          await updateChat(payload);
+        } catch {
+          // NOTE: The API client reports the failed save. Do not start a reply for it.
+          return;
+        }
 
-        return;
+        // NOTE: Signing out removes the original query, even if another account opens the same chat.
+        if (!chatQuery || queryClient.getQueryCache().find({ queryKey }) !== chatQuery) {
+          return;
+        }
       }
 
-      updateChat(payload, {
-        onSuccess: triggerCompletion,
-      });
+      completeChat(
+        prepareCompleteChatPayload({
+          chatId,
+          messageId: history.currentId,
+          messages: createMessagesList(history, history.currentId),
+          sessionId: socketService.socketSessionId,
+          model,
+          generationOptions,
+          isGenerationOptionsSnapshot,
+        }),
+      );
     },
-    [chatData, socketSessionId, updateChat, completeChat],
+    [chatData, updateChat, completeChat],
   );
 
   const result = {

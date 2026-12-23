@@ -1,5 +1,6 @@
 import { EntityPartial } from '@ronas-it/rtkq-entity-api';
 import {
+  onlineManager,
   useMutation,
   UseMutationOptions,
   UseMutationResult,
@@ -14,13 +15,14 @@ import {
 import { AxiosError, HttpStatusCode } from 'axios';
 import { merge, uniqBy } from 'lodash-es';
 import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
-import { getNextPageParam } from '@open-webui-react-native/shared/data-access/common';
+import { getNextPageParam, Role } from '@open-webui-react-native/shared/data-access/common';
 import { localDbService } from '@open-webui-react-native/shared/data-access/local-db';
 import { refetchOnMountWithStaleCheck } from '@open-webui-react-native/shared/data-access/persist-query-helpers';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { useSubscribeToEvent, WebSocketEventName } from '@open-webui-react-native/shared/data-access/websocket';
 import { modelsApiConfig } from '../ai-models/config';
 import { foldersApiConfig } from '../folders';
+import { tasksService } from '../tasks/service';
 import { archivedChatListQueryKey } from './archived-chat-list-query-keys';
 import { chatQueriesKeys, isChatByIdQuery } from './chat-queries-keys';
 import { chatServiceConfig } from './configs';
@@ -37,6 +39,7 @@ import {
 } from './models';
 import { chatService } from './service';
 import {
+  getPendingToolCall,
   getSearchChatsQueryKey,
   handleChatSocketEvent,
   invalidateArchivedChatListQuery,
@@ -119,7 +122,42 @@ export const getChatQueryOptions = (
   options?: Omit<UseQueryOptions<ChatResponse, AxiosError<ApiErrorData>>, 'queryKey' | 'queryFn'>,
 ): UseQueryOptions<ChatResponse, AxiosError<ApiErrorData>> => ({
   queryKey: chatQueriesKeys.get(id).queryKey,
-  queryFn: () => chatService.get(id),
+  queryFn: async ({ queryKey }) => {
+    const cached = queryClient.getQueryData<ChatResponse>(queryKey);
+
+    // NOTE: Reopening during a send must not replace the pending reply with an older history and release the queue.
+    if (cached && queryClient.isMutating({ mutationKey: chatServiceConfig.getSendMessageMutationKey(id) })) {
+      return cached;
+    }
+
+    const previous = cached?.chat.history;
+    const before = previous?.messages[previous.currentId];
+    // NOTE: Stop and generation errors can set done in place while either request is in flight.
+    const wasDone = before?.done;
+    const response = await chatService.get(id);
+    const { history } = response.chat;
+    const message = history.messages[history.currentId];
+
+    if (message?.role !== Role.ASSISTANT || message.done !== false || !onlineManager.isOnline()) {
+      return response;
+    }
+
+    // NOTE: An interrupted reply can stay unfinished on the server.
+    const isInterrupted = !getPendingToolCall(message) && !(await tasksService.hasActiveChatTasks(id));
+    const latest = queryClient.getQueryData<ChatResponse>(queryKey)?.chat.history;
+    const current = latest?.currentId === message.id ? latest.messages[message.id] : undefined;
+    const hasChanged = current !== before || current?.done !== wasDone;
+
+    // NOTE: Keep a completion or tool approval received during either request, and a cached
+    // completion when the loaded reply is already finished (the response can be stale).
+    if (current && (hasChanged || isInterrupted) && (current.done || getPendingToolCall(current))) {
+      history.messages[message.id] = current;
+    } else if (isInterrupted) {
+      message.done = true;
+    }
+
+    return response;
+  },
   staleTime: 5000,
   ...options,
   // NOTE: `online` would never run the query while offline, so the local database would not be read.

@@ -41,6 +41,9 @@ export interface PrepareCompleteChatPayloadArgs {
   // Added on top of the chat's current selection (or the model defaults), e.g. voice mode sends
   // `voice` together with the web search / image generation toggles, as the web client does.
   generationOptions?: Array<ChatGenerationOption>;
+  // Set only for a queued message: the options captured when it was queued are the complete set
+  // and replace the chat's current selection (including toggles changed while it waited), not add to it.
+  isGenerationOptionsSnapshot?: boolean;
   // The parent user message of the assistant turn being generated. The backend uses it to
   // link the assistant's parentId; omitting it orphans the user message (drops from the branch).
   userMessage?: Message;
@@ -59,6 +62,7 @@ export function prepareCompleteChatPayload({
   sessionId,
   model,
   generationOptions,
+  isGenerationOptionsSnapshot,
   userMessage,
   assistantMessageId,
   regenerationPrompt,
@@ -128,11 +132,13 @@ export function prepareCompleteChatPayload({
       uiSettings: userSettings?.ui,
     });
   const availableGenerationOptions = getAvailableGenerationOptions(cachedModel, configuration);
-  const resolvedGenerationOptions = uniq([
-    ...(selection.generationOptions ??
-      resolveDefaultGenerationOptions({ model: cachedModel, availableOptions: availableGenerationOptions })),
-    ...(generationOptions ?? []),
-  ]);
+  const resolvedGenerationOptions = isGenerationOptionsSnapshot
+    ? (generationOptions ?? [])
+    : uniq([
+        ...(selection.generationOptions ??
+          resolveDefaultGenerationOptions({ model: cachedModel, availableOptions: availableGenerationOptions })),
+        ...(generationOptions ?? []),
+      ]);
 
   const prepareChatMessages = (): Array<ChatMessage> => {
     const chatSystemPrompt = (chatResponse?.chat.params?.system as string | undefined)?.trim();

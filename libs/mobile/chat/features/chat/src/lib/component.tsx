@@ -29,6 +29,7 @@ import {
   chatApi,
   ChatGenerationOption,
   chatQueriesKeys,
+  chatQueueState$,
   leaveElicitationChat,
   createMessagesList,
   getPendingToolCall,
@@ -38,7 +39,7 @@ import {
   usersApi,
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
-import { AttachedListItem, ImageData, Role } from '@open-webui-react-native/shared/data-access/common';
+import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { useSubscribeToQueryCache } from '@open-webui-react-native/shared/data-access/query-client';
 import { webSocketConfig, webSocketState$ } from '@open-webui-react-native/shared/data-access/websocket';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
@@ -68,6 +69,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const isSocketConnected = useSelector(webSocketState$.isSocketConnected);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
   const isVoiceModeVisible = useSelector(voiceModeState$.isVisible);
+  const chatQueue$ = chatQueueState$[chatId];
+  const queuedMessages = useSelector(() => chatQueue$.get());
   const { data: userSettings } = usersApi.useGetUserSettings();
   const isMessageQueueEnabled = userSettings?.ui.enableMessageQueue ?? true;
 
@@ -76,14 +79,6 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const [activeInputMode, setActiveInputMode] = useState<ActiveInputMode | null>(null);
   const [inputRerenderKey, setInputRerenderKey] = useState(0);
   const [selectedTerminalId, setSelectedTerminalId] = useState<string>();
-  const [queuedMessages, setQueuedMessages] = useState<
-    Array<{
-      inputValue: string;
-      options: Array<ChatGenerationOption>;
-      attachedItems: Array<AttachedListItem>;
-      attachedImages: Array<ImageData>;
-    }>
-  >([]);
 
   const isTemporaryChat = isTemporaryChatId(chatId);
 
@@ -266,8 +261,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       if (isResponseGenerating && isMessageQueueEnabled) {
         // NOTE: Snapshot attachments now — they're cleared by resetAttachments() below and must not
         // be re-read live when this queued message is flushed later.
-        setQueuedMessages((queue) => [
-          ...queue,
+        chatQueue$.set((queue) => [
+          ...(queue ?? []),
           {
             inputValue,
             options,
@@ -316,6 +311,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
 
   useEffect(() => {
     if (
+      !isFocused ||
+      isRefetching ||
       isResponseGenerating ||
       isAwaitingToolApproval ||
       !isSocketConnected ||
@@ -323,7 +320,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       isSending ||
       !selectedModelId ||
       !chat ||
-      queuedMessages.length === 0
+      !queuedMessages?.length
     ) {
       return;
     }
@@ -338,9 +335,12 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       queuedMessage.options,
       queuedMessage.attachedItems,
       queuedMessage.attachedImages,
+      true,
     );
-    setQueuedMessages(remainingQueuedMessages);
+    chatQueue$.set(remainingQueuedMessages);
   }, [
+    isFocused,
+    isRefetching,
     isResponseGenerating,
     isAwaitingToolApproval,
     isSocketConnected,
@@ -350,6 +350,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     selectedModelId,
     chat,
     sendMessage,
+    chatQueue$,
   ]);
 
   // NOTE: Deleting, regenerating or switching a branch removes the message being read
