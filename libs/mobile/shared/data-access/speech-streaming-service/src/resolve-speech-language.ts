@@ -17,7 +17,8 @@ const languagePatterns: Partial<Record<string, RegExp>> = {
 
 const countLetters = (text: string, pattern: RegExp): number => text.match(pattern)?.length ?? 0;
 
-// NOTE: Fewer letters (e.g. "Docker,") can't tell the language of the reply; marks count as Devanagari vowel signs are marks
+// NOTE: Fewer letters (e.g. "Docker,") can't tell the language of the reply. \p{M} counts Hindi vowel signs, which are
+// marks, not letters: without it a short Hindi reply stays below the minimum
 export const hasEnoughLettersForSpeechLanguage = (text: string): boolean =>
   countLetters(text, /[\p{L}\p{M}]/gu) >= minLetterCount;
 
