@@ -26,7 +26,7 @@ export function CodeBlockHeader({ content, title, actions, className }: CodeBloc
   return (
     <View className={cn('flex-row items-center', className)}>
       {title && <AppText className='text-sm-sm sm:text-sm'>{title}</AppText>}
-      <View className='flex-row items-center gap-4 ml-auto'>
+      <View className='flex-row items-center gap-4 ms-auto'>
         {actions}
         <TouchableHighlight
           className='p-4 rounded-lg'

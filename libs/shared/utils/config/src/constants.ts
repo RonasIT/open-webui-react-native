@@ -18,6 +18,7 @@ export const availableLanguages = [
   { code: LanguageCode.JAPANESE, label: '日本語' },
   { code: LanguageCode.ROMANIAN, label: 'Română' },
   { code: LanguageCode.ITALIAN, label: 'Italiano' },
+  { code: LanguageCode.ARABIC, label: 'العربية' },
   { code: LanguageCode.HINDI, label: 'हिन्दी' },
 ] as const;
 

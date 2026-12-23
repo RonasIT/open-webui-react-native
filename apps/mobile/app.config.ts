@@ -81,10 +81,16 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
       'expo-router',
       './plugins/with-font-scale-config-change',
       [
+        'expo-dev-client',
+        {
+          launchMode: 'launcher',
+        },
+      ],
+      [
         'expo-localization',
         {
           supportedLocales: {
-            ios: ['en', 'de', 'es', 'fr', 'pt-BR', 'ru', 'zh-Hans', 'ja', 'ro', 'it', 'hi'],
+            ios: ['en', 'de', 'es', 'fr', 'pt-BR', 'ru', 'zh-Hans', 'ja', 'ro', 'it', 'ar', 'hi'],
           },
         },
       ],

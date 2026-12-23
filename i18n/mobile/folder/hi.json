@@ -27,7 +27,9 @@
       "TEXT_GROUPS": "समूह",
       "TEXT_USERS": "उपयोगकर्ता",
       "TEXT_NOBODY_TO_SHARE_WITH": "इस फ़ोल्डर को साझा करने के लिए अब कोई नहीं बचा है.",
-      "TEXT_SELECTED_COUNT": "{{groupsCount}} समूह, {{usersCount}} उपयोगकर्ता",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "{{count}} समूह",
+      "TEXT_SELECTED_USERS": "{{count}} उपयोगकर्ता",
       "BUTTON_ADD_SELECTED": "चुने हुए जोड़ें"
     },
     "UPSERT_FOLDER_SHEET": {

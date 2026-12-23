@@ -1,0 +1,158 @@
+{
+  "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "تسجيل الدخول",
+      "TEXT_DESCRIPTION": "أدخل عنوان URL لخادم API لتسجيل الدخول إليه",
+      "TEXT_API_URL": "عنوان URL للـ API",
+      "BUTTON_CONTINUE": "متابعة",
+      "TEXT_SERVER_UNREACHABLE": "تعذّر الوصول إلى الخادم. تحقق من العنوان والاتصال. بالنسبة لخادم HTTP محلي، ابدأ العنوان بـ http://.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "استجاب الخادم، لكنه ليس خادم Open WebUI. تحقق من العنوان.",
+      "TEXT_SERVER_TOO_OLD": "يشغّل هذا الخادم Open WebUI {{version}}. يحتاج التطبيق إلى {{minVersion}} أو أحدث. اطلب من المسؤول تحديث الخادم.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "رفض الخادم رؤوس الطلبات المخصصة. تحقق من أسمائها وقيمها.",
+      "TEXT_SSO_MISCONFIGURED": "تسجيل الدخول غير مُهيأ على هذا الخادم. يُرجى التواصل مع المسؤول.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "طريقة تسجيل الدخول هذه غير مدعومة في التطبيق بعد. يُرجى تجربة خيار تسجيل دخول آخر.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "هذا الخادم محمي بواسطة Cloudflare Access",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "تم تسجيل الدخول إلى Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "تم تسجيل دخولك الآن.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "تسجيل الدخول باستخدام Cloudflare",
+        "TEXT_DESCRIPTION": "يبدو أن خادم API محمي بواسطة Cloudflare Access. يُرجى تسجيل الدخول باستخدام Cloudflare لمتابعة تسجيل الدخول.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "تسجيل الدخول باستخدام Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "إعدادات اتصال إضافية",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "رؤوس طلبات مخصصة",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "اضبطها للاتصال بخادم خلف Cloudflare Access أو وكيل يتطلب رؤوس HTTP مخصصة"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "رؤوس الطلبات المخصصة",
+      "TEXT_DESCRIPTION": "اضبط رؤوس HTTP إذا كنت تشغّل خادمك خلف وكيل أو بوابة لا تسمح بالطلب إلا برؤوس معينة.",
+      "TEXT_HEADERS_IN_USE": "الرؤوس المستخدمة",
+      "TEXT_NO_HEADERS": "لم تتم إضافة رؤوس طلبات مخصصة بعد",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "أضف رؤوسًا لـ Cloudflare Access:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "تعديل",
+        "BUTTON_DELETE": "حذف"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "إضافة رأس مخصص",
+        "TEXT_EDIT_TITLE": "تعديل رأس مخصص",
+        "LABEL_NAME": "الاسم",
+        "PLACEHOLDER_NAME": "أدخل اسم الرأس",
+        "LABEL_VALUE": "القيمة",
+        "PLACEHOLDER_VALUE": "القيمة",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "أدخل اسم رأس",
+          "TEXT_NAME_RESERVED": "هذا الرأس يُعيّنه التطبيق ولا يمكن تغييره",
+          "TEXT_NAME_TAKEN": "يوجد رأس بهذا الاسم بالفعل",
+          "TEXT_NAME_INVALID": "استخدم أحرفًا لاتينية وأرقامًا ورموزًا مثل - أو _، بدون مسافات",
+          "TEXT_VALUE_REQUIRED": "أدخل قيمة الرأس",
+          "TEXT_VALUE_INVALID": "استخدم الأحرف اللاتينية والأرقام والرموز القياسية فقط"
+        }
+      }
+    },
+    "SIGN_IN": {
+      "TEXT_TITLE_EXTERNAL": "تسجيل الدخول",
+      "TEXT_TITLE_LDAP": "تسجيل الدخول باستخدام LDAP",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · عبر Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "تم تسجيل دخولك الآن.",
+      "EMAIL_FORM": {
+        "TEXT_EMAIL_ADDRESS": "عنوان البريد الإلكتروني",
+        "TEXT_USERNAME": "اسم المستخدم",
+        "TEXT_PASSWORD": "كلمة المرور",
+        "TEXT_ENTER_YOUR_PASSWORD": "أدخل كلمة المرور",
+        "BUTTON_SIGN_IN": "تسجيل الدخول",
+        "BUTTON_CONTINUE_WITH_EMAIL": "المتابعة باستخدام البريد الإلكتروني",
+        "BUTTON_CONTINUE_WITH_LDAP": "المتابعة باستخدام LDAP",
+        "TEXT_ACCOUNT_PENDING_APPROVAL": "حسابك بانتظار موافقة المسؤول."
+      },
+      "OAUTH_SIGN_IN": {
+        "BUTTON_CONTINUE_WITH": "المتابعة باستخدام {{provider}}",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "طريقة تسجيل الدخول هذه غير متاحة. يُرجى استخدام خيار آخر للمتابعة."
+      },
+      "OAUTH_WEB_VIEW_MODAL": {
+        "BUTTON_CLOSE": "إغلاق",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "طريقة تسجيل الدخول هذه غير متاحة. يُرجى استخدام خيار آخر للمتابعة."
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "تسجيل الدخول إلى Cloudflare Access",
+        "BUTTON_CLOSE": "إغلاق",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "تعذّر تسجيل الدخول إلى Cloudflare Access. يُرجى المحاولة مرة أخرى."
+      }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "هل تحتاج إلى مساعدة أو لديك ملاحظات؟",
+      "TEXT_EMAIL_RONAS_IT": "مراسلة Ronas IT عبر البريد الإلكتروني",
+      "TEXT_NO_EMAIL_APP_FOUND": "لم يتم العثور على تطبيق بريد إلكتروني. يُرجى الكتابة إلى {{email}}."
+    },
+    "MFA_VERIFICATION": {
+      "TEXT_TITLE": "تحقق من تسجيل دخولك",
+      "TEXT_DESCRIPTION": "أدخل الرمز المكوّن من ستة أرقام من تطبيق المصادقة.",
+      "TEXT_RECOVERY_CODE_DESCRIPTION": "استخدم أحد رموز الاسترداد المحفوظة لديك.",
+      "TEXT_AUTHENTICATOR_CODE": "رمز تطبيق المصادقة",
+      "TEXT_RECOVERY_CODE": "رمز الاسترداد",
+      "BUTTON_USE_RECOVERY_CODE": "استخدام رمز استرداد",
+      "BUTTON_USE_AUTHENTICATOR_CODE": "استخدام رمز تطبيق المصادقة",
+      "BUTTON_CONTINUE": "متابعة",
+      "BUTTON_BACK_TO_SIGN_IN": "العودة إلى تسجيل الدخول",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "يُرجى إدخال الرمز"
+      }
+    },
+    "MFA_AUTHENTICATOR_SETUP": {
+      "TEXT_TITLE": "إعداد تطبيق المصادقة",
+      "TEXT_DESCRIPTION": "امسح رمز QR أو أدخل المفتاح في تطبيق المصادقة ثم أدخل رمزًا مكوّنًا من ستة أرقام.",
+      "TEXT_TAP_TO_COPY_KEY": "اضغط لنسخ المفتاح",
+      "TEXT_FAILED_TO_LOAD_KEY": "تعذّر تحميل مفتاح تطبيق المصادقة. يُرجى المحاولة مرة أخرى.",
+      "BUTTON_TRY_AGAIN": "إعادة المحاولة",
+      "TEXT_AUTHENTICATOR_CODE": "رمز تطبيق المصادقة",
+      "BUTTON_CONTINUE": "متابعة",
+      "BUTTON_BACK_TO_SIGN_IN": "العودة إلى تسجيل الدخول",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "يُرجى إدخال الرمز"
+      }
+    },
+    "MFA_RECOVERY_CODES": {
+      "TEXT_TITLE": "احفظ رموز الاسترداد",
+      "TEXT_DESCRIPTION": "احفظ رموز الاسترداد في مكان آمن. لن تظهر مرة أخرى.\nيعمل كل رمز مرة واحدة.",
+      "TEXT_RECOVERY_CODES": "رموز الاسترداد",
+      "TEXT_TAP_TO_COPY_CODES": "اضغط لنسخ الرموز",
+      "TEXT_I_HAVE_SAVED_CODES": "لقد حفظت رموز الاسترداد",
+      "BUTTON_CONTINUE": "متابعة",
+      "BUTTON_BACK_TO_SIGN_IN": "العودة إلى تسجيل الدخول",
+      "TEXT_LEAVE_CONFIRM_TITLE": "المغادرة دون حفظ الرموز؟",
+      "TEXT_LEAVE_CONFIRM_MESSAGE": "لن تظهر رموز الاسترداد مرة أخرى.",
+      "BUTTON_LEAVE": "مغادرة"
+    },
+    "MFA_RECOVERY": {
+      "TEXT_TITLE": "استعادة تطبيق المصادقة",
+      "TEXT_DESCRIPTION": "أدخل رمز الاسترداد الذي حصلت عليه من المسؤول.",
+      "TEXT_RECOVERY_TOKEN": "رمز الاسترداد",
+      "BUTTON_CONTINUE": "متابعة",
+      "BUTTON_BACK_TO_SIGN_IN": "العودة إلى تسجيل الدخول",
+      "VALIDATION": {
+        "TEXT_REQUIRED_RECOVERY_TOKEN": "يُرجى إدخال رمز الاسترداد"
+      }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "انتهت جلسة Cloudflare Access",
+      "TEXT_DESCRIPTION": "سجّل الدخول إلى Cloudflare Access مرة أخرى للمتابعة. تبقى مسجّل الدخول إلى Open WebUI.",
+      "BUTTON_SIGN_IN": "تسجيل الدخول",
+      "BUTTON_SIGN_OUT": "تسجيل الخروج"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "رفض الخادم الطلب",
+      "TEXT_DESCRIPTION": "تحقق من رؤوسك وحاول مرة أخرى. تبقى مسجّل الدخول إلى Open WebUI.",
+      "BUTTON_EDIT_HEADERS": "تعديل الرؤوس",
+      "BUTTON_SIGN_OUT": "تسجيل الخروج"
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "TEXT_TITLE": "يلزم تحديث الخادم",
+      "TEXT_DESCRIPTION": "يشغّل هذا الخادم Open WebUI {{version}}. يحتاج التطبيق إلى {{minVersion}} أو أحدث. اطلب من المسؤول تحديث الخادم.",
+      "BUTTON_SIGN_OUT": "تسجيل الخروج"
+    }
+  }
+}

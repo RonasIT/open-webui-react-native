@@ -27,6 +27,7 @@ export * from './refresh-control';
 export * from './list-empty-component';
 export * from './status-bar';
 export * from './action-buttons-modal';
+export * from './alert-dialog';
 export * from './modal';
 export * from './actions-bottom-sheet';
 export * from './zoom';

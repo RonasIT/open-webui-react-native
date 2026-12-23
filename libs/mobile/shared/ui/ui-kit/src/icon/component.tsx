@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { I18nManager } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 import { withClassNameInterop, cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { Icons } from '../assets';
@@ -9,10 +10,15 @@ export interface IconProps extends SvgProps {
   className?: string;
 }
 
-function IconComponent({ name, className, ...props }: IconProps): ReactNode {
-  const Component = name in Icons && Icons[name];
+const mirroredIconNames: Array<IconName> = ['chevronLeft', 'chevronRight', 'logout', 'strokeLeft'];
 
-  return Component ? <Component {...props} /> : null;
+function IconComponent({ name, style, ...props }: IconProps): ReactNode {
+  const Component = name in Icons && Icons[name];
+  const isMirrored = I18nManager.isRTL && mirroredIconNames.includes(name);
+
+  return Component ? (
+    <Component {...props} style={isMirrored ? [style, { transform: [{ scaleX: -1 }] }] : style} />
+  ) : null;
 }
 
 withClassNameInterop(IconComponent, ['color', 'opacity']);

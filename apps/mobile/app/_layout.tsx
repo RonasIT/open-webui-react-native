@@ -3,6 +3,7 @@ import { useSelector } from '@legendapp/state/react';
 import { AccessPassExpiredSheet } from '@open-webui-react-native/mobile/auth/features/access-pass-expired-sheet';
 import { CustomHeadersRejectedSheet } from '@open-webui-react-native/mobile/auth/features/custom-headers-rejected-sheet';
 import { ServerUpdateNeededSheet } from '@open-webui-react-native/mobile/auth/features/server-update-needed-sheet';
+import { AppAlert } from '@open-webui-react-native/mobile/shared/features/alert';
 import { InAppPurchasesProvider } from '@open-webui-react-native/mobile/shared/features/in-app-purchases-provider';
 import { DiagramRenderer } from '@open-webui-react-native/mobile/shared/features/markdown-view';
 import { ToastProvider } from '@open-webui-react-native/mobile/shared/features/toast';
@@ -21,18 +22,28 @@ import {
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { useSocket } from '@open-webui-react-native/shared/data-access/websocket';
 import { useNetworkConnection } from '@open-webui-react-native/shared/features/network';
-import { constants, LanguageCode } from '@open-webui-react-native/shared/utils/config';
+import { constants, isRtlLocale, LanguageCode } from '@open-webui-react-native/shared/utils/config';
 import { setupReactotron } from '@open-webui-react-native/shared/utils/reactotron';
 import { supabaseService } from '@open-webui-react-native/shared/utils/supabase-service';
 import { i18n, setLanguage } from '@ronas-it/react-native-common-modules/i18n';
 import * as Sentry from '@sentry/react-native';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+import { reloadAppAsync } from 'expo';
 import Constants from 'expo-constants';
 import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider, useNavigationContainerRef } from 'expo-router';
+import {
+  DarkTheme,
+  DefaultTheme,
+  LocaleProvider,
+  SplashScreen,
+  Stack,
+  ThemeProvider,
+  useNavigationContainerRef,
+} from 'expo-router';
 import { useMakePlural } from 'i18n-js';
-import { de, en, es, fr, hi, it, ja, pt, ro, ru, zh } from 'make-plural';
+import { ar, de, en, es, fr, hi, it, ja, pt, ro, ru, zh } from 'make-plural';
 import { ReactElement, useEffect } from 'react';
+import { DevSettings, I18nManager, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -126,6 +137,13 @@ const translations = {
     ...require('i18n/mobile/chat/it.json'),
     ...require('i18n/mobile/folder/it.json'),
   },
+  [LanguageCode.ARABIC]: {
+    ...require('i18n/mobile/app/ar.json'),
+    ...require('i18n/mobile/shared/ar.json'),
+    ...require('i18n/mobile/auth/ar.json'),
+    ...require('i18n/mobile/chat/ar.json'),
+    ...require('i18n/mobile/folder/ar.json'),
+  },
   [LanguageCode.HINDI]: {
     ...require('i18n/mobile/app/hi.json'),
     ...require('i18n/mobile/shared/hi.json'),
@@ -135,11 +153,19 @@ const translations = {
   },
 };
 
-Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro, it, hi }).forEach(([locale, pluralizer]) => {
+Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro, it, ar, hi }).forEach(([locale, pluralizer]) => {
   i18n.pluralization.register(locale, useMakePlural({ pluralizer }));
 });
 
 const useLanguage = setLanguage(translations, constants.defaultLocale);
+
+async function reloadForLayoutDirection(): Promise<void> {
+  try {
+    await reloadAppAsync('layout direction changed');
+  } catch {
+    DevSettings.reload('layout direction changed');
+  }
+}
 
 setupReactotron('open-web-ui');
 supabaseService.init();
@@ -196,6 +222,7 @@ function App(): ReactElement | null {
           </Stack.Protected>
         </Stack>
         <DiagramRenderer />
+        <AppAlert />
         <AccessPassExpiredSheet />
         <CustomHeadersRejectedSheet />
         <ServerUpdateNeededSheet />
@@ -210,19 +237,33 @@ function RootLayout(): ReactElement | null {
   const [isFontsLoaded] = useFonts(fonts);
   const navigationContainerRef = useNavigationContainerRef();
 
+  const isRtl = isRtlLocale(locale);
+  const isLayoutDirectionSynced = Platform.OS === 'web' || I18nManager.isRTL === isRtl;
+
   useEffect(() => {
     if (navigationContainerRef) {
       reactNavigationIntegration.registerNavigationContainer(navigationContainerRef);
     }
   }, [navigationContainerRef]);
 
+  // NOTE: The direction must persist across the reload; reverting it in cleanup would undo the setting.
   useEffect(() => {
-    if (isFontsLoaded) {
+    if (isLayoutDirectionSynced) {
+      return;
+    }
+
+    I18nManager.allowRTL(isRtl);
+    I18nManager.forceRTL(isRtl);
+    void reloadForLayoutDirection();
+  }, [isRtl, isLayoutDirectionSynced]);
+
+  useEffect(() => {
+    if (isFontsLoaded && isLayoutDirectionSynced) {
       SplashScreen.hideAsync();
     }
-  }, [isFontsLoaded]);
+  }, [isFontsLoaded, isLayoutDirectionSynced]);
 
-  if (!isFontsLoaded) {
+  if (!isFontsLoaded || !isLayoutDirectionSynced) {
     return null;
   }
 
@@ -243,7 +284,9 @@ function RootLayout(): ReactElement | null {
             <ToastProvider>
               <BottomSheetModalProvider>
                 <InAppPurchasesProvider>
-                  <App key={locale} />
+                  <LocaleProvider direction={isRtl ? 'rtl' : 'ltr'}>
+                    <App key={locale} />
+                  </LocaleProvider>
                 </InAppPurchasesProvider>
               </BottomSheetModalProvider>
             </ToastProvider>

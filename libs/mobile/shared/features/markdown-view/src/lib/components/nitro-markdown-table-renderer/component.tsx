@@ -9,6 +9,7 @@ import {
 } from 'react-native-nitro-markdown';
 import { colors, useColorScheme } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { getContentDirectionStyle } from '../../utils';
 
 const DEFAULT_MIN_COLUMN_WIDTH = 80;
 const COLUMN_PADDING = 24;
@@ -101,7 +102,7 @@ function NitroMarkdownTableCell({ node, Renderer }: NitroMarkdownTableCellProps)
   }
 
   return (
-    <View className='flex-row flex-wrap items-center'>
+    <View className='flex-row flex-wrap items-center' style={getContentDirectionStyle(node)}>
       {node.children.map((child, index) => (
         <Renderer
           key={child.beg ?? `${child.type}-${index}`}
@@ -138,8 +139,8 @@ export function NitroMarkdownTableRenderer({ node, Renderer }: NitroMarkdownTabl
       StyleSheet.create({
         bodyCell: {
           alignItems: 'flex-start',
-          borderRightColor: isDarkColorScheme ? colors.gray700 : colors.gray200,
-          borderRightWidth: 1,
+          borderEndColor: isDarkColorScheme ? colors.gray700 : colors.gray200,
+          borderEndWidth: 1,
           flexShrink: 0,
           justifyContent: 'center',
           paddingHorizontal: 12,
@@ -152,8 +153,8 @@ export function NitroMarkdownTableRenderer({ node, Renderer }: NitroMarkdownTabl
         },
         headerCell: {
           alignItems: 'flex-start',
-          borderRightColor: isDarkColorScheme ? colors.gray700 : colors.gray200,
-          borderRightWidth: 1,
+          borderEndColor: isDarkColorScheme ? colors.gray700 : colors.gray200,
+          borderEndWidth: 1,
           flexShrink: 0,
           paddingHorizontal: 12,
           paddingVertical: 10,
@@ -168,7 +169,7 @@ export function NitroMarkdownTableRenderer({ node, Renderer }: NitroMarkdownTabl
           borderBottomWidth: 0,
         },
         lastCell: {
-          borderRightWidth: 0,
+          borderEndWidth: 0,
         },
         scrollContainer: {
           alignSelf: 'stretch',

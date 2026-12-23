@@ -1,5 +1,6 @@
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ReactElement, useMemo } from 'react';
+import { ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppPressable,
   AppRefreshControl,
@@ -25,7 +26,10 @@ export function SearchModelView({ selectedItemId, ...props }: SearchModelViewPro
 
   const renderTrigger = ({ onPress }: { onPress: () => void }): ReactElement => (
     <AppPressable className='flex-row items-center px-content-offset' onPress={onPress}>
-      <AppText numberOfLines={1} className='text-h1-sm sm:text-h1 font-medium mr-8 max-w-[90%]'>
+      <AppText
+        numberOfLines={1}
+        style={selectedModelName ? ltrTextStyle : undefined}
+        className='text-h1-sm sm:text-h1 font-medium me-8 max-w-[90%]'>
         {selectedModelName || translate('TEXT_SELECT_A_MODEL')}
       </AppText>
       <Icon name='chevronDown' />
@@ -36,6 +40,7 @@ export function SearchModelView({ selectedItemId, ...props }: SearchModelViewPro
     <View className='pb-[51px] items-center'>
       <FullScreenSearchModal
         data={selectableModels}
+        itemTextStyle={ltrTextStyle}
         selectedItemId={selectedItemId}
         renderTrigger={renderTrigger}
         searchPlaceholder={translate('TEXT_SEARCH_MODEL')}

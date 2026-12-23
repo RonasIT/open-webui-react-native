@@ -1,10 +1,24 @@
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
 import dayjs, { Dayjs } from 'dayjs';
+import 'dayjs/locale/ar';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import { values } from 'lodash';
+import { LanguageCode } from '@open-webui-react-native/shared/utils/config';
 import { DateTimeFormat } from './enums';
 
 dayjs.extend(isSameOrAfter);
+
+const arabicLocale = dayjs.Ls[LanguageCode.ARABIC];
+
+// NOTE: dayjs/locale/ar treats 12 as AM; noon must be PM.
+if (arabicLocale) {
+  const localeWithFixedMeridiem = {
+    ...arabicLocale,
+    meridiem: (hour: number): string => (hour >= 12 ? 'م' : 'ص'),
+  };
+
+  dayjs.locale(LanguageCode.ARABIC, localeWithFixedMeridiem, true);
+}
 
 export function formatDateTime(
   rawDateTime: Dayjs | number | string,
@@ -21,8 +35,11 @@ export function formatDateTime(
     dateTime = dayjs(rawDateTime);
   }
 
+  // NOTE: Dates are localized only for Arabic; other languages keep English dayjs formatting.
+  const dayjsLocale = i18n.locale === LanguageCode.ARABIC ? LanguageCode.ARABIC : LanguageCode.ENGLISH;
+
   if ((values(DateTimeFormat) as Array<string>).includes(format)) {
-    return dateTime.format(format);
+    return dateTime.locale(dayjsLocale).format(format);
   } else {
     const now = dayjs();
 
@@ -41,20 +58,20 @@ export function formatDateTime(
             return i18n.t('SHARED.DATES.TEXT_YESTERDAY');
 
           case dateTime.isSameOrAfter(startOf7DaysAgo):
-            return i18n.t('SHARED.DATES.TEXT_LAST_DAYS', { days: 7 });
+            return i18n.t('SHARED.DATES.TEXT_LAST_DAYS', { days: 7, count: 7 });
 
           case dateTime.isSameOrAfter(startOf30DaysAgo):
-            return i18n.t('SHARED.DATES.TEXT_LAST_DAYS', { days: 30 });
+            return i18n.t('SHARED.DATES.TEXT_LAST_DAYS', { days: 30, count: 30 });
 
           default:
-            return dateTime.format('MMMM');
+            return dateTime.locale(dayjsLocale).format('MMMM');
         }
       }
 
       case 'relative-time': {
         const startOfToday = now.startOf('day');
         const startOfYesterday = startOfToday.subtract(1, 'day');
-        const timeString = dateTime.format('h:mm A');
+        const timeString = dateTime.locale(dayjsLocale).format('h:mm A');
 
         switch (true) {
           case dateTime.isSameOrAfter(startOfToday):
@@ -64,14 +81,14 @@ export function formatDateTime(
             return `${i18n.t('SHARED.DATES.TEXT_YESTERDAY_TIME', { time: timeString })}`;
 
           default:
-            return dateTime.format(DateTimeFormat.DATE_RELATIVE);
+            return dateTime.locale(dayjsLocale).format(DateTimeFormat.DATE_RELATIVE);
         }
       }
 
       case 'chat-relative-time': {
         const startOfToday = now.startOf('day');
         const startOfYesterday = startOfToday.subtract(1, 'day');
-        const timeString = dateTime.format('h:mm A');
+        const timeString = dateTime.locale(dayjsLocale).format('h:mm A');
 
         switch (true) {
           case dateTime.isSameOrAfter(startOfToday):
@@ -81,11 +98,11 @@ export function formatDateTime(
             return `${i18n.t('SHARED.DATES.TEXT_YESTERDAY_TIME', { time: timeString })}`;
 
           default:
-            return `${dateTime.format(DateTimeFormat.DATE_SLASH)} ${i18n.t('SHARED.DATES.TEXT_AT_TIME', { time: timeString })}`;
+            return `${dateTime.locale(dayjsLocale).format(DateTimeFormat.DATE_SLASH)} ${i18n.t('SHARED.DATES.TEXT_AT_TIME', { time: timeString })}`;
         }
       }
     }
   }
 
-  return dateTime.format(DateTimeFormat.DATE_SLASH);
+  return dateTime.locale(dayjsLocale).format(DateTimeFormat.DATE_SLASH);
 }

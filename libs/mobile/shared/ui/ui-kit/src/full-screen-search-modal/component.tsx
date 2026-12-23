@@ -1,19 +1,11 @@
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { FlashListRef } from '@shopify/flash-list';
 import { delay } from 'lodash-es';
-import {
-  ForwardedRef,
-  Fragment,
-  ReactElement,
-  useCallback,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from 'react';
-import { RefreshControlProps } from 'react-native';
+import { ForwardedRef, Fragment, ReactElement, useCallback, useImperativeHandle, useRef, useState } from 'react';
+import { RefreshControlProps, StyleProp, TextStyle } from 'react-native';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';
-// eslint-disable-next-line @nx/enforce-module-boundaries
+ 
 import { MockFolderItemIds } from '@open-webui-react-native/shared/data-access/api';
 import { isSearchMatch } from '@open-webui-react-native/shared/utils/strings';
 import { useDebouncedQuery } from '@open-webui-react-native/shared/utils/use-debounced-query';
@@ -44,6 +36,7 @@ export interface FullScreenSearchModalProps<Item extends FullScreenSearchListIte
   ref?: FullScreenSearchModalRef;
   // NOTE: Items look disabled but stay pressable, so onSelectItem can tell the user why (e.g. the offline toast).
   areItemsInactive?: boolean;
+  itemTextStyle?: StyleProp<TextStyle>;
 }
 
 export function FullScreenSearchModal<Item extends FullScreenSearchListItem>({
@@ -57,6 +50,7 @@ export function FullScreenSearchModal<Item extends FullScreenSearchListItem>({
   refreshControl,
   ref,
   areItemsInactive,
+  itemTextStyle,
 }: FullScreenSearchModalProps<Item>): ReactElement {
   const listRef = useRef<FlashListRef<Item>>(null);
   const bottomInset = useBottomInset();
@@ -131,6 +125,7 @@ export function FullScreenSearchModal<Item extends FullScreenSearchListItem>({
           containerClassName={cn(item.containerClassName, areItemsInactive && 'opacity-30')}
           iconClassName={item.iconClassName}
           textClassName={item.textClassName}
+          textStyle={itemTextStyle}
         />
       );
     },

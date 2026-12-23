@@ -3,6 +3,7 @@ import { LanguageCode } from '@open-webui-react-native/shared/utils/config';
 const latinPattern = /\p{Script=Latin}/gu;
 const cyrillicPattern = /\p{Script=Cyrillic}/gu;
 const cjkPattern = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
+const arabicPattern = /\p{Script=Arabic}/gu;
 const devanagariPattern = /\p{Script=Devanagari}/gu;
 const kanaPattern = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const minLetterCount = 20;
@@ -12,6 +13,7 @@ const languagePatterns: Partial<Record<string, RegExp>> = {
   [LanguageCode.RUSSIAN]: cyrillicPattern,
   [LanguageCode.CHINESE]: cjkPattern,
   [LanguageCode.JAPANESE]: cjkPattern,
+  [LanguageCode.ARABIC]: arabicPattern,
   [LanguageCode.HINDI]: devanagariPattern,
 };
 
@@ -26,22 +28,27 @@ const getDominantScriptLanguage = (text: string): LanguageCode | undefined => {
   const latinCount = countLetters(text, latinPattern);
   const cyrillicCount = countLetters(text, cyrillicPattern);
   const cjkCount = countLetters(text, cjkPattern);
+  const arabicCount = countLetters(text, arabicPattern);
   const devanagariCount = countLetters(text, devanagariPattern);
 
-  if (!latinCount && !cyrillicCount && !cjkCount && !devanagariCount) {
+  if (!latinCount && !cyrillicCount && !cjkCount && !arabicCount && !devanagariCount) {
     return undefined;
   }
 
-  if (devanagariCount > latinCount && devanagariCount > cyrillicCount && devanagariCount > cjkCount) {
+  if (devanagariCount > Math.max(latinCount, cyrillicCount, cjkCount, arabicCount)) {
     return LanguageCode.HINDI;
   }
 
-  if (latinCount >= cyrillicCount && latinCount >= cjkCount) {
+  if (latinCount >= cyrillicCount && latinCount >= cjkCount && latinCount >= arabicCount) {
     return LanguageCode.ENGLISH;
   }
 
-  if (cyrillicCount >= cjkCount) {
+  if (cyrillicCount >= cjkCount && cyrillicCount >= arabicCount) {
     return LanguageCode.RUSSIAN;
+  }
+
+  if (arabicCount >= cjkCount) {
+    return LanguageCode.ARABIC;
   }
 
   return kanaPattern.test(text) ? LanguageCode.JAPANESE : LanguageCode.CHINESE;

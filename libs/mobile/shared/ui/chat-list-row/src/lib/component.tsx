@@ -31,8 +31,6 @@ export function ChatListRow({
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
-    flexDirection: 'row',
-    alignItems: 'center',
   }));
 
   const handleLongPressIn = (): void => {
@@ -65,7 +63,7 @@ export function ChatListRow({
       delayLongPress={delayLongPress}
       {...restProps}>
       <View className='relative flex-row flex-1 items-center h-[28]'>
-        <Animated.View style={animatedStyle}>
+        <Animated.View className='flex-row items-center' style={animatedStyle}>
           <AppText numberOfLines={1} className='flex-1'>
             {title}
           </AppText>

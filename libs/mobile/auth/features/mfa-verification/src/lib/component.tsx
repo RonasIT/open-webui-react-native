@@ -5,6 +5,7 @@ import { ReactElement, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useMfaNavigation } from '@open-webui-react-native/mobile/auth/features/use-mfa-navigation';
 import { MfaLayout } from '@open-webui-react-native/mobile/auth/ui/mfa-layout';
+import { ltrLayoutTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppButton, FormFloatedLabelInput } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { VerifyMfaRequest, mfaApi, mfaState$ } from '@open-webui-react-native/shared/data-access/api';
 import { VerificationFormSchema } from './forms';
@@ -55,6 +56,7 @@ export function MfaVerification(): ReactElement {
         name='code'
         control={control}
         label={translate(isRecoveryCode ? 'TEXT_RECOVERY_CODE' : 'TEXT_AUTHENTICATOR_CODE')}
+        style={ltrLayoutTextStyle}
         keyboardType={isRecoveryCode ? 'default' : 'number-pad'}
         textContentType='oneTimeCode'
         autoComplete='one-time-code'
@@ -66,7 +68,8 @@ export function MfaVerification(): ReactElement {
         text={translate('BUTTON_CONTINUE')}
         disabled={!isValid}
         isLoading={isPending}
-        onPress={() => submit()} />
+        onPress={() => submit()}
+      />
       <AppButton
         text={translate(isRecoveryCode ? 'BUTTON_USE_AUTHENTICATOR_CODE' : 'BUTTON_USE_RECOVERY_CODE')}
         variant='ghost'

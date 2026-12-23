@@ -5,6 +5,7 @@ import { ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
 import { useMfaNavigation } from '@open-webui-react-native/mobile/auth/features/use-mfa-navigation';
 import { MfaLayout } from '@open-webui-react-native/mobile/auth/ui/mfa-layout';
+import { ltrLayoutTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppButton, FormFloatedLabelInput } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { RecoverMfaRequest, mfaApi, mfaState$ } from '@open-webui-react-native/shared/data-access/api';
 import { RecoveryFormSchema } from './forms';
@@ -41,6 +42,7 @@ export function MfaRecovery(): ReactElement {
         name='resetToken'
         control={control}
         label={translate('TEXT_RECOVERY_TOKEN')}
+        style={ltrLayoutTextStyle}
         autoCapitalize='none'
         autoCorrect={false}
         autoFocus
@@ -49,7 +51,8 @@ export function MfaRecovery(): ReactElement {
         text={translate('BUTTON_CONTINUE')}
         disabled={!isValid}
         isLoading={isPending}
-        onPress={() => submit()} />
+        onPress={() => submit()}
+      />
       <AppButton
         text={translate('BUTTON_BACK_TO_SIGN_IN')}
         variant='ghost'

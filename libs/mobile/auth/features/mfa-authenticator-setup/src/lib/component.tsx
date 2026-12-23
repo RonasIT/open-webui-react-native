@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form';
 import { SvgXml } from 'react-native-svg';
 import { useMfaNavigation } from '@open-webui-react-native/mobile/auth/features/use-mfa-navigation';
 import { MfaLayout } from '@open-webui-react-native/mobile/auth/ui/mfa-layout';
+import { ltrLayoutTextStyle, ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppButton,
   AppPressable,
@@ -73,7 +74,9 @@ export function MfaAuthenticatorSetup(): ReactElement {
               className='w-full gap-4'
               onPress={() => handleCopyKey(enrollment.manualKey)}
               hitSlop={8}>
-              <AppText className='text-md-sm sm:text-md text-center uppercase'>{enrollment.manualKey}</AppText>
+              <AppText style={ltrTextStyle} className='text-md-sm sm:text-md text-center uppercase'>
+                {enrollment.manualKey}
+              </AppText>
               <AppText className='text-sm-sm sm:text-sm text-text-secondary text-center'>
                 {translate('TEXT_TAP_TO_COPY_KEY')}
               </AppText>
@@ -101,6 +104,7 @@ export function MfaAuthenticatorSetup(): ReactElement {
         name='code'
         control={control}
         label={translate('TEXT_AUTHENTICATOR_CODE')}
+        style={ltrLayoutTextStyle}
         keyboardType='number-pad'
         textContentType='oneTimeCode'
         autoComplete='one-time-code'

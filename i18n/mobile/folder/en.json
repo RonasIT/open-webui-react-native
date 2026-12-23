@@ -27,7 +27,9 @@
       "TEXT_GROUPS": "Groups",
       "TEXT_USERS": "Users",
       "TEXT_NOBODY_TO_SHARE_WITH": "There is nobody left to share this folder with.",
-      "TEXT_SELECTED_COUNT": "{{groupsCount}} groups, {{usersCount}} users",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "{{count}} groups",
+      "TEXT_SELECTED_USERS": "{{count}} users",
       "BUTTON_ADD_SELECTED": "Add Selected"
     },
     "UPSERT_FOLDER_SHEET": {

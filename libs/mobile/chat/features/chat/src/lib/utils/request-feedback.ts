@@ -1,6 +1,6 @@
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
+import { alertService } from '@open-webui-react-native/shared/data-access/alert-service';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
-import { alertService } from '@open-webui-react-native/shared/utils/alert-service';
 import { storeReviewService } from '@open-webui-react-native/shared/utils/store-review-service';
 import { storeReviewConfig } from '../config';
 import { getNextOffsetWeeks } from './get-next-offset-weeks';
