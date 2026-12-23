@@ -61,7 +61,10 @@ export function CreateChat({
     onChatCreated(id);
   };
 
-  const { startChatCreation, isLoading: isCreating } = useCreateNewChat({ onSuccess: handleChatCreated });
+  const { startChatCreation, isLoading: isCreating } = useCreateNewChat({
+    onSuccess: handleChatCreated,
+    terminalId: selectedTerminalId,
+  });
 
   const { modelId, onSelectModel } = useSetSelectedModel();
   const [folderId, setFolderId] = useState<string | undefined>();

@@ -107,7 +107,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     fetchStatus,
   } = chatApi.useGet(chatId, { enabled: !isTemporaryChat });
   const { data: profile } = authApi.useGetProfile();
-  const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat });
+  const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat, terminalId: selectedTerminalId });
 
   // NOTE: Only the owner may post into a chat: the backend rejects a completion in somebody else's
   // chat with a 404 no matter what the shared folder grants, so a chat opened from a folder shared
@@ -121,7 +121,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     control: editMessageControl,
     saveMessage,
     sendEditedMessage,
-  } = useEditMessage({ chat, modelId: selectedModelId });
+  } = useEditMessage({ chat, modelId: selectedModelId, terminalId: selectedTerminalId });
 
   const {
     suggestingMessageId,
@@ -130,7 +130,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     control: suggestMessageControl,
     submitSuggestion,
     regenerateWithSuggestion,
-  } = useSuggestChange({ chat, modelId: selectedModelId });
+  } = useSuggestChange({ chat, modelId: selectedModelId, terminalId: selectedTerminalId });
 
   const history = chat?.chat.history;
   const messages = useMemo(() => (history ? createMessagesList(history, history.currentId) : []), [history]);
@@ -401,6 +401,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
             onFollowUpPress={handleFollowUpPress}
             isResponseGenerating={isResponseGenerating}
             canDeleteMessages={canDeleteMessages}
+            terminalId={selectedTerminalId}
           />
         </React.Suspense>
       )}

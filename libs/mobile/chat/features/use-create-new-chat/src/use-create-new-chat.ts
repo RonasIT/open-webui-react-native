@@ -24,9 +24,10 @@ import { socketService } from '@open-webui-react-native/shared/data-access/webso
 
 interface UseCreateNewChatArgs {
   onSuccess: (id: string) => void;
+  terminalId?: string;
 }
 
-export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof result {
+export function useCreateNewChat({ onSuccess, terminalId }: UseCreateNewChatArgs): typeof result {
   const socketSessionId = socketService.socketSessionId;
 
   const { mutate: completeChat, isPending: isChatCompleting } = chatApi.useCompleteChat();
@@ -104,6 +105,7 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
           sessionId: socketSessionId,
           model,
           generationOptions,
+          terminalId,
         }),
       );
 
@@ -139,6 +141,7 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
           sessionId: socketSessionId,
           model,
           generationOptions,
+          terminalId,
         });
 
         completeChat(completePayload);

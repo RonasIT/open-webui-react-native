@@ -44,6 +44,7 @@ interface ChatMessagesListProps {
   history?: ChatHistory;
   messages?: Array<Message>;
   editingMessageId?: string;
+  terminalId?: string;
 }
 
 export default function ChatMessagesList({
@@ -62,6 +63,7 @@ export default function ChatMessagesList({
   onFollowUpPress,
   isResponseGenerating,
   canDeleteMessages,
+  terminalId,
 }: ChatMessagesListProps): ReactElement {
   const listRef = useRef<FlashListRef<Message>>(null);
   const isScrollToBottomAvailable = useRef(false);
@@ -186,6 +188,7 @@ export default function ChatMessagesList({
       model: modelId,
       userMessage,
       assistantMessageId: messageId,
+      terminalId,
     });
     completeChat(completePayload);
   };
