@@ -43,7 +43,7 @@
       "PROFILE_AVATAR_SHEET": {
         "TEXT_TITLE": "प्रोफ़ाइल अवतार",
         "BUTTON_UPLOAD_PROFILE_IMAGE": "प्रोफ़ाइल चित्र अपलोड करें",
-        "BUTTON_RESTORE_DEFAULT_AVATAR": "डिफ़ॉल्ट अवतार वापस लाएँ",
+        "BUTTON_RESTORE_DEFAULT_AVATAR": "डिफ़ॉल्ट अवतार बहाल करें",
         "TEXT_IMAGE_TOO_LARGE": "यह चित्र बहुत बड़ा है. कृपया कोई छोटा चित्र चुनें",
         "TEXT_UPLOAD_FAILED": "चित्र प्रोसेस करना विफल रहा. कृपया कोई दूसरा चित्र आज़माएँ"
       },
