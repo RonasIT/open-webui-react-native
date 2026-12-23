@@ -52,9 +52,12 @@ export function CreateChat({
     resetAttachments,
   } = useAttachedFiles({ shouldUploadImages: !isTemporaryChat });
 
+  const [selectedTerminalId, setSelectedTerminalId] = useState<string>();
+
   const handleChatCreated = (id: string): void => {
     reset();
     resetAttachments();
+    setSelectedTerminalId(undefined);
     onChatCreated(id);
   };
 
@@ -128,6 +131,8 @@ export function CreateChat({
         attachedImages={attachedImages}
         onImageUploaded={handleImageUploaded}
         onDeleteImagePress={handleDeleteImage}
+        selectedTerminalId={selectedTerminalId}
+        onSelectTerminal={setSelectedTerminalId}
         onChatCreated={onChatCreated}
         modelId={modelId}
       />
