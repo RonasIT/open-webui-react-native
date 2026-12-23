@@ -63,7 +63,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "चित्र सहेज लिया गया",
       "TEXT_ERROR_DURING_SAVING": "चित्र सहेजते समय त्रुटि हुई",
       "TEXT_SETTINGS": "सेटिंग्स",
-      "TEXT_SETTINGS_MESSAGE": "सेटिंग्स से कैमरा पहुँच की अनुमति दें. सेटिंग्स > Open Web UI > फ़ोटो > सभी फ़ोटो"
+      "TEXT_SETTINGS_MESSAGE": "चित्र सहेजने के लिए तस्वीरें जोड़ने की अनुमति दें. सेटिंग्स > Open MobileUI > तस्वीरें > केवल तस्वीरें जोड़ें"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "{{fileName}} साझा करें",
