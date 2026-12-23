@@ -26,7 +26,7 @@ import { prepareSpeakableText } from './prepare-speakable-text';
 import { hasEnoughLettersForSpeechLanguage, resolveSpeechLanguage } from './resolve-speech-language';
 import { splitSpeechText } from './split-speech-text';
 
-const textBreakpoints = ['.', '!', '?', ',', ';', ':', '-'];
+const textBreakpoints = ['.', '।', '!', '?', ',', ';', ':', '-'];
 const fallbackLanguage = 'en-US';
 
 type SpeechQueueItem = {
