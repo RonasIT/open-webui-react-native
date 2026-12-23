@@ -121,7 +121,7 @@
       },
       "ARCHIVED_CHATS_ACTIONS_SHEET": {
         "TEXT_UNARCHIVE_CHATS": "सभी चैट संग्रह से निकालें?",
-        "TEXT_ARE_YOU_SURE": "क्या आप वाकई संग्रह की सभी चैट वापस लाना चाहते हैं?",
+        "TEXT_ARE_YOU_SURE": "क्या आप वाकई संग्रह की सभी चैट बहाल करना चाहते हैं?",
         "BUTTON_RESTORE_ALL_CHATS": "सभी चैट बहाल करें",
         "BUTTON_EXPORT_ALL_CHATS": "सभी चैट निर्यात करें"
       }
