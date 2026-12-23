@@ -141,8 +141,8 @@
       "TEXT_DELETE": "हटाएँ",
       "REGENERATE_MESSAGE_ACTION_SHEET": {
         "TEXT_SUGGEST_A_CHANGE": "बदलाव सुझाएँ",
-        "TEXT_TRY_AGAIN": "फिर से कोशिश करें",
-        "TEXT_ADD_DETAILS": "विवरण जोड़ें",
+        "TEXT_TRY_AGAIN": "फिर प्रयास करें",
+        "TEXT_ADD_DETAILS": "जानकारी जोड़ें",
         "TEXT_MORE_CONCISE": "अधिक संक्षिप्त"
       }
     },
