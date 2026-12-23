@@ -27,6 +27,8 @@
     },
     "FORM_CHAT_INPUT": {
       "TEXT_MODEL_NOT_SELECTED": "Model not selected",
+      "TEXT_TERMINAL": "Terminal",
+      "TEXT_MACHINE": "Machine",
       "ATTACHMENTS_ACTIONS_POPUP": {
         "TEXT_CAPTURE": "Capture",
         "TEXT_CHOOSE_FROM_GALLERY": "Choose from gallery",
@@ -47,6 +49,11 @@
         "TEXT_MODEL_CONTROLS": "Model controls",
         "TEXT_TOOLS": "Tools",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "Full access for tools",
+        "TEXT_CURRENT_TERMINAL": "Current terminal",
+        "TEXT_CHANGE_TERMINAL": "Change terminal",
+        "TEXT_CURRENT_MACHINE": "Current machine",
+        "TEXT_CHANGE_MACHINE": "Change machine",
+        "TEXT_TERMINAL_NOT_SET": "Not set",
         "BUTTON_CLOSE": "Close"
       },
       "TOOLS_SHEET": {
@@ -55,6 +62,16 @@
         "TEXT_NO_TOOLS_AVAILABLE": "No tools available",
         "TEXT_NOTHING_FOUND": "Nothing found",
         "TEXT_SIGN_IN_REQUIRED": "{{name}} — sign in on the web"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "Select terminal",
+        "TEXT_TITLE_MACHINE": "Select machine",
+        "TEXT_SEARCH_TERMINALS": "Search terminals",
+        "TEXT_SEARCH_MACHINES": "Search machines",
+        "TEXT_TERMINALS": "Terminals",
+        "TEXT_MACHINES": "Machines",
+        "TEXT_YOUR_DEVICES": "Your devices",
+        "TEXT_NOTHING_FOUND": "Nothing found"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "System Prompt",
