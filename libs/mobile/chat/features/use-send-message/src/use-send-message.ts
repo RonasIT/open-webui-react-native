@@ -102,7 +102,12 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
         const currentMessage =
           latestHistory?.currentId === history.currentId ? latestHistory.messages[history.currentId] : undefined;
         const isStopping =
-          queryClient.isMutating({ mutationKey: tasksApiConfig.getStopChatTasksMutationKey(chatId) }) > 0;
+          queryClient.isMutating({
+            mutationKey: tasksApiConfig.getStopChatTasksMutationKey(chatId),
+            predicate: (mutation) =>
+              (mutation.state.variables as { lastMessageId?: string } | undefined)?.lastMessageId ===
+              history.currentId,
+          }) > 0;
 
         // NOTE: Stop marks the pending reply done, or its stop request is still in flight; do not start it.
         if (!currentMessage || currentMessage.done || isStopping) {
