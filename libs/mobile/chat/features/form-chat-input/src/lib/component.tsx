@@ -21,10 +21,12 @@ import {
   ChatGenerationOption,
   chatSelectionState$,
   ChatResponse,
+  chatTerminalState$,
   filesApi,
   ProcessStatusResponse,
   getAvailableGenerationOptions,
   getChatSelectionForModel,
+  getSelectableTerminals,
   isFeaturePermitted,
   modelsApi,
   NEW_CHAT_SELECTION_KEY,
@@ -72,8 +74,6 @@ interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   attachedImages: Observable<Array<ImageData>>;
   onImageUploaded: (image: PickedImageData) => void;
   onDeleteImagePress: (fileName: string) => void;
-  selectedTerminalId?: string;
-  onSelectTerminal: (id?: string) => void;
   chat?: ChatResponse;
   modelId?: string;
   onChatCreated?: (id: string) => void;
@@ -81,6 +81,7 @@ interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   isSuggestionShown?: boolean;
   isResponseGenerating?: boolean;
   isMessageQueueEnabled?: boolean;
+  isTerminalLocked?: boolean;
   inputRerenderKey?: number;
 }
 
@@ -98,8 +99,6 @@ export function FormChatInput<T extends FieldValues>({
   attachedImages,
   onImageUploaded,
   onDeleteImagePress,
-  selectedTerminalId,
-  onSelectTerminal,
   chat,
   modelId,
   onChatCreated,
@@ -107,6 +106,7 @@ export function FormChatInput<T extends FieldValues>({
   isSuggestionShown,
   isResponseGenerating,
   isMessageQueueEnabled,
+  isTerminalLocked,
   inputRerenderKey,
   ...restProps
 }: FormChatInputProps<T>): ReactElement {
@@ -179,14 +179,14 @@ export function FormChatInput<T extends FieldValues>({
   const selectionKey = chat?.id ?? NEW_CHAT_SELECTION_KEY;
   const storedSelection = useSelector(chatSelectionState$[selectionKey]);
   const selection = getChatSelectionForModel(storedSelection, modelId);
+  const selectedTerminalId = useSelector(chatTerminalState$[selectionKey]);
 
   const model = models?.find(({ id }) => id === modelId);
 
-  // NOTE: With the flag off or after a failed request the Terminal is hidden, even with a list persisted earlier.
-  // As on the web, a row without an id is left out; one without a name gets the web's default and is searched by it.
-  const availableTerminals = (!isTerminalEnabled || isTerminalListFailed ? [] : (terminals ?? []))
-    .filter(({ id }) => id)
-    .map((terminal) => new Terminal({ ...terminal, name: terminal.name || terminalLabels.defaultName }));
+  // NOTE: As on the web, a row without a name gets the web's default and is searched by it.
+  const availableTerminals = getSelectableTerminals(terminals, isTerminalListFailed).map(
+    (terminal) => new Terminal({ ...terminal, name: terminal.name || terminalLabels.defaultName }),
+  );
   const selectedTerminal = availableTerminals.find(({ id }) => id === selectedTerminalId);
 
   const defaultToolIds = useMemo(
@@ -236,11 +236,6 @@ export function FormChatInput<T extends FieldValues>({
     }
     setIsMicrophonePreparing(true);
     await openVoiceModeModal({ chatId: chat?.id, modelId });
-
-    // NOTE: Voice mode creates the new chat itself, bypassing CreateChat's reset of the Terminal.
-    if (!chat) {
-      onSelectTerminal(undefined);
-    }
     setIsMicrophonePreparing(false);
   });
 
@@ -258,6 +253,14 @@ export function FormChatInput<T extends FieldValues>({
 
   const onApplyToolIds = (toolIds: Array<string>): void => {
     updateChatSelection(selectionKey, modelId, { toolIds });
+  };
+
+  const handleSelectTerminal = (id?: string): void => {
+    if (id) {
+      chatTerminalState$[selectionKey].set(id);
+    } else {
+      chatTerminalState$[selectionKey].delete();
+    }
   };
 
   const handleDictateModePress = withOfflineGuard(() => {
@@ -390,10 +393,10 @@ export function FormChatInput<T extends FieldValues>({
                     )}
                     {availableTerminals.length > 0 && (
                       <TerminalButton
-                        disabled={isLoading}
+                        disabled={isLoading || isTerminalLocked}
                         terminals={availableTerminals}
                         selectedTerminal={selectedTerminal}
-                        onSelectTerminal={onSelectTerminal}
+                        onSelectTerminal={handleSelectTerminal}
                       />
                     )}
                     <ChatSettingsSheet
@@ -403,7 +406,8 @@ export function FormChatInput<T extends FieldValues>({
                       onApplyToolIds={onApplyToolIds}
                       terminals={availableTerminals}
                       selectedTerminal={selectedTerminal}
-                      onSelectTerminal={onSelectTerminal}
+                      onSelectTerminal={handleSelectTerminal}
+                      isTerminalLocked={isTerminalLocked}
                       chat={chat}
                       model={model}
                       isToolPermissionsEnabled={config?.features.enableToolPermissions}
