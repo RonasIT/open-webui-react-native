@@ -6,6 +6,7 @@ import {
   getResponseStreamOutput,
   ResponseStreamEvent,
 } from '@open-webui-react-native/shared/data-access/websocket';
+import { clearChatGenerationAttempt } from '../chat-generation-attempts';
 import { getChatStreamBuffer, scheduleChatStreamFlush } from './chat-stream-buffers';
 
 // NOTE: Unlike `chat:completion` its payload is an *increment* — a Responses-API delta event — so the
@@ -19,6 +20,8 @@ export const handleResponseCompletionEvent = (socketResponse: ChatEventBase): vo
   if (!applyResponseStreamEvent(buffer.streamState, event)) {
     return;
   }
+
+  clearChatGenerationAttempt(chatId, messageId);
 
   // NOTE: Rebuilt on every event: while the model thinks, only the reasoning item in `output` changes.
   buffer.output = getResponseStreamOutput(buffer.streamState);

@@ -39,15 +39,19 @@ import {
 } from './models';
 import { chatService } from './service';
 import {
-  getSearchChatsQueryKey,
+  finishCurrentChatGenerationAttempt,
   finishMessageWithRequestError,
+  getSearchChatsQueryKey,
   handleChatSocketEvent,
   invalidateArchivedChatListQuery,
   invalidateSearchChatsQuery,
+  isCurrentChatGenerationAttempt,
   isTemporaryChatId,
   normalizeChatResponse,
   patchChatQueryData,
+  RequestErrorSource,
   resetChatStreamBuffer,
+  startChatGenerationAttempt,
 } from './utils';
 
 function useGetChatList(): UseInfiniteQueryResult<Array<ChatListItem>, AxiosError<ApiErrorData>> {
@@ -571,6 +575,7 @@ function useCreateNewChat(
 
 function useCompleteChat({
   onError,
+  onSettled,
   ...options
 }: UseMutationOptions<CompleteChatResponse, AxiosError<ApiErrorData>, CompleteChatRequest> = {}): UseMutationResult<
   CompleteChatResponse,
@@ -581,11 +586,16 @@ function useCompleteChat({
     // NOTE: Drop any streaming state left over from a previous (possibly interrupted) response
     // before a new one starts, otherwise its trailing text would prefix the next answer.
     mutationFn: (params) => {
+      startChatGenerationAttempt(params);
       resetChatStreamBuffer(params.chatId);
 
       return chatService.completeChat(params);
     },
     ...options,
+    onSettled: (data, error, variables, onMutateResult, context) => {
+      finishCurrentChatGenerationAttempt(variables);
+      onSettled?.(data, error, variables, onMutateResult, context);
+    },
     onError: (error, variables, onMutateResult, context) => {
       // NOTE: Open WebUI answers 400 when the completion model is missing. Refresh the cached
       // list so the header can drop that id. Other statuses leave the list alone.
@@ -593,7 +603,10 @@ function useCompleteChat({
         queryClient.invalidateQueries({ queryKey: modelsApiConfig.getModelsQueryKey });
       }
 
-      finishMessageWithRequestError(variables.chatId, variables.id, error);
+      if (isCurrentChatGenerationAttempt(variables)) {
+        finishMessageWithRequestError(variables.chatId, variables.id, error, RequestErrorSource.COMPLETION);
+      }
+
       onError?.(error, variables, onMutateResult, context);
     },
   });

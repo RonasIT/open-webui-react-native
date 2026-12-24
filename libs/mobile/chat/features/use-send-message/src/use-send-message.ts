@@ -11,6 +11,7 @@ import {
   patchChatQueryData,
   prepareCompleteChatPayload,
   prepareSendMessagePayload,
+  RequestErrorSource,
 } from '@open-webui-react-native/shared/data-access/api';
 import { AttachedListItem, ImageData } from '@open-webui-react-native/shared/data-access/common';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
@@ -30,7 +31,7 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
       patchChatQueryData(data.id, data);
     },
     onError: (error, data) => {
-      finishMessageWithRequestError(data.id!, data.chat!.history.currentId, error);
+      finishMessageWithRequestError(data.id!, data.chat!.history.currentId, error, RequestErrorSource.SAVE);
       // NOTE: The error patch refreshes the cache timestamp; invalidate without refetching so reopening the chat reloads the saved history.
       queryClient.invalidateQueries({ queryKey: chatQueriesKeys.get(data.id!).queryKey, refetchType: 'none' });
     },

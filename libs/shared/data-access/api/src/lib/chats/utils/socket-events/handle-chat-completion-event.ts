@@ -12,6 +12,7 @@ import { hapticFeedbackService } from '@open-webui-react-native/shared/utils/hap
 import { chatQueriesKeys } from '../../chat-queries-keys';
 import { ChatResponse } from '../../models';
 import { saveChatLocally } from '../../service';
+import { clearChatGenerationAttempt } from '../chat-generation-attempts';
 import { patchCompletedMessage } from '../patch-completed-message';
 import { isTemporaryChatId } from '../temporary-chat-id';
 import {
@@ -64,10 +65,12 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
   // the user's approval arrives exactly like that. Flushing on `output` too is what lets the UI see
   // it; keying the flush off `content` alone left such a snapshot stuck in the buffer.
   if (content || chatCompletionData.output) {
+    clearChatGenerationAttempt(chatId, messageId);
     scheduleChatStreamFlush(chatId);
   }
 
   if (chatCompletionData.done) {
+    clearChatGenerationAttempt(chatId, messageId);
     // NOTE: Apply the buffered content synchronously — a pending frame would otherwise land after
     // the buffer is dropped below, leaving the message rendered without its final text.
     flushChatStreamBuffer(chatId);

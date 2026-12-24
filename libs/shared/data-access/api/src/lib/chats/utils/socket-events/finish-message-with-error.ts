@@ -1,10 +1,13 @@
 import { AxiosError } from 'axios';
 import { ApiErrorData, getErrorMessage } from '@open-webui-react-native/shared/data-access/api-client';
+import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { ChatMessageError } from '@open-webui-react-native/shared/data-access/websocket';
 import { chatQueriesKeys } from '../../chat-queries-keys';
 import { Chat, ChatResponse } from '../../models';
+import { clearChatGenerationAttempt } from '../chat-generation-attempts';
 import { patchChatQueryData } from '../patch-get-chat-query';
+import { markRequestErrorSource, RequestErrorSource } from '../request-error-source';
 import { flushChatStreamBuffer, resetChatStreamBuffer } from './chat-stream-buffers';
 
 // NOTE: A failed turn may end without `done`; set it here and flush first to keep partial text.
@@ -21,6 +24,7 @@ export const finishMessageWithError = (
     return;
   }
 
+  clearChatGenerationAttempt(chatId, messageId);
   flushChatStreamBuffer(chatId, messageId);
 
   patchChatQueryData(chatId, {
@@ -43,20 +47,26 @@ export const finishMessageWithRequestError = (
   chatId: string,
   messageId: string,
   error: AxiosError<ApiErrorData>,
+  source: RequestErrorSource,
 ): void => {
-  const cachedMessage = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey)?.chat.history
-    .messages[messageId];
+  const target = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey)?.chat.history.messages[
+    messageId
+  ];
 
-  // NOTE: A lost HTTP response may follow a reply already completed over the socket; do not mark it failed.
-  if (cachedMessage?.done) {
+  // NOTE: Do not overwrite a message that was removed, already failed, or finished before a save error arrived.
+  if (
+    !target ||
+    target.role !== Role.ASSISTANT ||
+    target.error ||
+    (source === RequestErrorSource.SAVE && target.done)
+  ) {
     return;
   }
 
-  finishMessageWithError(
-    chatId,
-    messageId,
-    new ChatMessageError({
-      content: getErrorMessage(error.response?.data, error.response?.status),
-    }),
-  );
+  const requestError = new ChatMessageError({
+    content: getErrorMessage(error.response?.data, error.response?.status),
+  });
+
+  markRequestErrorSource(requestError, source);
+  finishMessageWithError(chatId, messageId, requestError);
 };

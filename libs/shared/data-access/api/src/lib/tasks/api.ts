@@ -1,7 +1,7 @@
 import { useMutation, UseMutationOptions, UseMutationResult } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
-import { cancelElicitationsForChat, Chat, patchChatQueryData } from '../chats';
+import { cancelElicitationsForChat, Chat, clearChatGenerationAttempt, patchChatQueryData } from '../chats';
 import { StopTaskResponse } from './models';
 import { tasksService } from './service';
 
@@ -38,6 +38,7 @@ function useStopChatTasks(
     // server is waiting on would otherwise stay open after the person stopped the reply.
     onMutate: (variables, context) => {
       cancelElicitationsForChat(variables.chatId);
+      clearChatGenerationAttempt(variables.chatId, variables.lastMessageId);
 
       return props?.onMutate?.(variables, context);
     },

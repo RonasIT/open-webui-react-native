@@ -29,6 +29,8 @@ export * from './normalize-chat-response';
 export * from './delete-message-from-history';
 export * from './get-available-generation-options';
 export * from './resolve-default-generation-options';
+export * from './request-error-source';
+export * from './chat-generation-attempts';
 export * from './details-edit-markers';
 export * from './background-request';
 export * from './elicitation';
