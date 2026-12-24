@@ -23,8 +23,8 @@ import {
 } from './chat-stream-buffers';
 import {
   finishMessageWithError,
-  isSupersededCompletionRequestError,
   markChatResponseStreaming,
+  shouldIgnoreChatSocketEvent,
 } from './finish-message-with-error';
 
 // NOTE: `chat:completion` always carries a *snapshot* of the response so far, so its payload
@@ -34,7 +34,7 @@ import {
 export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): Promise<void> => {
   const { chatId, messageId } = socketResponse;
 
-  if (isSupersededCompletionRequestError(chatId, messageId)) {
+  if (shouldIgnoreChatSocketEvent(chatId, messageId)) {
     return;
   }
 

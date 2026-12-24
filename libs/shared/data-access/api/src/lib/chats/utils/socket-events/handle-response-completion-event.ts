@@ -7,7 +7,7 @@ import {
   ResponseStreamEvent,
 } from '@open-webui-react-native/shared/data-access/websocket';
 import { getChatStreamBuffer, scheduleChatStreamFlush } from './chat-stream-buffers';
-import { isSupersededCompletionRequestError, markChatResponseStreaming } from './finish-message-with-error';
+import { markChatResponseStreaming, shouldIgnoreChatSocketEvent } from './finish-message-with-error';
 
 // NOTE: Unlike `chat:completion` its payload is an *increment* — a Responses-API delta event — so the
 // text is accumulated rather than replaced. The terminal `done` signal still arrives via
@@ -15,7 +15,7 @@ import { isSupersededCompletionRequestError, markChatResponseStreaming } from '.
 export const handleResponseCompletionEvent = (socketResponse: ChatEventBase): void => {
   const { chatId, messageId } = socketResponse;
 
-  if (isSupersededCompletionRequestError(chatId, messageId)) {
+  if (shouldIgnoreChatSocketEvent(chatId, messageId)) {
     return;
   }
 

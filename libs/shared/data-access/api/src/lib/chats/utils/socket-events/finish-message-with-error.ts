@@ -93,14 +93,20 @@ export const finishFailedChatSave = (
   queryClient.invalidateQueries({ queryKey: chatQueriesKeys.get(chatId).queryKey, refetchType: 'none' });
 };
 
-export const isSupersededCompletionRequestError = (chatId: string, messageId: string): boolean => {
+export const shouldIgnoreChatSocketEvent = (chatId: string, messageId: string): boolean => {
   const cachedChat = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey);
+
+  if (!cachedChat) {
+    return false;
+  }
+
+  if (!cachedChat.chat.history.messages[messageId]) {
+    return true;
+  }
 
   // NOTE: A late stream for a failed turn must not revive it or switch the buffer after the next turn started.
   return Boolean(
-    cachedChat &&
-      cachedChat.chat.history.currentId !== messageId &&
-      isCompletionRequestErrorSource(chatId, messageId),
+    cachedChat.chat.history.currentId !== messageId && isCompletionRequestErrorSource(chatId, messageId),
   );
 };
 
