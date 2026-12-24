@@ -203,7 +203,9 @@ export function prepareCompleteChatPayload({
 
   // NOTE: Read from the chat's state like the tools, so that no completion entry point can leave the Terminal out.
   const terminalId = chatTerminalState$[chatId].peek();
-  const terminalsState = queryClient.getQueryState<Array<Terminal>>(terminalsApiConfig.getTerminalsQueryKey);
+  const terminalsState = queryClient.getQueryState<Array<Terminal>>(
+    terminalsApiConfig.getTerminalsQueryKey(configuration?.version),
+  );
   // NOTE: Only the Terminal the chat input shows: one dropped from the list or a failed list would be sent unseen,
   // and the server answers 503 to a Terminal the person lost access to.
   const isTerminalSelectable = getSelectableTerminals(terminalsState?.data, terminalsState?.status === 'error').some(
