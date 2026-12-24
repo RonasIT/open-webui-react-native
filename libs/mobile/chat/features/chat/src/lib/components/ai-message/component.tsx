@@ -139,7 +139,9 @@ export function ChatAiMessage({
   return (
     <View>
       <View className='flex-row justify-between'>
-        <AppText style={ltrTextStyle} className='text-sm-sm sm:text-sm font-medium'>{displayModelName}</AppText>
+        <AppText style={ltrTextStyle} className='text-sm-sm sm:text-sm font-medium'>
+          {displayModelName}
+        </AppText>
         <AppText className='text-sm-sm sm:text-sm text-text-secondary'>
           {formatDateTime(timestamp, 'chat-relative-time')}
         </AppText>

@@ -30,6 +30,7 @@ import {
   ChatGenerationOption,
   chatQueriesKeys,
   chatQueueState$,
+  chatTerminalState$,
   leaveElicitationChat,
   createMessagesList,
   getPendingToolCall,
@@ -78,7 +79,6 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const [isChatVisible, setIsChatVisible] = useState(false);
   const [activeInputMode, setActiveInputMode] = useState<ActiveInputMode | null>(null);
   const [inputRerenderKey, setInputRerenderKey] = useState(0);
-  const [selectedTerminalId, setSelectedTerminalId] = useState<string>();
 
   const isTemporaryChat = isTemporaryChatId(chatId);
 
@@ -134,7 +134,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   // spinner, the Stop button and the composer unless excluded here: a turn paused on tool approval
   // (the backend is waiting for the user), and a failed turn — the backend persists the error on the
   // message but never sets `done`, so reopening the chat brings the stuck state right back.
-  const isAwaitingToolApproval = Boolean(getPendingToolCall(currentMessage));
+  const pendingToolCall = getPendingToolCall(currentMessage);
+  const isAwaitingToolApproval = Boolean(pendingToolCall);
 
   const hasFailed = Boolean(currentMessage?.error?.content);
   const isAssistantMessage = currentMessage?.role === Role.ASSISTANT;
@@ -146,6 +147,9 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   // the user can keep typing and submit the next message immediately (queued via `queuedMessages`). The
   // Stop button (isResponseGenerating prop below) still renders regardless, alongside the send button.
   const isComposerBlockedByGeneration = isResponseGenerating && !isMessageQueueEnabled;
+  // NOTE: A queued message waits for this reply and leaves with the Terminal shown, so, as on the web, it is locked
+  // until the reply is done or fails, except while the model asks the person a question (`ask_user`).
+  const isTerminalLocked = isAssistantMessage && !currentMessage.done && !hasFailed && !pendingToolCall?.isAskUser;
 
   const firstMessageGeneratedRef = useRef(false);
 
@@ -193,6 +197,15 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
 
   // NOTE: Pushed screens keep the chat mounted, so reading aloud stops on blur too
   useFocusEffect(useCallback(() => () => void speechStreamingService.stopContentSpeaking(), [chatId]));
+
+  // NOTE: The server does not keep the Terminal with the chat, so a reopened chat starts without one. On unmount, not
+  // on blur: a pushed screen keeps the chat open.
+  useEffect(
+    () => () => {
+      chatTerminalState$[chatId].delete();
+    },
+    [chatId],
+  );
 
   const { control, handleSubmit, reset } = useForm<FormValues<FormChatInputSchema>>({
     defaultValues: {
@@ -450,9 +463,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
               modelId={selectedModelId}
               isResponseGenerating={isResponseGenerating}
               isMessageQueueEnabled={isMessageQueueEnabled}
+              isTerminalLocked={isTerminalLocked}
               inputRerenderKey={inputRerenderKey}
-              selectedTerminalId={selectedTerminalId}
-              onSelectTerminal={setSelectedTerminalId}
               chat={chat}
             />
           )}

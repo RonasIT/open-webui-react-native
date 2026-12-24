@@ -41,7 +41,9 @@ export function AttachedItem({
         <Icon name={iconName} className={cn('me-16', hasError ? 'color-status-danger' : 'color-text-primary')} />
       )}
       <View className='flex-1 flex-col justify-between'>
-        <AppText style={titleStyle} className='text-md-sm sm:text-md'>{title}</AppText>
+        <AppText style={titleStyle} className='text-md-sm sm:text-md'>
+          {title}
+        </AppText>
         <AppText className={cn('text-sm-sm sm:text-sm', hasError ? 'text-status-danger' : 'text-text-secondary')}>
           {subTitle}
         </AppText>

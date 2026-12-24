@@ -34,7 +34,9 @@ export function ListItem({
       <View className={cn('flex-row gap-16 items-center py-16 rounded-xl flex-1', containerClassName)}>
         <View className='flex-1 gap-16 flex-row items-center '>
           <Icon name={iconName || (isDarkColorScheme ? 'logoSmallDark' : 'logoSmallLight')} className={iconClassName} />
-          <AppText style={textStyle} className={cn('text-md-sm sm:text-md flex-1', textClassName)}>{name}</AppText>
+          <AppText style={textStyle} className={cn('text-md-sm sm:text-md flex-1', textClassName)}>
+            {name}
+          </AppText>
         </View>
         {!!isSelected && <Icon name='checkedSmall' />}
       </View>

@@ -32,7 +32,9 @@ export const FileInfoModal = ({ file, ...modalProps }: FileInfoModalProps): Reac
   return (
     <AppModal {...modalProps} onModalShow={() => setShouldFetchContent(true)}>
       <View className='gap-4'>
-        <AppText style={ltrTextStyle} className='font-medium text-lg-sm sm:text-lg'>{file.filename}</AppText>
+        <AppText style={ltrTextStyle} className='font-medium text-lg-sm sm:text-lg'>
+          {file.filename}
+        </AppText>
         <AppText className='text-text-secondary'>{prepareFileInfo(file, content)}</AppText>
         <View className='flex-row gap-4'>
           <Icon

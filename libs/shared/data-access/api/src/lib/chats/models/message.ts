@@ -1,20 +1,13 @@
 import { BaseEntity } from '@ronas-it/rtkq-entity-api';
 import { Expose, Transform, Type } from 'class-transformer';
-import {
-  AttachedChat,
-  AttachedFile,
-  AttachedImage,
-  AttachedKnowledgeCollection,
-  AttachedWebpage,
-  FileType,
-  MessageSource,
-  Role,
-} from '@open-webui-react-native/shared/data-access/common';
+import { MessageSource, Role } from '@open-webui-react-native/shared/data-access/common';
 import {
   ChatCompletionOutputItem,
   ChatMessageError,
   ChatStatusData,
 } from '@open-webui-react-native/shared/data-access/websocket';
+import { MessageFile } from '../types';
+import { transformMessageFiles } from '../utils/transform-message-files';
 
 export class Message extends BaseEntity<string> {
   @Expose({ name: 'user_id' })
@@ -61,20 +54,8 @@ export class Message extends BaseEntity<string> {
   public meta?: Record<string, any>;
 
   @Expose()
-  @Type(() => AttachedFile, {
-    discriminator: {
-      property: 'type',
-      subTypes: [
-        { value: AttachedFile, name: FileType.FILE },
-        { value: AttachedImage, name: FileType.IMAGE },
-        { value: AttachedKnowledgeCollection, name: FileType.COLLECTION },
-        { value: AttachedChat, name: FileType.CHAT },
-        { value: AttachedWebpage, name: FileType.TEXT },
-      ],
-    },
-    keepDiscriminatorProperty: true,
-  })
-  public files?: Array<AttachedFile | AttachedImage | AttachedKnowledgeCollection | AttachedChat | AttachedWebpage>;
+  @Transform(transformMessageFiles)
+  public files?: Array<MessageFile>;
 
   @Expose()
   @Type(() => MessageSource)

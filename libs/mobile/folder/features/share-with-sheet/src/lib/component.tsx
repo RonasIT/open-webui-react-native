@@ -72,9 +72,7 @@ export function ShareWithSheet({ onAdd, ref, ...props }: ShareWithSheetProps): R
 
   // NOTE: Groups come unpaginated, so they are filtered by the query locally; users are searched by the backend.
   const availableGroups = canShareWithGroups
-    ? (groups ?? []).filter(
-        (group) => !hasGrant(PrincipalType.GROUP, group.id) && isSearchMatch(group.name, query),
-      )
+    ? (groups ?? []).filter((group) => !hasGrant(PrincipalType.GROUP, group.id) && isSearchMatch(group.name, query))
     : [];
   const availableUsers = canShareWithUsers
     ? (users ?? []).filter((user) => !hasGrant(PrincipalType.USER, user.id) && user.id !== profile?.id)

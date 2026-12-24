@@ -37,6 +37,7 @@ export interface ChatSettingsSheetProps {
   terminals: Array<Terminal>;
   selectedTerminal?: Terminal;
   onSelectTerminal: (id?: string) => void;
+  isTerminalLocked?: boolean;
   chat?: ChatResponse;
   model?: AIModel;
   disabled?: boolean;
@@ -50,6 +51,7 @@ export function ChatSettingsSheet({
   terminals,
   selectedTerminal,
   onSelectTerminal,
+  isTerminalLocked,
   chat,
   model,
   disabled,
@@ -166,6 +168,7 @@ export function ChatSettingsSheet({
                   <ActionSheetItem
                     title={selectedTerminal ? terminalLabels.changeLabel : terminalLabels.sheetTitle}
                     iconName='monitorChange'
+                    disabled={isTerminalLocked}
                     onPress={handleTerminalRowPress}
                   />
                 </Fragment>

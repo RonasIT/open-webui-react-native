@@ -8,6 +8,7 @@ import {
   ChatResponse,
   chatSelectionState$,
   chatSystemPromptState$,
+  chatTerminalState$,
   createMessagesList,
   createTemporaryChatId,
   isTemporaryChatEnforced,
@@ -53,16 +54,21 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
       systemPrompt: chatSystemPromptState$[NEW_CHAT_SYSTEM_PROMPT_KEY].peek(),
     });
 
-    // NOTE: The tools and generation options were picked on the create-chat screen, before a chat id
-    // existed, so the selection is parked under a placeholder key. Move it onto the real id —
-    // otherwise the chat screen falls back to the defaults and every later message in the chat
-    // silently drops the user's choice.
+    // NOTE: The tools, generation options and Terminal picked before the chat existed wait under a placeholder key.
+    // Move them onto the real id before the first request: it reads the selection by that id, as every later one does.
     const adoptNewChat = (chatId: string): void => {
       const pendingSelection = chatSelectionState$[NEW_CHAT_SELECTION_KEY].peek();
 
       if (pendingSelection) {
         chatSelectionState$[chatId].set(pendingSelection);
         chatSelectionState$[NEW_CHAT_SELECTION_KEY].delete();
+      }
+
+      const pendingTerminalId = chatTerminalState$[NEW_CHAT_SELECTION_KEY].peek();
+
+      if (pendingTerminalId) {
+        chatTerminalState$[chatId].set(pendingTerminalId);
+        chatTerminalState$[NEW_CHAT_SELECTION_KEY].delete();
       }
 
       // NOTE: The reply's questions can arrive before the chat screen takes focus and marks itself open.

@@ -30,7 +30,9 @@ export const SourceCitationModal = ({ citation, ...modalProps }: SourceCitationM
         <AppText className='font-medium text-lg-sm sm:text-lg'>{translate('TEXT_CITATION')}</AppText>
         <View className='gap-4'>
           <AppText className='font-medium text-md-sm sm:text-md'>{translate('TEXT_SOURCE')}</AppText>
-          <AppText style={ltrTextStyle} className='text-md-sm sm:text-md'>{citation.source.name}</AppText>
+          <AppText style={ltrTextStyle} className='text-md-sm sm:text-md'>
+            {citation.source.name}
+          </AppText>
         </View>
         {relevancePercentage && (
           <View className='gap-4'>

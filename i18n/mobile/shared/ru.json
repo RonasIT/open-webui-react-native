@@ -64,7 +64,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "Изображение успешно сохранено",
       "TEXT_ERROR_DURING_SAVING": "Произошла ошибка при сохранении изображения",
       "TEXT_SETTINGS": "Настройки",
-      "TEXT_SETTINGS_MESSAGE": "Разрешите доступ к фото в настройках. Settings > Open Web UI > Photos > All Photos"
+      "TEXT_SETTINGS_MESSAGE": "Чтобы сохранять изображения, разрешите приложению добавлять фото. Настройки > Open MobileUI > Фото > Только добавление фото"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "Поделиться {{fileName}}",

@@ -9,6 +9,9 @@ import { splitStaleModelControlChoices } from '../../ai-models/utils/split-stale
 import { appConfigurationApiConfig } from '../../app-configuration/config';
 import { Configuration } from '../../app-configuration/models';
 import { isServerVersionAtLeast } from '../../app-configuration/utils/is-server-version-at-least';
+import { terminalsApiConfig } from '../../terminals/config';
+import { Terminal } from '../../terminals/models';
+import { getSelectableTerminals } from '../../terminals/utils/get-selectable-terminals';
 import { toolsApiConfig } from '../../tools/config';
 import { Tool } from '../../tools/models';
 import { usersApiConfig } from '../../users/config';
@@ -25,7 +28,7 @@ import {
   Features,
   Message,
 } from '../models';
-import { chatSelectionState$, getChatSelectionForModel, toolApprovalState$ } from '../state';
+import { chatSelectionState$, chatTerminalState$, getChatSelectionForModel, toolApprovalState$ } from '../state';
 import { getAvailableGenerationOptions } from './get-available-generation-options';
 import { getCompletionFiles } from './get-completion-files';
 import { removeStaleModelControlChoices } from './remove-stale-model-control-choices';
@@ -204,6 +207,21 @@ export function prepareCompleteChatPayload({
   const historyMessagesCount = Object.keys(chatResponse?.chat.history.messages ?? {}).length;
   const isFirstExchange = historyMessagesCount > 0 && historyMessagesCount <= 2;
 
+  // NOTE: Read from the chat's state like the tools, so that no completion entry point can leave the Terminal out.
+  const terminalId = chatTerminalState$[chatId].peek();
+  const terminalsState = queryClient.getQueryState<Array<Terminal>>(
+    terminalsApiConfig.getTerminalsQueryKey(configuration?.version),
+  );
+  // NOTE: Only the Terminal the chat input shows: one dropped from the list or a failed list would be sent unseen,
+  // and the server answers 503 to a Terminal the person lost access to.
+  const isTerminalSelectable = getSelectableTerminals(terminalsState?.data, terminalsState?.status === 'error').some(
+    ({ id }) => id === terminalId,
+  );
+  const chatTerminalId = isTerminalSelectable ? terminalId : undefined;
+  // NOTE: Open WebUI 0.12.0–0.13.4 reads `terminal_id`, 0.13.5+ `machine_id` (the old name is only a fallback there);
+  // remove with 0.13.4 support.
+  const isMachineServer = isServerVersionAtLeast('0.13.5');
+
   const request = new CompleteChatRequest({
     backgroundTasks: new BackgroundTasks({
       followUpGeneration: true,
@@ -222,6 +240,8 @@ export function prepareCompleteChatPayload({
     }),
     params,
     toolIds: resolvedToolIds.length > 0 ? resolvedToolIds : undefined,
+    terminalId: isMachineServer ? undefined : chatTerminalId,
+    machineId: isMachineServer ? chatTerminalId : undefined,
     stream: true,
     model,
     messages: prepareChatMessages(),
