@@ -67,7 +67,7 @@ export class Message extends BaseEntity<string> {
   // NOTE: The backend persists a failed turn's error on the message itself, so it survives a reload.
   @Expose()
   @Type(() => ChatMessageError)
-  public error?: ChatMessageError;
+  public error?: ChatMessageError | null;
 
   // We need this field to keep track of the chat status via socket events
   @Expose()

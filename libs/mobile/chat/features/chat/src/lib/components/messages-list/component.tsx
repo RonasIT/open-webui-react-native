@@ -13,11 +13,10 @@ import { useSetSelectedModel } from '@open-webui-react-native/mobile/shared/feat
 import { AppFlashList, AppKeyboardChatScrollView, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { ChatScreenParams } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import {
-  Chat,
   chatApi,
   History as ChatHistory,
   Message,
-  patchChatQueryData,
+  prepareChatMessageForContinue,
   prepareCompleteChatPayload,
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
@@ -160,17 +159,7 @@ export default function ChatMessagesList({
   const handleContinueResponsePress = (messageId: string): void => {
     if (!modelId) return;
 
-    patchChatQueryData(chatId, {
-      chat: {
-        history: {
-          messages: {
-            [messageId]: {
-              done: false,
-            },
-          },
-        },
-      } as Chat,
-    });
+    prepareChatMessageForContinue(chatId, messageId);
 
     // NOTE: The backend links the (existing) assistant message's parentId from `user_message`.
     // Passing the parent user turn + `assistantMessageId` keeps that link intact — otherwise the

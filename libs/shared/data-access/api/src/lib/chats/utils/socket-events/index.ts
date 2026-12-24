@@ -1,3 +1,4 @@
+export * from './finish-message-with-error';
 export * from './handle-chat-title-event';
 export * from './handle-chat-completion-event';
 export * from './handle-response-completion-event';

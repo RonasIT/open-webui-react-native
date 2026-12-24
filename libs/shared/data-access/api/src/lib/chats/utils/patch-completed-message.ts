@@ -1,7 +1,12 @@
 import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { Chat, ChatResponse, History, Message } from '../models';
+import { clearRequestErrorSource, isCompletionRequestError } from './request-error-source';
 
-export function patchCompletedMessage(oldData: ChatResponse | undefined, messageId: string): ChatResponse | undefined {
+export function patchCompletedMessage(
+  oldData: ChatResponse | undefined,
+  chatId: string,
+  messageId: string,
+): ChatResponse | undefined {
   if (!oldData) {
     return oldData;
   }
@@ -13,7 +18,17 @@ export function patchCompletedMessage(oldData: ChatResponse | undefined, message
     return oldData;
   }
 
-  const updatedLastMessage = new Message({ ...lastMessage, done: true });
+  const isCompletionError = isCompletionRequestError(chatId, messageId, lastMessage.error);
+
+  if (isCompletionError) {
+    clearRequestErrorSource(chatId, messageId);
+  }
+
+  const updatedLastMessage = new Message({
+    ...lastMessage,
+    done: true,
+    error: isCompletionError ? null : lastMessage.error,
+  });
 
   // NOTE: Real instances, not spreads: the caller runs `instanceToPlain` on the result to save it locally, and a
   // plain object keeps camelCase keys and Dayjs dates that the local save cannot store. `lastAssistantMessage`

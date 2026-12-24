@@ -12,6 +12,7 @@ import { hapticFeedbackService } from '@open-webui-react-native/shared/utils/hap
 import { chatQueriesKeys } from '../../chat-queries-keys';
 import { ChatResponse } from '../../models';
 import { saveChatLocally } from '../../service';
+import { clearChatGenerationAttempt } from '../chat-generation-attempts';
 import { patchCompletedMessage } from '../patch-completed-message';
 import { isTemporaryChatId } from '../temporary-chat-id';
 import {
@@ -20,7 +21,11 @@ import {
   resetChatStreamBuffer,
   scheduleChatStreamFlush,
 } from './chat-stream-buffers';
-import { finishMessageWithError } from './finish-message-with-error';
+import {
+  finishMessageWithError,
+  markChatResponseStreaming,
+  shouldIgnoreChatSocketEvent,
+} from './finish-message-with-error';
 
 // NOTE: `chat:completion` always carries a *snapshot* of the response so far, so its payload
 // replaces the buffered content rather than being appended to it. The text streams as deltas via
@@ -28,6 +33,10 @@ import { finishMessageWithError } from './finish-message-with-error';
 // Both remain authoritative, which is why a snapshot also re-seeds the delta accumulator.
 export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): Promise<void> => {
   const { chatId, messageId } = socketResponse;
+
+  if (shouldIgnoreChatSocketEvent(chatId, messageId)) {
+    return;
+  }
 
   const chatCompletionData = plainToInstance(ChatCompletionChunk, socketResponse.data.data);
 
@@ -64,16 +73,22 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
   // the user's approval arrives exactly like that. Flushing on `output` too is what lets the UI see
   // it; keying the flush off `content` alone left such a snapshot stuck in the buffer.
   if (content || chatCompletionData.output) {
+    if (!chatCompletionData.done && (content || chatCompletionData.output?.length)) {
+      markChatResponseStreaming(chatId, messageId);
+    }
+
     scheduleChatStreamFlush(chatId);
   }
 
   if (chatCompletionData.done) {
+    clearChatGenerationAttempt(chatId, messageId);
     // NOTE: Apply the buffered content synchronously — a pending frame would otherwise land after
     // the buffer is dropped below, leaving the message rendered without its final text.
     flushChatStreamBuffer(chatId);
 
     const patched = patchCompletedMessage(
       queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey),
+      chatId,
       messageId,
     );
 

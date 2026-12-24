@@ -26,6 +26,7 @@ import { foldersApiConfig } from '../folders';
 import { archivedChatListQueryKey } from './archived-chat-list-query-keys';
 import { chatQueriesKeys, isChatByIdQuery } from './chat-queries-keys';
 import { chatServiceConfig } from './configs';
+import { RequestErrorSource } from './enums';
 import {
   ChatListItem,
   ChatResponse,
@@ -39,14 +40,18 @@ import {
 } from './models';
 import { chatService } from './service';
 import {
+  finishCurrentChatGenerationAttempt,
+  finishMessageWithRequestError,
   getSearchChatsQueryKey,
   handleChatSocketEvent,
   invalidateArchivedChatListQuery,
   invalidateSearchChatsQuery,
+  isCurrentChatGenerationAttempt,
   isTemporaryChatId,
   normalizeChatResponse,
   patchChatQueryData,
   resetChatStreamBuffer,
+  startChatGenerationAttempt,
 } from './utils';
 
 function useGetChatList(): UseInfiniteQueryResult<Array<ChatListItem>, AxiosError<ApiErrorData>> {
@@ -570,26 +575,36 @@ function useCreateNewChat(
 
 function useCompleteChat({
   onError,
+  onSettled,
   ...options
-}: UseMutationOptions<CompleteChatResponse, AxiosError, CompleteChatRequest> = {}): UseMutationResult<
+}: UseMutationOptions<CompleteChatResponse, AxiosError<ApiErrorData>, CompleteChatRequest> = {}): UseMutationResult<
   CompleteChatResponse,
-  AxiosError,
+  AxiosError<ApiErrorData>,
   CompleteChatRequest
 > {
   return useMutation({
     // NOTE: Drop any streaming state left over from a previous (possibly interrupted) response
     // before a new one starts, otherwise its trailing text would prefix the next answer.
     mutationFn: (params) => {
+      startChatGenerationAttempt(params);
       resetChatStreamBuffer(params.chatId);
 
       return chatService.completeChat(params);
     },
     ...options,
+    onSettled: (data, error, variables, onMutateResult, context) => {
+      finishCurrentChatGenerationAttempt(variables);
+      onSettled?.(data, error, variables, onMutateResult, context);
+    },
     onError: (error, variables, onMutateResult, context) => {
       // NOTE: Open WebUI answers 400 when the completion model is missing. Refresh the cached
       // list so the header can drop that id. Other statuses leave the list alone.
       if (error.response?.status === HttpStatusCode.BadRequest) {
         queryClient.invalidateQueries({ queryKey: modelsApiConfig.getModelsQueryKey });
+      }
+
+      if (isCurrentChatGenerationAttempt(variables)) {
+        finishMessageWithRequestError(variables.chatId, variables.id, error, RequestErrorSource.COMPLETION);
       }
 
       onError?.(error, variables, onMutateResult, context);

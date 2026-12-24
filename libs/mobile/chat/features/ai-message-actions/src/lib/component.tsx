@@ -14,6 +14,7 @@ import {
 import { ActionsBottomSheet, ActionSheetItemProps } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import {
   isFeaturePermitted,
+  isSaveRequestError,
   Message,
   replaceDetailsWithMarkers,
 } from '@open-webui-react-native/shared/data-access/api';
@@ -153,7 +154,7 @@ export function AiMessageActions({
       title: translate('TEXT_CONTINUE_RESPONSE'),
       iconName: 'play',
       onPress: withOfflineGuard(handleContinueResponsePress),
-      disabled: isChangeDisabled,
+      disabled: isChangeDisabled || isSaveRequestError(chatId, message.id, message.error),
       isInactive: isOfflineMode,
     },
     {

@@ -5,6 +5,7 @@ import {
   ChatResponse,
   chatApi,
   createMessagesList,
+  finishFailedChatSave,
   isTemporaryChatId,
   patchChatQueryData,
   prepareCompleteChatPayload,
@@ -25,6 +26,9 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
   const { mutate: updateChat, isPending: isChatUpdating } = chatApi.useUpdate({
     onMutate: (data) => {
       patchChatQueryData(data.id, data);
+    },
+    onError: (error, data) => {
+      finishFailedChatSave(data.id!, data.chat!.history.currentId, error);
     },
   });
 
