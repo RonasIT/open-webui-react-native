@@ -30,9 +30,11 @@ import {
   ChatGenerationOption,
   chatQueriesKeys,
   chatQueueState$,
+  chatSelectionState$,
   chatTerminalState$,
   leaveElicitationChat,
   createMessagesList,
+  getChatSelectionForModel,
   getPendingToolCall,
   isFeaturePermitted,
   isTemporaryChatId,
@@ -272,6 +274,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       }
 
       if (isResponseGenerating && isMessageQueueEnabled) {
+        const selection = getChatSelectionForModel(chatSelectionState$[chatId].peek(), selectedModelId);
+
         // NOTE: Snapshot attachments now — they're cleared by resetAttachments() below and must not
         // be re-read live when this queued message is flushed later.
         chatQueue$.set((queue) => [
@@ -279,6 +283,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
           {
             inputValue,
             modelId: selectedModelId,
+            toolIds: selection.toolIds,
             options,
             attachedItems: attachedItems.get(),
             attachedImages: attachedImages.get(),
@@ -350,6 +355,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       queuedMessage.attachedItems,
       queuedMessage.attachedImages,
       true,
+      queuedMessage.toolIds,
     );
     chatQueue$.set(remainingQueuedMessages);
   }, [

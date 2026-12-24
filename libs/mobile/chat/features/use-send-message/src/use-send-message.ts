@@ -1,4 +1,5 @@
 import { useIsMutating } from '@tanstack/react-query';
+import { cloneDeep } from 'lodash-es';
 import { useCallback } from 'react';
 
 import {
@@ -26,12 +27,7 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
 
   const { mutate: completeChat } = chatApi.useCompleteChat({ mutationKey });
 
-  const { mutateAsync: updateChat } = chatApi.useUpdate({
-    mutationKey,
-    onMutate: (data) => {
-      patchChatQueryData(data.id, data);
-    },
-  });
+  const { mutateAsync: updateChat } = chatApi.useUpdate({ mutationKey });
   const isSending = useIsMutating({ mutationKey }) > 0;
 
   const sendMessage = useCallback(
@@ -42,6 +38,7 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
       attachedItems?: Array<AttachedListItem>,
       attachedImages?: Array<ImageData>,
       isGenerationOptionsSnapshot = false,
+      toolIds?: Array<string>,
     ): Promise<void> => {
       if (!chatData) {
         return;
@@ -63,12 +60,21 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
       } else {
         const queryKey = chatQueriesKeys.get(chatId).queryKey;
         const chatQuery = queryClient.getQueryCache().find({ queryKey });
+        // NOTE: Roll the optimistic turn back when its save fails, otherwise its unfinished reply
+        // would hold the queue.
+        const previousChat = cloneDeep(queryClient.getQueryData<ChatResponse>(queryKey));
+
+        patchChatQueryData(chatId, payload);
 
         // NOTE: A per-call onSuccess is skipped if the person leaves the chat during the save.
         try {
           await updateChat(payload);
         } catch {
           // NOTE: The API client reports the failed save. Do not start a reply for it.
+          if (chatQuery && queryClient.getQueryCache().find({ queryKey }) === chatQuery && previousChat) {
+            queryClient.setQueryData(queryKey, previousChat);
+          }
+
           return;
         }
 
@@ -96,6 +102,7 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
           model,
           generationOptions,
           isGenerationOptionsSnapshot,
+          toolIds,
         }),
       );
     },
