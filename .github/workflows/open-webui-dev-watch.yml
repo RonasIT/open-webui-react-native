@@ -221,7 +221,8 @@ jobs:
           set -euo pipefail
           cd "$WORK/agent"
           exit_code=0
-          timeout 20m env -i HOME="$WORK/home" PATH=/usr/bin:/bin CLAUDE_CODE_OAUTH_TOKEN="$CLAUDE_CODE_OAUTH_TOKEN" \
+          # NOTE: timeout goes inside env -i, which replaces itself with it: no process keeps the token in its argv
+          env -i HOME="$WORK/home" PATH=/usr/bin:/bin CLAUDE_CODE_OAUTH_TOKEN="$CLAUDE_CODE_OAUTH_TOKEN" timeout 20m \
             "$WORK/claude-code/node_modules/.bin/claude" -p "$(cat "$GITHUB_WORKSPACE/$SCRIPTS/prompt.md")" \
             --model claude-opus-5-5 --setting-sources "" --strict-mcp-config --disable-slash-commands \
             --tools "Read,Grep,Glob" --no-session-persistence --max-budget-usd "$BUDGET_USD" --output-format json \
