@@ -116,7 +116,11 @@ export function FormChatInput<T extends FieldValues>({
 
   const { data: config } = appConfigurationApi.useGetAppConfiguration();
   const { data: tools } = toolsApi.useGetTools();
-  const { data: terminals, isError: isTerminalListFailed } = terminalsApi.useGetTerminals({
+  const {
+    data: terminals,
+    isError: isTerminalListFailed,
+    isFetching: isTerminalListFetching,
+  } = terminalsApi.useGetTerminals({
     enabled: isTerminalEnabled,
   });
   const { data: models } = modelsApi.useGetModels();
@@ -190,7 +194,7 @@ export function FormChatInput<T extends FieldValues>({
   );
   const selectedTerminal = availableTerminals.find(({ id }) => id === selectedTerminalId);
   const defaultTerminalId = availableTerminals.find(({ id }) => id === model?.info?.meta?.terminalId)?.id;
-  const isTerminalListSettled = Boolean(terminals) || isTerminalListFailed;
+  const isTerminalListSettled = !isTerminalListFetching && (Boolean(terminals) || isTerminalListFailed);
 
   const defaultToolIds = useMemo(
     () => resolveDefaultToolIds({ model, tools, uiSettings: userSettings?.ui }),
@@ -268,7 +272,11 @@ export function FormChatInput<T extends FieldValues>({
     updateChatSelection(selectionKey, modelId, { toolIds });
   };
 
+  // NOTE: A Terminal picked by hand settles the model: its default, arriving with a fresh Terminal list, must not
+  // replace the pick.
   const handleSelectTerminal = (id?: string): void => {
+    terminalModelIdRef.current = modelId;
+
     if (id) {
       chatTerminalState$[selectionKey].set(id);
     } else {
@@ -336,7 +344,7 @@ export function FormChatInput<T extends FieldValues>({
   // NOTE: As on the web, a picked model brings its default Terminal, and so does a new chat's first model; an opened
   // chat's own model, the one saved in the chat, does not. Any other model counts as the person's pick, the one the
   // screen falls back to when the chat's model has left the model list included. The Terminal list can arrive after
-  // the model, so the default waits for it.
+  // the model, and a list kept from before can lack the model's Terminal, so the default waits for the request to end.
   useEffect(() => {
     if (!isTerminalListSettled || modelId === terminalModelIdRef.current) {
       return;
