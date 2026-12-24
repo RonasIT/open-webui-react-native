@@ -6,12 +6,8 @@ import {
   getResponseStreamOutput,
   ResponseStreamEvent,
 } from '@open-webui-react-native/shared/data-access/websocket';
-import { clearChatGenerationAttempt } from '../chat-generation-attempts';
 import { getChatStreamBuffer, scheduleChatStreamFlush } from './chat-stream-buffers';
-import {
-  clearCompletionRequestError,
-  isSupersededCompletionRequestError,
-} from './finish-message-with-error';
+import { isSupersededCompletionRequestError, markChatResponseStreaming } from './finish-message-with-error';
 
 // NOTE: Unlike `chat:completion` its payload is an *increment* — a Responses-API delta event — so the
 // text is accumulated rather than replaced. The terminal `done` signal still arrives via
@@ -30,8 +26,7 @@ export const handleResponseCompletionEvent = (socketResponse: ChatEventBase): vo
     return;
   }
 
-  clearChatGenerationAttempt(chatId, messageId);
-  clearCompletionRequestError(chatId, messageId);
+  markChatResponseStreaming(chatId, messageId);
 
   // NOTE: Rebuilt on every event: while the model thinks, only the reasoning item in `output` changes.
   buffer.output = getResponseStreamOutput(buffer.streamState);

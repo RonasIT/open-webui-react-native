@@ -22,9 +22,9 @@ import {
   scheduleChatStreamFlush,
 } from './chat-stream-buffers';
 import {
-  clearCompletionRequestError,
   finishMessageWithError,
   isSupersededCompletionRequestError,
+  markChatResponseStreaming,
 } from './finish-message-with-error';
 
 // NOTE: `chat:completion` always carries a *snapshot* of the response so far, so its payload
@@ -74,8 +74,7 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
   // it; keying the flush off `content` alone left such a snapshot stuck in the buffer.
   if (content || chatCompletionData.output) {
     if (!chatCompletionData.done && (content || chatCompletionData.output?.length)) {
-      clearChatGenerationAttempt(chatId, messageId);
-      clearCompletionRequestError(chatId, messageId);
+      markChatResponseStreaming(chatId, messageId);
     }
 
     scheduleChatStreamFlush(chatId);
@@ -89,6 +88,7 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
 
     const patched = patchCompletedMessage(
       queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey),
+      chatId,
       messageId,
     );
 

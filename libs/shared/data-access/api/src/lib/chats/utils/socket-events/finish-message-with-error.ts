@@ -8,7 +8,7 @@ import { RequestErrorSource } from '../../enums';
 import { Chat, ChatResponse } from '../../models';
 import { clearChatGenerationAttempt } from '../chat-generation-attempts';
 import { patchChatQueryData } from '../patch-get-chat-query';
-import { isCompletionRequestError, markRequestErrorSource } from '../request-error-source';
+import { clearRequestErrorSource, isCompletionRequestError, markRequestErrorSource } from '../request-error-source';
 import { flushChatStreamBuffer, resetChatStreamBuffer } from './chat-stream-buffers';
 
 // NOTE: A failed turn may end without `done`; set it here and flush first to keep partial text.
@@ -16,6 +16,7 @@ export const finishMessageWithError = (
   chatId: string,
   messageId: string,
   error: ChatMessageError | undefined,
+  source?: RequestErrorSource,
 ): void => {
   const cachedMessage = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey)?.chat.history
     .messages[messageId];
@@ -23,6 +24,12 @@ export const finishMessageWithError = (
   // NOTE: Do not fabricate a message that another device sent.
   if (!cachedMessage) {
     return;
+  }
+
+  if (source) {
+    markRequestErrorSource(chatId, messageId, source);
+  } else {
+    clearRequestErrorSource(chatId, messageId);
   }
 
   clearChatGenerationAttempt(chatId, messageId);
@@ -69,8 +76,7 @@ export const finishMessageWithRequestError = (
     content: getErrorMessage(error.response?.data, error.response?.status),
   });
 
-  markRequestErrorSource(requestError, source);
-  finishMessageWithError(chatId, messageId, requestError);
+  finishMessageWithError(chatId, messageId, requestError, source);
 };
 
 export const finishFailedChatSave = (
@@ -90,17 +96,19 @@ export const isSupersededCompletionRequestError = (chatId: string, messageId: st
   // NOTE: A late stream for a failed turn must not revive it or switch the buffer after the next turn started.
   return Boolean(
     message?.done &&
-      isCompletionRequestError(message.error) &&
+      isCompletionRequestError(chatId, messageId, message.error) &&
       cachedChat?.chat.history.currentId !== messageId,
   );
 };
 
-export const clearCompletionRequestError = (chatId: string, messageId: string): void => {
+export const markChatResponseStreaming = (chatId: string, messageId: string): void => {
+  clearChatGenerationAttempt(chatId, messageId);
+
   const cachedMessage = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey)?.chat.history
     .messages[messageId];
 
-  // NOTE: A stream event proves the reply is still running after a lost HTTP response; real socket errors stay.
-  if (!isCompletionRequestError(cachedMessage?.error)) {
+  // NOTE: An applied stream event proves the reply is still running after a lost HTTP response; real socket errors stay.
+  if (!isCompletionRequestError(chatId, messageId, cachedMessage?.error)) {
     return;
   }
 

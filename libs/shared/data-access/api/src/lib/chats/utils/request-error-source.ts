@@ -1,14 +1,47 @@
 import { ChatMessageError } from '@open-webui-react-native/shared/data-access/websocket';
 import { RequestErrorSource } from '../enums';
 
-const requestErrorSources = new WeakMap<ChatMessageError, RequestErrorSource>();
+const requestErrorSources = new Map<string, RequestErrorSource>();
 
-export const markRequestErrorSource = (error: ChatMessageError, source: RequestErrorSource): void => {
-  requestErrorSources.set(error, source);
+const getRequestErrorKey = (chatId: string, messageId: string): string => JSON.stringify([chatId, messageId]);
+
+const getRequestErrorSource = (
+  chatId: string,
+  messageId: string,
+  error?: ChatMessageError | null,
+): RequestErrorSource | undefined => {
+  const key = getRequestErrorKey(chatId, messageId);
+
+  if (!error) {
+    requestErrorSources.delete(key);
+
+    return undefined;
+  }
+
+  return requestErrorSources.get(key);
 };
 
-export const isSaveRequestError = (error?: ChatMessageError | null): boolean =>
-  Boolean(error && requestErrorSources.get(error) === RequestErrorSource.SAVE);
+export const markRequestErrorSource = (
+  chatId: string,
+  messageId: string,
+  source: RequestErrorSource,
+): void => {
+  requestErrorSources.set(getRequestErrorKey(chatId, messageId), source);
+};
 
-export const isCompletionRequestError = (error?: ChatMessageError | null): boolean =>
-  Boolean(error && requestErrorSources.get(error) === RequestErrorSource.COMPLETION);
+export const clearRequestErrorSource = (chatId: string, messageId: string): void => {
+  requestErrorSources.delete(getRequestErrorKey(chatId, messageId));
+};
+
+export const isSaveRequestError = (
+  chatId: string,
+  messageId: string,
+  error?: ChatMessageError | null,
+): boolean => Boolean(error && getRequestErrorSource(chatId, messageId, error) === RequestErrorSource.SAVE);
+
+export const isCompletionRequestError = (
+  chatId: string,
+  messageId: string,
+  error?: ChatMessageError | null,
+): boolean =>
+  Boolean(error && getRequestErrorSource(chatId, messageId, error) === RequestErrorSource.COMPLETION);

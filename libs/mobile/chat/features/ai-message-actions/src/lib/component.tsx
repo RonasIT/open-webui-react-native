@@ -154,7 +154,7 @@ export function AiMessageActions({
       title: translate('TEXT_CONTINUE_RESPONSE'),
       iconName: 'play',
       onPress: withOfflineGuard(handleContinueResponsePress),
-      disabled: isChangeDisabled || isSaveRequestError(message.error),
+      disabled: isChangeDisabled || isSaveRequestError(chatId, message.id, message.error),
       isInactive: isOfflineMode,
     },
     {
