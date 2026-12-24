@@ -1,3 +1,4 @@
+import { useIsMutating } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
 import {
@@ -23,14 +24,15 @@ interface UseSendMessageArgs {
 export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result {
   const mutationKey = chatServiceConfig.getSendMessageMutationKey(chatData?.id);
 
-  const { mutate: completeChat, isPending: isChatCompleting } = chatApi.useCompleteChat({ mutationKey });
+  const { mutate: completeChat } = chatApi.useCompleteChat({ mutationKey });
 
-  const { mutateAsync: updateChat, isPending: isChatUpdating } = chatApi.useUpdate({
+  const { mutateAsync: updateChat } = chatApi.useUpdate({
     mutationKey,
     onMutate: (data) => {
       patchChatQueryData(data.id, data);
     },
   });
+  const isSending = useIsMutating({ mutationKey }) > 0;
 
   const sendMessage = useCallback(
     async (
@@ -74,6 +76,15 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
         if (!chatQuery || queryClient.getQueryCache().find({ queryKey }) !== chatQuery) {
           return;
         }
+
+        const latestHistory = queryClient.getQueryData<ChatResponse>(queryKey)?.chat.history;
+        const currentMessage =
+          latestHistory?.currentId === history.currentId ? latestHistory.messages[history.currentId] : undefined;
+
+        // NOTE: Stop marks the pending reply done while its save is in flight; do not start it after the save.
+        if (!currentMessage || currentMessage.done) {
+          return;
+        }
       }
 
       completeChat(
@@ -93,7 +104,7 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
 
   const result = {
     sendMessage,
-    isLoading: isChatCompleting || isChatUpdating,
+    isLoading: isSending,
   };
 
   return result;
