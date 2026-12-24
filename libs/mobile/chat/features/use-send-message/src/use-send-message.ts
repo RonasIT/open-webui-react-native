@@ -5,6 +5,7 @@ import {
   ChatResponse,
   chatApi,
   createMessagesList,
+  finishMessageWithRequestError,
   isTemporaryChatId,
   patchChatQueryData,
   prepareCompleteChatPayload,
@@ -72,6 +73,9 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
 
       updateChat(payload, {
         onSuccess: triggerCompletion,
+        onError: (error) => {
+          finishMessageWithRequestError(payload.id!, payload.chat!.history.currentId, error);
+        },
       });
     },
     [chatData, socketSessionId, updateChat, completeChat],

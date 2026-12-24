@@ -1,3 +1,5 @@
+import { AxiosError } from 'axios';
+import { ApiErrorData, getErrorMessage } from '@open-webui-react-native/shared/data-access/api-client';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { ChatMessageError } from '@open-webui-react-native/shared/data-access/websocket';
 import { chatQueriesKeys } from '../../chat-queries-keys';
@@ -35,4 +37,18 @@ export const finishMessageWithError = (
   });
 
   resetChatStreamBuffer(chatId);
+};
+
+export const finishMessageWithRequestError = (
+  chatId: string,
+  messageId: string,
+  error: AxiosError<unknown>,
+): void => {
+  finishMessageWithError(
+    chatId,
+    messageId,
+    new ChatMessageError({
+      content: getErrorMessage(error.response?.data as ApiErrorData | undefined, error.response?.status),
+    }),
+  );
 };

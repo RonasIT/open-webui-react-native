@@ -38,6 +38,7 @@ import {
 import { chatService } from './service';
 import {
   getSearchChatsQueryKey,
+  finishMessageWithRequestError,
   handleChatSocketEvent,
   invalidateArchivedChatListQuery,
   invalidateSearchChatsQuery,
@@ -590,6 +591,7 @@ function useCompleteChat({
         queryClient.invalidateQueries({ queryKey: modelsApiConfig.getModelsQueryKey });
       }
 
+      finishMessageWithRequestError(variables.chatId, variables.id, error);
       onError?.(error, variables, onMutateResult, context);
     },
   });
