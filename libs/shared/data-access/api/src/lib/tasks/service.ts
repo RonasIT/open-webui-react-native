@@ -9,7 +9,8 @@ class TasksService {
   public async hasActiveChatTasks(chatId: string): Promise<boolean> {
     try {
       const { list } = tasksApiConfig.getChatRoutes(chatId);
-      const response = await getApiService().get<ChatTasksResponse>(list);
+      // NOTE: The probe runs in the background, so a server error must not toast.
+      const response = await getApiService().get<ChatTasksResponse>(list, { skipToast: true });
       const { runIds, taskIds } = plainToInstance(ChatTasksResponse, response, {
         excludeExtraneousValues: true,
         enableImplicitConversion: true,
@@ -19,7 +20,7 @@ class TasksService {
 
       return !Array.isArray(ids) || ids.length > 0;
     } catch {
-      // NOTE: The API client reports the error. A failed check cannot prove the reply stopped.
+      // NOTE: A failed check cannot prove the reply stopped.
       return true;
     }
   }
