@@ -4,6 +4,9 @@ name: Open WebUI Dev Watch
 # and `development`, and posts a new break to Google Chat. "Run workflow" with every field empty is a
 # regular check; with the revisions filled in it is a replay, which neither reads nor moves the state.
 on:
+  # NOTE: not at :00, when GitHub starts scheduled runs late or drops them
+  schedule:
+    - cron: "7 2,7,12 * * *"
   workflow_dispatch:
     inputs:
       dev_start:

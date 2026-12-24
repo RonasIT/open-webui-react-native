@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 8 * * *"
   workflow_dispatch:
+    inputs:
+      dev_watch_threshold_hours:
+        description: "Warn when the Open WebUI dev watch has had no successful run for this many hours"
+        type: number
+        default: 24
 
 permissions:
   contents: write
@@ -131,3 +136,47 @@ jobs:
           curl -fsS -X POST -H "Content-Type: application/json" \
             -d "$(jq -n --arg text "New open-webui release: ${TAG_NAME}"$'\n'"${HTML_URL}" '{text: $text}')" \
             "$GOOGLE_CHAT_WEBHOOK_URL"
+
+  # NOTE: the dev watch posts nothing when it stops running, so its silence is checked here
+  check-dev-watch:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+
+    steps:
+      - name: Warn when the dev watch stops
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}
+          THRESHOLD_HOURS: ${{ inputs.dev_watch_threshold_hours }}
+        run: |
+          set -euo pipefail
+          # NOTE: the schedule passes no inputs. A default in the expression (`|| 24`) would turn a 0 from
+          # the form into 24, and the check below could never reject it
+          THRESHOLD_HOURS=${THRESHOLD_HOURS:-24}
+          if [[ ! "$THRESHOLD_HOURS" =~ ^[0-9]+$ ]] || [ "$THRESHOLD_HOURS" -eq 0 ]; then
+            echo "The threshold must be a whole number of hours above 0: $THRESHOLD_HOURS" >&2
+            exit 1
+          fi
+
+          # NOTE: only runs on the schedule count: a replay or a manual run must not hide a dead schedule
+          WORKFLOW=open-webui-dev-watch.yml
+          LAST_SUCCESS=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW/runs?event=schedule&status=success&per_page=1" \
+            --jq '.workflow_runs[0].run_started_at // empty')
+
+          if [ -z "$LAST_SUCCESS" ]; then
+            TEXT="Open WebUI dev watch has not run successfully yet"
+          elif [[ ! "$LAST_SUCCESS" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]; then
+            echo "Unexpected run_started_at: $LAST_SUCCESS" >&2
+            exit 1
+          elif [ $(( $(date +%s) - $(date -d "$LAST_SUCCESS" +%s) )) -gt $(( THRESHOLD_HOURS * 3600 )) ]; then
+            TEXT="Open WebUI dev watch has not run since $(date -u -d "$LAST_SUCCESS" '+%Y-%m-%d %H:%M UTC')"
+          else
+            echo "The dev watch last succeeded at $LAST_SUCCESS"
+            exit 0
+          fi
+
+          echo "$TEXT"
+          jq -n --arg text "$TEXT"$'\n'"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW" '{text: $text}' \
+            | curl -fsS -X POST -H "Content-Type: application/json; charset=UTF-8" --data-binary @- \
+              "$GOOGLE_CHAT_WEBHOOK_URL" > /dev/null
