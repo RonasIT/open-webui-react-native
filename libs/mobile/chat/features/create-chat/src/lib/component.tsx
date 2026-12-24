@@ -53,9 +53,13 @@ export function CreateChat({
     resetAttachments,
   } = useAttachedFiles({ shouldUploadImages: !isTemporaryChat });
 
+  // NOTE: The screen stays mounted under the created chat; a remounted input picks the model's default Terminal again.
+  const [chatInputKey, setChatInputKey] = useState(0);
+
   const handleChatCreated = (id: string): void => {
     reset();
     resetAttachments();
+    setChatInputKey((key) => key + 1);
     onChatCreated(id);
   };
 
@@ -117,6 +121,7 @@ export function CreateChat({
       )}
       <SearchModelView selectedItemId={modelId} onSelectItem={onSelectModel} />
       <FormChatInput
+        key={chatInputKey}
         placeholder={translate('TEXT_PLACEHOLDER')}
         control={control}
         name='inputValue'

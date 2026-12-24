@@ -1,4 +1,4 @@
-import { Observable } from '@legendapp/state';
+import { Observable, when } from '@legendapp/state';
 import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { PasteEventPayload, TextInputWrapper } from 'expo-paste-input';
@@ -9,7 +9,7 @@ import { TextInputInstance } from 'react-native';
 import { AttachedChatItems } from '@open-webui-react-native/mobile/chat/features/attached-chat-items';
 import { SoundWaveRecorder } from '@open-webui-react-native/mobile/chat/features/sound-wave-recorder';
 import { SuggestionsList } from '@open-webui-react-native/mobile/chat/features/suggestions-list';
-import { useVoiceModeModal } from '@open-webui-react-native/mobile/chat/features/voice-mode-modal';
+import { useVoiceModeModal, voiceModeState$ } from '@open-webui-react-native/mobile/chat/features/voice-mode-modal';
 import { speechStreamingService } from '@open-webui-react-native/mobile/shared/data-access/speech-streaming-service';
 import {
   ImagePreviewModal,
@@ -167,6 +167,7 @@ export function FormChatInput<T extends FieldValues>({
   const inputRef = useRef<TextInputInstance>(null);
   const inputSelectionRef = useRef<TextSelection | null>(null);
   const shouldFocusInputRef = useRef<boolean>(false);
+  const terminalModelIdRef = useRef(chat ? modelId : undefined);
   const [isMicrophonePreparing, setIsMicrophonePreparing] = useState<boolean>(false);
   const [isDictateMode, setIsDictateMode] = useState<boolean>(false);
   // NOTE: Open WebUI answers 403 to transcription without `chat.stt`; Voice mode also needs `chat.call`, as in the web.
@@ -188,6 +189,8 @@ export function FormChatInput<T extends FieldValues>({
     (terminal) => new Terminal({ ...terminal, name: terminal.name || terminalLabels.defaultName }),
   );
   const selectedTerminal = availableTerminals.find(({ id }) => id === selectedTerminalId);
+  const defaultTerminalId = availableTerminals.find(({ id }) => id === model?.info?.meta?.terminalId)?.id;
+  const isTerminalListSettled = Boolean(terminals) || isTerminalListFailed;
 
   const defaultToolIds = useMemo(
     () => resolveDefaultToolIds({ model, tools, uiSettings: userSettings?.ui }),
@@ -237,6 +240,16 @@ export function FormChatInput<T extends FieldValues>({
     setIsMicrophonePreparing(true);
     await openVoiceModeModal({ chatId: chat?.id, modelId });
     setIsMicrophonePreparing(false);
+
+    // NOTE: Voice mode creates the new chat itself, and the chat takes this Terminal; once Voice mode closes, the next
+    // new chat starts from the model's default Terminal again.
+    if (!chat && defaultTerminalId) {
+      await when(() => !voiceModeState$.isVisible.get());
+
+      if (!chatTerminalState$[selectionKey].peek()) {
+        chatTerminalState$[selectionKey].set(defaultTerminalId);
+      }
+    }
   });
 
   const handleSubmitPress = withOfflineGuard(() => onSubmit(selectedGenerationOptions));
@@ -319,6 +332,23 @@ export function FormChatInput<T extends FieldValues>({
       }
     }
   }, [isDictateMode]);
+
+  // NOTE: As on the web, a picked model brings its default Terminal, and so does a new chat's first model; an opened
+  // chat's own model, the one saved in the chat, does not. Any other model counts as the person's pick, the one the
+  // screen falls back to when the chat's model has left the model list included. The Terminal list can arrive after
+  // the model, so the default waits for it.
+  useEffect(() => {
+    if (!isTerminalListSettled || modelId === terminalModelIdRef.current) {
+      return;
+    }
+
+    const isModelPicked = !chat || Boolean(terminalModelIdRef.current) || modelId !== chat.chat.models?.[0];
+    terminalModelIdRef.current = modelId;
+
+    if (isModelPicked && defaultTerminalId) {
+      chatTerminalState$[selectionKey].set(defaultTerminalId);
+    }
+  }, [modelId, isTerminalListSettled, defaultTerminalId, chat, selectionKey]);
 
   return (
     <View>
