@@ -25,7 +25,8 @@ const pruneChatRequestErrorSources = (chatId: string): void => {
   }
 
   for (const messageId of [...chatSources.keys()]) {
-    if (!messages[messageId]?.error) {
+    // NOTE: Keep a completion marker when a refetch clears its error; a lost request's stream can still arrive late.
+    if (!messages[messageId] || (chatSources.get(messageId) === RequestErrorSource.SAVE && !messages[messageId]?.error)) {
       chatSources.delete(messageId);
     }
   }

@@ -71,8 +71,7 @@ export const finishMessageWithRequestError = (
     !target ||
     target.role !== Role.ASSISTANT ||
     target.error ||
-    (target.done &&
-      (source === RequestErrorSource.SAVE || Boolean(target.content) || Boolean(target.output?.length)))
+    (target.done && (Boolean(target.content) || Boolean(target.output?.length)))
   ) {
     return;
   }
