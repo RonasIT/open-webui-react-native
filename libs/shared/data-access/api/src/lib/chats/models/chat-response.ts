@@ -1,6 +1,7 @@
 import { BaseEntity } from '@ronas-it/rtkq-entity-api';
-import { Expose, Type, Transform } from 'class-transformer';
-import dayjs, { Dayjs } from 'dayjs';
+import { Expose, Transform, Type } from 'class-transformer';
+import { Dayjs } from 'dayjs';
+import { transformChatTimestamp } from '../utils/transform-chat-timestamp';
 import { Chat } from './chat';
 
 export class ChatResponse extends BaseEntity<string> {
@@ -16,12 +17,12 @@ export class ChatResponse extends BaseEntity<string> {
 
   @Expose({ name: 'updated_at' })
   @Type(() => Dayjs)
-  @Transform(({ value }) => dayjs.unix(value))
+  @Transform(transformChatTimestamp)
   public updatedAt: Dayjs;
 
   @Expose({ name: 'created_at' })
   @Type(() => Dayjs)
-  @Transform(({ value }) => dayjs.unix(value))
+  @Transform(transformChatTimestamp)
   public createdAt: Dayjs;
 
   @Expose({ name: 'share_id' })

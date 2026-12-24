@@ -20,6 +20,8 @@ import { refetchOnMountWithStaleCheck } from '@open-webui-react-native/shared/da
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { useSubscribeToEvent, WebSocketEventName } from '@open-webui-react-native/shared/data-access/websocket';
 import { modelsApiConfig } from '../ai-models/config';
+import { authApiConfig } from '../auth/config';
+import { SignInResponse } from '../auth/models/sign-in-response';
 import { foldersApiConfig } from '../folders';
 import { archivedChatListQueryKey } from './archived-chat-list-query-keys';
 import { chatQueriesKeys, isChatByIdQuery } from './chat-queries-keys';
@@ -762,17 +764,27 @@ function invalidateAllChatListsQueries(): void {
   queryClient.invalidateQueries({ queryKey: foldersApiConfig.getFolderChatsQueryKeyPrefix, exact: false });
 }
 
+// NOTE: Temporary chats only exist in this cache and are unaffected by server operations.
+function isCachedServerChat({ queryKey }: Query): boolean {
+  const chatId = queryKey[2];
+
+  return isChatByIdQuery(queryKey) && typeof chatId === 'string' && !isTemporaryChatId(chatId);
+}
+
 function invalidateChatsAfterRemoval(): void {
   invalidateAllChatListsQueries();
   invalidateArchivedChatListQuery();
 
-  // NOTE: Bulk archive/delete doesn't tell us which chat ids were affected — clear every individually
-  // cached chat (mirroring useDelete's single-chat cache clear) so a screen still holding one of them
-  // notices via useSubscribeToQueryCache('removed') instead of rendering stale, now-gone data.
-  queryClient
-    .getQueryCache()
-    .findAll({ queryKey: chatQueriesKeys.get._def })
-    .forEach((query) => queryClient.setQueryData(query.queryKey, undefined));
+  // NOTE: A late completion can save a removed chat back to SQLite. Keep temporary chats and
+  // chats owned by someone else in shared folders, which bulk archive/delete leaves untouched.
+  const profile = queryClient.getQueryData<SignInResponse>(authApiConfig.getProfileQueryKey);
+
+  if (profile) {
+    queryClient.removeQueries({
+      predicate: (query) =>
+        isCachedServerChat(query) && (query.state.data as ChatResponse | undefined)?.userId === profile.id,
+    });
+  }
 }
 
 export function useArchiveAllChats(
@@ -797,13 +809,6 @@ export function useDeleteAllChats(
     },
     ...options,
   });
-}
-
-// NOTE: Temporary chats only exist in this cache and are unaffected by server operations.
-function isCachedServerChat({ queryKey }: Query): boolean {
-  const chatId = queryKey[2];
-
-  return isChatByIdQuery(queryKey) && typeof chatId === 'string' && !isTemporaryChatId(chatId);
 }
 
 export function useUnarchiveAllChats(
