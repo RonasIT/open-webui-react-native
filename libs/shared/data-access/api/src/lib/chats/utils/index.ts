@@ -27,6 +27,7 @@ export * from './get-tool-calls';
 export * from './prepare-output-for-save';
 export * from './normalize-chat-response';
 export * from './resolve-unfinished-reply';
+export * from './rollback-sent-message';
 export * from './delete-message-from-history';
 export * from './get-available-generation-options';
 export * from './resolve-default-generation-options';

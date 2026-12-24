@@ -10,4 +10,8 @@ export const tasksApiConfig = {
 
     return { list, stop: `${list}/${isRunsApiEnabled ? 'cancel' : 'stop'}` };
   },
+  getStopChatTasksMutationKey: (chatId?: string): readonly ['stop-chat-tasks', string?] => [
+    'stop-chat-tasks',
+    chatId,
+  ],
 };

@@ -1,5 +1,4 @@
 import { useIsMutating } from '@tanstack/react-query';
-import { cloneDeep } from 'lodash-es';
 import { useCallback } from 'react';
 
 import {
@@ -13,6 +12,9 @@ import {
   patchChatQueryData,
   prepareCompleteChatPayload,
   prepareSendMessagePayload,
+  rollbackSentMessage,
+  SentMessageRollback,
+  tasksApiConfig,
 } from '@open-webui-react-native/shared/data-access/api';
 import { AttachedListItem, ImageData } from '@open-webui-react-native/shared/data-access/common';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
@@ -60,10 +62,21 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
       } else {
         const queryKey = chatQueriesKeys.get(chatId).queryKey;
         const chatQuery = queryClient.getQueryCache().find({ queryKey });
+        const assistantMessageId = history.currentId;
+        const previousHistory = chatData.chat.history;
+        const previousCurrentId = previousHistory.currentId;
+        const previousMessage = previousHistory.messages[previousCurrentId];
+        const rollback: SentMessageRollback = {
+          assistantMessageId,
+          userMessageId: history.messages[assistantMessageId]?.parentId ?? undefined,
+          previousCurrentId,
+          previousChildrenIds: previousMessage?.childrenIds && [...previousMessage.childrenIds],
+          previousModels: [...(chatData.chat.models ?? [])],
+          previousFiles: chatData.chat.files && [...chatData.chat.files],
+        };
+
         // NOTE: Roll the optimistic turn back when its save fails, otherwise its unfinished reply
         // would hold the queue.
-        const previousChat = cloneDeep(queryClient.getQueryData<ChatResponse>(queryKey));
-
         patchChatQueryData(chatId, payload);
 
         // NOTE: A per-call onSuccess is skipped if the person leaves the chat during the save.
@@ -71,8 +84,10 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
           await updateChat(payload);
         } catch {
           // NOTE: The API client reports the failed save. Do not start a reply for it.
-          if (chatQuery && queryClient.getQueryCache().find({ queryKey }) === chatQuery && previousChat) {
-            queryClient.setQueryData(queryKey, previousChat);
+          if (chatQuery && queryClient.getQueryCache().find({ queryKey }) === chatQuery) {
+            queryClient.setQueryData<ChatResponse>(queryKey, (draft) =>
+              draft ? rollbackSentMessage(draft, rollback) : draft,
+            );
           }
 
           return;
@@ -86,9 +101,11 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
         const latestHistory = queryClient.getQueryData<ChatResponse>(queryKey)?.chat.history;
         const currentMessage =
           latestHistory?.currentId === history.currentId ? latestHistory.messages[history.currentId] : undefined;
+        const isStopping =
+          queryClient.isMutating({ mutationKey: tasksApiConfig.getStopChatTasksMutationKey(chatId) }) > 0;
 
-        // NOTE: Stop marks the pending reply done while its save is in flight; do not start it after the save.
-        if (!currentMessage || currentMessage.done) {
+        // NOTE: Stop marks the pending reply done, or its stop request is still in flight; do not start it.
+        if (!currentMessage || currentMessage.done || isStopping) {
           return;
         }
       }
