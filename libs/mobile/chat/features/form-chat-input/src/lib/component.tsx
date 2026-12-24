@@ -76,6 +76,7 @@ interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   onDeleteImagePress: (fileName: string) => void;
   chat?: ChatResponse;
   modelId?: string;
+  pickedModelId?: string;
   onChatCreated?: (id: string) => void;
   isLoading?: boolean;
   isSuggestionShown?: boolean;
@@ -101,6 +102,7 @@ export function FormChatInput<T extends FieldValues>({
   onDeleteImagePress,
   chat,
   modelId,
+  pickedModelId,
   onChatCreated,
   isLoading,
   isSuggestionShown,
@@ -171,7 +173,9 @@ export function FormChatInput<T extends FieldValues>({
   const inputRef = useRef<TextInputInstance>(null);
   const inputSelectionRef = useRef<TextSelection | null>(null);
   const shouldFocusInputRef = useRef<boolean>(false);
-  const terminalModelIdRef = useRef(chat ? modelId : undefined);
+  // NOTE: Chat replaces the input while a message is edited or a change suggested. Back, the input must not apply the
+  // pick's default again over a Terminal chosen since, so it starts from the pick; one picked meanwhile brings none.
+  const terminalModelIdRef = useRef(chat ? pickedModelId : undefined);
   const [isMicrophonePreparing, setIsMicrophonePreparing] = useState<boolean>(false);
   const [isDictateMode, setIsDictateMode] = useState<boolean>(false);
   // NOTE: Open WebUI answers 403 to transcription without `chat.stt`; Voice mode also needs `chat.call`, as in the web.
@@ -195,6 +199,9 @@ export function FormChatInput<T extends FieldValues>({
   const selectedTerminal = availableTerminals.find(({ id }) => id === selectedTerminalId);
   const defaultTerminalId = availableTerminals.find(({ id }) => id === model?.info?.meta?.terminalId)?.id;
   const isTerminalListSettled = !isTerminalListFetching && (Boolean(terminals) || isTerminalListFailed);
+  // NOTE: The model whose default Terminal the input takes: a new chat's model; in an opened chat only one the person
+  // picks, so opening a chat changes nothing, a model the screen falls back to included.
+  const terminalModelId = chat ? pickedModelId : modelId;
 
   const defaultToolIds = useMemo(
     () => resolveDefaultToolIds({ model, tools, uiSettings: userSettings?.ui }),
@@ -275,7 +282,7 @@ export function FormChatInput<T extends FieldValues>({
   // NOTE: A Terminal picked by hand settles the model: its default, arriving with a fresh Terminal list, must not
   // replace the pick.
   const handleSelectTerminal = (id?: string): void => {
-    terminalModelIdRef.current = modelId;
+    terminalModelIdRef.current = terminalModelId;
 
     if (id) {
       chatTerminalState$[selectionKey].set(id);
@@ -341,22 +348,19 @@ export function FormChatInput<T extends FieldValues>({
     }
   }, [isDictateMode]);
 
-  // NOTE: As on the web, a picked model brings its default Terminal, and so does a new chat's first model; an opened
-  // chat's own model, the one saved in the chat, does not. Any other model counts as the person's pick, the one the
-  // screen falls back to when the chat's model has left the model list included. The Terminal list can arrive after
+  // NOTE: As on the web, the model of terminalModelId brings its default Terminal. The Terminal list can arrive after
   // the model, and a list kept from before can lack the model's Terminal, so the default waits for the request to end.
   useEffect(() => {
-    if (!isTerminalListSettled || modelId === terminalModelIdRef.current) {
+    if (!isTerminalListSettled || terminalModelId === terminalModelIdRef.current) {
       return;
     }
 
-    const isModelPicked = !chat || Boolean(terminalModelIdRef.current) || modelId !== chat.chat.models?.[0];
-    terminalModelIdRef.current = modelId;
+    terminalModelIdRef.current = terminalModelId;
 
-    if (isModelPicked && defaultTerminalId) {
+    if (defaultTerminalId) {
       chatTerminalState$[selectionKey].set(defaultTerminalId);
     }
-  }, [modelId, isTerminalListSettled, defaultTerminalId, chat, selectionKey]);
+  }, [terminalModelId, isTerminalListSettled, defaultTerminalId, selectionKey]);
 
   return (
     <View>

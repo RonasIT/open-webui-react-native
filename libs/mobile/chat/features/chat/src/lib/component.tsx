@@ -57,10 +57,11 @@ interface ChatProps {
   chatId: string;
   resetToChatsList: () => void;
   selectedModelId?: string;
+  pickedModelId?: string;
   isNewChat?: boolean;
 }
 
-export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: ChatProps): ReactElement {
+export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetToChatsList }: ChatProps): ReactElement {
   const translate = useTranslation('CHAT.CHAT');
   const translateRegeneratePrompt = useTranslation('CHAT.AI_MESSAGE_ACTIONS.REGENERATE_MESSAGE_ACTION_SHEET');
   const { handleNewChatReplyFinished, openSupportSheet } = useInAppPurchasesContext();
@@ -467,6 +468,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
               onImageUploaded={handleImageUploaded}
               onDeleteImagePress={handleDeleteImage}
               modelId={selectedModelId}
+              pickedModelId={pickedModelId}
               isResponseGenerating={isResponseGenerating}
               isMessageQueueEnabled={isMessageQueueEnabled}
               isTerminalLocked={isTerminalLocked}
