@@ -409,8 +409,20 @@ export function useDeleteMessage(
   options?: UseMutationOptions<ChatResponse, AxiosError<ApiErrorData>, { chatId: string; messageId: string }>,
 ): UseMutationResult<ChatResponse, AxiosError<ApiErrorData>, { chatId: string; messageId: string }> {
   return useMutation({
-    mutationFn: async ({ chatId, messageId }) =>
-      normalizeChatResponse(await chatService.deleteMessage(chatId, messageId)),
+    mutationFn: async ({ chatId, messageId }) => {
+      const cached = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey);
+      const previousHistory = cached?.chat.history;
+      const previousReply = previousHistory?.messages[previousHistory.currentId];
+      const wasPreviousReplyDone = previousReply?.done;
+      const response = normalizeChatResponse(await chatService.deleteMessage(chatId, messageId));
+
+      return resolveUnfinishedReply({
+        chatId,
+        response,
+        previousReply,
+        wasPreviousReplyDone,
+      });
+    },
     onSuccess: (chat, { chatId }) => {
       // NOTE: Replaced, not patched: patchChatQueryData merges deeply and would keep the deleted messages.
       queryClient.setQueryData(chatQueriesKeys.get(chatId).queryKey, chat);
