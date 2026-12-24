@@ -139,7 +139,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   // spinner, the Stop button and the composer unless excluded here: a turn paused on tool approval
   // (the backend is waiting for the user), and a failed turn — the backend persists the error on the
   // message but never sets `done`, so reopening the chat brings the stuck state right back.
-  const isAwaitingToolApproval = Boolean(getPendingToolCall(currentMessage));
+  const pendingToolCall = getPendingToolCall(currentMessage);
+  const isAwaitingToolApproval = Boolean(pendingToolCall);
 
   const hasFailed = Boolean(currentMessage?.error?.content);
   const isAssistantMessage = currentMessage?.role === Role.ASSISTANT;
@@ -151,6 +152,9 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   // the user can keep typing and submit the next message immediately (queued via `queuedMessages`). The
   // Stop button (isResponseGenerating prop below) still renders regardless, alongside the send button.
   const isComposerBlockedByGeneration = isResponseGenerating && !isMessageQueueEnabled;
+  // NOTE: A queued message waits for this reply and leaves with the Terminal shown, so, as on the web, it is locked
+  // until the reply is done or fails, except while the model asks the person a question (`ask_user`).
+  const isTerminalLocked = isAssistantMessage && !currentMessage.done && !hasFailed && !pendingToolCall?.isAskUser;
 
   const firstMessageGeneratedRef = useRef(false);
 
@@ -457,6 +461,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
               modelId={selectedModelId}
               isResponseGenerating={isResponseGenerating}
               isMessageQueueEnabled={isMessageQueueEnabled}
+              isTerminalLocked={isTerminalLocked}
               inputRerenderKey={inputRerenderKey}
               chat={chat}
             />

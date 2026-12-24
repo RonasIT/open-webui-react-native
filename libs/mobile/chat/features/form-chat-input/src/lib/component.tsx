@@ -81,6 +81,7 @@ interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   isSuggestionShown?: boolean;
   isResponseGenerating?: boolean;
   isMessageQueueEnabled?: boolean;
+  isTerminalLocked?: boolean;
   inputRerenderKey?: number;
 }
 
@@ -105,6 +106,7 @@ export function FormChatInput<T extends FieldValues>({
   isSuggestionShown,
   isResponseGenerating,
   isMessageQueueEnabled,
+  isTerminalLocked,
   inputRerenderKey,
   ...restProps
 }: FormChatInputProps<T>): ReactElement {
@@ -391,7 +393,7 @@ export function FormChatInput<T extends FieldValues>({
                     )}
                     {availableTerminals.length > 0 && (
                       <TerminalButton
-                        disabled={isLoading}
+                        disabled={isLoading || isTerminalLocked}
                         terminals={availableTerminals}
                         selectedTerminal={selectedTerminal}
                         onSelectTerminal={handleSelectTerminal}
@@ -405,6 +407,7 @@ export function FormChatInput<T extends FieldValues>({
                       terminals={availableTerminals}
                       selectedTerminal={selectedTerminal}
                       onSelectTerminal={handleSelectTerminal}
+                      isTerminalLocked={isTerminalLocked}
                       chat={chat}
                       model={model}
                       isToolPermissionsEnabled={config?.features.enableToolPermissions}
