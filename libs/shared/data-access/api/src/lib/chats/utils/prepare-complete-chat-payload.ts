@@ -28,7 +28,7 @@ import {
   Features,
   Message,
 } from '../models';
-import { chatSelectionState$, getChatSelectionForModel, toolApprovalState$ } from '../state';
+import { chatSelectionState$, chatTerminalState$, getChatSelectionForModel, toolApprovalState$ } from '../state';
 import { getAvailableGenerationOptions } from './get-available-generation-options';
 import { getCompletionFiles } from './get-completion-files';
 import { removeStaleModelControlChoices } from './remove-stale-model-control-choices';
@@ -53,7 +53,6 @@ export interface PrepareCompleteChatPayloadArgs {
   regenerationPrompt?: string;
   // Set only for guided regeneration: the assistant message the instruction revises.
   regenerationMessageId?: string;
-  terminalId?: string;
 }
 
 export function prepareCompleteChatPayload({
@@ -67,7 +66,6 @@ export function prepareCompleteChatPayload({
   assistantMessageId,
   regenerationPrompt,
   regenerationMessageId,
-  terminalId,
 }: PrepareCompleteChatPayloadArgs): CompleteChatRequest {
   const userSettings = queryClient.getQueryData<UserSettings>(usersApiConfig.getUserSettingsQueryKey);
   const chatResponse = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey);
@@ -203,6 +201,8 @@ export function prepareCompleteChatPayload({
   const historyMessagesCount = Object.keys(chatResponse?.chat.history.messages ?? {}).length;
   const isFirstExchange = historyMessagesCount > 0 && historyMessagesCount <= 2;
 
+  // NOTE: Read from the chat's state like the tools, so that no completion entry point can leave the Terminal out.
+  const terminalId = chatTerminalState$[chatId].peek();
   const terminalsState = queryClient.getQueryState<Array<Terminal>>(terminalsApiConfig.getTerminalsQueryKey);
   // NOTE: Only the Terminal the chat input shows: one dropped from the list or a failed list would be sent unseen,
   // and the server answers 503 to a Terminal the person lost access to.

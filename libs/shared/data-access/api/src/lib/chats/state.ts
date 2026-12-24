@@ -58,8 +58,8 @@ export const NEW_CHAT_SYSTEM_PROMPT_KEY = 'new';
 // exists yet.
 export const chatSystemPromptState$: Observable<Record<string, string>> = observable<Record<string, string>>({});
 
-// NOTE: The Terminal a chat was created with, read only by the chat screen opened right after creation: the server
-// does not keep it with the chat, so a chat reopened from the list starts without one, as before.
+// NOTE: The Terminal picked in the chat input, keyed like `chatSelectionState$`; every completion reads it from here.
+// The server does not keep it with the chat, so the chat screen drops it on leaving and a reopened chat starts without.
 export const chatTerminalState$: Observable<Record<string, string>> = observable<Record<string, string>>({});
 
 // The observables above hold choices of the signed-in user, keyed by chats only that user can

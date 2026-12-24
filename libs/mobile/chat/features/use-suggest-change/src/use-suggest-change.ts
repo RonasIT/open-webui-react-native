@@ -21,7 +21,6 @@ export interface SuggestChangeSchema {
 interface UseSuggestChangeProps {
   chat?: ChatResponse;
   modelId?: string;
-  terminalId?: string;
 }
 
 export interface UseSuggestChangeReturn {
@@ -34,7 +33,7 @@ export interface UseSuggestChangeReturn {
   regenerateWithSuggestion: (messageId: string, message: string) => Promise<void>;
 }
 
-export const useSuggestChange = ({ chat, modelId, terminalId }: UseSuggestChangeProps): UseSuggestChangeReturn => {
+export const useSuggestChange = ({ chat, modelId }: UseSuggestChangeProps): UseSuggestChangeReturn => {
   const [suggestingMessageId, setSuggestingMessageId] = useState<string>();
 
   const { control, handleSubmit, reset } = useForm<FormValues<SuggestChangeSchema>>({
@@ -93,7 +92,6 @@ export const useSuggestChange = ({ chat, modelId, terminalId }: UseSuggestChange
       model: modelId,
       regenerationPrompt: instruction || undefined,
       regenerationMessageId: instruction ? messageId : undefined,
-      terminalId,
     });
 
     completeChat(payload);

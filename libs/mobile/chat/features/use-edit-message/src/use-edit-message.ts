@@ -21,14 +21,13 @@ import { socketService } from '@open-webui-react-native/shared/data-access/webso
 interface UseEditMessageProps {
   chat?: ChatResponse;
   modelId?: string;
-  terminalId?: string;
 }
 
 export interface EditMessageSchema {
   editMessageInputValue: string;
 }
 
-export const useEditMessage = ({ chat, modelId, terminalId }: UseEditMessageProps): typeof result => {
+export const useEditMessage = ({ chat, modelId }: UseEditMessageProps): typeof result => {
   const [editingMessageId, setEditingMessageId] = useState<string>();
   const socketSessionId = socketService.socketSessionId;
 
@@ -103,7 +102,6 @@ export const useEditMessage = ({ chat, modelId, terminalId }: UseEditMessageProp
         messages: createMessagesList(preparedChat.chat!.history, preparedChat.chat!.history.currentId),
         sessionId: socketSessionId,
         model: modelId,
-        terminalId,
       });
 
       completeChat(completePayload);

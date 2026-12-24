@@ -21,6 +21,7 @@ import {
   ChatGenerationOption,
   chatSelectionState$,
   ChatResponse,
+  chatTerminalState$,
   filesApi,
   ProcessStatusResponse,
   getAvailableGenerationOptions,
@@ -73,8 +74,6 @@ interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   attachedImages: Observable<Array<ImageData>>;
   onImageUploaded: (image: PickedImageData) => void;
   onDeleteImagePress: (fileName: string) => void;
-  selectedTerminalId?: string;
-  onSelectTerminal: (id?: string) => void;
   chat?: ChatResponse;
   modelId?: string;
   onChatCreated?: (id: string) => void;
@@ -99,8 +98,6 @@ export function FormChatInput<T extends FieldValues>({
   attachedImages,
   onImageUploaded,
   onDeleteImagePress,
-  selectedTerminalId,
-  onSelectTerminal,
   chat,
   modelId,
   onChatCreated,
@@ -180,6 +177,7 @@ export function FormChatInput<T extends FieldValues>({
   const selectionKey = chat?.id ?? NEW_CHAT_SELECTION_KEY;
   const storedSelection = useSelector(chatSelectionState$[selectionKey]);
   const selection = getChatSelectionForModel(storedSelection, modelId);
+  const selectedTerminalId = useSelector(chatTerminalState$[selectionKey]);
 
   const model = models?.find(({ id }) => id === modelId);
 
@@ -235,12 +233,7 @@ export function FormChatInput<T extends FieldValues>({
       return ToastService.showError(translate('TEXT_MODEL_NOT_SELECTED'));
     }
     setIsMicrophonePreparing(true);
-    await openVoiceModeModal({ chatId: chat?.id, modelId, terminalId: selectedTerminalId });
-
-    // NOTE: Voice mode creates the new chat itself, bypassing CreateChat's reset of the Terminal.
-    if (!chat) {
-      onSelectTerminal(undefined);
-    }
+    await openVoiceModeModal({ chatId: chat?.id, modelId });
     setIsMicrophonePreparing(false);
   });
 
@@ -258,6 +251,14 @@ export function FormChatInput<T extends FieldValues>({
 
   const onApplyToolIds = (toolIds: Array<string>): void => {
     updateChatSelection(selectionKey, modelId, { toolIds });
+  };
+
+  const handleSelectTerminal = (id?: string): void => {
+    if (id) {
+      chatTerminalState$[selectionKey].set(id);
+    } else {
+      chatTerminalState$[selectionKey].delete();
+    }
   };
 
   const handleDictateModePress = withOfflineGuard(() => {
@@ -393,7 +394,7 @@ export function FormChatInput<T extends FieldValues>({
                         disabled={isLoading}
                         terminals={availableTerminals}
                         selectedTerminal={selectedTerminal}
-                        onSelectTerminal={onSelectTerminal}
+                        onSelectTerminal={handleSelectTerminal}
                       />
                     )}
                     <ChatSettingsSheet
@@ -403,7 +404,7 @@ export function FormChatInput<T extends FieldValues>({
                       onApplyToolIds={onApplyToolIds}
                       terminals={availableTerminals}
                       selectedTerminal={selectedTerminal}
-                      onSelectTerminal={onSelectTerminal}
+                      onSelectTerminal={handleSelectTerminal}
                       chat={chat}
                       model={model}
                       isToolPermissionsEnabled={config?.features.enableToolPermissions}

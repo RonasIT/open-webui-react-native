@@ -25,10 +25,9 @@ import { socketService } from '@open-webui-react-native/shared/data-access/webso
 
 interface UseCreateNewChatArgs {
   onSuccess: (id: string) => void;
-  terminalId?: string;
 }
 
-export function useCreateNewChat({ onSuccess, terminalId }: UseCreateNewChatArgs): typeof result {
+export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof result {
   const socketSessionId = socketService.socketSessionId;
 
   const { mutate: completeChat, isPending: isChatCompleting } = chatApi.useCompleteChat();
@@ -54,10 +53,8 @@ export function useCreateNewChat({ onSuccess, terminalId }: UseCreateNewChatArgs
       systemPrompt: chatSystemPromptState$[NEW_CHAT_SYSTEM_PROMPT_KEY].peek(),
     });
 
-    // NOTE: The tools and generation options were picked on the create-chat screen, before a chat id
-    // existed, so the selection is parked under a placeholder key. Move it onto the real id —
-    // otherwise the chat screen falls back to the defaults and every later message in the chat
-    // silently drops the user's choice.
+    // NOTE: The tools, generation options and Terminal picked before the chat existed wait under a placeholder key.
+    // Move them onto the real id before the first request: it reads the selection by that id, as every later one does.
     const adoptNewChat = (chatId: string): void => {
       const pendingSelection = chatSelectionState$[NEW_CHAT_SELECTION_KEY].peek();
 
@@ -66,8 +63,11 @@ export function useCreateNewChat({ onSuccess, terminalId }: UseCreateNewChatArgs
         chatSelectionState$[NEW_CHAT_SELECTION_KEY].delete();
       }
 
-      if (terminalId) {
-        chatTerminalState$[chatId].set(terminalId);
+      const pendingTerminalId = chatTerminalState$[NEW_CHAT_SELECTION_KEY].peek();
+
+      if (pendingTerminalId) {
+        chatTerminalState$[chatId].set(pendingTerminalId);
+        chatTerminalState$[NEW_CHAT_SELECTION_KEY].delete();
       }
 
       // NOTE: The reply's questions can arrive before the chat screen takes focus and marks itself open.
@@ -110,7 +110,6 @@ export function useCreateNewChat({ onSuccess, terminalId }: UseCreateNewChatArgs
           sessionId: socketSessionId,
           model,
           generationOptions,
-          terminalId,
         }),
       );
 
@@ -146,7 +145,6 @@ export function useCreateNewChat({ onSuccess, terminalId }: UseCreateNewChatArgs
           sessionId: socketSessionId,
           model,
           generationOptions,
-          terminalId,
         });
 
         completeChat(completePayload);

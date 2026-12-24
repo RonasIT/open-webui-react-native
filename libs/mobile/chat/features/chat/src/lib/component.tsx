@@ -76,9 +76,6 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const [isChatVisible, setIsChatVisible] = useState(false);
   const [activeInputMode, setActiveInputMode] = useState<ActiveInputMode | null>(null);
   const [inputRerenderKey, setInputRerenderKey] = useState(0);
-  const [selectedTerminalId, setSelectedTerminalId] = useState<string | undefined>(() =>
-    isNewChat ? chatTerminalState$[chatId].peek() : undefined,
-  );
   const [queuedMessages, setQueuedMessages] = useState<
     Array<{
       inputValue: string;
@@ -110,7 +107,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     fetchStatus,
   } = chatApi.useGet(chatId, { enabled: !isTemporaryChat });
   const { data: profile } = authApi.useGetProfile();
-  const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat, terminalId: selectedTerminalId });
+  const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat });
 
   // NOTE: Only the owner may post into a chat: the backend rejects a completion in somebody else's
   // chat with a 404 no matter what the shared folder grants, so a chat opened from a folder shared
@@ -124,7 +121,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     control: editMessageControl,
     saveMessage,
     sendEditedMessage,
-  } = useEditMessage({ chat, modelId: selectedModelId, terminalId: selectedTerminalId });
+  } = useEditMessage({ chat, modelId: selectedModelId });
 
   const {
     suggestingMessageId,
@@ -133,7 +130,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     control: suggestMessageControl,
     submitSuggestion,
     regenerateWithSuggestion,
-  } = useSuggestChange({ chat, modelId: selectedModelId, terminalId: selectedTerminalId });
+  } = useSuggestChange({ chat, modelId: selectedModelId });
 
   const history = chat?.chat.history;
   const messages = useMemo(() => (history ? createMessagesList(history, history.currentId) : []), [history]);
@@ -201,6 +198,15 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
 
   // NOTE: Pushed screens keep the chat mounted, so reading aloud stops on blur too
   useFocusEffect(useCallback(() => () => void speechStreamingService.stopContentSpeaking(), [chatId]));
+
+  // NOTE: The server does not keep the Terminal with the chat, so a reopened chat starts without one. On unmount, not
+  // on blur: a pushed screen keeps the chat open.
+  useEffect(
+    () => () => {
+      chatTerminalState$[chatId].delete();
+    },
+    [chatId],
+  );
 
   const { control, handleSubmit, reset } = useForm<FormValues<FormChatInputSchema>>({
     defaultValues: {
@@ -404,7 +410,6 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
             onFollowUpPress={handleFollowUpPress}
             isResponseGenerating={isResponseGenerating}
             canDeleteMessages={canDeleteMessages}
-            terminalId={selectedTerminalId}
           />
         </React.Suspense>
       )}
@@ -453,8 +458,6 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
               isResponseGenerating={isResponseGenerating}
               isMessageQueueEnabled={isMessageQueueEnabled}
               inputRerenderKey={inputRerenderKey}
-              selectedTerminalId={selectedTerminalId}
-              onSelectTerminal={setSelectedTerminalId}
               chat={chat}
             />
           )}

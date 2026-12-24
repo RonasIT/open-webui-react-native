@@ -15,10 +15,9 @@ import { socketService } from '@open-webui-react-native/shared/data-access/webso
 
 interface UseSendMessageArgs {
   chatData?: ChatResponse;
-  terminalId?: string;
 }
 
-export function useSendMessage({ chatData, terminalId }: UseSendMessageArgs): typeof result {
+export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result {
   const socketSessionId = socketService.socketSessionId;
 
   const { mutate: completeChat, isPending: isChatCompleting } = chatApi.useCompleteChat();
@@ -57,7 +56,6 @@ export function useSendMessage({ chatData, terminalId }: UseSendMessageArgs): ty
           sessionId: socketSessionId,
           model,
           generationOptions,
-          terminalId,
         });
 
         completeChat(completePayload);
@@ -76,7 +74,7 @@ export function useSendMessage({ chatData, terminalId }: UseSendMessageArgs): ty
         onSuccess: triggerCompletion,
       });
     },
-    [chatData, terminalId, socketSessionId, updateChat, completeChat],
+    [chatData, socketSessionId, updateChat, completeChat],
   );
 
   const result = {

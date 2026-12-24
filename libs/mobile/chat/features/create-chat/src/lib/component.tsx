@@ -12,6 +12,7 @@ import { FormValues } from '@open-webui-react-native/mobile/shared/utils/form';
 import {
   ChatGenerationOption,
   chatSelectionState$,
+  chatTerminalState$,
   isTemporaryChatEnforced,
   MockFolderItemIds,
   NEW_CHAT_SELECTION_KEY,
@@ -52,19 +53,13 @@ export function CreateChat({
     resetAttachments,
   } = useAttachedFiles({ shouldUploadImages: !isTemporaryChat });
 
-  const [selectedTerminalId, setSelectedTerminalId] = useState<string>();
-
   const handleChatCreated = (id: string): void => {
     reset();
     resetAttachments();
-    setSelectedTerminalId(undefined);
     onChatCreated(id);
   };
 
-  const { startChatCreation, isLoading: isCreating } = useCreateNewChat({
-    onSuccess: handleChatCreated,
-    terminalId: selectedTerminalId,
-  });
+  const { startChatCreation, isLoading: isCreating } = useCreateNewChat({ onSuccess: handleChatCreated });
 
   const { modelId, onSelectModel } = useSetSelectedModel();
   const [folderId, setFolderId] = useState<string | undefined>();
@@ -94,6 +89,7 @@ export function CreateChat({
   // an earlier draft that was never sent must not carry over.
   useEffect(() => {
     chatSelectionState$[NEW_CHAT_SELECTION_KEY].delete();
+    chatTerminalState$[NEW_CHAT_SELECTION_KEY].delete();
   }, []);
 
   useEffect(() => {
@@ -134,8 +130,6 @@ export function CreateChat({
         attachedImages={attachedImages}
         onImageUploaded={handleImageUploaded}
         onDeleteImagePress={handleDeleteImage}
-        selectedTerminalId={selectedTerminalId}
-        onSelectTerminal={setSelectedTerminalId}
         onChatCreated={onChatCreated}
         modelId={modelId}
       />

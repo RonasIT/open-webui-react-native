@@ -1,8 +1,7 @@
 import { createContext, useContext } from 'react';
-import { VoiceModePresentParams } from './types';
 
 export interface VoiceModeModalContextMethods {
-  present: (params: VoiceModePresentParams) => Promise<void>;
+  present: ({ chatId, modelId }: { chatId?: string; modelId: string }) => Promise<void>;
   close: () => Promise<void>;
 }
 
