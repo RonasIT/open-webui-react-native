@@ -21,7 +21,7 @@ import {
   resetChatStreamBuffer,
   scheduleChatStreamFlush,
 } from './chat-stream-buffers';
-import { finishMessageWithError } from './finish-message-with-error';
+import { clearCompletionRequestError, finishMessageWithError } from './finish-message-with-error';
 
 // NOTE: `chat:completion` always carries a *snapshot* of the response so far, so its payload
 // replaces the buffered content rather than being appended to it. The text streams as deltas via
@@ -38,6 +38,8 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
 
     return;
   }
+
+  clearCompletionRequestError(chatId, messageId);
 
   const buffer = getChatStreamBuffer(chatId, messageId);
 

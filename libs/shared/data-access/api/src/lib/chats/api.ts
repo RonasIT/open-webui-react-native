@@ -26,6 +26,7 @@ import { foldersApiConfig } from '../folders';
 import { archivedChatListQueryKey } from './archived-chat-list-query-keys';
 import { chatQueriesKeys, isChatByIdQuery } from './chat-queries-keys';
 import { chatServiceConfig } from './configs';
+import { RequestErrorSource } from './enums';
 import {
   ChatListItem,
   ChatResponse,
@@ -49,7 +50,6 @@ import {
   isTemporaryChatId,
   normalizeChatResponse,
   patchChatQueryData,
-  RequestErrorSource,
   resetChatStreamBuffer,
   startChatGenerationAttempt,
 } from './utils';

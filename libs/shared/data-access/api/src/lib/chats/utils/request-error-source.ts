@@ -1,9 +1,5 @@
 import { ChatMessageError } from '@open-webui-react-native/shared/data-access/websocket';
-
-export enum RequestErrorSource {
-  SAVE = 'save',
-  COMPLETION = 'completion',
-}
+import { RequestErrorSource } from '../enums';
 
 const requestErrorSources = new WeakMap<ChatMessageError, RequestErrorSource>();
 

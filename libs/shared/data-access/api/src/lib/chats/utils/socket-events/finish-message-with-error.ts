@@ -4,10 +4,11 @@ import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { ChatMessageError } from '@open-webui-react-native/shared/data-access/websocket';
 import { chatQueriesKeys } from '../../chat-queries-keys';
+import { RequestErrorSource } from '../../enums';
 import { Chat, ChatResponse } from '../../models';
 import { clearChatGenerationAttempt } from '../chat-generation-attempts';
 import { patchChatQueryData } from '../patch-get-chat-query';
-import { markRequestErrorSource, RequestErrorSource } from '../request-error-source';
+import { isCompletionRequestError, markRequestErrorSource } from '../request-error-source';
 import { flushChatStreamBuffer, resetChatStreamBuffer } from './chat-stream-buffers';
 
 // NOTE: A failed turn may end without `done`; set it here and flush first to keep partial text.
@@ -69,4 +70,37 @@ export const finishMessageWithRequestError = (
 
   markRequestErrorSource(requestError, source);
   finishMessageWithError(chatId, messageId, requestError);
+};
+
+export const finishFailedChatSave = (
+  chatId: string,
+  messageId: string,
+  error: AxiosError<ApiErrorData>,
+): void => {
+  finishMessageWithRequestError(chatId, messageId, error, RequestErrorSource.SAVE);
+  // NOTE: The error patch refreshes the cache timestamp; invalidate without refetching so reopening the chat reloads the saved history.
+  queryClient.invalidateQueries({ queryKey: chatQueriesKeys.get(chatId).queryKey, refetchType: 'none' });
+};
+
+export const clearCompletionRequestError = (chatId: string, messageId: string): void => {
+  const cachedMessage = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey)?.chat.history
+    .messages[messageId];
+
+  // NOTE: A stream event proves the reply is still running after a lost HTTP response; real socket errors stay.
+  if (!isCompletionRequestError(cachedMessage?.error)) {
+    return;
+  }
+
+  patchChatQueryData(chatId, {
+    chat: {
+      history: {
+        messages: {
+          [messageId]: {
+            done: false,
+            error: null,
+          },
+        },
+      },
+    } as Chat,
+  });
 };
