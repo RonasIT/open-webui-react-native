@@ -5,6 +5,7 @@ import { ChatGenerationOption, ToolApprovalMode } from './enums';
 
 interface QueuedMessage {
   inputValue: string;
+  modelId: string;
   options: Array<ChatGenerationOption>;
   attachedItems: Array<AttachedListItem>;
   attachedImages: Array<ImageData>;

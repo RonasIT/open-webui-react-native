@@ -265,6 +265,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
           ...(queue ?? []),
           {
             inputValue,
+            modelId: selectedModelId,
             options,
             attachedItems: attachedItems.get(),
             attachedImages: attachedImages.get(),
@@ -331,7 +332,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     // isResponseGenerating turns true again and the rest wait for this reply to finish.
     sendMessage(
       queuedMessage.inputValue,
-      selectedModelId,
+      queuedMessage.modelId,
       queuedMessage.options,
       queuedMessage.attachedItems,
       queuedMessage.attachedImages,
