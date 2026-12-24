@@ -46,7 +46,7 @@
       "CHAT_SETTINGS_SHEET": {
         "TEXT_SYSTEM_PROMPT": "Systeemprompt",
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Niet ingesteld",
-        "TEXT_MODEL_CONTROLS": "Modelinstellingen",
+        "TEXT_MODEL_CONTROLS": "Modelbediening",
         "TEXT_TOOLS": "Gereedschappen",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "Volledige toegang voor gereedschappen",
         "TEXT_CURRENT_TERMINAL": "Huidige terminal",
@@ -243,8 +243,8 @@
       }
     },
     "MODEL_CONTROLS_SHEET": {
-      "TEXT_TITLE": "Modelinstellingen",
-      "TEXT_SAVE_FAILED": "De modelinstellingen konden niet worden opgeslagen. Probeer het opnieuw.",
+      "TEXT_TITLE": "Modelbediening",
+      "TEXT_SAVE_FAILED": "De modelbediening kon niet worden opgeslagen. Probeer het opnieuw.",
       "MODEL_CONTROL_ROW": {
         "TEXT_DEFAULT": "Standaard",
         "TEXT_RESET_TO_DEFAULT": "Standaard herstellen",

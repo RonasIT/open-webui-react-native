@@ -46,7 +46,7 @@
       "CHAT_SETTINGS_SHEET": {
         "TEXT_SYSTEM_PROMPT": "Prompt systemowy",
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Nie ustawiono",
-        "TEXT_MODEL_CONTROLS": "Sterowanie modelem",
+        "TEXT_MODEL_CONTROLS": "Kontrolki modelu",
         "TEXT_TOOLS": "Narzędzia",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "Pełny dostęp dla narzędzi",
         "TEXT_CURRENT_TERMINAL": "Bieżący terminal",
@@ -251,7 +251,7 @@
       }
     },
     "MODEL_CONTROLS_SHEET": {
-      "TEXT_TITLE": "Sterowanie modelem",
+      "TEXT_TITLE": "Kontrolki modelu",
       "TEXT_SAVE_FAILED": "Nie udało się zapisać ustawień modelu. Spróbuj ponownie.",
       "MODEL_CONTROL_ROW": {
         "TEXT_DEFAULT": "Domyślnie",
