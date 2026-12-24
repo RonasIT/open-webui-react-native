@@ -39,6 +39,7 @@ import {
 } from './models';
 import { chatService } from './service';
 import {
+  getChatReplySnapshot,
   getSearchChatsQueryKey,
   handleChatSocketEvent,
   invalidateArchivedChatListQuery,
@@ -130,16 +131,13 @@ export const getChatQueryOptions = (
       return cached;
     }
 
-    const previousHistory = cached?.chat.history;
-    const previousReply = previousHistory?.messages[previousHistory.currentId];
-    const wasPreviousReplyDone = previousReply?.done;
+    const previous = getChatReplySnapshot(id);
     const response = await chatService.get(id);
 
     return resolveUnfinishedReply({
       chatId: id,
       response,
-      previousReply,
-      wasPreviousReplyDone,
+      previous,
     });
   },
   staleTime: 5000,
@@ -412,17 +410,13 @@ export function useDeleteMessage(
 ): UseMutationResult<ChatResponse, AxiosError<ApiErrorData>, { chatId: string; messageId: string }> {
   return useMutation({
     mutationFn: async ({ chatId, messageId }) => {
-      const cached = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey);
-      const previousHistory = cached?.chat.history;
-      const previousReply = previousHistory?.messages[previousHistory.currentId];
-      const wasPreviousReplyDone = previousReply?.done;
+      const previous = getChatReplySnapshot(chatId);
       const response = normalizeChatResponse(await chatService.deleteMessage(chatId, messageId));
 
       return resolveUnfinishedReply({
         chatId,
         response,
-        previousReply,
-        wasPreviousReplyDone,
+        previous,
       });
     },
     onSuccess: (chat, { chatId }) => {

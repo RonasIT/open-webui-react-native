@@ -8,9 +8,9 @@ export const normalizeChatResponse = (response: ChatResponse): ChatResponse => {
 
   for (const message of Object.values(history.messages)) {
     if (message.role === Role.ASSISTANT) {
-      // NOTE: Keep `done: false` on the current reply so a reply still generating after a refetch holds
-      // the chat's queue; older branches still normalize to finished.
-      if (message.done !== false || message.id !== history.currentId) {
+      // NOTE: Keep the current reply's `done` as loaded (including absent) so an unfinished reply
+      // holds the chat's queue; older branches still normalize to finished.
+      if (message.id !== history.currentId) {
         message.done = true;
       }
 
