@@ -39,8 +39,6 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
     return;
   }
 
-  clearCompletionRequestError(chatId, messageId);
-
   const buffer = getChatStreamBuffer(chatId, messageId);
 
   if (chatCompletionData.sources) {
@@ -68,6 +66,11 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
   // it; keying the flush off `content` alone left such a snapshot stuck in the buffer.
   if (content || chatCompletionData.output) {
     clearChatGenerationAttempt(chatId, messageId);
+
+    if (!chatCompletionData.done && (content || chatCompletionData.output?.length)) {
+      clearCompletionRequestError(chatId, messageId);
+    }
+
     scheduleChatStreamFlush(chatId);
   }
 

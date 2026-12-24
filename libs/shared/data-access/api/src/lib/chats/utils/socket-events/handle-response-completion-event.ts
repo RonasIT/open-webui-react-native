@@ -18,13 +18,12 @@ export const handleResponseCompletionEvent = (socketResponse: ChatEventBase): vo
   const event = plainToInstance(ResponseStreamEvent, socketResponse.data.data);
   const buffer = getChatStreamBuffer(chatId, messageId);
 
-  clearCompletionRequestError(chatId, messageId);
-
   if (!applyResponseStreamEvent(buffer.streamState, event)) {
     return;
   }
 
   clearChatGenerationAttempt(chatId, messageId);
+  clearCompletionRequestError(chatId, messageId);
 
   // NOTE: Rebuilt on every event: while the model thinks, only the reasoning item in `output` changes.
   buffer.output = getResponseStreamOutput(buffer.streamState);
