@@ -26,6 +26,12 @@ export function getChatReplySnapshot(chatId: string): ChatReplySnapshot {
   return { currentId: history?.currentId, reply, wasDone: reply?.done };
 }
 
+// NOTE: Keep newer cached state that arrived while the request was in flight; a stale response must
+// not undo a changed reply, completion, Stop, tool approval, streaming progress or continuation.
+const shouldKeepCachedReply = (current: Message, hasChanged: boolean, isInterrupted: boolean): boolean =>
+  (hasChanged && !isInterrupted) ||
+  ((hasChanged || isInterrupted) && Boolean(current.done || getPendingToolCall(current)));
+
 // NOTE: An interrupted reply can stay unfinished on the server, and a late load must not undo a
 // completion, Stop, tool approval, streaming progress, branch switch or a new turn.
 export async function resolveUnfinishedReply({
@@ -34,38 +40,42 @@ export async function resolveUnfinishedReply({
   previous,
 }: ResolveUnfinishedReplyArgs): Promise<ChatResponse> {
   const queryKey = chatQueriesKeys.get(chatId).queryKey;
-  const latest = queryClient.getQueryData<ChatResponse>(queryKey);
+
+  const getChangedChat = (): ChatResponse | undefined => {
+    const latest = queryClient.getQueryData<ChatResponse>(queryKey);
+
+    return latest && latest.chat.history.currentId !== previous.currentId ? latest : undefined;
+  };
+
+  const changedChat = getChangedChat();
 
   // NOTE: A branch switch or a new turn changed the chat while the request was in flight; keep it.
-  if (latest && latest.chat.history.currentId !== previous.currentId) {
-    return latest;
+  if (changedChat) {
+    return changedChat;
   }
 
   const { history } = response.chat;
   const message = history.messages[history.currentId];
 
-  if (message?.role !== Role.ASSISTANT || message.done === true || !onlineManager.isOnline()) {
+  if (message?.role !== Role.ASSISTANT || !onlineManager.isOnline()) {
     return response;
   }
 
-  const isInterrupted = !getPendingToolCall(message) && !(await tasksService.hasActiveChatTasks(chatId));
-  const latestData = queryClient.getQueryData<ChatResponse>(queryKey);
+  const isInterrupted =
+    message.done === true
+      ? false
+      : !getPendingToolCall(message) && !(await tasksService.hasActiveChatTasks(chatId));
+  const changedAfterProbe = getChangedChat();
 
-  if (latestData && latestData.chat.history.currentId !== previous.currentId) {
-    return latestData;
+  if (changedAfterProbe) {
+    return changedAfterProbe;
   }
 
-  const latestHistory = latestData?.chat.history;
+  const latestHistory = queryClient.getQueryData<ChatResponse>(queryKey)?.chat.history;
   const current = latestHistory?.currentId === message.id ? latestHistory.messages[message.id] : undefined;
   const hasChanged = current !== previous.reply || current?.done !== previous.wasDone;
 
-  // NOTE: Keep newer cached state that arrived during either request: a branch reply that changed,
-  // a completion, Stop, tool approval or streaming progress must not be undone by a stale response.
-  if (
-    current &&
-    ((hasChanged && !isInterrupted) ||
-      ((hasChanged || isInterrupted) && (current.done || getPendingToolCall(current))))
-  ) {
+  if (current && shouldKeepCachedReply(current, hasChanged, isInterrupted)) {
     history.messages[message.id] = current;
   } else if (isInterrupted) {
     message.done = true;
