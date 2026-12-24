@@ -4,6 +4,7 @@ import {
   ChatGenerationOption,
   ChatResponse,
   chatApi,
+  chatQueriesKeys,
   createMessagesList,
   finishMessageWithRequestError,
   isTemporaryChatId,
@@ -12,6 +13,7 @@ import {
   prepareSendMessagePayload,
 } from '@open-webui-react-native/shared/data-access/api';
 import { AttachedListItem, ImageData } from '@open-webui-react-native/shared/data-access/common';
+import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { socketService } from '@open-webui-react-native/shared/data-access/websocket';
 
 interface UseSendMessageArgs {
@@ -29,6 +31,8 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
     },
     onError: (error, data) => {
       finishMessageWithRequestError(data.id!, data.chat!.history.currentId, error);
+      // NOTE: The error patch refreshes the cache timestamp; invalidate without refetching so reopening the chat reloads the saved history.
+      queryClient.invalidateQueries({ queryKey: chatQueriesKeys.get(data.id!).queryKey, refetchType: 'none' });
     },
   });
 

@@ -21,7 +21,7 @@ export const finishMessageWithError = (
     return;
   }
 
-  flushChatStreamBuffer(chatId);
+  flushChatStreamBuffer(chatId, messageId);
 
   patchChatQueryData(chatId, {
     chat: {
@@ -36,19 +36,27 @@ export const finishMessageWithError = (
     } as Chat,
   });
 
-  resetChatStreamBuffer(chatId);
+  resetChatStreamBuffer(chatId, messageId);
 };
 
 export const finishMessageWithRequestError = (
   chatId: string,
   messageId: string,
-  error: AxiosError<unknown>,
+  error: AxiosError<ApiErrorData>,
 ): void => {
+  const cachedMessage = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey)?.chat.history
+    .messages[messageId];
+
+  // NOTE: A lost HTTP response may follow a reply already completed over the socket; do not mark it failed.
+  if (cachedMessage?.done) {
+    return;
+  }
+
   finishMessageWithError(
     chatId,
     messageId,
     new ChatMessageError({
-      content: getErrorMessage(error.response?.data as ApiErrorData | undefined, error.response?.status),
+      content: getErrorMessage(error.response?.data, error.response?.status),
     }),
   );
 };

@@ -34,10 +34,11 @@ export const getChatStreamBuffer = (chatId: string, messageId: string): ChatStre
   return buffers[chatId];
 };
 
-export const flushChatStreamBuffer = (chatId: string): void => {
+export const flushChatStreamBuffer = (chatId: string, messageId?: string): void => {
   const buffer = buffers[chatId];
 
-  if (!buffer) {
+  // NOTE: A late event for an earlier reply must not flush the reply now streaming in the same chat.
+  if (!buffer || (messageId !== undefined && buffer.messageId !== messageId)) {
     return;
   }
 
@@ -70,8 +71,12 @@ export const scheduleChatStreamFlush = (chatId: string): void => {
   });
 };
 
-export const resetChatStreamBuffer = (chatId: string): void => {
+export const resetChatStreamBuffer = (chatId: string, messageId?: string): void => {
   const buffer = buffers[chatId];
+
+  if (messageId !== undefined && buffer?.messageId !== messageId) {
+    return;
+  }
 
   if (buffer?.frameHandle !== undefined) {
     cancelAnimationFrame(buffer.frameHandle);

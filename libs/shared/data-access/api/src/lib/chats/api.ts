@@ -572,9 +572,9 @@ function useCreateNewChat(
 function useCompleteChat({
   onError,
   ...options
-}: UseMutationOptions<CompleteChatResponse, AxiosError, CompleteChatRequest> = {}): UseMutationResult<
+}: UseMutationOptions<CompleteChatResponse, AxiosError<ApiErrorData>, CompleteChatRequest> = {}): UseMutationResult<
   CompleteChatResponse,
-  AxiosError,
+  AxiosError<ApiErrorData>,
   CompleteChatRequest
 > {
   return useMutation({

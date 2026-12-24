@@ -166,6 +166,7 @@ export default function ChatMessagesList({
           messages: {
             [messageId]: {
               done: false,
+              error: null,
             },
           },
         },
