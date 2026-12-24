@@ -21,7 +21,11 @@ import {
   resetChatStreamBuffer,
   scheduleChatStreamFlush,
 } from './chat-stream-buffers';
-import { clearCompletionRequestError, finishMessageWithError } from './finish-message-with-error';
+import {
+  clearCompletionRequestError,
+  finishMessageWithError,
+  isSupersededCompletionRequestError,
+} from './finish-message-with-error';
 
 // NOTE: `chat:completion` always carries a *snapshot* of the response so far, so its payload
 // replaces the buffered content rather than being appended to it. The text streams as deltas via
@@ -29,6 +33,10 @@ import { clearCompletionRequestError, finishMessageWithError } from './finish-me
 // Both remain authoritative, which is why a snapshot also re-seeds the delta accumulator.
 export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): Promise<void> => {
   const { chatId, messageId } = socketResponse;
+
+  if (isSupersededCompletionRequestError(chatId, messageId)) {
+    return;
+  }
 
   const chatCompletionData = plainToInstance(ChatCompletionChunk, socketResponse.data.data);
 
@@ -65,9 +73,8 @@ export const handleChatCompletionEvent = async (socketResponse: ChatEventBase): 
   // the user's approval arrives exactly like that. Flushing on `output` too is what lets the UI see
   // it; keying the flush off `content` alone left such a snapshot stuck in the buffer.
   if (content || chatCompletionData.output) {
-    clearChatGenerationAttempt(chatId, messageId);
-
     if (!chatCompletionData.done && (content || chatCompletionData.output?.length)) {
+      clearChatGenerationAttempt(chatId, messageId);
       clearCompletionRequestError(chatId, messageId);
     }
 

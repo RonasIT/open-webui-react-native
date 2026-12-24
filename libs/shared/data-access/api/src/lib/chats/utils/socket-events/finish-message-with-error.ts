@@ -54,12 +54,13 @@ export const finishMessageWithRequestError = (
     messageId
   ];
 
-  // NOTE: Do not overwrite a message that was removed, already failed, or finished before a save error arrived.
+  // NOTE: Do not overwrite a message that was removed, already failed, or finished with a reply before a request error arrived.
   if (
     !target ||
     target.role !== Role.ASSISTANT ||
     target.error ||
-    (source === RequestErrorSource.SAVE && target.done)
+    (target.done &&
+      (source === RequestErrorSource.SAVE || Boolean(target.content) || Boolean(target.output?.length)))
   ) {
     return;
   }
@@ -80,6 +81,18 @@ export const finishFailedChatSave = (
   finishMessageWithRequestError(chatId, messageId, error, RequestErrorSource.SAVE);
   // NOTE: The error patch refreshes the cache timestamp; invalidate without refetching so reopening the chat reloads the saved history.
   queryClient.invalidateQueries({ queryKey: chatQueriesKeys.get(chatId).queryKey, refetchType: 'none' });
+};
+
+export const isSupersededCompletionRequestError = (chatId: string, messageId: string): boolean => {
+  const cachedChat = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey);
+  const message = cachedChat?.chat.history.messages[messageId];
+
+  // NOTE: A late stream for a failed turn must not revive it or switch the buffer after the next turn started.
+  return Boolean(
+    message?.done &&
+      isCompletionRequestError(message.error) &&
+      cachedChat?.chat.history.currentId !== messageId,
+  );
 };
 
 export const clearCompletionRequestError = (chatId: string, messageId: string): void => {
