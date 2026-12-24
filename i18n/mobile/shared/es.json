@@ -64,7 +64,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "Imagen guardada correctamente",
       "TEXT_ERROR_DURING_SAVING": "Se produjo un error al guardar la imagen",
       "TEXT_SETTINGS": "Ajustes",
-      "TEXT_SETTINGS_MESSAGE": "Permite el acceso a las fotos desde ajustes. Settings > Open Web UI > Photos > All Photos"
+      "TEXT_SETTINGS_MESSAGE": "Permite que la aplicación añada fotos para guardar imágenes. Ajustes > Open MobileUI > Fotos > Añadir solo fotos"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "Compartir {{fileName}}",

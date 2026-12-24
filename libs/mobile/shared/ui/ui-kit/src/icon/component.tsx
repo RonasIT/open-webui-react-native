@@ -16,9 +16,9 @@ function IconComponent({ name, style, ...props }: IconProps): ReactNode {
   const Component = name in Icons && Icons[name];
   const isMirrored = I18nManager.isRTL && mirroredIconNames.includes(name);
 
-  return Component
-    ? <Component {...props} style={isMirrored ? [style, { transform: [{ scaleX: -1 }] }] : style} />
-    : null;
+  return Component ? (
+    <Component {...props} style={isMirrored ? [style, { transform: [{ scaleX: -1 }] }] : style} />
+  ) : null;
 }
 
 withClassNameInterop(IconComponent, ['color', 'opacity']);

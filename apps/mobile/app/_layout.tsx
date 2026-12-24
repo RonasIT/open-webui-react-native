@@ -41,7 +41,7 @@ import {
   useNavigationContainerRef,
 } from 'expo-router';
 import { useMakePlural } from 'i18n-js';
-import { ar, de, en, es, fr, it, ja, pt, ro, ru, zh } from 'make-plural';
+import { ar, de, en, es, fr, hi, it, ja, pt, ro, ru, zh } from 'make-plural';
 import { ReactElement, useEffect } from 'react';
 import { DevSettings, I18nManager, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -144,9 +144,16 @@ const translations = {
     ...require('i18n/mobile/chat/ar.json'),
     ...require('i18n/mobile/folder/ar.json'),
   },
+  [LanguageCode.HINDI]: {
+    ...require('i18n/mobile/app/hi.json'),
+    ...require('i18n/mobile/shared/hi.json'),
+    ...require('i18n/mobile/auth/hi.json'),
+    ...require('i18n/mobile/chat/hi.json'),
+    ...require('i18n/mobile/folder/hi.json'),
+  },
 };
 
-Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro, it, ar }).forEach(([locale, pluralizer]) => {
+Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro, it, ar, hi }).forEach(([locale, pluralizer]) => {
   i18n.pluralization.register(locale, useMakePlural({ pluralizer }));
 });
 

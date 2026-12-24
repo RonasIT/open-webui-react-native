@@ -64,7 +64,7 @@
       "TEXT_SUCCESSFULLY_SAVED": "Bild erfolgreich gespeichert",
       "TEXT_ERROR_DURING_SAVING": "Beim Speichern des Bildes ist ein Fehler aufgetreten",
       "TEXT_SETTINGS": "Einstellungen",
-      "TEXT_SETTINGS_MESSAGE": "Erlauben Sie den Fotozugriff in den Einstellungen. Settings > Open Web UI > Photos > All Photos"
+      "TEXT_SETTINGS_MESSAGE": "Erlauben Sie der App, Fotos hinzuzufügen, um Bilder zu speichern. Einstellungen > Open MobileUI > Fotos > Nur Fotos hinzufügen"
     },
     "FILE_SYSTEM_SERVICE": {
       "TEXT_SHARE": "{{fileName}} teilen",

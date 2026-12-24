@@ -1,15 +1,7 @@
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { FlashListRef } from '@shopify/flash-list';
 import { delay } from 'lodash-es';
-import {
-  ForwardedRef,
-  Fragment,
-  ReactElement,
-  useCallback,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from 'react';
+import { ForwardedRef, Fragment, ReactElement, useCallback, useImperativeHandle, useRef, useState } from 'react';
 import { RefreshControlProps, StyleProp, TextStyle } from 'react-native';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { useBottomInset } from '@open-webui-react-native/mobile/shared/utils/use-bottom-inset';

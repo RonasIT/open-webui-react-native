@@ -1,0 +1,315 @@
+{
+  "CHAT": {
+    "CHAT_SCREEN": {
+      "TEXT_LOADING": "लोड हो रहा है...",
+      "TEXT_SELECT_A_MODEL": "एक मॉडल चुनें",
+      "TEXT_TEMPORARY_CHAT": "अस्थायी चैट"
+    },
+    "CHAT": {
+      "TEXT_INPUT_PLACEHOLDER": "संदेश भेजें",
+      "TEXT_READ_ONLY": "केवल पढ़ने के लिए",
+      "TEXT_MODEL_NOT_SELECTED": "मॉडल चयनित नहीं है",
+      "TEXT_MESSAGE_QUEUED": "संदेश कतार में है",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "यह चैट अभी ऑफ़लाइन उपलब्ध नहीं है"
+    },
+    "CHAT_MENU_LIST": {
+      "PINNED_CHAT_LIST": {
+        "TEXT_PINNED": "पिन की गई"
+      },
+      "TEXT_SHARED_WITH_ME": "मेरे साथ साझा",
+      "TEXT_MY_FOLDERS": "मेरे फ़ोल्डर",
+      "TEXT_NEW_CHAT": "नई चैट",
+      "TEXT_SEARCH": "खोजें",
+      "TEXT_THERE_ARE_NO_CHATS": "कोई चैट नहीं है"
+    },
+    "SEARCH_CHATS_LIST": {
+      "TEXT_THERE_ARE_NO_CHATS": "कोई चैट नहीं है"
+    },
+    "FORM_CHAT_INPUT": {
+      "TEXT_MODEL_NOT_SELECTED": "मॉडल चयनित नहीं है",
+      "TEXT_TERMINAL": "टर्मिनल",
+      "TEXT_MACHINE": "मशीन",
+      "ATTACHMENTS_ACTIONS_POPUP": {
+        "TEXT_CAPTURE": "फ़ोटो लें",
+        "TEXT_CHOOSE_FROM_GALLERY": "गैलरी से चुनें",
+        "TEXT_UPLOAD_FILES": "फ़ाइलें अपलोड करें",
+        "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "आप खाली फ़ाइल अपलोड नहीं कर सकते.",
+        "TEXT_ATTACH_WEBPAGE": "वेबपेज संलग्न करें",
+        "TEXT_ATTACH_KNOWLEDGE": "ज्ञान संलग्न करें",
+        "TEXT_REFERENCE_CHATS": "संदर्भ चैट"
+      },
+      "ATTACH_WEBPAGE_SHEET": {
+        "TEXT_TITLE": "वेबपेज संलग्न करें",
+        "TEXT_WEBPAGE_URLS": "वेबपेज URL",
+        "TEXT_INVALID_URL": "कृपया मान्य URL दर्ज करें, जैसे https://example.com"
+      },
+      "CHAT_SETTINGS_SHEET": {
+        "TEXT_SYSTEM_PROMPT": "सिस्टम प्रॉम्प्ट",
+        "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "सेट नहीं है",
+        "TEXT_MODEL_CONTROLS": "मॉडल नियंत्रण",
+        "TEXT_TOOLS": "टूल",
+        "TEXT_FULL_ACCESS_FOR_TOOLS": "टूल के लिए पूर्ण पहुँच",
+        "TEXT_CURRENT_TERMINAL": "मौजूदा टर्मिनल",
+        "TEXT_CHANGE_TERMINAL": "टर्मिनल बदलें",
+        "TEXT_CURRENT_MACHINE": "मौजूदा मशीन",
+        "TEXT_CHANGE_MACHINE": "मशीन बदलें",
+        "TEXT_TERMINAL_NOT_SET": "सेट नहीं है",
+        "BUTTON_CLOSE": "बंद करें"
+      },
+      "TOOLS_SHEET": {
+        "TEXT_TITLE": "टूल",
+        "TEXT_SEARCH_TOOLS": "टूल खोजें",
+        "TEXT_NO_TOOLS_AVAILABLE": "कोई टूल उपलब्ध नहीं है",
+        "TEXT_NOTHING_FOUND": "कुछ नहीं मिला",
+        "TEXT_SIGN_IN_REQUIRED": "{{name}} — वेब पर साइन इन करें"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "टर्मिनल चुनें",
+        "TEXT_TITLE_MACHINE": "मशीन चुनें",
+        "TEXT_SEARCH_TERMINALS": "टर्मिनल खोजें",
+        "TEXT_SEARCH_MACHINES": "मशीनें खोजें",
+        "TEXT_TERMINALS": "टर्मिनल",
+        "TEXT_MACHINES": "मशीनें",
+        "TEXT_YOUR_DEVICES": "आपके डिवाइस",
+        "TEXT_NOTHING_FOUND": "कुछ नहीं मिला"
+      },
+      "SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "सिस्टम प्रॉम्प्ट",
+        "TEXT_PLACEHOLDER": "इस चैट के लिए सिस्टम प्रॉम्प्ट दर्ज करें"
+      }
+    },
+    "SHARE_CHAT_MODAL": {
+      "TEXT_SHARE_CHAT": "चैट साझा करें",
+      "TEXT_DESCRIPTION_NOT_SHARED": "लिंक बनाने के बाद आपके भेजे गए संदेश साझा नहीं होंगे. जिनके पास URL होगा, वे साझा की गई चैट देख सकेंगे.",
+      "TEXT_DESCRIPTION_SHARED_1": "आपकी यह चैट",
+      "TEXT_BEFORE_LINK": "पहले से साझा है",
+      "TEXT_DESCRIPTION_SHARED_2": "आप",
+      "TEXT_DELETE_LINK": "यह लिंक हटाकर",
+      "TEXT_DESCRIPTION_SHARED_3": "नया साझा लिंक बना सकते हैं.",
+      "BUTTON_COPY_LINK": "लिंक कॉपी करें",
+      "BUTTON_UPDATE_AND_COPY_LINK": "अपडेट करके लिंक कॉपी करें",
+      "TEXT_LINK_COPIED": "लिंक क्लिपबोर्ड पर कॉपी किया गया"
+    },
+    "CREATE_CHAT": {
+      "TEXT_NEW_CHAT": "नई चैट",
+      "TEXT_PLACEHOLDER": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+      "TEXT_MODEL_NOT_SELECTED": "मॉडल चयनित नहीं है",
+      "TEXT_SELECT_A_MODEL": "एक मॉडल चुनें",
+      "SEARCH_MODEL_VIEW": {
+        "TEXT_SELECT_A_MODEL": "एक मॉडल चुनें",
+        "TEXT_SEARCH_MODEL": "मॉडल खोजें"
+      },
+      "SEARCH_FOLDER_VIEW": {
+        "TEXT_SEARCH_FOLDER": "फ़ोल्डर खोजें",
+        "TEXT_NO_FOLDER": "कोई फ़ोल्डर नहीं",
+        "TEXT_CREATE_NEW_FOLDER": "नया फ़ोल्डर बनाएँ"
+      },
+      "SUGGESTIONS_LIST": {
+        "TEXT_SUGGESTED": "सुझाए गए"
+      }
+    },
+    "ATTACHED_FILE_ITEM": {
+      "FILE_INFO_MODAL": {
+        "TEXT_FORMATTING_DISCLAIMER": "फ़ॉर्मेटिंग मूल स्रोत से अलग हो सकती है.",
+        "TEXT_NO_PREVIEW_AVAILABLE": "कोई पूर्वावलोकन उपलब्ध नहीं है",
+        "TEXT_EXTRACTED_LINES": {
+          "one": "{{count}} निकाली गई पंक्ति",
+          "other": "{{count}} निकाली गई पंक्तियाँ"
+        }
+      }
+    },
+    "SOURCE_CITATION_MODAL": {
+      "TEXT_CITATION": "उद्धरण",
+      "TEXT_SOURCE": "स्रोत",
+      "TEXT_RELEVANCE": "प्रासंगिकता",
+      "TEXT_CONTENT": "सामग्री",
+      "TEXT_NO_PREVIEW_AVAILABLE": "कोई पूर्वावलोकन उपलब्ध नहीं है"
+    },
+    "ARCHIVED_CHATS_LIST": {
+      "TEXT_ARCHIVED_CHATS": "संग्रहीत चैट",
+      "TEXT_NO_CHATS": "कोई संग्रहीत चैट नहीं है.",
+      "CHAT_ITEM": {
+        "TEXT_DELETE_CHAT": "चैट हटाएँ?",
+        "TEXT_THIS_WILL_DELETE": "इससे {{name}} हट जाएगा",
+        "TEXT_RESTORE": "बहाल करें",
+        "TEXT_EXPORT": "निर्यात करें",
+        "TEXT_DELETE": "हटाएँ",
+        "TEXT_KEEP": "रखें"
+      },
+      "ARCHIVED_CHATS_ACTIONS_SHEET": {
+        "TEXT_UNARCHIVE_CHATS": "सभी चैट संग्रह से निकालें?",
+        "TEXT_ARE_YOU_SURE": "क्या आप वाकई संग्रह की सभी चैट बहाल करना चाहते हैं?",
+        "BUTTON_RESTORE_ALL_CHATS": "सभी चैट बहाल करें",
+        "BUTTON_EXPORT_ALL_CHATS": "सभी चैट निर्यात करें"
+      }
+    },
+    "USER_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "संपादित करें",
+      "TEXT_COPY": "कॉपी करें",
+      "TEXT_DELETE": "हटाएँ"
+    },
+    "AI_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "संपादित करें",
+      "TEXT_COPY": "कॉपी करें",
+      "TEXT_READ_ALOUD": "जोर से पढ़ें",
+      "TEXT_STOP_READING_ALOUD": "रोकें",
+      "TEXT_CONTINUE_RESPONSE": "उत्तर जारी रखें",
+      "TEXT_REGENERATE": "फिर बनाएँ",
+      "TEXT_DELETE": "हटाएँ",
+      "REGENERATE_MESSAGE_ACTION_SHEET": {
+        "TEXT_SUGGEST_A_CHANGE": "बदलाव सुझाएँ",
+        "TEXT_TRY_AGAIN": "फिर प्रयास करें",
+        "TEXT_ADD_DETAILS": "जानकारी जोड़ें",
+        "TEXT_MORE_CONCISE": "अधिक संक्षिप्त"
+      }
+    },
+    "USE_DELETE_MESSAGE": {
+      "TEXT_DELETE_MESSAGE": "संदेश हटाएँ?",
+      "TEXT_CANNOT_BE_UNDONE": "इस कार्रवाई को पूर्ववत नहीं किया जा सकता. क्या आप जारी रखना चाहते हैं?",
+      "BUTTON_DELETE": "हटाएँ"
+    },
+    "EDIT_MESSAGE_INPUT": {
+      "TEXT_EDIT_MESSAGE": "संदेश संपादित करें",
+      "BUTTON_SAVE": "सहेजें",
+      "BUTTON_SAVE_AS_COPY": "कॉपी के रूप में सहेजें",
+      "BUTTON_SEND": "भेजें",
+      "BUTTON_CANCEL": "रद्द करें"
+    },
+    "SUGGEST_CHANGE_INPUT": {
+      "TEXT_SUGGEST_A_CHANGE": "बदलाव सुझाएँ",
+      "BUTTON_CANCEL": "रद्द करें"
+    },
+    "ARCHIVED_CHATS_FILTERS_SHEET": {
+      "USE_SEARCH_FILTERS": {
+        "TEXT_MOST_RECENT": "सबसे हाल की",
+        "TEXT_OLDEST": "सबसे पुरानी",
+        "TEXT_A-Z": "A-Z",
+        "TEXT_Z-A": "Z-A"
+      }
+    },
+    "VOICE_MODE_MODAL": {
+      "TEXT_LISTENING": "सुन रहा है...",
+      "TEXT_THINKING": "सोच रहा है...",
+      "TEXT_TAP_TO_INTERRUPT": "बीच में रोकने के लिए टैप करें",
+      "IMAGE_SOURCE_SHEET": {
+        "TEXT_TAKE_PHOTO": "फ़ोटो लें",
+        "TEXT_CHOOSE_FROM_GALLERY": "गैलरी से चुनें"
+      }
+    },
+    "MESSAGE_FOLLOW_UPS": {
+      "TEXT_FOLLOW_UP": "आगे का प्रश्न"
+    },
+    "AI_MESSAGE": {
+      "TOOL_OUTPUT_SHEET": {
+        "TEXT_INPUT": "इनपुट",
+        "TEXT_OUTPUT": "आउटपुट"
+      },
+      "TOOL_CALL_CARD": {
+        "TEXT_PREPARING_PREFIX": "तैयारी:",
+        "TEXT_EXECUTING_PREFIX": "चल रहा है:",
+        "TEXT_VIEW_RESULT_PREFIX": "परिणाम देखें:",
+        "TEXT_FAILED_PREFIX": "विफल:",
+        "TEXT_REJECTED_PREFIX": "अस्वीकृत:",
+        "TEXT_SAVE_FAILED": "फ़ाइल सहेजी नहीं जा सकी"
+      },
+      "REASONING_CARD": {
+        "TEXT_THINKING": "सोच रहा है…",
+        "TEXT_THOUGHT": "सोचा",
+        "TEXT_THOUGHT_FOR_LESS_THAN_SECOND": "एक सेकंड से कम समय तक सोचा",
+        "TEXT_THOUGHT_FOR_SECONDS": {
+          "one": "{{count}} सेकंड तक सोचा",
+          "other": "{{count}} सेकंड तक सोचा"
+        },
+        "TEXT_THOUGHT_FOR_MINUTES": {
+          "one": "{{count}} मिनट तक सोचा",
+          "other": "{{count}} मिनट तक सोचा"
+        },
+        "TEXT_THOUGHT_FOR_HOURS": {
+          "one": "{{count}} घंटे तक सोचा",
+          "other": "{{count}} घंटे तक सोचा"
+        }
+      },
+      "TOOL_APPROVAL_CARD": {
+        "TEXT_ALLOW_PREFIX": "अनुमति दें:",
+        "BUTTON_ALLOW": "अनुमति दें",
+        "BUTTON_DENY": "अस्वीकार करें"
+      },
+      "ASK_USER_CARD": {
+        "TEXT_OTHER": "अन्य",
+        "TEXT_OTHER_PLACEHOLDER": "अपना उत्तर लिखें",
+        "BUTTON_NEXT": "आगे",
+        "BUTTON_SUBMIT": "भेजें",
+        "BUTTON_DENY": "छोड़ें"
+      }
+    },
+    "MODEL_CONTROLS_SHEET": {
+      "TEXT_TITLE": "मॉडल नियंत्रण",
+      "TEXT_SAVE_FAILED": "मॉडल नियंत्रण सहेजे नहीं जा सके. कृपया फिर से कोशिश करें.",
+      "MODEL_CONTROL_ROW": {
+        "TEXT_DEFAULT": "डिफ़ॉल्ट",
+        "TEXT_RESET_TO_DEFAULT": "डिफ़ॉल्ट पर रीसेट करें",
+        "TEXT_RESET_TO_DEFAULT_WITH_OPTION": "डिफ़ॉल्ट ({{option}}) पर रीसेट करें"
+      },
+      "MODEL_CONTROL_MENU_SHEET": {
+        "TEXT_DEFAULT": "डिफ़ॉल्ट",
+        "TEXT_DEFAULT_WITH_OPTION": "डिफ़ॉल्ट · {{option}}"
+      }
+    },
+    "ATTACH_KNOWLEDGE_SHEET": {
+      "TEXT_TITLE": "ज्ञान",
+      "TEXT_SEARCH_KNOWLEDGE": "ज्ञान खोजें",
+      "TEXT_NO_KNOWLEDGE": "कोई ज्ञान नहीं है.",
+      "TEXT_SEARCH_FILES": "फ़ाइलें खोजें",
+      "TEXT_NO_FILES": "इस ज्ञान आधार में कोई फ़ाइल नहीं है."
+    },
+    "REFERENCE_CHATS_SHEET": {
+      "TEXT_TITLE": "चैट",
+      "TEXT_SEARCH_CHATS": "चैट खोजें",
+      "TEXT_NO_CHATS": "कोई चैट नहीं मिली"
+    },
+    "ATTACHED_CHAT_ITEMS": {
+      "TEXT_FILE": "फ़ाइल",
+      "TEXT_ATTACH_FAILED": "संलग्न करना विफल रहा",
+      "ATTACHED_CONTEXT_ITEM": {
+        "TEXT_COLLECTION": "संग्रह",
+        "TEXT_WEBPAGE": "वेबपेज",
+        "TEXT_WEBPAGE_ERROR": "संलग्न करना विफल रहा",
+        "TEXT_CHAT": "चैट"
+      }
+    },
+    "ATTACHED_IMAGE_ITEM": {
+      "TEXT_UPLOAD_FAILED": "अपलोड विफल रहा"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "जानकारी माँगी गई है",
+      "TEXT_REQUIRED": "आवश्यक",
+      "TEXT_UNSUPPORTED_INPUT_FORMAT": "असमर्थित इनपुट फ़ॉर्मेट",
+      "BUTTON_SUBMIT": "जमा करें",
+      "BUTTON_DECLINE": "अस्वीकार करें",
+      "BUTTON_CANCEL": "रद्द करें",
+      "TEXT_OPEN_LINK": "जारी रखने के लिए यह लिंक खोलें:"
+    },
+    "ELICITATION_FIELD_ERROR": {
+      "ERROR_REQUIRED": "यह फ़ील्ड आवश्यक है",
+      "ERROR_TOO_SHORT": {
+        "one": "कम से कम {{count}} अक्षर",
+        "other": "कम से कम {{count}} अक्षर"
+      },
+      "ERROR_INVALID_EMAIL": "ईमेल पता दर्ज करें",
+      "ERROR_INVALID_DATE": "तारीख YYYY-MM-DD के रूप में दर्ज करें",
+      "ERROR_BELOW_MINIMUM": "कम से कम {{value}} होना चाहिए",
+      "ERROR_ABOVE_MAXIMUM": "अधिकतम {{value}} होना चाहिए",
+      "ERROR_NOT_A_NUMBER": "कोई संख्या दर्ज करें",
+      "ERROR_NOT_A_WHOLE_NUMBER": "कोई पूर्ण संख्या दर्ज करें",
+      "ERROR_TOO_FEW_CHOICES": "कम से कम {{count}} चुनें",
+      "ERROR_TOO_MANY_CHOICES": "अधिकतम {{count}} चुनें"
+    },
+    "FEEDBACK_ALERT": {
+      "TEXT_TITLE": "आपका फ़ीडबैक मायने रखता है",
+      "TEXT_MESSAGE": "Open MobileUI पसंद आ रहा है? फ़ीडबैक देने या दान करने पर विचार करें.",
+      "BUTTON_RATE_APP": "ऐप को रेट करें",
+      "BUTTON_SUPPORT_US": "हमें सहयोग दें",
+      "BUTTON_MAYBE_LATER": "शायद बाद में"
+    }
+  }
+}

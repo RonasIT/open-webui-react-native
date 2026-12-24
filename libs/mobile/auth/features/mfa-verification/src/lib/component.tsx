@@ -68,7 +68,8 @@ export function MfaVerification(): ReactElement {
         text={translate('BUTTON_CONTINUE')}
         disabled={!isValid}
         isLoading={isPending}
-        onPress={() => submit()} />
+        onPress={() => submit()}
+      />
       <AppButton
         text={translate(isRecoveryCode ? 'BUTTON_USE_AUTHENTICATOR_CODE' : 'BUTTON_USE_RECOVERY_CODE')}
         variant='ghost'
