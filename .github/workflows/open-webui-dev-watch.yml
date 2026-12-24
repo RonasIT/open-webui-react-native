@@ -1,0 +1,311 @@
+name: Open WebUI Dev Watch
+
+# An agent reads what changed in the Python code of Open WebUI's `dev` branch against the app's `main`
+# and `development`, and posts a new break to Google Chat. "Run workflow" with every field empty is a
+# regular check; with the revisions filled in it is a replay, which neither reads nor moves the state.
+on:
+  workflow_dispatch:
+    inputs:
+      dev_start:
+        description: "Replay: Open WebUI dev revision to diff from. Leave every field empty for a regular check"
+        type: string
+      dev_end:
+        description: "Replay: Open WebUI dev revision to diff to"
+        type: string
+      app_main:
+        description: "Replay: app main revision for release/"
+        type: string
+      app_development:
+        description: "Replay: app development revision for development/"
+        type: string
+      reported_breaks:
+        description: >-
+          Replay: breaks already reported, one per line: title | Open WebUI commit | server change.
+          This field takes one line; pass several with gh workflow run -f reported_breaks="$(cat breaks.txt)"
+        type: string
+      budget_usd:
+        description: "Replay: the agent's budget in USD, at most 5 (default 5)"
+        type: string
+
+permissions:
+  contents: write
+
+# NOTE: a concurrency group keeps one pending run, so replays get a group each; regular checks share
+# the state and queue
+concurrency:
+  group: open-webui-dev-watch-${{ inputs.dev_end && github.run_id || 'state' }}
+  cancel-in-progress: false
+
+env:
+  STATE_BRANCH: open-webui-dev-watch-state
+  STATE_FILE: open-webui-dev-watch.txt
+  CLAUDE_CODE_VERSION: 2.1.352
+  SCRIPTS: app/.github/open-webui-dev-watch
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      WORK: ${{ github.workspace }}/dev-watch
+
+    steps:
+      - name: Checkout the app
+        uses: actions/checkout@v4
+        with:
+          path: app
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Choose a regular check or a replay
+        env:
+          DEV_START: ${{ inputs.dev_start }}
+          DEV_END: ${{ inputs.dev_end }}
+          APP_MAIN: ${{ inputs.app_main }}
+          APP_DEVELOPMENT: ${{ inputs.app_development }}
+          REPORTED_BREAKS: ${{ inputs.reported_breaks }}
+          BUDGET_USD: ${{ inputs.budget_usd }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$WORK/agent" "$WORK/home"
+          fail() { echo "$1" | tee "$WORK/failure.txt" >&2; exit 1; }
+
+          if [ -z "$DEV_START$DEV_END$APP_MAIN$APP_DEVELOPMENT$REPORTED_BREAKS$BUDGET_USD" ]; then
+            {
+              echo "REPLAY=false"
+              echo "BUDGET_USD=5"
+              echo "APP_MAIN=$(git -C app rev-parse origin/main)"
+              echo "APP_DEVELOPMENT=$(git -C app rev-parse origin/development)"
+            } >> "$GITHUB_ENV"
+            : > "$WORK/reported-breaks.txt"
+            if git -C app rev-parse -q --verify "origin/$STATE_BRANCH" > /dev/null; then
+              git -C app show "origin/$STATE_BRANCH:$STATE_FILE" > "$WORK/state-before.txt"
+              last_checked=$(head -n 1 "$WORK/state-before.txt")
+              [[ $last_checked =~ ^[0-9a-f]{40}$ ]] || fail "the first line of the state is not a revision"
+              tail -n +2 "$WORK/state-before.txt" > "$WORK/reported-breaks.txt"
+              echo "LAST_CHECKED=$last_checked" >> "$GITHUB_ENV"
+            fi
+            exit 0
+          fi
+
+          echo "REPLAY=true" >> "$GITHUB_ENV"
+          # NOTE: the inputs reach a command only through env, and only after these checks
+          for name in DEV_START DEV_END APP_MAIN APP_DEVELOPMENT; do
+            [[ ${!name} =~ ^[0-9a-f]{7,40}$ ]] || fail "a replay needs ${name,,} as a revision of 7 to 40 hex digits"
+          done
+          app_main=$(git -C app rev-parse -q --verify "$APP_MAIN^{commit}") || fail "the app has no revision $APP_MAIN"
+          app_development=$(git -C app rev-parse -q --verify "$APP_DEVELOPMENT^{commit}") \
+            || fail "the app has no revision $APP_DEVELOPMENT"
+          budget=${BUDGET_USD:-5}
+          if ! [[ $budget =~ ^[0-9]+(\.[0-9]+)?$ ]] || ! awk -v b="$budget" 'BEGIN { exit !(b > 0 && b <= 5) }'; then
+            fail "the budget must be a number above 0 and at most 5"
+          fi
+          {
+            echo "DEV_START=$DEV_START"
+            echo "DEV_END=$DEV_END"
+            echo "APP_MAIN=$app_main"
+            echo "APP_DEVELOPMENT=$app_development"
+            echo "BUDGET_USD=$budget"
+          } >> "$GITHUB_ENV"
+          printf '%s\n' "$REPORTED_BREAKS" | sed '/^[[:space:]]*$/d' > "$WORK/reported-breaks.txt"
+
+      - name: Fetch Open WebUI
+        run: |
+          set -euo pipefail
+          fail() { echo "$1" | tee "$WORK/failure.txt" >&2; exit 1; }
+          owui="$WORK/open-webui"
+          git clone --quiet --filter=blob:none --no-checkout https://github.com/open-webui/open-webui.git "$owui"
+          # NOTE: speeds up `git tag --contains` in build-input.sh from seconds to milliseconds per commit
+          git -C "$owui" commit-graph write --reachable
+
+          resolve() {
+            git -C "$owui" rev-parse -q --verify "$1^{commit}" && return
+            [[ $1 =~ ^[0-9a-f]{40}$ ]] || return 2
+            for attempt in 1 2; do
+              if error=$(git -C "$owui" fetch --quiet --filter=blob:none origin "$1" 2>&1); then
+                git -C "$owui" rev-parse --verify "$1^{commit}"
+                return
+              fi
+              # NOTE: exit 2, "gone", resets the state of a regular check, so it needs GitHub's answer that
+              # it has no such object: a network error read as gone would skip a range unreviewed
+              if grep -q "not our ref" <<< "$error"; then
+                return 2
+              fi
+              echo "Fetching $1, attempt $attempt: $error" >&2
+              if [ "$attempt" -eq 1 ]; then
+                sleep 15
+              fi
+            done
+            return 1
+          }
+          fail_resolve() {
+            if [ "$1" -eq 2 ]; then
+              fail "Open WebUI has no revision $2"
+            fi
+            fail "could not get Open WebUI revision $2"
+          }
+
+          if [ "$REPLAY" = true ]; then
+            START=$(resolve "$DEV_START") || fail_resolve $? "$DEV_START"
+            END=$(resolve "$DEV_END") || fail_resolve $? "$DEV_END"
+          elif [ -z "${LAST_CHECKED:-}" ]; then
+            END=$(git -C "$owui" rev-parse origin/dev)
+            START=$END
+            echo "No state yet: it is created at dev $END, and the next check reviews the changes after it"
+          else
+            END=$(git -C "$owui" rev-parse origin/dev)
+            found=0
+            last_checked=$(resolve "$LAST_CHECKED") || found=$?
+            if [ "$found" -eq 0 ]; then
+              START=$(git -C "$owui" merge-base "$last_checked" "$END")
+              if [ "$START" != "$LAST_CHECKED" ]; then
+                echo "dev no longer has $LAST_CHECKED: the diff starts at the merge base $START"
+              fi
+            elif [ "$found" -eq 2 ]; then
+              # NOTE: the one failure after which the state moves. GitHub no longer has the last checked
+              # revision, so its changes can never be reviewed and every next run would fail the same way.
+              # The state moves to dev without the agent, then "Fail after the state reset" fails the run.
+              # Only that step says the state moved: it runs after "Save the state" succeeded
+              START=$END
+              echo "STATE_RESET=true" >> "$GITHUB_ENV"
+              echo "the last checked revision ${LAST_CHECKED:0:10} is gone from dev" | tee "$WORK/failure.txt"
+            else
+              fail_resolve "$found" "$LAST_CHECKED"
+            fi
+          fi
+
+          {
+            echo "START=$START"
+            echo "END=$END"
+            echo "END_TIME=$(TZ=UTC git -C "$owui" log -1 --format=%cd --date='format-local:%Y-%m-%d %H:%M UTC' "$END")"
+          } >> "$GITHUB_ENV"
+          echo "Open WebUI dev: $START..$END"
+
+      - name: Build the agent's input
+        run: |
+          set -euo pipefail
+          "$SCRIPTS/build-input.sh" "$WORK/open-webui" "$START" "$END" \
+            "$WORK/reported-breaks.txt" "$WORK/release-status.txt" > "$WORK/input.md"
+          if [ -s "$WORK/input.md" ]; then
+            echo "HAS_CHANGES=true" >> "$GITHUB_ENV"
+            echo "Input: $(wc -c < "$WORK/input.md") bytes"
+          else
+            echo "HAS_CHANGES=false" >> "$GITHUB_ENV"
+            echo "No change in the server's Python code: the agent does not run"
+          fi
+
+      # NOTE: the agent's folder holds no .git; the input lies one folder above it, out of the agent's reach
+      - name: Export the app for the agent
+        if: env.HAS_CHANGES == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$WORK/agent/release" "$WORK/agent/development"
+          git -C app archive "$APP_MAIN" | tar -x -C "$WORK/agent/release"
+          git -C app archive "$APP_DEVELOPMENT" | tar -x -C "$WORK/agent/development"
+          echo "release/ = main $APP_MAIN, development/ = development $APP_DEVELOPMENT"
+
+      - name: Install Claude Code
+        if: env.HAS_CHANGES == 'true'
+        run: npm install --prefix "$WORK/claude-code" --no-audit --no-fund "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+
+      # NOTE: `env -i` leaves the agent only the token, HOME and PATH: an API key in the environment would
+      # win over the subscription token
+      - name: Run the agent
+        if: env.HAS_CHANGES == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd "$WORK/agent"
+          exit_code=0
+          timeout 20m env -i HOME="$WORK/home" PATH=/usr/bin:/bin CLAUDE_CODE_OAUTH_TOKEN="$CLAUDE_CODE_OAUTH_TOKEN" \
+            "$WORK/claude-code/node_modules/.bin/claude" -p "$(cat "$GITHUB_WORKSPACE/$SCRIPTS/prompt.md")" \
+            --model claude-opus-5-5 --setting-sources "" --strict-mcp-config --disable-slash-commands \
+            --tools "Read,Grep,Glob" --no-session-persistence --max-budget-usd "$BUDGET_USD" --output-format json \
+            --settings '{"permissions": {"blockReadsOutsideWorkingDirectories": true}}' \
+            < "$WORK/input.md" > "$WORK/answer.json" 2> "$WORK/answer.err" || exit_code=$?
+          echo "$exit_code" > "$WORK/agent-exit-code"
+
+          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] && grep -qF -- "$CLAUDE_CODE_OAUTH_TOKEN" "$WORK/answer.json"; then
+            touch "$WORK/answer-has-token"
+          fi
+          if [ "$exit_code" -ne 0 ]; then
+            echo "The agent exited with code $exit_code"
+            tail -n 20 "$WORK/answer.err" | sed 's/^/stderr: /'
+          fi
+
+      - name: Read the answer
+        if: env.HAS_CHANGES == 'true'
+        run: python3 "$SCRIPTS/read-answer.py"
+
+      - name: Post to Google Chat
+        if: hashFiles('dev-watch/messages/*.txt') != ''
+        env:
+          GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}
+        run: |
+          set -euo pipefail
+          # NOTE: read-answer.py writes no message when the answer holds a Claude token
+          posted=0
+          for message in "$WORK"/messages/*.txt; do
+            jq -n --rawfile text "$message" '{text: $text}' \
+              | curl -fsS -X POST -H "Content-Type: application/json; charset=UTF-8" --data-binary @- \
+                "$GOOGLE_CHAT_WEBHOOK_URL" > /dev/null
+            posted=$((posted + 1))
+          done
+          echo "Posted $posted messages"
+
+      - name: Save the state
+        if: env.REPLAY == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # NOTE: with no agent run (no change, or the first check) the reported breaks stay as they were
+          if [ ! -f "$WORK/state.txt" ]; then
+            { echo "$END"; cat "$WORK/reported-breaks.txt"; } > "$WORK/state.txt"
+          fi
+
+          if git -C app rev-parse -q --verify "origin/$STATE_BRANCH" > /dev/null; then
+            git -C app worktree add --quiet --detach "$WORK/state-branch" "origin/$STATE_BRANCH"
+          else
+            git -C app worktree add --quiet --orphan -b "$STATE_BRANCH" "$WORK/state-branch"
+          fi
+          cd "$WORK/state-branch"
+          cp "$WORK/state.txt" "$STATE_FILE"
+          git add "$STATE_FILE"
+          if git diff --cached --quiet; then
+            echo "The state is unchanged: dev $END"
+            exit 0
+          fi
+
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "chore: Open WebUI dev checked up to ${END:0:10}"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push --quiet origin "HEAD:refs/heads/$STATE_BRANCH"
+          echo "State saved: dev $END"
+
+      - name: Fail after the state reset
+        if: env.STATE_RESET == 'true'
+        run: |
+          echo "the last checked revision ${LAST_CHECKED:0:10} is gone from dev; the state moved to ${END:0:10}," \
+            "the changes in between were not reviewed" | tee "$WORK/failure.txt"
+          exit 1
+
+      - name: Post the failure
+        if: failure() || cancelled()
+        env:
+          GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}
+        run: |
+          set -euo pipefail
+          if [ -f "$WORK/failure.txt" ]; then
+            reason=$(cat "$WORK/failure.txt")
+          else
+            reason="a step failed, was cancelled or timed out"
+          fi
+          prefix=""
+          if [ "${REPLAY:-}" = true ]; then prefix="Replay: "; fi
+          text="${prefix}Open WebUI dev watch failed: $reason"$'\n'"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          jq -n --arg text "$text" '{text: $text}' \
+            | curl -fsS -X POST -H "Content-Type: application/json; charset=UTF-8" --data-binary @- \
+              "$GOOGLE_CHAT_WEBHOOK_URL" > /dev/null
