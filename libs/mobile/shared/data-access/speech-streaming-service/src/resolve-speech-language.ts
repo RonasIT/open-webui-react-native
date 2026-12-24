@@ -55,7 +55,7 @@ const getDominantScriptLanguage = (text: string): LanguageCode | undefined => {
   return kanaPattern.test(text) ? LanguageCode.JAPANESE : LanguageCode.CHINESE;
 };
 
-// NOTE: Switches only when the text has no letter of the app language's script; Latin languages aren't told apart
+// NOTE: Switches only when the text has no letter of the app language's script; languages that share a script aren't told apart
 export const resolveSpeechLanguage = (text: string, language: string): string => {
   const languagePattern = languagePatterns[language.split('-')[0].toLowerCase()] ?? latinPattern;
 
