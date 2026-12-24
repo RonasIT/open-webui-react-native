@@ -31,6 +31,8 @@ export * from './get-available-generation-options';
 export * from './resolve-default-generation-options';
 export * from './request-error-source';
 export * from './chat-generation-attempts';
+export * from './abandon-chat-generation';
+export * from './prepare-chat-message-for-continue';
 export * from './details-edit-markers';
 export * from './background-request';
 export * from './elicitation';

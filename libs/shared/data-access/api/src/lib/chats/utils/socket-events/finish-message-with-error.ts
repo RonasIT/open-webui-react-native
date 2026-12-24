@@ -8,7 +8,12 @@ import { RequestErrorSource } from '../../enums';
 import { Chat, ChatResponse } from '../../models';
 import { clearChatGenerationAttempt } from '../chat-generation-attempts';
 import { patchChatQueryData } from '../patch-get-chat-query';
-import { clearRequestErrorSource, isCompletionRequestError, markRequestErrorSource } from '../request-error-source';
+import {
+  clearRequestErrorSource,
+  isCompletionRequestError,
+  isCompletionRequestErrorSource,
+  markRequestErrorSource,
+} from '../request-error-source';
 import { flushChatStreamBuffer, resetChatStreamBuffer } from './chat-stream-buffers';
 
 // NOTE: A failed turn may end without `done`; set it here and flush first to keep partial text.
@@ -91,13 +96,12 @@ export const finishFailedChatSave = (
 
 export const isSupersededCompletionRequestError = (chatId: string, messageId: string): boolean => {
   const cachedChat = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey);
-  const message = cachedChat?.chat.history.messages[messageId];
 
   // NOTE: A late stream for a failed turn must not revive it or switch the buffer after the next turn started.
   return Boolean(
-    message?.done &&
-      isCompletionRequestError(chatId, messageId, message.error) &&
-      cachedChat?.chat.history.currentId !== messageId,
+    cachedChat &&
+      cachedChat.chat.history.currentId !== messageId &&
+      isCompletionRequestErrorSource(chatId, messageId),
   );
 };
 
@@ -112,6 +116,7 @@ export const markChatResponseStreaming = (chatId: string, messageId: string): vo
     return;
   }
 
+  clearRequestErrorSource(chatId, messageId);
   patchChatQueryData(chatId, {
     chat: {
       history: {
