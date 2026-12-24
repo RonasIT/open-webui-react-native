@@ -27,6 +27,9 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
     onMutate: (data) => {
       patchChatQueryData(data.id, data);
     },
+    onError: (error, data) => {
+      finishMessageWithRequestError(data.id!, data.chat!.history.currentId, error);
+    },
   });
 
   const sendMessage = useCallback(
@@ -73,9 +76,6 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
 
       updateChat(payload, {
         onSuccess: triggerCompletion,
-        onError: (error) => {
-          finishMessageWithRequestError(payload.id!, payload.chat!.history.currentId, error);
-        },
       });
     },
     [chatData, socketSessionId, updateChat, completeChat],
