@@ -20,6 +20,10 @@ export const availableLanguages = [
   { code: LanguageCode.ITALIAN, label: 'Italiano' },
   { code: LanguageCode.ARABIC, label: 'العربية' },
   { code: LanguageCode.HINDI, label: 'हिन्दी' },
+  { code: LanguageCode.TURKISH, label: 'Türkçe' },
+  { code: LanguageCode.POLISH, label: 'Polski' },
+  { code: LanguageCode.UKRAINIAN, label: 'Українська' },
+  { code: LanguageCode.DUTCH, label: 'Nederlands' },
 ] as const;
 
 export const availableMarkdownRenderers = [

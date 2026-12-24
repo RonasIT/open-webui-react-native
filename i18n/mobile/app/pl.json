@@ -1,0 +1,116 @@
+{
+  "APP": {
+    "CHAT_LIST_SCREEN": {
+      "TEXT_CHATS": "Czaty"
+    },
+    "SETTINGS_SCREEN": {
+      "TEXT_SETTINGS": "Profil i ustawienia",
+      "TEXT_SECTION_GENERAL": "Ogólne",
+      "TEXT_SECTION_PROFILE": "Profil",
+      "TEXT_SECTION_FEEDBACK": "Opinie",
+      "TEXT_SECTION_CHATS": "Czaty",
+      "TEXT_DEFAULT_MODEL": "Model domyślny",
+      "TEXT_DEFAULT_SYSTEM_PROMPT": "Domyślny prompt systemowy",
+      "TEXT_LANGUAGE": "Język",
+      "TEXT_NOT_SET": "Nie ustawiono",
+      "TEXT_LOAD_ERROR": "Nie udało się załadować",
+      "TEXT_PROFILE_NAME": "Nazwa profilu",
+      "TEXT_AVATAR": "Awatar",
+      "TEXT_CHANGE_PASSWORD": "Zmień hasło",
+      "TEXT_LOGOUT": "Wyloguj",
+      "TEXT_REPORT_A_BUG": "Zgłoś błąd",
+      "TEXT_RATE_APP": "Oceń aplikację",
+      "TEXT_SUPPORT_THE_PROJECT": "Wesprzyj projekt",
+      "TEXT_ARCHIVED_CHATS": "Zarchiwizowane czaty",
+      "TEXT_EXPORT_ALL_CHATS": "Eksportuj wszystkie czaty",
+      "TEXT_ARCHIVE_ALL": "Archiwizuj wszystko",
+      "TEXT_ARCHIVE_ALL_CHATS_TITLE": "Archiwizuj wszystkie czaty",
+      "TEXT_ARCHIVE_ALL_CHATS_MESSAGE": "Czy na pewno zarchiwizować wszystkie czaty? Tej czynności nie można cofnąć.",
+      "TEXT_DELETE_ALL": "Usuń wszystko",
+      "TEXT_DELETE_ALL_CHATS_TITLE": "Usuń wszystkie czaty",
+      "TEXT_DELETE_ALL_CHATS_MESSAGE": "Czy na pewno usunąć wszystkie czaty? Tej czynności nie można cofnąć.",
+      "TEXT_ALWAYS_ON_WEB_SEARCH": "Zawsze szukaj w sieci",
+      "TEXT_HAPTIC_FEEDBACK": "Wibracje dotykowe",
+      "TEXT_ENABLE_MESSAGE_QUEUE": "Włącz kolejkę wiadomości",
+      "TEXT_CHAT_BUBBLE_UI": "Dymki czatu",
+      "TEXT_TEMPORARY_CHAT_BY_DEFAULT": "Domyślnie czat tymczasowy",
+      "TEXT_RENDER_MARKDOWN_IN_USER_MESSAGE": "Renderuj Markdown w wiadomościach użytkownika",
+      "TEXT_MARKDOWN_RENDERER": "Renderer Markdown",
+      "TEXT_MARKDOWN_RENDERER_DEFAULT": "Domyślny",
+      "TEXT_MARKDOWN_RENDERER_NITRO": "Eksperymentalny",
+      "TEXT_APP_VERSION": "Open MobileUI, wersja {{version}}",
+      "TEXT_APP_AUTHOR": "od Ronas IT",
+      "PROFILE_AVATAR_SHEET": {
+        "TEXT_TITLE": "Awatar profilu",
+        "BUTTON_UPLOAD_PROFILE_IMAGE": "Prześlij zdjęcie profilowe",
+        "BUTTON_RESTORE_DEFAULT_AVATAR": "Przywróć domyślny awatar",
+        "TEXT_IMAGE_TOO_LARGE": "Ten obraz jest za duży. Wybierz mniejszy",
+        "TEXT_UPLOAD_FAILED": "Nie udało się przetworzyć obrazu. Spróbuj z innym"
+      },
+      "PROFILE_NAME_SHEET": {
+        "TEXT_TITLE": "Nazwa profilu",
+        "TEXT_PROFILE_NAME": "Nazwa profilu"
+      },
+      "CHANGE_PASSWORD_SHEET": {
+        "TEXT_TITLE": "Zmień hasło",
+        "TEXT_CURRENT_PASSWORD": "Obecne hasło",
+        "TEXT_ENTER_CURRENT_PASSWORD": "Wprowadź obecne hasło",
+        "TEXT_NEW_PASSWORD": "Nowe hasło",
+        "TEXT_ENTER_NEW_PASSWORD": "Wprowadź nowe hasło",
+        "TEXT_CONFIRM_NEW_PASSWORD": "Potwierdź nowe hasło",
+        "TEXT_ENTER_CONFIRM_NEW_PASSWORD": "Powtórz nowe hasło",
+        "TEXT_PASSWORD_CHANGED": "Hasło zostało zmienione. Zaloguj się ponownie."
+      },
+      "DEFAULT_MODEL_MODAL": {
+        "TEXT_SEARCH_MODEL": "Szukaj modelu"
+      },
+      "DEFAULT_SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "Domyślny prompt systemowy",
+        "TEXT_LABEL": "Domyślny prompt systemowy"
+      },
+      "CONTACT_SUPPORT_SHEET": {
+        "TEXT_REPORT_BUG": "Zgłoś błąd",
+        "TEXT_YOUR_EMAIL": "Twój e-mail",
+        "TEXT_YOUR_MESSAGE": "Twoja wiadomość",
+        "TEXT_MESSAGE_SENT": "Dziękujemy za opinię! Wiadomość została wysłana",
+        "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Dołącz zrzuty lub wideo",
+        "TEXT_ATTACHMENTS_LIMIT_REACHED": "Maksymalna liczba plików: {{count}}"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Wesprzyj projekt",
+        "TEXT_THANK_YOU": "Dziękujemy za chęć wsparcia Open Mobile UI. Nawet najmniejszy napiwek bardzo pomaga.",
+        "TEXT_PAYMENT_PENDING": "Płatność oczekuje na potwierdzenie.",
+        "TEXT_TIP_RESTORED": "Przywrócono Twój wcześniejszy napiwek.",
+        "TEXT_TIP_RECOVERY_FAILED": "Nie udało się przywrócić wcześniejszego napiwku. Spróbuj później.",
+        "TEXT_SELECT_TIP": "Wybierz kwotę napiwku, która Ci odpowiada",
+        "TEXT_TIP_SMALL": "Mały napiwek",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Kawa dla zespołu. Dziękujemy!",
+        "TEXT_TIP_MEDIUM": "Średni napiwek",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Lunch dla zespołu. Dziękujemy!",
+        "TEXT_TIP_LARGE": "Duży napiwek",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Wielkie dzięki od zespołu.",
+        "TEXT_LOAD_ERROR": "Nie udało się załadować opcji. Spróbuj później.",
+        "BUTTON_TRY_AGAIN": "Spróbuj ponownie",
+        "BUTTON_NOT_THIS_TIME": "Nie tym razem",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Dziękujemy za wsparcie!"
+      },
+      "LANGUAGE_SHEET": {
+        "TEXT_TITLE": "Język"
+      },
+      "MARKDOWN_RENDERER_SHEET": {
+        "TEXT_TITLE": "Renderer Markdown"
+      },
+      "TEXT_PRIVACY_POLICY": "Polityka prywatności",
+      "TEXT_DELETE_ACCOUNT": "Usuń konto",
+      "TEXT_DELETE_ACCOUNT_TITLE": "Czy na pewno chcesz usunąć konto?",
+      "TEXT_DELETE_ACCOUNT_MESSAGE": "Jeśli nie otrzymamy od Ciebie wiadomości w ciągu najbliższych 30 dni, dane zostaną trwale utracone.",
+      "BUTTON_DELETE_ACCOUNT": "Tak, usuń moje konto",
+      "BUTTON_DONT_DELETE": "Nie usuwaj",
+      "TEXT_ACCOUNT_DELETION_REQUEST": "Prośba o usunięcie konta została wysłana.",
+      "TEXT_LOGOUT_TITLE": "Wylogować?",
+      "TEXT_LOGOUT_MESSAGE": "Czy na pewno chcesz się wylogować?",
+      "BUTTON_LOGOUT": "Wyloguj",
+      "BUTTON_CANCEL": "Anuluj"
+    }
+  }
+}

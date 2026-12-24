@@ -1,0 +1,116 @@
+{
+  "APP": {
+    "CHAT_LIST_SCREEN": {
+      "TEXT_CHATS": "Чати"
+    },
+    "SETTINGS_SCREEN": {
+      "TEXT_SETTINGS": "Профіль і налаштування",
+      "TEXT_SECTION_GENERAL": "Загальні",
+      "TEXT_SECTION_PROFILE": "Профіль",
+      "TEXT_SECTION_FEEDBACK": "Відгуки",
+      "TEXT_SECTION_CHATS": "Чати",
+      "TEXT_DEFAULT_MODEL": "Модель за замовчуванням",
+      "TEXT_DEFAULT_SYSTEM_PROMPT": "Системний промт за замовчуванням",
+      "TEXT_LANGUAGE": "Мова",
+      "TEXT_NOT_SET": "Не задано",
+      "TEXT_LOAD_ERROR": "Не вдалося завантажити",
+      "TEXT_PROFILE_NAME": "Ім’я профілю",
+      "TEXT_AVATAR": "Аватар",
+      "TEXT_CHANGE_PASSWORD": "Змінити пароль",
+      "TEXT_LOGOUT": "Вийти",
+      "TEXT_REPORT_A_BUG": "Повідомити про помилку",
+      "TEXT_RATE_APP": "Оцінити застосунок",
+      "TEXT_SUPPORT_THE_PROJECT": "Підтримати проєкт",
+      "TEXT_ARCHIVED_CHATS": "Архівовані чати",
+      "TEXT_EXPORT_ALL_CHATS": "Експортувати всі чати",
+      "TEXT_ARCHIVE_ALL": "Архівувати все",
+      "TEXT_ARCHIVE_ALL_CHATS_TITLE": "Архівувати всі чати",
+      "TEXT_ARCHIVE_ALL_CHATS_MESSAGE": "Ви впевнені, що хочете архівувати всі чати? Цю дію не можна скасувати.",
+      "TEXT_DELETE_ALL": "Видалити все",
+      "TEXT_DELETE_ALL_CHATS_TITLE": "Видалити всі чати",
+      "TEXT_DELETE_ALL_CHATS_MESSAGE": "Ви впевнені, що хочете видалити всі чати? Цю дію не можна скасувати.",
+      "TEXT_ALWAYS_ON_WEB_SEARCH": "Завжди шукати в інтернеті",
+      "TEXT_HAPTIC_FEEDBACK": "Тактильний відгук",
+      "TEXT_ENABLE_MESSAGE_QUEUE": "Увімкнути чергу повідомлень",
+      "TEXT_CHAT_BUBBLE_UI": "Повідомлення у бульбашках",
+      "TEXT_TEMPORARY_CHAT_BY_DEFAULT": "Тимчасовий чат за замовчуванням",
+      "TEXT_RENDER_MARKDOWN_IN_USER_MESSAGE": "Markdown у повідомленнях користувача",
+      "TEXT_MARKDOWN_RENDERER": "Обробник Markdown",
+      "TEXT_MARKDOWN_RENDERER_DEFAULT": "За замовчуванням",
+      "TEXT_MARKDOWN_RENDERER_NITRO": "Експериментальний",
+      "TEXT_APP_VERSION": "Open MobileUI, версія {{version}}",
+      "TEXT_APP_AUTHOR": "від Ronas IT",
+      "PROFILE_AVATAR_SHEET": {
+        "TEXT_TITLE": "Аватар профілю",
+        "BUTTON_UPLOAD_PROFILE_IMAGE": "Завантажити фото профілю",
+        "BUTTON_RESTORE_DEFAULT_AVATAR": "Відновити стандартний аватар",
+        "TEXT_IMAGE_TOO_LARGE": "Це зображення завелике. Виберіть менше",
+        "TEXT_UPLOAD_FAILED": "Не вдалося обробити зображення. Спробуйте інше"
+      },
+      "PROFILE_NAME_SHEET": {
+        "TEXT_TITLE": "Ім’я профілю",
+        "TEXT_PROFILE_NAME": "Ім’я профілю"
+      },
+      "CHANGE_PASSWORD_SHEET": {
+        "TEXT_TITLE": "Зміна пароля",
+        "TEXT_CURRENT_PASSWORD": "Поточний пароль",
+        "TEXT_ENTER_CURRENT_PASSWORD": "Введіть поточний пароль",
+        "TEXT_NEW_PASSWORD": "Новий пароль",
+        "TEXT_ENTER_NEW_PASSWORD": "Введіть новий пароль",
+        "TEXT_CONFIRM_NEW_PASSWORD": "Підтвердьте новий пароль",
+        "TEXT_ENTER_CONFIRM_NEW_PASSWORD": "Повторіть новий пароль",
+        "TEXT_PASSWORD_CHANGED": "Пароль оновлено. Увійдіть знову."
+      },
+      "DEFAULT_MODEL_MODAL": {
+        "TEXT_SEARCH_MODEL": "Пошук моделі"
+      },
+      "DEFAULT_SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "Системний промт за замовчуванням",
+        "TEXT_LABEL": "Системний промт за замовчуванням"
+      },
+      "CONTACT_SUPPORT_SHEET": {
+        "TEXT_REPORT_BUG": "Повідомити про помилку",
+        "TEXT_YOUR_EMAIL": "Ваша ел. пошта",
+        "TEXT_YOUR_MESSAGE": "Ваше повідомлення",
+        "TEXT_MESSAGE_SENT": "Дякуємо за відгук! Ваше повідомлення успішно надіслано",
+        "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Додати знімки екрана чи відео",
+        "TEXT_ATTACHMENTS_LIMIT_REACHED": "Максимальна кількість файлів: {{count}}"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Підтримати проєкт",
+        "TEXT_THANK_YOU": "Дякуємо за бажання підтримати Open Mobile UI. Навіть найменші чайові дуже допомагають.",
+        "TEXT_PAYMENT_PENDING": "Платіж очікує на підтвердження.",
+        "TEXT_TIP_RESTORED": "Ваші попередні чайові відновлено.",
+        "TEXT_TIP_RECOVERY_FAILED": "Не вдалося відновити попередні чайові. Спробуйте пізніше.",
+        "TEXT_SELECT_TIP": "Виберіть суму чайових, яка вам підходить",
+        "TEXT_TIP_SMALL": "Малі чайові",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Кава для команди. Дякуємо!",
+        "TEXT_TIP_MEDIUM": "Середні чайові",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Обід для команди. Дякуємо!",
+        "TEXT_TIP_LARGE": "Великі чайові",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Велике дякую від команди.",
+        "TEXT_LOAD_ERROR": "Не вдалося завантажити варіанти. Спробуйте пізніше.",
+        "BUTTON_TRY_AGAIN": "Спробувати ще раз",
+        "BUTTON_NOT_THIS_TIME": "Не цього разу",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Дякуємо за підтримку!"
+      },
+      "LANGUAGE_SHEET": {
+        "TEXT_TITLE": "Мова"
+      },
+      "MARKDOWN_RENDERER_SHEET": {
+        "TEXT_TITLE": "Обробник Markdown"
+      },
+      "TEXT_PRIVACY_POLICY": "Політика конфіденційності",
+      "TEXT_DELETE_ACCOUNT": "Видалити обліковий запис",
+      "TEXT_DELETE_ACCOUNT_TITLE": "Ви впевнені, що хочете видалити свій обліковий запис?",
+      "TEXT_DELETE_ACCOUNT_MESSAGE": "Якщо протягом наступних 30 днів ми не отримаємо від вас звістки, ваші дані буде втрачено назавжди.",
+      "BUTTON_DELETE_ACCOUNT": "Так, видалити запис",
+      "BUTTON_DONT_DELETE": "Не видаляти",
+      "TEXT_ACCOUNT_DELETION_REQUEST": "Ваш запит на видалення облікового запису надіслано.",
+      "TEXT_LOGOUT_TITLE": "Вийти?",
+      "TEXT_LOGOUT_MESSAGE": "Ви впевнені, що хочете вийти?",
+      "BUTTON_LOGOUT": "Вийти",
+      "BUTTON_CANCEL": "Скасувати"
+    }
+  }
+}

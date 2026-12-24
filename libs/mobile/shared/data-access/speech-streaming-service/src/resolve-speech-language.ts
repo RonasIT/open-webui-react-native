@@ -11,6 +11,7 @@ const minLetterCount = 20;
 // NOTE: Languages not listed here are written in Latin script
 const languagePatterns: Partial<Record<string, RegExp>> = {
   [LanguageCode.RUSSIAN]: cyrillicPattern,
+  [LanguageCode.UKRAINIAN]: cyrillicPattern,
   [LanguageCode.CHINESE]: cjkPattern,
   [LanguageCode.JAPANESE]: cjkPattern,
   [LanguageCode.ARABIC]: arabicPattern,

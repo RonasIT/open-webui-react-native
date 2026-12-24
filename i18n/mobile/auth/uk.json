@@ -1,0 +1,158 @@
+{
+  "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "Вхід",
+      "TEXT_DESCRIPTION": "Введіть URL-адресу API-сервера, щоб увійти в",
+      "TEXT_API_URL": "URL-адреса API",
+      "BUTTON_CONTINUE": "Продовжити",
+      "TEXT_SERVER_UNREACHABLE": "Не вдається підключитися до сервера. Перевірте адресу та з’єднання. Для локального HTTP-сервера починайте адресу з http://.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "Сервер відповів, але це не сервер Open WebUI. Перевірте адресу.",
+      "TEXT_SERVER_TOO_OLD": "На цьому сервері працює Open WebUI {{version}}. Застосунку потрібна версія {{minVersion}} або новіша. Попросіть адміністратора оновити сервер.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "Сервер відхилив власні заголовки запиту. Перевірте їхні назви та значення.",
+      "TEXT_SSO_MISCONFIGURED": "Вхід на цьому сервері не налаштовано. Зверніться до адміністратора.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Застосунок ще не підтримує цей спосіб входу. Спробуйте інший.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Цей сервер захищено Cloudflare Access",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Вхід у Cloudflare Access виконано",
+      "TEXT_YOU_LOGGED_IN": "Вхід виконано.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "Вхід через Cloudflare",
+        "TEXT_DESCRIPTION": "Схоже, API-сервер захищено Cloudflare Access. Увійдіть через Cloudflare, щоб продовжити вхід.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Увійти через Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Додаткові параметри з’єднання",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Власні заголовки запиту",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Налаштуйте, щоб підключитися до сервера за Cloudflare Access або проксі, який вимагає власних HTTP-заголовків"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Власні заголовки запиту",
+      "TEXT_DESCRIPTION": "Налаштуйте HTTP-заголовки, якщо сервер стоїть за проксі чи шлюзом, що пропускає запити лише з певними заголовками.",
+      "TEXT_HEADERS_IN_USE": "Активні заголовки",
+      "TEXT_NO_HEADERS": "Власні заголовки запиту ще не додано",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Додайте заголовки для Cloudflare Access:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Редагувати",
+        "BUTTON_DELETE": "Видалити"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Додати власний заголовок",
+        "TEXT_EDIT_TITLE": "Редагувати заголовок",
+        "LABEL_NAME": "Назва",
+        "PLACEHOLDER_NAME": "Введіть назву заголовка",
+        "LABEL_VALUE": "Значення",
+        "PLACEHOLDER_VALUE": "Значення",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Введіть назву заголовка",
+          "TEXT_NAME_RESERVED": "Цей заголовок задає застосунок, його не можна змінити",
+          "TEXT_NAME_TAKEN": "Заголовок із такою назвою вже існує",
+          "TEXT_NAME_INVALID": "Використовуйте латинські літери, цифри та символи на кшталт - або _, без пробілів",
+          "TEXT_VALUE_REQUIRED": "Введіть значення заголовка",
+          "TEXT_VALUE_INVALID": "Використовуйте лише латинські літери, цифри та стандартні символи"
+        }
+      }
+    },
+    "SIGN_IN": {
+      "TEXT_TITLE_EXTERNAL": "Вхід",
+      "TEXT_TITLE_LDAP": "Вхід через LDAP",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · через Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "Вхід виконано.",
+      "EMAIL_FORM": {
+        "TEXT_EMAIL_ADDRESS": "Адреса ел. пошти",
+        "TEXT_USERNAME": "Ім’я користувача",
+        "TEXT_PASSWORD": "Пароль",
+        "TEXT_ENTER_YOUR_PASSWORD": "Введіть пароль",
+        "BUTTON_SIGN_IN": "Увійти",
+        "BUTTON_CONTINUE_WITH_EMAIL": "Продовжити з ел. поштою",
+        "BUTTON_CONTINUE_WITH_LDAP": "Продовжити з LDAP",
+        "TEXT_ACCOUNT_PENDING_APPROVAL": "Ваш обліковий запис очікує на схвалення адміністратора."
+      },
+      "OAUTH_SIGN_IN": {
+        "BUTTON_CONTINUE_WITH": "Продовжити з {{provider}}",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Цей спосіб входу недоступний. Щоб продовжити, виберіть інший."
+      },
+      "OAUTH_WEB_VIEW_MODAL": {
+        "BUTTON_CLOSE": "Закрити",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Цей спосіб входу недоступний. Щоб продовжити, виберіть інший."
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "Вхід у Cloudflare Access",
+        "BUTTON_CLOSE": "Закрити",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Не вдалося увійти в Cloudflare Access. Спробуйте ще раз."
+      }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "Потрібна допомога чи є відгук?",
+      "TEXT_EMAIL_RONAS_IT": "Написати Ronas IT",
+      "TEXT_NO_EMAIL_APP_FOUND": "Поштовий застосунок не знайдено. Напишіть на {{email}}."
+    },
+    "MFA_VERIFICATION": {
+      "TEXT_TITLE": "Підтвердьте вхід",
+      "TEXT_DESCRIPTION": "Введіть шестизначний код із застосунку-аутентифікатора.",
+      "TEXT_RECOVERY_CODE_DESCRIPTION": "Використайте один зі збережених кодів відновлення.",
+      "TEXT_AUTHENTICATOR_CODE": "Код аутентифікатора",
+      "TEXT_RECOVERY_CODE": "Код відновлення",
+      "BUTTON_USE_RECOVERY_CODE": "Ввести код відновлення",
+      "BUTTON_USE_AUTHENTICATOR_CODE": "Ввести код аутентифікатора",
+      "BUTTON_CONTINUE": "Продовжити",
+      "BUTTON_BACK_TO_SIGN_IN": "Назад до входу",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "Введіть код"
+      }
+    },
+    "MFA_AUTHENTICATOR_SETUP": {
+      "TEXT_TITLE": "Налаштуйте аутентифікатор",
+      "TEXT_DESCRIPTION": "Відскануйте QR-код або введіть ключ у застосунку-аутентифікаторі, а потім введіть шестизначний код.",
+      "TEXT_TAP_TO_COPY_KEY": "Торкніться, щоб копіювати ключ",
+      "TEXT_FAILED_TO_LOAD_KEY": "Не вдалося завантажити ключ аутентифікатора. Спробуйте ще раз.",
+      "BUTTON_TRY_AGAIN": "Спробувати ще раз",
+      "TEXT_AUTHENTICATOR_CODE": "Код аутентифікатора",
+      "BUTTON_CONTINUE": "Продовжити",
+      "BUTTON_BACK_TO_SIGN_IN": "Назад до входу",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "Введіть код"
+      }
+    },
+    "MFA_RECOVERY_CODES": {
+      "TEXT_TITLE": "Збережіть коди відновлення",
+      "TEXT_DESCRIPTION": "Збережіть коди відновлення в надійному місці. Їх більше не буде показано.\nКожен код діє один раз.",
+      "TEXT_RECOVERY_CODES": "Коди відновлення",
+      "TEXT_TAP_TO_COPY_CODES": "Торкніться, щоб копіювати коди",
+      "TEXT_I_HAVE_SAVED_CODES": "Коди відновлення збережено",
+      "BUTTON_CONTINUE": "Продовжити",
+      "BUTTON_BACK_TO_SIGN_IN": "Назад до входу",
+      "TEXT_LEAVE_CONFIRM_TITLE": "Вийти, не зберігши коди?",
+      "TEXT_LEAVE_CONFIRM_MESSAGE": "Коди відновлення більше не буде показано.",
+      "BUTTON_LEAVE": "Вийти"
+    },
+    "MFA_RECOVERY": {
+      "TEXT_TITLE": "Відновіть аутентифікатор",
+      "TEXT_DESCRIPTION": "Введіть токен відновлення, отриманий від адміністратора.",
+      "TEXT_RECOVERY_TOKEN": "Токен відновлення",
+      "BUTTON_CONTINUE": "Продовжити",
+      "BUTTON_BACK_TO_SIGN_IN": "Назад до входу",
+      "VALIDATION": {
+        "TEXT_REQUIRED_RECOVERY_TOKEN": "Введіть токен відновлення"
+      }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "Сеанс Cloudflare Access завершився",
+      "TEXT_DESCRIPTION": "Щоб продовжити, увійдіть у Cloudflare Access знову. Ваш вхід в Open WebUI зберігається.",
+      "BUTTON_SIGN_IN": "Увійти",
+      "BUTTON_SIGN_OUT": "Вийти"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "Сервер відхилив запит",
+      "TEXT_DESCRIPTION": "Перевірте заголовки та спробуйте ще раз. Ваш вхід в Open WebUI зберігається.",
+      "BUTTON_EDIT_HEADERS": "Редагувати заголовки",
+      "BUTTON_SIGN_OUT": "Вийти"
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "TEXT_TITLE": "Потрібне оновлення сервера",
+      "TEXT_DESCRIPTION": "На цьому сервері працює Open WebUI {{version}}. Застосунку потрібна версія {{minVersion}} або новіша. Попросіть адміністратора оновити сервер.",
+      "BUTTON_SIGN_OUT": "Вийти"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "APP": {
+    "CHAT_LIST_SCREEN": {
+      "TEXT_CHATS": "Chats"
+    },
+    "SETTINGS_SCREEN": {
+      "TEXT_SETTINGS": "Profiel en instellingen",
+      "TEXT_SECTION_GENERAL": "Algemeen",
+      "TEXT_SECTION_PROFILE": "Profiel",
+      "TEXT_SECTION_FEEDBACK": "Feedback",
+      "TEXT_SECTION_CHATS": "Chats",
+      "TEXT_DEFAULT_MODEL": "Standaardmodel",
+      "TEXT_DEFAULT_SYSTEM_PROMPT": "Standaard systeemprompt",
+      "TEXT_LANGUAGE": "Taal",
+      "TEXT_NOT_SET": "Niet ingesteld",
+      "TEXT_LOAD_ERROR": "Laden mislukt",
+      "TEXT_PROFILE_NAME": "Profielnaam",
+      "TEXT_AVATAR": "Avatar",
+      "TEXT_CHANGE_PASSWORD": "Wachtwoord wijzigen",
+      "TEXT_LOGOUT": "Uitloggen",
+      "TEXT_REPORT_A_BUG": "Bug melden",
+      "TEXT_RATE_APP": "App beoordelen",
+      "TEXT_SUPPORT_THE_PROJECT": "Steun het project",
+      "TEXT_ARCHIVED_CHATS": "Gearchiveerde chats",
+      "TEXT_EXPORT_ALL_CHATS": "Alle chats exporteren",
+      "TEXT_ARCHIVE_ALL": "Alles archiveren",
+      "TEXT_ARCHIVE_ALL_CHATS_TITLE": "Alle chats archiveren",
+      "TEXT_ARCHIVE_ALL_CHATS_MESSAGE": "Weet je zeker dat je alle chats wilt archiveren? Deze actie kan niet ongedaan worden gemaakt.",
+      "TEXT_DELETE_ALL": "Alles verwijderen",
+      "TEXT_DELETE_ALL_CHATS_TITLE": "Alle chats verwijderen",
+      "TEXT_DELETE_ALL_CHATS_MESSAGE": "Weet je zeker dat je alle chats wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
+      "TEXT_ALWAYS_ON_WEB_SEARCH": "Altijd zoeken op het web",
+      "TEXT_HAPTIC_FEEDBACK": "Haptische feedback",
+      "TEXT_ENABLE_MESSAGE_QUEUE": "Berichtenwachtrij inschakelen",
+      "TEXT_CHAT_BUBBLE_UI": "Chatballonweergave",
+      "TEXT_TEMPORARY_CHAT_BY_DEFAULT": "Standaard tijdelijke chat",
+      "TEXT_RENDER_MARKDOWN_IN_USER_MESSAGE": "Markdown weergeven in gebruikersberichten",
+      "TEXT_MARKDOWN_RENDERER": "Markdown-renderer",
+      "TEXT_MARKDOWN_RENDERER_DEFAULT": "Standaard",
+      "TEXT_MARKDOWN_RENDERER_NITRO": "Experimenteel",
+      "TEXT_APP_VERSION": "Open MobileUI versie {{version}}",
+      "TEXT_APP_AUTHOR": "door Ronas IT",
+      "PROFILE_AVATAR_SHEET": {
+        "TEXT_TITLE": "Profielavatar",
+        "BUTTON_UPLOAD_PROFILE_IMAGE": "Profielfoto uploaden",
+        "BUTTON_RESTORE_DEFAULT_AVATAR": "Standaardavatar herstellen",
+        "TEXT_IMAGE_TOO_LARGE": "Deze afbeelding is te groot. Kies een kleinere",
+        "TEXT_UPLOAD_FAILED": "De afbeelding kon niet worden verwerkt. Probeer een andere"
+      },
+      "PROFILE_NAME_SHEET": {
+        "TEXT_TITLE": "Profielnaam",
+        "TEXT_PROFILE_NAME": "Profielnaam"
+      },
+      "CHANGE_PASSWORD_SHEET": {
+        "TEXT_TITLE": "Wachtwoord wijzigen",
+        "TEXT_CURRENT_PASSWORD": "Huidig wachtwoord",
+        "TEXT_ENTER_CURRENT_PASSWORD": "Voer je huidige wachtwoord in",
+        "TEXT_NEW_PASSWORD": "Nieuw wachtwoord",
+        "TEXT_ENTER_NEW_PASSWORD": "Voer je nieuwe wachtwoord in",
+        "TEXT_CONFIRM_NEW_PASSWORD": "Bevestig nieuw wachtwoord",
+        "TEXT_ENTER_CONFIRM_NEW_PASSWORD": "Herhaal je nieuwe wachtwoord",
+        "TEXT_PASSWORD_CHANGED": "Wachtwoord bijgewerkt. Log opnieuw in."
+      },
+      "DEFAULT_MODEL_MODAL": {
+        "TEXT_SEARCH_MODEL": "Model zoeken"
+      },
+      "DEFAULT_SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "Standaard systeemprompt",
+        "TEXT_LABEL": "Standaard systeemprompt"
+      },
+      "CONTACT_SUPPORT_SHEET": {
+        "TEXT_REPORT_BUG": "Bug melden",
+        "TEXT_YOUR_EMAIL": "Je e-mailadres",
+        "TEXT_YOUR_MESSAGE": "Je bericht",
+        "TEXT_MESSAGE_SENT": "Bedankt voor je feedback! Je bericht is verzonden",
+        "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Screenshots of video toevoegen",
+        "TEXT_ATTACHMENTS_LIMIT_REACHED": "Maximaal aantal bestanden dat je kunt toevoegen: {{count}}"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Steun het project",
+        "TEXT_THANK_YOU": "Bedankt dat je Open Mobile UI wilt steunen. Zelfs de kleinste fooi helpt enorm.",
+        "TEXT_PAYMENT_PENDING": "De betaling wacht op bevestiging.",
+        "TEXT_TIP_RESTORED": "Je eerdere fooi is hersteld.",
+        "TEXT_TIP_RECOVERY_FAILED": "Je eerdere fooi kon niet worden hersteld. Probeer het later opnieuw.",
+        "TEXT_SELECT_TIP": "Kies het fooibedrag dat bij je past",
+        "TEXT_TIP_SMALL": "Kleine fooi",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Een kop koffie voor het team. Bedankt!",
+        "TEXT_TIP_MEDIUM": "Gemiddelde fooi",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Een lunch voor het team. Bedankt!",
+        "TEXT_TIP_LARGE": "Grote fooi",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Een groot dankjewel aan het team.",
+        "TEXT_LOAD_ERROR": "Opties konden niet worden geladen. Probeer het later opnieuw.",
+        "BUTTON_TRY_AGAIN": "Opnieuw proberen",
+        "BUTTON_NOT_THIS_TIME": "Nu even niet",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Bedankt voor je steun!"
+      },
+      "LANGUAGE_SHEET": {
+        "TEXT_TITLE": "Taal"
+      },
+      "MARKDOWN_RENDERER_SHEET": {
+        "TEXT_TITLE": "Markdown-renderer"
+      },
+      "TEXT_PRIVACY_POLICY": "Privacybeleid",
+      "TEXT_DELETE_ACCOUNT": "Account verwijderen",
+      "TEXT_DELETE_ACCOUNT_TITLE": "Weet je zeker dat je je account wilt verwijderen?",
+      "TEXT_DELETE_ACCOUNT_MESSAGE": "Deze actie leidt tot permanent gegevensverlies als we de komende 30 dagen niets van je horen.",
+      "BUTTON_DELETE_ACCOUNT": "Ja, verwijder mijn account",
+      "BUTTON_DONT_DELETE": "Niet verwijderen",
+      "TEXT_ACCOUNT_DELETION_REQUEST": "Je verzoek om je account te verwijderen is ingediend.",
+      "TEXT_LOGOUT_TITLE": "Uitloggen?",
+      "TEXT_LOGOUT_MESSAGE": "Weet je zeker dat je wilt uitloggen?",
+      "BUTTON_LOGOUT": "Uitloggen",
+      "BUTTON_CANCEL": "Annuleren"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "FOLDER": {
+    "CHATS_LIST": {
+      "TEXT_NO_CHATS": "У цій папці немає чатів."
+    },
+    "FOLDER_ACTIONS_SHEET": {
+      "TEXT_EDIT": "Редагувати",
+      "TEXT_SHARE": "Поділитися",
+      "TEXT_EXPORT_MY_CHATS": "Експортувати мої чати",
+      "TEXT_DELETE": "Видалити",
+      "TEXT_KEEP": "Залишити",
+      "TEXT_DELETE_FOLDER": "Видалити папку?",
+      "TEXT_THIS_WILL_DELETE": "Буде видалено «{{name}}»"
+    },
+    "SHARE_FOLDER_SHEET": {
+      "TEXT_SHARE_FOLDER": "Поділитися папкою",
+      "TEXT_PRIVATE": "Приватний",
+      "TEXT_PRIVATE_DESCRIPTION": "Тільки вибрані користувачі та групи з дозволом можуть отримати доступ",
+      "TEXT_ACCESS_LIST": "Групи та користувачі з доступом",
+      "TEXT_READ": "Читати",
+      "TEXT_WRITE": "Писати",
+      "BUTTON_ADD": "Додати"
+    },
+    "SHARE_WITH_SHEET": {
+      "TEXT_SHARE_WITH": "Поділитися з...",
+      "TEXT_SEARCH": "Пошук",
+      "TEXT_GROUPS": "Групи",
+      "TEXT_USERS": "Користувачі",
+      "TEXT_NOBODY_TO_SHARE_WITH": "Більше немає з ким поділитися цією папкою.",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "Груп: {{count}}",
+      "TEXT_SELECTED_USERS": "Користувачів: {{count}}",
+      "BUTTON_ADD_SELECTED": "Додати вибраних"
+    },
+    "UPSERT_FOLDER_SHEET": {
+      "TEXT_NEW_FOLDER": "Нова папка",
+      "TEXT_EDIT_FOLDER": "Редагувати папку",
+      "TEXT_FOLDER_NAME": "Назва папки",
+      "TEXT_DOCUMENT": "Документ",
+      "TEXT_FILE": "Файл",
+      "TEXT_COLLECTION": "Колекція",
+      "TEXT_FOLDER_NAME_PLACEHOLDER": "напр. Моя папка",
+      "TEXT_SYSTEM_PROMPT": "Системний промт",
+      "TEXT_KNOWLEDGE": "Знання",
+      "BUTTON_SELECT_KNOWLEDGE": "Вибрати знання",
+      "BUTTON_UPLOAD_FILES": "Завантажити файли",
+      "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Не можна завантажити порожній файл.",
+      "TEXT_UNSUPPORTED_TYPE": "Непідтримуваний тип."
+    },
+    "SELECT_KNOWLEDGE_SHEET": {
+      "TEXT_SEARCH_KNOWLEDGE": "Шукати знання",
+      "TEXT_SELECT_KNOWLEDGE": "Вибрати знання",
+      "TEXT_NO_KNOWLEDGE": "Знань немає.",
+      "TEXT_COLLECTIONS": "Колекції",
+      "TEXT_FILES": "Файли",
+      "TEXT_NO_FILES": "Файлів немає."
+    }
+  }
+}

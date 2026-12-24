@@ -1,0 +1,158 @@
+{
+  "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "Oturum Aç",
+      "TEXT_DESCRIPTION": "Oturum açmak için API sunucunuzun URL’sini girin",
+      "TEXT_API_URL": "API URL’si",
+      "BUTTON_CONTINUE": "Devam",
+      "TEXT_SERVER_UNREACHABLE": "Sunucuya ulaşılamıyor. Adresi ve bağlantınızı kontrol edin. Yerel bir HTTP sunucusu için adresi http:// ile başlatın.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "Sunucu yanıt verdi ancak bir Open WebUI sunucusu değil. Adresi kontrol edin.",
+      "TEXT_SERVER_TOO_OLD": "Bu sunucuda Open WebUI {{version}} çalışıyor. Uygulama için {{minVersion}} veya daha yeni bir sürüm gerekiyor. Yöneticinizden sunucuyu güncellemesini isteyin.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "Sunucu özel istek başlıklarını reddetti. Adlarını ve değerlerini kontrol edin.",
+      "TEXT_SSO_MISCONFIGURED": "Bu sunucuda oturum açma yapılandırılmamış. Lütfen yöneticinize başvurun.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Bu oturum açma yöntemi uygulamada henüz desteklenmiyor. Lütfen başka bir seçenek deneyin.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Bu sunucu Cloudflare Access ile korunuyor",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Cloudflare Access oturumu açıldı",
+      "TEXT_YOU_LOGGED_IN": "Oturumunuz açıldı.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "Cloudflare ile oturum aç",
+        "TEXT_DESCRIPTION": "API sunucusu Cloudflare Access ile korunuyor gibi görünüyor. Oturum açmaya devam etmek için lütfen Cloudflare ile oturum açın.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Cloudflare ile Oturum Aç"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Ek bağlantı ayarları",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Özel istek başlıkları",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Cloudflare Access veya özel HTTP başlıkları isteyen bir proxy arkasındaki sunucuya bağlanmak için ayarlayın"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Özel istek başlıkları",
+      "TEXT_DESCRIPTION": "Yalnızca belirli başlıkları taşıyan istekleri geçiren bir proxy veya ağ geçidi arkasındaysanız HTTP başlıklarını ayarlayın.",
+      "TEXT_HEADERS_IN_USE": "Kullanılan başlıklar",
+      "TEXT_NO_HEADERS": "Henüz özel istek başlığı eklenmedi",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Cloudflare Access için başlık ekleyin:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Düzenle",
+        "BUTTON_DELETE": "Sil"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Özel başlık ekle",
+        "TEXT_EDIT_TITLE": "Özel başlığı düzenle",
+        "LABEL_NAME": "Ad",
+        "PLACEHOLDER_NAME": "Başlık adını girin",
+        "LABEL_VALUE": "Değer",
+        "PLACEHOLDER_VALUE": "Değer",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Bir başlık adı girin",
+          "TEXT_NAME_RESERVED": "Bu başlık uygulama tarafından ayarlanır ve değiştirilemez",
+          "TEXT_NAME_TAKEN": "Bu ada sahip bir başlık zaten var",
+          "TEXT_NAME_INVALID": "Boşluk kullanmadan Latin harfleri, rakamlar ve - veya _ gibi simgeler kullanın",
+          "TEXT_VALUE_REQUIRED": "Bir başlık değeri girin",
+          "TEXT_VALUE_INVALID": "Yalnızca Latin harfleri, rakamlar ve standart simgeler kullanın"
+        }
+      }
+    },
+    "SIGN_IN": {
+      "TEXT_TITLE_EXTERNAL": "Oturum Aç",
+      "TEXT_TITLE_LDAP": "LDAP ile Oturum Aç",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · Cloudflare Access üzerinden",
+      "TEXT_YOU_LOGGED_IN": "Oturumunuz açıldı.",
+      "EMAIL_FORM": {
+        "TEXT_EMAIL_ADDRESS": "E-posta Adresi",
+        "TEXT_USERNAME": "Kullanıcı Adı",
+        "TEXT_PASSWORD": "Şifre",
+        "TEXT_ENTER_YOUR_PASSWORD": "Şifrenizi Girin",
+        "BUTTON_SIGN_IN": "Oturum Aç",
+        "BUTTON_CONTINUE_WITH_EMAIL": "E-posta ile devam et",
+        "BUTTON_CONTINUE_WITH_LDAP": "LDAP ile devam et",
+        "TEXT_ACCOUNT_PENDING_APPROVAL": "Hesabınız yönetici onayı bekliyor."
+      },
+      "OAUTH_SIGN_IN": {
+        "BUTTON_CONTINUE_WITH": "{{provider}} ile devam et",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Bu oturum açma yöntemi kullanılamıyor. Devam etmek için lütfen başka bir seçenek kullanın."
+      },
+      "OAUTH_WEB_VIEW_MODAL": {
+        "BUTTON_CLOSE": "Kapat",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Bu oturum açma yöntemi kullanılamıyor. Devam etmek için lütfen başka bir seçenek kullanın."
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "Cloudflare Access oturumu aç",
+        "BUTTON_CLOSE": "Kapat",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Cloudflare Access oturumu açılamadı. Lütfen tekrar deneyin."
+      }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "Yardım veya geri bildirim mi?",
+      "TEXT_EMAIL_RONAS_IT": "Ronas IT’ye e-posta gönder",
+      "TEXT_NO_EMAIL_APP_FOUND": "E-posta uygulaması bulunamadı. Lütfen şu adrese yazın: {{email}}."
+    },
+    "MFA_VERIFICATION": {
+      "TEXT_TITLE": "Oturum açmayı doğrulayın",
+      "TEXT_DESCRIPTION": "Kimlik doğrulayıcı uygulamanızdaki altı haneli kodu girin.",
+      "TEXT_RECOVERY_CODE_DESCRIPTION": "Kaydettiğiniz kurtarma kodlarından birini kullanın.",
+      "TEXT_AUTHENTICATOR_CODE": "Kimlik doğrulayıcı kodu",
+      "TEXT_RECOVERY_CODE": "Kurtarma kodu",
+      "BUTTON_USE_RECOVERY_CODE": "Kurtarma kodu kullan",
+      "BUTTON_USE_AUTHENTICATOR_CODE": "Kimlik doğrulayıcı kodu kullan",
+      "BUTTON_CONTINUE": "Devam",
+      "BUTTON_BACK_TO_SIGN_IN": "Oturum açmaya dön",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "Lütfen kodu girin"
+      }
+    },
+    "MFA_AUTHENTICATOR_SETUP": {
+      "TEXT_TITLE": "Kimlik doğrulayıcınızı kurun",
+      "TEXT_DESCRIPTION": "QR kodunu tarayın veya anahtarı kimlik doğrulayıcı uygulamanıza girin, ardından altı haneli kodu girin.",
+      "TEXT_TAP_TO_COPY_KEY": "Anahtarı kopyalamak için dokunun",
+      "TEXT_FAILED_TO_LOAD_KEY": "Kimlik doğrulayıcı anahtarı yüklenemedi. Lütfen tekrar deneyin.",
+      "BUTTON_TRY_AGAIN": "Tekrar dene",
+      "TEXT_AUTHENTICATOR_CODE": "Kimlik doğrulayıcı kodu",
+      "BUTTON_CONTINUE": "Devam",
+      "BUTTON_BACK_TO_SIGN_IN": "Oturum açmaya dön",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "Lütfen kodu girin"
+      }
+    },
+    "MFA_RECOVERY_CODES": {
+      "TEXT_TITLE": "Kurtarma kodlarınızı kaydedin",
+      "TEXT_DESCRIPTION": "Kurtarma kodlarını güvenli bir yerde saklayın. Tekrar gösterilmeyecekler.\nHer kod bir kez kullanılabilir.",
+      "TEXT_RECOVERY_CODES": "Kurtarma kodları",
+      "TEXT_TAP_TO_COPY_CODES": "Kodları kopyalamak için dokunun",
+      "TEXT_I_HAVE_SAVED_CODES": "Kurtarma kodlarımı kaydettim",
+      "BUTTON_CONTINUE": "Devam",
+      "BUTTON_BACK_TO_SIGN_IN": "Oturum açmaya dön",
+      "TEXT_LEAVE_CONFIRM_TITLE": "Kodları kaydetmeden çıkılsın mı?",
+      "TEXT_LEAVE_CONFIRM_MESSAGE": "Kurtarma kodları tekrar gösterilmeyecek.",
+      "BUTTON_LEAVE": "Çık"
+    },
+    "MFA_RECOVERY": {
+      "TEXT_TITLE": "Kimlik doğrulayıcınızı kurtarın",
+      "TEXT_DESCRIPTION": "Yöneticinizden aldığınız kurtarma belirtecini girin.",
+      "TEXT_RECOVERY_TOKEN": "Kurtarma belirteci",
+      "BUTTON_CONTINUE": "Devam",
+      "BUTTON_BACK_TO_SIGN_IN": "Oturum açmaya dön",
+      "VALIDATION": {
+        "TEXT_REQUIRED_RECOVERY_TOKEN": "Lütfen kurtarma belirtecini girin"
+      }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "Cloudflare Access oturumunun süresi doldu",
+      "TEXT_DESCRIPTION": "Devam etmek için Cloudflare Access’te tekrar oturum açın. Open WebUI oturumunuz açık kalır.",
+      "BUTTON_SIGN_IN": "Oturum aç",
+      "BUTTON_SIGN_OUT": "Çıkış yap"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "Sunucu isteği reddetti",
+      "TEXT_DESCRIPTION": "Başlıklarınızı kontrol edip tekrar deneyin. Open WebUI oturumunuz açık kalır.",
+      "BUTTON_EDIT_HEADERS": "Başlıkları düzenle",
+      "BUTTON_SIGN_OUT": "Çıkış yap"
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "TEXT_TITLE": "Sunucu güncellemesi gerekli",
+      "TEXT_DESCRIPTION": "Bu sunucuda Open WebUI {{version}} çalışıyor. Uygulama için {{minVersion}} veya daha yeni bir sürüm gerekiyor. Yöneticinizden sunucuyu güncellemesini isteyin.",
+      "BUTTON_SIGN_OUT": "Çıkış yap"
+    }
+  }
+}
