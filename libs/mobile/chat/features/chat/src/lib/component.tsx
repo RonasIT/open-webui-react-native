@@ -150,8 +150,8 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
   // the user can keep typing and submit the next message immediately (queued via `queuedMessages`). The
   // Stop button (isResponseGenerating prop below) still renders regardless, alongside the send button.
   const isComposerBlockedByGeneration = isResponseGenerating && !isMessageQueueEnabled;
-  // NOTE: A queued message waits for this reply and leaves with the Terminal shown, so, as on the web, it is locked
-  // until the reply is done or fails, except while the model asks the person a question (`ask_user`).
+  // NOTE: As on the web, the Terminal is not switched in the middle of a reply: it is locked until the reply is done
+  // or fails, except while the model asks the person a question (`ask_user`).
   const isTerminalLocked = isAssistantMessage && !currentMessage.done && !hasFailed && !pendingToolCall?.isAskUser;
 
   const firstMessageGeneratedRef = useRef(false);
@@ -285,6 +285,7 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
             inputValue,
             modelId: selectedModelId,
             toolIds: selection.toolIds,
+            terminalId: chatTerminalState$[chatId].peek(),
             options,
             attachedItems: attachedItems.get(),
             attachedImages: attachedImages.get(),
@@ -357,6 +358,7 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
       queuedMessage.attachedImages,
       true,
       queuedMessage.toolIds,
+      queuedMessage.terminalId,
     );
     chatQueue$.set(remainingQueuedMessages);
   }, [

@@ -41,6 +41,7 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
       attachedImages?: Array<ImageData>,
       isGenerationOptionsSnapshot = false,
       toolIds?: Array<string>,
+      terminalId?: string,
     ): Promise<void> => {
       if (!chatData) {
         return;
@@ -125,6 +126,7 @@ export function useSendMessage({ chatData }: UseSendMessageArgs): typeof result 
           generationOptions,
           isGenerationOptionsSnapshot,
           toolIds,
+          terminalId,
         }),
       );
     },

@@ -50,6 +50,9 @@ export interface PrepareCompleteChatPayloadArgs {
   // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the tools picked
   // when it was queued; absent means the captured model's defaults.
   toolIds?: Array<string>;
+  // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the Terminal picked when it was
+  // queued, or none. A model picked while the message waits brings its own default Terminal to the chat.
+  terminalId?: string;
   // The parent user message of the assistant turn being generated. The backend uses it to
   // link the assistant's parentId; omitting it orphans the user message (drops from the branch).
   userMessage?: Message;
@@ -70,6 +73,7 @@ export function prepareCompleteChatPayload({
   generationOptions,
   isGenerationOptionsSnapshot,
   toolIds,
+  terminalId,
   userMessage,
   assistantMessageId,
   regenerationPrompt,
@@ -213,16 +217,16 @@ export function prepareCompleteChatPayload({
   const isFirstExchange = historyMessagesCount > 0 && historyMessagesCount <= 2;
 
   // NOTE: Read from the chat's state like the tools, so that no completion entry point can leave the Terminal out.
-  const terminalId = chatTerminalState$[chatId].peek();
+  const selectedTerminalId = isGenerationOptionsSnapshot ? terminalId : chatTerminalState$[chatId].peek();
   const terminalsState = queryClient.getQueryState<Array<Terminal>>(
     terminalsApiConfig.getTerminalsQueryKey(configuration?.version),
   );
   // NOTE: Only the Terminal the chat input shows: one dropped from the list or a failed list would be sent unseen,
   // and the server answers 503 to a Terminal the person lost access to.
   const isTerminalSelectable = getSelectableTerminals(terminalsState?.data, terminalsState?.status === 'error').some(
-    ({ id }) => id === terminalId,
+    ({ id }) => id === selectedTerminalId,
   );
-  const chatTerminalId = isTerminalSelectable ? terminalId : undefined;
+  const chatTerminalId = isTerminalSelectable ? selectedTerminalId : undefined;
   // NOTE: Open WebUI 0.12.0–0.13.4 reads `terminal_id`, 0.13.5+ `machine_id` (the old name is only a fallback there);
   // remove with 0.13.4 support.
   const isMachineServer = isServerVersionAtLeast('0.13.5');
