@@ -1,0 +1,59 @@
+{
+  "FOLDER": {
+    "CHATS_LIST": {
+      "TEXT_NO_CHATS": "Er zijn geen chats in deze map."
+    },
+    "FOLDER_ACTIONS_SHEET": {
+      "TEXT_EDIT": "Bewerken",
+      "TEXT_SHARE": "Delen",
+      "TEXT_EXPORT_MY_CHATS": "Mijn chats exporteren",
+      "TEXT_DELETE": "Verwijderen",
+      "TEXT_KEEP": "Behouden",
+      "TEXT_DELETE_FOLDER": "Map verwijderen?",
+      "TEXT_THIS_WILL_DELETE": "Hiermee wordt {{name}} verwijderd"
+    },
+    "SHARE_FOLDER_SHEET": {
+      "TEXT_SHARE_FOLDER": "Map delen",
+      "TEXT_PRIVATE": "Privé",
+      "TEXT_PRIVATE_DESCRIPTION": "Alleen geselecteerde gebruikers en groepen met toestemming hebben toegang",
+      "TEXT_ACCESS_LIST": "Groepen en gebruikers met toegang",
+      "TEXT_READ": "Lezen",
+      "TEXT_WRITE": "Schrijven",
+      "BUTTON_ADD": "Toevoegen"
+    },
+    "SHARE_WITH_SHEET": {
+      "TEXT_SHARE_WITH": "Delen met...",
+      "TEXT_SEARCH": "Zoeken",
+      "TEXT_GROUPS": "Groepen",
+      "TEXT_USERS": "Gebruikers",
+      "TEXT_NOBODY_TO_SHARE_WITH": "Er is niemand meer om deze map mee te delen.",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "Groepen: {{count}}",
+      "TEXT_SELECTED_USERS": "Gebruikers: {{count}}",
+      "BUTTON_ADD_SELECTED": "Selectie toevoegen"
+    },
+    "UPSERT_FOLDER_SHEET": {
+      "TEXT_NEW_FOLDER": "Nieuwe map",
+      "TEXT_EDIT_FOLDER": "Map bewerken",
+      "TEXT_FOLDER_NAME": "Mapnaam",
+      "TEXT_DOCUMENT": "Document",
+      "TEXT_FILE": "Bestand",
+      "TEXT_COLLECTION": "Verzameling",
+      "TEXT_FOLDER_NAME_PLACEHOLDER": "bijv. Mijn map",
+      "TEXT_SYSTEM_PROMPT": "Systeemprompt",
+      "TEXT_KNOWLEDGE": "Kennis",
+      "BUTTON_SELECT_KNOWLEDGE": "Selecteer kennis",
+      "BUTTON_UPLOAD_FILES": "Bestanden uploaden",
+      "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Je kunt geen leeg bestand uploaden.",
+      "TEXT_UNSUPPORTED_TYPE": "Niet-ondersteund type."
+    },
+    "SELECT_KNOWLEDGE_SHEET": {
+      "TEXT_SEARCH_KNOWLEDGE": "Kennis zoeken",
+      "TEXT_SELECT_KNOWLEDGE": "Selecteer kennis",
+      "TEXT_NO_KNOWLEDGE": "Er is geen kennis.",
+      "TEXT_COLLECTIONS": "Verzamelingen",
+      "TEXT_FILES": "Bestanden",
+      "TEXT_NO_FILES": "Er zijn geen bestanden."
+    }
+  }
+}

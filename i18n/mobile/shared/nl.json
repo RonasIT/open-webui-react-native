@@ -1,0 +1,138 @@
+{
+  "SHARED": {
+    "VALIDATION": {
+      "TEXT_INVALID_EMAIL": "Voer een geldig e-mailadres in",
+      "TEXT_REQUIRED_EMAIL": "Voer je e-mailadres in",
+      "TEXT_REQUIRED_USERNAME": "Voer je gebruikersnaam in",
+      "TEXT_REQUIRED_PASSWORD": "Voer je wachtwoord in",
+      "TEXT_INVALID_URL": "Voer een geldige server-URL in, bijv. https://your.domain of http://192.168.1.10:3000",
+      "TEXT_REQUIRED_FOLDER_NAME": "Voer een mapnaam in",
+      "TEXT_REQUIRED_MESSAGE": "Voer een bericht in",
+      "TEXT_REQUIRED_PROFILE_NAME": "Voer een profielnaam in",
+      "TEXT_REQUIRED_CURRENT_PASSWORD": "Voer je huidige wachtwoord in",
+      "TEXT_REQUIRED_NEW_PASSWORD": "Voer een nieuw wachtwoord in",
+      "TEXT_REQUIRED_CONFIRM_PASSWORD": "Bevestig je nieuwe wachtwoord",
+      "TEXT_PASSWORDS_DO_NOT_MATCH": "Wachtwoorden komen niet overeen",
+      "TEXT_PASSWORD_TOO_SHORT": "Het wachtwoord moet minstens 8 tekens lang zijn"
+    },
+    "COMMON": {
+      "TEXT_FEATURE_NOT_IMPLEMENTED_YET": "Deze functie is nog niet beschikbaar.",
+      "TEXT_NEW_CHAT": "Nieuwe chat",
+      "BUTTON_CANCEL": "Annuleren",
+      "BUTTON_CONFIRM": "Bevestigen",
+      "BUTTON_OK": "OK",
+      "BUTTON_OPEN_SETTINGS": "Open Instellingen",
+      "TEXT_UNABLE_TO_OPEN_SETTINGS": "Kan instellingen niet openen",
+      "TEXT_UNABLE_TO_OPEN_LINK": "Kan link niet openen",
+      "TEXT_SETTINGS": "Instellingen",
+      "TEXT_DISABLED_IN_OFFLINE_MODE": "Uitgeschakeld in offlinemodus",
+      "ACTIONS_BOTTOM_SHEET": {
+        "BUTTON_CANCEL": "Annuleren"
+      },
+      "TEXT_COPIED_TO_CLIPBOARD": "Gekopieerd naar klembord"
+    },
+    "API_ERRORS": {
+      "TEXT_SOMETHING_WENT_WRONG": "Er is iets misgegaan",
+      "TEXT_YOUR_SESSION_HAS_EXPIRED": "Je sessie is verlopen. Log opnieuw in",
+      "TEXT_FORBIDDEN_ERROR": "Je hebt geen toegang tot deze actie",
+      "TEXT_PROXY_REJECTION": "Een proxy voor de server heeft dit apparaat geblokkeerd. Controleer je netwerk of VPN, of vraag het de serverbeheerder",
+      "TEXT_INTERNAL_SERVER_ERROR": "Fout bij het laden van gegevens",
+      "TEXT_NOT_FOUND_ERROR": "Gegevens niet gevonden",
+      "TEXT_SERVER_CONNECTION_FAILED": "Serververbinding mislukt"
+    },
+    "DATES": {
+      "TEXT_TODAY": "Vandaag",
+      "TEXT_YESTERDAY": "Gisteren",
+      "TEXT_LAST_DAYS": "Afgelopen {{days}} dagen",
+      "TEXT_AT_TIME": "om {{time}}",
+      "TEXT_TODAY_TIME": "Vandaag {{time}}",
+      "TEXT_YESTERDAY_TIME": "Gisteren {{time}}"
+    },
+    "CODE_BLOCK": {
+      "TEXT_COPIED_TO_CLIPBOARD": "Gekopieerd naar klembord",
+      "TEXT_COPY": "Kopiëren"
+    },
+    "IMAGE_PICKER_SERVICE": {
+      "TEXT_ACCESS_DENIED": "Toegang geweigerd"
+    },
+    "ACTION_BUTTONS_MODAL": {
+      "BUTTON_CONFIRM": "Bevestigen",
+      "BUTTON_CANCEL": "Annuleren",
+      "TEXT_TITLE_CAN_NOT_BE_EMPTY": "Titel mag niet leeg zijn"
+    },
+    "MEDIA_LIBRARY_SERVICE": {
+      "TEXT_SUCCESSFULLY_SAVED": "Afbeelding opgeslagen",
+      "TEXT_ERROR_DURING_SAVING": "Er is een fout opgetreden bij het opslaan van de afbeelding",
+      "TEXT_SETTINGS": "Instellingen",
+      "TEXT_SETTINGS_MESSAGE": "Sta de app toe foto’s toe te voegen om afbeeldingen op te slaan. Instellingen > Open MobileUI > Foto’s > Alleen foto’s toevoegen"
+    },
+    "FILE_SYSTEM_SERVICE": {
+      "TEXT_SHARE": "{{fileName}} delen",
+      "TEXT_SHARING_IS_NOT_AVAILABLE": "Delen is niet beschikbaar op dit apparaat"
+    },
+    "USE_AUDIO_RECORDER": {
+      "TEXT_NO_ACCESS": "Geen toegang",
+      "TEXT_APP_NEEDS_ACCESS": "De app heeft toegang nodig tot de microfoon van je apparaat"
+    },
+    "NO_CONNECTION_BANNER": {
+      "TEXT_YOU_ARE_OFFLINE": "Je bent offline!"
+    },
+    "PRESSABLE_SEARCH_INPUT": {
+      "TEXT_SEARCH_CHATS": "Chats zoeken"
+    },
+    "CHAT_ACTIONS_MENU_SHEET": {
+      "TEXT_PIN": "Vastzetten",
+      "TEXT_UNPIN": "Losmaken",
+      "TEXT_RENAME": "Hernoemen",
+      "TEXT_CLONE": "Klonen",
+      "TEXT_ARCHIVE": "Archiveren",
+      "TEXT_RESTORE": "Herstellen",
+      "TEXT_SHARE": "Delen",
+      "TEXT_DOWNLOAD": "Downloaden",
+      "TEXT_DELETE": "Verwijderen",
+      "TEXT_KEEP": "Behouden",
+      "TEXT_RENAME_CHAT": "Chat hernoemen",
+      "TEXT_DELETE_CHAT": "Chat verwijderen?",
+      "TEXT_THIS_WILL_DELETE": "Hiermee wordt {{name}} verwijderd",
+      "TEXT_CLONE_OF": "Kloon van {{title}}",
+      "TEXT_MOVE_TO_FOLDER": "Verplaatsen naar map",
+      "TEXT_CHAT_MOVED": "Chat verplaatst",
+      "DOWNLOAD_CHAT_OPTIONS_SHEET": {
+        "TEXT_EXPORT_CHAT_JSON": "Chat exporteren (.json)",
+        "TEXT_PLAIN_TEXT": "Platte tekst (.txt)"
+      },
+      "MOVE_CHAT_TO_FOLDER_MODAL": {
+        "TEXT_SEARCH_FOLDER": "Map zoeken",
+        "TEXT_CREATE_NEW_FOLDER": "Map maken",
+        "TEXT_NO_FOLDER": "Geen map"
+      }
+    },
+    "SEARCH_INPUT": {
+      "BUTTON_CANCEL": "Annuleren",
+      "TEXT_SEARCH_CHATS": "Chats zoeken"
+    },
+    "USE_ATTACHED_FILES": {
+      "TEXT_IMAGE_UPLOAD_FAILED": "De foto kon niet worden geüpload. Controleer je verbinding en probeer het opnieuw"
+    },
+    "MARKDOWN_VIEW": {
+      "DIAGRAM_BLOCK": {
+        "BUTTON_CODE": "Code",
+        "BUTTON_DIAGRAM": "Diagram",
+        "TEXT_SHOW_CODE": "Code tonen",
+        "TEXT_SHOW_DIAGRAM": "Diagram tonen",
+        "TEXT_OPEN_FULLSCREEN": "Diagram in volledig scherm openen"
+      }
+    },
+    "MODEL_CONTROLS": {
+      "TEXT_CONTROL_NAME": "“{{control}}”",
+      "TEXT_CONTROLS_SEPARATOR": ", ",
+      "TEXT_STALE_CHOICE": {
+        "one": "De gekozen optie voor {{controls}} is niet meer beschikbaar — de standaardoptie wordt gebruikt",
+        "other": "De gekozen opties voor {{controls}} zijn niet meer beschikbaar — de standaardopties worden gebruikt"
+      }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "Het antwoord kon niet worden voorgelezen"
+    }
+  }
+}

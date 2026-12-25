@@ -1,0 +1,138 @@
+{
+  "SHARED": {
+    "VALIDATION": {
+      "TEXT_INVALID_EMAIL": "Lütfen geçerli bir e-posta adresi girin",
+      "TEXT_REQUIRED_EMAIL": "Lütfen e-posta adresinizi girin",
+      "TEXT_REQUIRED_USERNAME": "Lütfen kullanıcı adınızı girin",
+      "TEXT_REQUIRED_PASSWORD": "Lütfen şifrenizi girin",
+      "TEXT_INVALID_URL": "Lütfen geçerli bir sunucu URL’si girin, örn. https://your.domain veya http://192.168.1.10:3000",
+      "TEXT_REQUIRED_FOLDER_NAME": "Lütfen bir klasör adı girin",
+      "TEXT_REQUIRED_MESSAGE": "Lütfen bir mesaj girin",
+      "TEXT_REQUIRED_PROFILE_NAME": "Lütfen bir profil adı girin",
+      "TEXT_REQUIRED_CURRENT_PASSWORD": "Lütfen mevcut şifrenizi girin",
+      "TEXT_REQUIRED_NEW_PASSWORD": "Lütfen yeni bir şifre girin",
+      "TEXT_REQUIRED_CONFIRM_PASSWORD": "Lütfen yeni şifrenizi onaylayın",
+      "TEXT_PASSWORDS_DO_NOT_MATCH": "Şifreler eşleşmiyor",
+      "TEXT_PASSWORD_TOO_SHORT": "Şifre en az 8 karakter olmalıdır"
+    },
+    "COMMON": {
+      "TEXT_FEATURE_NOT_IMPLEMENTED_YET": "Bu özellik henüz kullanıma sunulmadı.",
+      "TEXT_NEW_CHAT": "Yeni Sohbet",
+      "BUTTON_CANCEL": "İptal",
+      "BUTTON_CONFIRM": "Onayla",
+      "BUTTON_OK": "Tamam",
+      "BUTTON_OPEN_SETTINGS": "Ayarları Aç",
+      "TEXT_UNABLE_TO_OPEN_SETTINGS": "Ayarlar açılamadı",
+      "TEXT_UNABLE_TO_OPEN_LINK": "Bağlantı açılamadı",
+      "TEXT_SETTINGS": "Ayarlar",
+      "TEXT_DISABLED_IN_OFFLINE_MODE": "Çevrimdışı modda devre dışı",
+      "ACTIONS_BOTTOM_SHEET": {
+        "BUTTON_CANCEL": "İptal"
+      },
+      "TEXT_COPIED_TO_CLIPBOARD": "Panoya kopyalandı"
+    },
+    "API_ERRORS": {
+      "TEXT_SOMETHING_WENT_WRONG": "Bir şeyler ters gitti",
+      "TEXT_YOUR_SESSION_HAS_EXPIRED": "Oturumunuzun süresi doldu. Lütfen tekrar oturum açın",
+      "TEXT_FORBIDDEN_ERROR": "Bu işlem için erişiminiz yok",
+      "TEXT_PROXY_REJECTION": "Sunucunun önündeki bir proxy bu cihazı engelledi. Ağınızı veya VPN’inizi kontrol edin ya da sunucu yöneticisine başvurun",
+      "TEXT_INTERNAL_SERVER_ERROR": "Veri yükleme hatası",
+      "TEXT_NOT_FOUND_ERROR": "Veri bulunamadı",
+      "TEXT_SERVER_CONNECTION_FAILED": "Sunucu bağlantısı başarısız"
+    },
+    "DATES": {
+      "TEXT_TODAY": "Bugün",
+      "TEXT_YESTERDAY": "Dün",
+      "TEXT_LAST_DAYS": "Son {{days}} gün",
+      "TEXT_AT_TIME": "saat {{time}}",
+      "TEXT_TODAY_TIME": "Bugün {{time}}",
+      "TEXT_YESTERDAY_TIME": "Dün {{time}}"
+    },
+    "CODE_BLOCK": {
+      "TEXT_COPIED_TO_CLIPBOARD": "Panoya kopyalandı",
+      "TEXT_COPY": "Kopyala"
+    },
+    "IMAGE_PICKER_SERVICE": {
+      "TEXT_ACCESS_DENIED": "Erişim reddedildi"
+    },
+    "ACTION_BUTTONS_MODAL": {
+      "BUTTON_CONFIRM": "Onayla",
+      "BUTTON_CANCEL": "İptal",
+      "TEXT_TITLE_CAN_NOT_BE_EMPTY": "Başlık boş olamaz"
+    },
+    "MEDIA_LIBRARY_SERVICE": {
+      "TEXT_SUCCESSFULLY_SAVED": "Görsel başarıyla kaydedildi",
+      "TEXT_ERROR_DURING_SAVING": "Görsel kaydedilirken bir hata oluştu",
+      "TEXT_SETTINGS": "Ayarlar",
+      "TEXT_SETTINGS_MESSAGE": "Görselleri kaydetmek için uygulamanın fotoğraf eklemesine izin verin. Ayarlar > Open MobileUI > Fotoğraflar > Yalnızca Fotoğraf Ekle"
+    },
+    "FILE_SYSTEM_SERVICE": {
+      "TEXT_SHARE": "{{fileName}} dosyasını paylaş",
+      "TEXT_SHARING_IS_NOT_AVAILABLE": "Bu cihazda paylaşım kullanılamıyor"
+    },
+    "USE_AUDIO_RECORDER": {
+      "TEXT_NO_ACCESS": "Erişim yok",
+      "TEXT_APP_NEEDS_ACCESS": "Uygulamanın cihazınızın mikrofonuna erişmesi gerekiyor"
+    },
+    "NO_CONNECTION_BANNER": {
+      "TEXT_YOU_ARE_OFFLINE": "Çevrimdışısınız!"
+    },
+    "PRESSABLE_SEARCH_INPUT": {
+      "TEXT_SEARCH_CHATS": "Sohbet ara"
+    },
+    "CHAT_ACTIONS_MENU_SHEET": {
+      "TEXT_PIN": "Sabitle",
+      "TEXT_UNPIN": "Sabitlemeyi kaldır",
+      "TEXT_RENAME": "Yeniden adlandır",
+      "TEXT_CLONE": "Klonla",
+      "TEXT_ARCHIVE": "Arşivle",
+      "TEXT_RESTORE": "Geri yükle",
+      "TEXT_SHARE": "Paylaş",
+      "TEXT_DOWNLOAD": "İndir",
+      "TEXT_DELETE": "Sil",
+      "TEXT_KEEP": "Sakla",
+      "TEXT_RENAME_CHAT": "Sohbeti yeniden adlandır",
+      "TEXT_DELETE_CHAT": "Sohbet silinsin mi?",
+      "TEXT_THIS_WILL_DELETE": "Bu işlem şunu silecek: {{name}}",
+      "TEXT_CLONE_OF": "{{title}} kopyası",
+      "TEXT_MOVE_TO_FOLDER": "Klasöre taşı",
+      "TEXT_CHAT_MOVED": "Sohbet başarıyla taşındı",
+      "DOWNLOAD_CHAT_OPTIONS_SHEET": {
+        "TEXT_EXPORT_CHAT_JSON": "Sohbeti dışa aktar (.json)",
+        "TEXT_PLAIN_TEXT": "Düz metin (.txt)"
+      },
+      "MOVE_CHAT_TO_FOLDER_MODAL": {
+        "TEXT_SEARCH_FOLDER": "Klasör ara",
+        "TEXT_CREATE_NEW_FOLDER": "Klasör oluştur",
+        "TEXT_NO_FOLDER": "Klasör yok"
+      }
+    },
+    "SEARCH_INPUT": {
+      "BUTTON_CANCEL": "İptal",
+      "TEXT_SEARCH_CHATS": "Sohbet ara"
+    },
+    "USE_ATTACHED_FILES": {
+      "TEXT_IMAGE_UPLOAD_FAILED": "Fotoğraf yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin"
+    },
+    "MARKDOWN_VIEW": {
+      "DIAGRAM_BLOCK": {
+        "BUTTON_CODE": "Kod",
+        "BUTTON_DIAGRAM": "Diyagram",
+        "TEXT_SHOW_CODE": "Kodu göster",
+        "TEXT_SHOW_DIAGRAM": "Diyagramı göster",
+        "TEXT_OPEN_FULLSCREEN": "Diyagramı tam ekranda aç"
+      }
+    },
+    "MODEL_CONTROLS": {
+      "TEXT_CONTROL_NAME": "“{{control}}”",
+      "TEXT_CONTROLS_SEPARATOR": ", ",
+      "TEXT_STALE_CHOICE": {
+        "one": "{{controls}} için seçilen seçenek artık kullanılamıyor — varsayılan seçenek kullanılıyor",
+        "other": "{{controls}} için seçilen seçenekler artık kullanılamıyor — varsayılan seçenekler kullanılıyor"
+      }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "Yanıt sesli okunamadı"
+    }
+  }
+}

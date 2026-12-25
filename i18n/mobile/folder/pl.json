@@ -1,0 +1,59 @@
+{
+  "FOLDER": {
+    "CHATS_LIST": {
+      "TEXT_NO_CHATS": "W tym folderze nie ma czatów."
+    },
+    "FOLDER_ACTIONS_SHEET": {
+      "TEXT_EDIT": "Edytuj",
+      "TEXT_SHARE": "Udostępnij",
+      "TEXT_EXPORT_MY_CHATS": "Eksportuj moje czaty",
+      "TEXT_DELETE": "Usuń",
+      "TEXT_KEEP": "Zachowaj",
+      "TEXT_DELETE_FOLDER": "Usunąć folder?",
+      "TEXT_THIS_WILL_DELETE": "Spowoduje to usunięcie {{name}}"
+    },
+    "SHARE_FOLDER_SHEET": {
+      "TEXT_SHARE_FOLDER": "Udostępnij folder",
+      "TEXT_PRIVATE": "Prywatny",
+      "TEXT_PRIVATE_DESCRIPTION": "Dostęp mają tylko wybrani użytkownicy i grupy z uprawnieniami",
+      "TEXT_ACCESS_LIST": "Grupy i użytkownicy z dostępem",
+      "TEXT_READ": "Odczyt",
+      "TEXT_WRITE": "Zapis",
+      "BUTTON_ADD": "Dodaj"
+    },
+    "SHARE_WITH_SHEET": {
+      "TEXT_SHARE_WITH": "Udostępnij dla...",
+      "TEXT_SEARCH": "Szukaj",
+      "TEXT_GROUPS": "Grupy",
+      "TEXT_USERS": "Użytkownicy",
+      "TEXT_NOBODY_TO_SHARE_WITH": "Nie ma już nikogo, komu można udostępnić ten folder.",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "Grupy: {{count}}",
+      "TEXT_SELECTED_USERS": "Użytkownicy: {{count}}",
+      "BUTTON_ADD_SELECTED": "Dodaj wybrane"
+    },
+    "UPSERT_FOLDER_SHEET": {
+      "TEXT_NEW_FOLDER": "Nowy folder",
+      "TEXT_EDIT_FOLDER": "Edytuj folder",
+      "TEXT_FOLDER_NAME": "Nazwa folderu",
+      "TEXT_DOCUMENT": "Dokument",
+      "TEXT_FILE": "Plik",
+      "TEXT_COLLECTION": "Kolekcja",
+      "TEXT_FOLDER_NAME_PLACEHOLDER": "np. Mój folder",
+      "TEXT_SYSTEM_PROMPT": "Prompt systemowy",
+      "TEXT_KNOWLEDGE": "Baza wiedzy",
+      "BUTTON_SELECT_KNOWLEDGE": "Wybierz bazę wiedzy",
+      "BUTTON_UPLOAD_FILES": "Prześlij pliki",
+      "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Nie można przesłać pustego pliku.",
+      "TEXT_UNSUPPORTED_TYPE": "Nieobsługiwany typ."
+    },
+    "SELECT_KNOWLEDGE_SHEET": {
+      "TEXT_SEARCH_KNOWLEDGE": "Szukaj w bazie wiedzy",
+      "TEXT_SELECT_KNOWLEDGE": "Wybierz bazę wiedzy",
+      "TEXT_NO_KNOWLEDGE": "Brak baz wiedzy.",
+      "TEXT_COLLECTIONS": "Kolekcje",
+      "TEXT_FILES": "Pliki",
+      "TEXT_NO_FILES": "Brak plików."
+    }
+  }
+}

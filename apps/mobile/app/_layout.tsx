@@ -41,7 +41,7 @@ import {
   useNavigationContainerRef,
 } from 'expo-router';
 import { useMakePlural } from 'i18n-js';
-import { ar, de, en, es, fr, hi, it, ja, pt, ro, ru, zh } from 'make-plural';
+import { ar, de, en, es, fr, hi, it, ja, nl, pl, pt, ro, ru, tr, uk, zh } from 'make-plural';
 import { ReactElement, useEffect } from 'react';
 import { DevSettings, I18nManager, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -151,9 +151,37 @@ const translations = {
     ...require('i18n/mobile/chat/hi.json'),
     ...require('i18n/mobile/folder/hi.json'),
   },
+  [LanguageCode.TURKISH]: {
+    ...require('i18n/mobile/app/tr.json'),
+    ...require('i18n/mobile/shared/tr.json'),
+    ...require('i18n/mobile/auth/tr.json'),
+    ...require('i18n/mobile/chat/tr.json'),
+    ...require('i18n/mobile/folder/tr.json'),
+  },
+  [LanguageCode.POLISH]: {
+    ...require('i18n/mobile/app/pl.json'),
+    ...require('i18n/mobile/shared/pl.json'),
+    ...require('i18n/mobile/auth/pl.json'),
+    ...require('i18n/mobile/chat/pl.json'),
+    ...require('i18n/mobile/folder/pl.json'),
+  },
+  [LanguageCode.UKRAINIAN]: {
+    ...require('i18n/mobile/app/uk.json'),
+    ...require('i18n/mobile/shared/uk.json'),
+    ...require('i18n/mobile/auth/uk.json'),
+    ...require('i18n/mobile/chat/uk.json'),
+    ...require('i18n/mobile/folder/uk.json'),
+  },
+  [LanguageCode.DUTCH]: {
+    ...require('i18n/mobile/app/nl.json'),
+    ...require('i18n/mobile/shared/nl.json'),
+    ...require('i18n/mobile/auth/nl.json'),
+    ...require('i18n/mobile/chat/nl.json'),
+    ...require('i18n/mobile/folder/nl.json'),
+  },
 };
 
-Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro, it, ar, hi }).forEach(([locale, pluralizer]) => {
+Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro, it, ar, hi, tr, pl, uk, nl }).forEach(([locale, pluralizer]) => {
   i18n.pluralization.register(locale, useMakePlural({ pluralizer }));
 });
 

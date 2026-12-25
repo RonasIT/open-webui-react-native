@@ -1,0 +1,315 @@
+{
+  "CHAT": {
+    "CHAT_SCREEN": {
+      "TEXT_LOADING": "Laden...",
+      "TEXT_SELECT_A_MODEL": "Selecteer een model",
+      "TEXT_TEMPORARY_CHAT": "Tijdelijke chat"
+    },
+    "CHAT": {
+      "TEXT_INPUT_PLACEHOLDER": "Stuur een bericht",
+      "TEXT_READ_ONLY": "Alleen lezen",
+      "TEXT_MODEL_NOT_SELECTED": "Model niet geselecteerd",
+      "TEXT_MESSAGE_QUEUED": "Bericht in wachtrij",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Deze chat is nog niet offline beschikbaar"
+    },
+    "CHAT_MENU_LIST": {
+      "PINNED_CHAT_LIST": {
+        "TEXT_PINNED": "Vastgezet"
+      },
+      "TEXT_SHARED_WITH_ME": "Met mij gedeeld",
+      "TEXT_MY_FOLDERS": "Mijn mappen",
+      "TEXT_NEW_CHAT": "Nieuwe chat",
+      "TEXT_SEARCH": "Zoeken",
+      "TEXT_THERE_ARE_NO_CHATS": "Er zijn geen chats"
+    },
+    "SEARCH_CHATS_LIST": {
+      "TEXT_THERE_ARE_NO_CHATS": "Er zijn geen chats"
+    },
+    "FORM_CHAT_INPUT": {
+      "TEXT_MODEL_NOT_SELECTED": "Model niet geselecteerd",
+      "TEXT_TERMINAL": "Terminal",
+      "TEXT_MACHINE": "Machine",
+      "ATTACHMENTS_ACTIONS_POPUP": {
+        "TEXT_CAPTURE": "Vastleggen",
+        "TEXT_CHOOSE_FROM_GALLERY": "Kies uit galerij",
+        "TEXT_UPLOAD_FILES": "Bestanden uploaden",
+        "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Je kunt geen leeg bestand uploaden.",
+        "TEXT_ATTACH_WEBPAGE": "Webpagina toevoegen",
+        "TEXT_ATTACH_KNOWLEDGE": "Kennis toevoegen",
+        "TEXT_REFERENCE_CHATS": "Referentiechats"
+      },
+      "ATTACH_WEBPAGE_SHEET": {
+        "TEXT_TITLE": "Webpagina toevoegen",
+        "TEXT_WEBPAGE_URLS": "Webpagina-URL’s",
+        "TEXT_INVALID_URL": "Voer een geldige URL in, bijv. https://example.com"
+      },
+      "CHAT_SETTINGS_SHEET": {
+        "TEXT_SYSTEM_PROMPT": "Systeemprompt",
+        "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Niet ingesteld",
+        "TEXT_MODEL_CONTROLS": "Modelbediening",
+        "TEXT_TOOLS": "Gereedschappen",
+        "TEXT_FULL_ACCESS_FOR_TOOLS": "Volledige toegang voor gereedschappen",
+        "TEXT_CURRENT_TERMINAL": "Huidige terminal",
+        "TEXT_CHANGE_TERMINAL": "Terminal wijzigen",
+        "TEXT_CURRENT_MACHINE": "Huidige machine",
+        "TEXT_CHANGE_MACHINE": "Machine wijzigen",
+        "TEXT_TERMINAL_NOT_SET": "Niet ingesteld",
+        "BUTTON_CLOSE": "Sluiten"
+      },
+      "TOOLS_SHEET": {
+        "TEXT_TITLE": "Gereedschappen",
+        "TEXT_SEARCH_TOOLS": "Gereedschappen zoeken",
+        "TEXT_NO_TOOLS_AVAILABLE": "Geen gereedschappen beschikbaar",
+        "TEXT_NOTHING_FOUND": "Niets gevonden",
+        "TEXT_SIGN_IN_REQUIRED": "{{name}} — log in op het web"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "Selecteer terminal",
+        "TEXT_TITLE_MACHINE": "Selecteer machine",
+        "TEXT_SEARCH_TERMINALS": "Terminals zoeken",
+        "TEXT_SEARCH_MACHINES": "Machines zoeken",
+        "TEXT_TERMINALS": "Terminals",
+        "TEXT_MACHINES": "Machines",
+        "TEXT_YOUR_DEVICES": "Je apparaten",
+        "TEXT_NOTHING_FOUND": "Niets gevonden"
+      },
+      "SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "Systeemprompt",
+        "TEXT_PLACEHOLDER": "Voer een systeemprompt in voor deze chat"
+      }
+    },
+    "SHARE_CHAT_MODAL": {
+      "TEXT_SHARE_CHAT": "Chat delen",
+      "TEXT_DESCRIPTION_NOT_SHARED": "Berichten die je verzendt nadat je de link hebt gemaakt, worden niet gedeeld. Gebruikers met de URL kunnen de gedeelde chat bekijken.",
+      "TEXT_DESCRIPTION_SHARED_1": "Je hebt deze chat",
+      "TEXT_BEFORE_LINK": "eerder gedeeld",
+      "TEXT_DESCRIPTION_SHARED_2": "Klik hier om",
+      "TEXT_DELETE_LINK": "deze link te verwijderen",
+      "TEXT_DESCRIPTION_SHARED_3": "en een nieuwe gedeelde link te maken.",
+      "BUTTON_COPY_LINK": "Link kopiëren",
+      "BUTTON_UPDATE_AND_COPY_LINK": "Bijwerken en link kopiëren",
+      "TEXT_LINK_COPIED": "Link gekopieerd naar klembord"
+    },
+    "CREATE_CHAT": {
+      "TEXT_NEW_CHAT": "Nieuwe chat",
+      "TEXT_PLACEHOLDER": "Hoe kan ik je vandaag helpen?",
+      "TEXT_MODEL_NOT_SELECTED": "Model niet geselecteerd",
+      "TEXT_SELECT_A_MODEL": "Selecteer een model",
+      "SEARCH_MODEL_VIEW": {
+        "TEXT_SELECT_A_MODEL": "Selecteer een model",
+        "TEXT_SEARCH_MODEL": "Model zoeken"
+      },
+      "SEARCH_FOLDER_VIEW": {
+        "TEXT_SEARCH_FOLDER": "Map zoeken",
+        "TEXT_NO_FOLDER": "Geen map",
+        "TEXT_CREATE_NEW_FOLDER": "Nieuwe map maken"
+      },
+      "SUGGESTIONS_LIST": {
+        "TEXT_SUGGESTED": "Suggesties"
+      }
+    },
+    "ATTACHED_FILE_ITEM": {
+      "FILE_INFO_MODAL": {
+        "TEXT_FORMATTING_DISCLAIMER": "Opmaak kan afwijken van de bron.",
+        "TEXT_NO_PREVIEW_AVAILABLE": "Geen voorvertoning beschikbaar",
+        "TEXT_EXTRACTED_LINES": {
+          "one": "{{count}} geëxtraheerde regel",
+          "other": "{{count}} geëxtraheerde regels"
+        }
+      }
+    },
+    "SOURCE_CITATION_MODAL": {
+      "TEXT_CITATION": "Citaat",
+      "TEXT_SOURCE": "Bron",
+      "TEXT_RELEVANCE": "Relevantie",
+      "TEXT_CONTENT": "Inhoud",
+      "TEXT_NO_PREVIEW_AVAILABLE": "Geen voorvertoning beschikbaar"
+    },
+    "ARCHIVED_CHATS_LIST": {
+      "TEXT_ARCHIVED_CHATS": "Gearchiveerde chats",
+      "TEXT_NO_CHATS": "Er zijn geen gearchiveerde chats.",
+      "CHAT_ITEM": {
+        "TEXT_DELETE_CHAT": "Chat verwijderen?",
+        "TEXT_THIS_WILL_DELETE": "Hiermee wordt {{name}} verwijderd",
+        "TEXT_RESTORE": "Herstellen",
+        "TEXT_EXPORT": "Exporteren",
+        "TEXT_DELETE": "Verwijderen",
+        "TEXT_KEEP": "Behouden"
+      },
+      "ARCHIVED_CHATS_ACTIONS_SHEET": {
+        "TEXT_UNARCHIVE_CHATS": "Alle chats dearchiveren?",
+        "TEXT_ARE_YOU_SURE": "Weet je zeker dat je alle gearchiveerde chats wilt dearchiveren?",
+        "BUTTON_RESTORE_ALL_CHATS": "Alle chats herstellen",
+        "BUTTON_EXPORT_ALL_CHATS": "Alle chats exporteren"
+      }
+    },
+    "USER_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "Bewerken",
+      "TEXT_COPY": "Kopiëren",
+      "TEXT_DELETE": "Verwijderen"
+    },
+    "AI_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "Bewerken",
+      "TEXT_COPY": "Kopiëren",
+      "TEXT_READ_ALOUD": "Voorlezen",
+      "TEXT_STOP_READING_ALOUD": "Stop",
+      "TEXT_CONTINUE_RESPONSE": "Doorgaan met antwoord",
+      "TEXT_REGENERATE": "Regenereren",
+      "TEXT_DELETE": "Verwijderen",
+      "REGENERATE_MESSAGE_ACTION_SHEET": {
+        "TEXT_SUGGEST_A_CHANGE": "Stel een wijziging voor",
+        "TEXT_TRY_AGAIN": "Opnieuw proberen",
+        "TEXT_ADD_DETAILS": "Details toevoegen",
+        "TEXT_MORE_CONCISE": "Beknopter"
+      }
+    },
+    "USE_DELETE_MESSAGE": {
+      "TEXT_DELETE_MESSAGE": "Bericht verwijderen?",
+      "TEXT_CANNOT_BE_UNDONE": "Deze actie kan niet ongedaan worden gemaakt. Wil je doorgaan?",
+      "BUTTON_DELETE": "Verwijderen"
+    },
+    "EDIT_MESSAGE_INPUT": {
+      "TEXT_EDIT_MESSAGE": "Bericht bewerken",
+      "BUTTON_SAVE": "Opslaan",
+      "BUTTON_SAVE_AS_COPY": "Opslaan als kopie",
+      "BUTTON_SEND": "Verzenden",
+      "BUTTON_CANCEL": "Annuleren"
+    },
+    "SUGGEST_CHANGE_INPUT": {
+      "TEXT_SUGGEST_A_CHANGE": "Stel een wijziging voor",
+      "BUTTON_CANCEL": "Annuleren"
+    },
+    "ARCHIVED_CHATS_FILTERS_SHEET": {
+      "USE_SEARCH_FILTERS": {
+        "TEXT_MOST_RECENT": "Meest recent",
+        "TEXT_OLDEST": "Oudste",
+        "TEXT_A-Z": "A-Z",
+        "TEXT_Z-A": "Z-A"
+      }
+    },
+    "VOICE_MODE_MODAL": {
+      "TEXT_LISTENING": "Aan het luisteren...",
+      "TEXT_THINKING": "Aan het nadenken...",
+      "TEXT_TAP_TO_INTERRUPT": "Tik om te onderbreken",
+      "IMAGE_SOURCE_SHEET": {
+        "TEXT_TAKE_PHOTO": "Foto maken",
+        "TEXT_CHOOSE_FROM_GALLERY": "Kies uit galerij"
+      }
+    },
+    "MESSAGE_FOLLOW_UPS": {
+      "TEXT_FOLLOW_UP": "Vervolg"
+    },
+    "AI_MESSAGE": {
+      "TOOL_OUTPUT_SHEET": {
+        "TEXT_INPUT": "Invoer",
+        "TEXT_OUTPUT": "Uitvoer"
+      },
+      "TOOL_CALL_CARD": {
+        "TEXT_PREPARING_PREFIX": "Voorbereiden van",
+        "TEXT_EXECUTING_PREFIX": "Bezig met",
+        "TEXT_VIEW_RESULT_PREFIX": "Bekijk resultaat van",
+        "TEXT_FAILED_PREFIX": "Mislukt:",
+        "TEXT_REJECTED_PREFIX": "Geweigerd:",
+        "TEXT_SAVE_FAILED": "Het bestand kon niet worden opgeslagen"
+      },
+      "REASONING_CARD": {
+        "TEXT_THINKING": "Aan het nadenken…",
+        "TEXT_THOUGHT": "Nagedacht",
+        "TEXT_THOUGHT_FOR_LESS_THAN_SECOND": "Minder dan een seconde nagedacht",
+        "TEXT_THOUGHT_FOR_SECONDS": {
+          "one": "{{count}} seconde nagedacht",
+          "other": "{{count}} seconden nagedacht"
+        },
+        "TEXT_THOUGHT_FOR_MINUTES": {
+          "one": "{{count}} minuut nagedacht",
+          "other": "{{count}} minuten nagedacht"
+        },
+        "TEXT_THOUGHT_FOR_HOURS": {
+          "one": "{{count}} uur nagedacht",
+          "other": "{{count}} uur nagedacht"
+        }
+      },
+      "TOOL_APPROVAL_CARD": {
+        "TEXT_ALLOW_PREFIX": "Toestemming geven voor",
+        "BUTTON_ALLOW": "Toestaan",
+        "BUTTON_DENY": "Afwijzen"
+      },
+      "ASK_USER_CARD": {
+        "TEXT_OTHER": "Anders",
+        "TEXT_OTHER_PLACEHOLDER": "Typ je antwoord",
+        "BUTTON_NEXT": "Volgende",
+        "BUTTON_SUBMIT": "Verzenden",
+        "BUTTON_DENY": "Overslaan"
+      }
+    },
+    "MODEL_CONTROLS_SHEET": {
+      "TEXT_TITLE": "Modelbediening",
+      "TEXT_SAVE_FAILED": "De modelbediening kon niet worden opgeslagen. Probeer het opnieuw.",
+      "MODEL_CONTROL_ROW": {
+        "TEXT_DEFAULT": "Standaard",
+        "TEXT_RESET_TO_DEFAULT": "Standaard herstellen",
+        "TEXT_RESET_TO_DEFAULT_WITH_OPTION": "Standaard herstellen ({{option}})"
+      },
+      "MODEL_CONTROL_MENU_SHEET": {
+        "TEXT_DEFAULT": "Standaard",
+        "TEXT_DEFAULT_WITH_OPTION": "Standaard · {{option}}"
+      }
+    },
+    "ATTACH_KNOWLEDGE_SHEET": {
+      "TEXT_TITLE": "Kennis",
+      "TEXT_SEARCH_KNOWLEDGE": "Kennis zoeken",
+      "TEXT_NO_KNOWLEDGE": "Er is geen kennis.",
+      "TEXT_SEARCH_FILES": "Bestanden zoeken",
+      "TEXT_NO_FILES": "Geen bestanden in deze kennisbank."
+    },
+    "REFERENCE_CHATS_SHEET": {
+      "TEXT_TITLE": "Chats",
+      "TEXT_SEARCH_CHATS": "Chats zoeken",
+      "TEXT_NO_CHATS": "Geen chats gevonden"
+    },
+    "ATTACHED_CHAT_ITEMS": {
+      "TEXT_FILE": "Bestand",
+      "TEXT_ATTACH_FAILED": "Toevoegen mislukt",
+      "ATTACHED_CONTEXT_ITEM": {
+        "TEXT_COLLECTION": "Verzameling",
+        "TEXT_WEBPAGE": "Webpagina",
+        "TEXT_WEBPAGE_ERROR": "Toevoegen mislukt",
+        "TEXT_CHAT": "Chat"
+      }
+    },
+    "ATTACHED_IMAGE_ITEM": {
+      "TEXT_UPLOAD_FAILED": "Uploaden mislukt"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "Invoer gevraagd",
+      "TEXT_REQUIRED": "verplicht",
+      "TEXT_UNSUPPORTED_INPUT_FORMAT": "Niet-ondersteund invoerformaat",
+      "BUTTON_SUBMIT": "Verzenden",
+      "BUTTON_DECLINE": "Weigeren",
+      "BUTTON_CANCEL": "Annuleren",
+      "TEXT_OPEN_LINK": "Open deze link om door te gaan:"
+    },
+    "ELICITATION_FIELD_ERROR": {
+      "ERROR_REQUIRED": "Dit veld is verplicht",
+      "ERROR_TOO_SHORT": {
+        "one": "Minstens {{count}} teken",
+        "other": "Minstens {{count}} tekens"
+      },
+      "ERROR_INVALID_EMAIL": "Voer een e-mailadres in",
+      "ERROR_INVALID_DATE": "Voer een datum in als JJJJ-MM-DD",
+      "ERROR_BELOW_MINIMUM": "Moet minstens {{value}} zijn",
+      "ERROR_ABOVE_MAXIMUM": "Mag hoogstens {{value}} zijn",
+      "ERROR_NOT_A_NUMBER": "Voer een getal in",
+      "ERROR_NOT_A_WHOLE_NUMBER": "Voer een geheel getal in",
+      "ERROR_TOO_FEW_CHOICES": "Kies er minstens {{count}}",
+      "ERROR_TOO_MANY_CHOICES": "Kies er hoogstens {{count}}"
+    },
+    "FEEDBACK_ALERT": {
+      "TEXT_TITLE": "Je feedback telt",
+      "TEXT_MESSAGE": "Bevalt Open MobileUI? Laat gerust feedback achter of doe een donatie.",
+      "BUTTON_RATE_APP": "App beoordelen",
+      "BUTTON_SUPPORT_US": "Steun ons",
+      "BUTTON_MAYBE_LATER": "Misschien later"
+    }
+  }
+}

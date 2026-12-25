@@ -11,4 +11,8 @@ export enum LanguageCode {
   ITALIAN = 'it',
   ARABIC = 'ar',
   HINDI = 'hi',
+  TURKISH = 'tr',
+  POLISH = 'pl',
+  UKRAINIAN = 'uk',
+  DUTCH = 'nl',
 }

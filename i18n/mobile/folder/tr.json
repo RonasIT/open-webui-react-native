@@ -1,0 +1,59 @@
+{
+  "FOLDER": {
+    "CHATS_LIST": {
+      "TEXT_NO_CHATS": "Bu klasörde sohbet yok."
+    },
+    "FOLDER_ACTIONS_SHEET": {
+      "TEXT_EDIT": "Düzenle",
+      "TEXT_SHARE": "Paylaş",
+      "TEXT_EXPORT_MY_CHATS": "Sohbetlerimi dışa aktar",
+      "TEXT_DELETE": "Sil",
+      "TEXT_KEEP": "Sakla",
+      "TEXT_DELETE_FOLDER": "Klasör silinsin mi?",
+      "TEXT_THIS_WILL_DELETE": "Bu işlem şunu silecek: {{name}}"
+    },
+    "SHARE_FOLDER_SHEET": {
+      "TEXT_SHARE_FOLDER": "Klasörü paylaş",
+      "TEXT_PRIVATE": "Gizli",
+      "TEXT_PRIVATE_DESCRIPTION": "Yalnızca izni olan seçili kullanıcılar ve gruplar erişebilir",
+      "TEXT_ACCESS_LIST": "Erişimi olan gruplar ve kullanıcılar",
+      "TEXT_READ": "Oku",
+      "TEXT_WRITE": "Yaz",
+      "BUTTON_ADD": "Ekle"
+    },
+    "SHARE_WITH_SHEET": {
+      "TEXT_SHARE_WITH": "Şununla paylaş...",
+      "TEXT_SEARCH": "Ara",
+      "TEXT_GROUPS": "Gruplar",
+      "TEXT_USERS": "Kullanıcılar",
+      "TEXT_NOBODY_TO_SHARE_WITH": "Bu klasörü paylaşabileceğiniz kimse kalmadı.",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "{{count}} grup",
+      "TEXT_SELECTED_USERS": "{{count}} kullanıcı",
+      "BUTTON_ADD_SELECTED": "Seçilenleri Ekle"
+    },
+    "UPSERT_FOLDER_SHEET": {
+      "TEXT_NEW_FOLDER": "Yeni Klasör",
+      "TEXT_EDIT_FOLDER": "Klasörü Düzenle",
+      "TEXT_FOLDER_NAME": "Klasör adı",
+      "TEXT_DOCUMENT": "Belge",
+      "TEXT_FILE": "Dosya",
+      "TEXT_COLLECTION": "Koleksiyon",
+      "TEXT_FOLDER_NAME_PLACEHOLDER": "örn. Klasörüm",
+      "TEXT_SYSTEM_PROMPT": "Sistem promptu",
+      "TEXT_KNOWLEDGE": "Bilgi",
+      "BUTTON_SELECT_KNOWLEDGE": "Bilgi Seç",
+      "BUTTON_UPLOAD_FILES": "Dosya Yükle",
+      "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Boş bir dosya yükleyemezsiniz.",
+      "TEXT_UNSUPPORTED_TYPE": "Desteklenmeyen tür."
+    },
+    "SELECT_KNOWLEDGE_SHEET": {
+      "TEXT_SEARCH_KNOWLEDGE": "Bilgi ara",
+      "TEXT_SELECT_KNOWLEDGE": "Bilgi Seç",
+      "TEXT_NO_KNOWLEDGE": "Hiç bilgi yok.",
+      "TEXT_COLLECTIONS": "Koleksiyonlar",
+      "TEXT_FILES": "Dosyalar",
+      "TEXT_NO_FILES": "Hiç dosya yok."
+    }
+  }
+}

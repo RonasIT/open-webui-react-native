@@ -1,0 +1,325 @@
+{
+  "CHAT": {
+    "CHAT_SCREEN": {
+      "TEXT_LOADING": "Ładowanie...",
+      "TEXT_SELECT_A_MODEL": "Wybierz model",
+      "TEXT_TEMPORARY_CHAT": "Czat tymczasowy"
+    },
+    "CHAT": {
+      "TEXT_INPUT_PLACEHOLDER": "Wyślij wiadomość",
+      "TEXT_READ_ONLY": "Tylko do odczytu",
+      "TEXT_MODEL_NOT_SELECTED": "Nie wybrano modelu",
+      "TEXT_MESSAGE_QUEUED": "Wiadomość w kolejce",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Ten czat nie jest jeszcze dostępny offline"
+    },
+    "CHAT_MENU_LIST": {
+      "PINNED_CHAT_LIST": {
+        "TEXT_PINNED": "Przypięte"
+      },
+      "TEXT_SHARED_WITH_ME": "Udostępnione mi",
+      "TEXT_MY_FOLDERS": "Moje foldery",
+      "TEXT_NEW_CHAT": "Nowy czat",
+      "TEXT_SEARCH": "Szukaj",
+      "TEXT_THERE_ARE_NO_CHATS": "Brak czatów"
+    },
+    "SEARCH_CHATS_LIST": {
+      "TEXT_THERE_ARE_NO_CHATS": "Brak czatów"
+    },
+    "FORM_CHAT_INPUT": {
+      "TEXT_MODEL_NOT_SELECTED": "Nie wybrano modelu",
+      "TEXT_TERMINAL": "Terminal",
+      "TEXT_MACHINE": "Maszyna",
+      "ATTACHMENTS_ACTIONS_POPUP": {
+        "TEXT_CAPTURE": "Zrób zdjęcie",
+        "TEXT_CHOOSE_FROM_GALLERY": "Wybierz z galerii",
+        "TEXT_UPLOAD_FILES": "Prześlij pliki",
+        "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Nie można przesłać pustego pliku.",
+        "TEXT_ATTACH_WEBPAGE": "Dołącz stronę WWW",
+        "TEXT_ATTACH_KNOWLEDGE": "Dołącz bazę wiedzy",
+        "TEXT_REFERENCE_CHATS": "Czaty referencyjne"
+      },
+      "ATTACH_WEBPAGE_SHEET": {
+        "TEXT_TITLE": "Dołącz stronę WWW",
+        "TEXT_WEBPAGE_URLS": "Adresy URL stron",
+        "TEXT_INVALID_URL": "Wprowadź prawidłowy adres URL, np. https://example.com"
+      },
+      "CHAT_SETTINGS_SHEET": {
+        "TEXT_SYSTEM_PROMPT": "Prompt systemowy",
+        "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Nie ustawiono",
+        "TEXT_MODEL_CONTROLS": "Kontrolki modelu",
+        "TEXT_TOOLS": "Narzędzia",
+        "TEXT_FULL_ACCESS_FOR_TOOLS": "Pełny dostęp dla narzędzi",
+        "TEXT_CURRENT_TERMINAL": "Bieżący terminal",
+        "TEXT_CHANGE_TERMINAL": "Zmień terminal",
+        "TEXT_CURRENT_MACHINE": "Bieżąca maszyna",
+        "TEXT_CHANGE_MACHINE": "Zmień maszynę",
+        "TEXT_TERMINAL_NOT_SET": "Nie ustawiono",
+        "BUTTON_CLOSE": "Zamknij"
+      },
+      "TOOLS_SHEET": {
+        "TEXT_TITLE": "Narzędzia",
+        "TEXT_SEARCH_TOOLS": "Szukaj narzędzi",
+        "TEXT_NO_TOOLS_AVAILABLE": "Brak dostępnych narzędzi",
+        "TEXT_NOTHING_FOUND": "Nic nie znaleziono",
+        "TEXT_SIGN_IN_REQUIRED": "{{name}} — zaloguj się w wersji webowej"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "Wybierz terminal",
+        "TEXT_TITLE_MACHINE": "Wybierz maszynę",
+        "TEXT_SEARCH_TERMINALS": "Szukaj terminali",
+        "TEXT_SEARCH_MACHINES": "Szukaj maszyn",
+        "TEXT_TERMINALS": "Terminale",
+        "TEXT_MACHINES": "Maszyny",
+        "TEXT_YOUR_DEVICES": "Twoje urządzenia",
+        "TEXT_NOTHING_FOUND": "Nic nie znaleziono"
+      },
+      "SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "Prompt systemowy",
+        "TEXT_PLACEHOLDER": "Wprowadź prompt systemowy dla tego czatu"
+      }
+    },
+    "SHARE_CHAT_MODAL": {
+      "TEXT_SHARE_CHAT": "Udostępnij czat",
+      "TEXT_DESCRIPTION_NOT_SHARED": "Wiadomości wysłane po utworzeniu linku nie będą udostępniane. Użytkownicy z adresem URL będą mogli wyświetlić udostępniony czat.",
+      "TEXT_DESCRIPTION_SHARED_1": "Ten czat został udostępniony",
+      "TEXT_BEFORE_LINK": "wcześniej",
+      "TEXT_DESCRIPTION_SHARED_2": "Kliknij tutaj, aby",
+      "TEXT_DELETE_LINK": "usunąć ten link",
+      "TEXT_DESCRIPTION_SHARED_3": "i utworzyć nowy link udostępniania.",
+      "BUTTON_COPY_LINK": "Kopiuj link",
+      "BUTTON_UPDATE_AND_COPY_LINK": "Zaktualizuj i kopiuj link",
+      "TEXT_LINK_COPIED": "Skopiowano link do schowka"
+    },
+    "CREATE_CHAT": {
+      "TEXT_NEW_CHAT": "Nowy czat",
+      "TEXT_PLACEHOLDER": "W czym mogę dziś pomóc?",
+      "TEXT_MODEL_NOT_SELECTED": "Nie wybrano modelu",
+      "TEXT_SELECT_A_MODEL": "Wybierz model",
+      "SEARCH_MODEL_VIEW": {
+        "TEXT_SELECT_A_MODEL": "Wybierz model",
+        "TEXT_SEARCH_MODEL": "Szukaj modelu"
+      },
+      "SEARCH_FOLDER_VIEW": {
+        "TEXT_SEARCH_FOLDER": "Szukaj folderu",
+        "TEXT_NO_FOLDER": "Brak folderu",
+        "TEXT_CREATE_NEW_FOLDER": "Utwórz nowy folder"
+      },
+      "SUGGESTIONS_LIST": {
+        "TEXT_SUGGESTED": "Sugerowane"
+      }
+    },
+    "ATTACHED_FILE_ITEM": {
+      "FILE_INFO_MODAL": {
+        "TEXT_FORMATTING_DISCLAIMER": "Formatowanie może różnić się od oryginału.",
+        "TEXT_NO_PREVIEW_AVAILABLE": "Podgląd niedostępny",
+        "TEXT_EXTRACTED_LINES": {
+          "one": "{{count}} wyodrębniony wiersz",
+          "few": "{{count}} wyodrębnione wiersze",
+          "many": "{{count}} wyodrębnionych wierszy",
+          "other": "{{count}} wyodrębnionego wiersza"
+        }
+      }
+    },
+    "SOURCE_CITATION_MODAL": {
+      "TEXT_CITATION": "Cytat",
+      "TEXT_SOURCE": "Źródło",
+      "TEXT_RELEVANCE": "Trafność",
+      "TEXT_CONTENT": "Treść",
+      "TEXT_NO_PREVIEW_AVAILABLE": "Podgląd niedostępny"
+    },
+    "ARCHIVED_CHATS_LIST": {
+      "TEXT_ARCHIVED_CHATS": "Zarchiwizowane czaty",
+      "TEXT_NO_CHATS": "Brak zarchiwizowanych czatów.",
+      "CHAT_ITEM": {
+        "TEXT_DELETE_CHAT": "Usunąć czat?",
+        "TEXT_THIS_WILL_DELETE": "Spowoduje to usunięcie {{name}}",
+        "TEXT_RESTORE": "Przywróć",
+        "TEXT_EXPORT": "Eksportuj",
+        "TEXT_DELETE": "Usuń",
+        "TEXT_KEEP": "Zachowaj"
+      },
+      "ARCHIVED_CHATS_ACTIONS_SHEET": {
+        "TEXT_UNARCHIVE_CHATS": "Przywrócić wszystkie czaty?",
+        "TEXT_ARE_YOU_SURE": "Czy na pewno przywrócić z archiwum wszystkie zarchiwizowane czaty?",
+        "BUTTON_RESTORE_ALL_CHATS": "Przywróć wszystkie czaty",
+        "BUTTON_EXPORT_ALL_CHATS": "Eksportuj wszystkie czaty"
+      }
+    },
+    "USER_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "Edytuj",
+      "TEXT_COPY": "Kopiuj",
+      "TEXT_DELETE": "Usuń"
+    },
+    "AI_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "Edytuj",
+      "TEXT_COPY": "Kopiuj",
+      "TEXT_READ_ALOUD": "Czytaj na głos",
+      "TEXT_STOP_READING_ALOUD": "Zatrzymaj",
+      "TEXT_CONTINUE_RESPONSE": "Kontynuuj odpowiedź",
+      "TEXT_REGENERATE": "Wygeneruj ponownie",
+      "TEXT_DELETE": "Usuń",
+      "REGENERATE_MESSAGE_ACTION_SHEET": {
+        "TEXT_SUGGEST_A_CHANGE": "Zasugeruj zmianę",
+        "TEXT_TRY_AGAIN": "Spróbuj ponownie",
+        "TEXT_ADD_DETAILS": "Dodaj szczegóły",
+        "TEXT_MORE_CONCISE": "Bardziej zwięźle"
+      }
+    },
+    "USE_DELETE_MESSAGE": {
+      "TEXT_DELETE_MESSAGE": "Usunąć wiadomość?",
+      "TEXT_CANNOT_BE_UNDONE": "Tej czynności nie można cofnąć. Czy chcesz kontynuować?",
+      "BUTTON_DELETE": "Usuń"
+    },
+    "EDIT_MESSAGE_INPUT": {
+      "TEXT_EDIT_MESSAGE": "Edytuj wiadomość",
+      "BUTTON_SAVE": "Zapisz",
+      "BUTTON_SAVE_AS_COPY": "Zapisz jako kopię",
+      "BUTTON_SEND": "Wyślij",
+      "BUTTON_CANCEL": "Anuluj"
+    },
+    "SUGGEST_CHANGE_INPUT": {
+      "TEXT_SUGGEST_A_CHANGE": "Zasugeruj zmianę",
+      "BUTTON_CANCEL": "Anuluj"
+    },
+    "ARCHIVED_CHATS_FILTERS_SHEET": {
+      "USE_SEARCH_FILTERS": {
+        "TEXT_MOST_RECENT": "Najnowsze",
+        "TEXT_OLDEST": "Najstarsze",
+        "TEXT_A-Z": "A-Z",
+        "TEXT_Z-A": "Z-A"
+      }
+    },
+    "VOICE_MODE_MODAL": {
+      "TEXT_LISTENING": "Słucham...",
+      "TEXT_THINKING": "Myślę...",
+      "TEXT_TAP_TO_INTERRUPT": "Dotknij, aby przerwać",
+      "IMAGE_SOURCE_SHEET": {
+        "TEXT_TAKE_PHOTO": "Zrób zdjęcie",
+        "TEXT_CHOOSE_FROM_GALLERY": "Wybierz z galerii"
+      }
+    },
+    "MESSAGE_FOLLOW_UPS": {
+      "TEXT_FOLLOW_UP": "Pytania nawiązujące"
+    },
+    "AI_MESSAGE": {
+      "TOOL_OUTPUT_SHEET": {
+        "TEXT_INPUT": "Wejście",
+        "TEXT_OUTPUT": "Wynik"
+      },
+      "TOOL_CALL_CARD": {
+        "TEXT_PREPARING_PREFIX": "Przygotowywanie",
+        "TEXT_EXECUTING_PREFIX": "Uruchamianie",
+        "TEXT_VIEW_RESULT_PREFIX": "Zobacz wynik z",
+        "TEXT_FAILED_PREFIX": "Niepowodzenie",
+        "TEXT_REJECTED_PREFIX": "Odrzucono",
+        "TEXT_SAVE_FAILED": "Nie udało się zapisać pliku"
+      },
+      "REASONING_CARD": {
+        "TEXT_THINKING": "Myślę…",
+        "TEXT_THOUGHT": "Przemyślenia",
+        "TEXT_THOUGHT_FOR_LESS_THAN_SECOND": "Myślenie trwało mniej niż sekundę",
+        "TEXT_THOUGHT_FOR_SECONDS": {
+          "one": "Myślenie trwało {{count}} sekundę",
+          "few": "Myślenie trwało {{count}} sekundy",
+          "many": "Myślenie trwało {{count}} sekund",
+          "other": "Myślenie trwało {{count}} sekundy"
+        },
+        "TEXT_THOUGHT_FOR_MINUTES": {
+          "one": "Myślenie trwało {{count}} minutę",
+          "few": "Myślenie trwało {{count}} minuty",
+          "many": "Myślenie trwało {{count}} minut",
+          "other": "Myślenie trwało {{count}} minuty"
+        },
+        "TEXT_THOUGHT_FOR_HOURS": {
+          "one": "Myślenie trwało {{count}} godzinę",
+          "few": "Myślenie trwało {{count}} godziny",
+          "many": "Myślenie trwało {{count}} godzin",
+          "other": "Myślenie trwało {{count}} godziny"
+        }
+      },
+      "TOOL_APPROVAL_CARD": {
+        "TEXT_ALLOW_PREFIX": "Zezwolić na",
+        "BUTTON_ALLOW": "Zezwól",
+        "BUTTON_DENY": "Odmów"
+      },
+      "ASK_USER_CARD": {
+        "TEXT_OTHER": "Inne",
+        "TEXT_OTHER_PLACEHOLDER": "Wpisz odpowiedź",
+        "BUTTON_NEXT": "Dalej",
+        "BUTTON_SUBMIT": "Wyślij",
+        "BUTTON_DENY": "Pomiń"
+      }
+    },
+    "MODEL_CONTROLS_SHEET": {
+      "TEXT_TITLE": "Kontrolki modelu",
+      "TEXT_SAVE_FAILED": "Nie udało się zapisać ustawień modelu. Spróbuj ponownie.",
+      "MODEL_CONTROL_ROW": {
+        "TEXT_DEFAULT": "Domyślnie",
+        "TEXT_RESET_TO_DEFAULT": "Przywróć domyślne",
+        "TEXT_RESET_TO_DEFAULT_WITH_OPTION": "Przywróć domyślne ({{option}})"
+      },
+      "MODEL_CONTROL_MENU_SHEET": {
+        "TEXT_DEFAULT": "Domyślnie",
+        "TEXT_DEFAULT_WITH_OPTION": "Domyślnie · {{option}}"
+      }
+    },
+    "ATTACH_KNOWLEDGE_SHEET": {
+      "TEXT_TITLE": "Baza wiedzy",
+      "TEXT_SEARCH_KNOWLEDGE": "Szukaj w bazie wiedzy",
+      "TEXT_NO_KNOWLEDGE": "Brak baz wiedzy.",
+      "TEXT_SEARCH_FILES": "Szukaj plików",
+      "TEXT_NO_FILES": "Brak plików w tej bazie wiedzy."
+    },
+    "REFERENCE_CHATS_SHEET": {
+      "TEXT_TITLE": "Czaty",
+      "TEXT_SEARCH_CHATS": "Szukaj czatów",
+      "TEXT_NO_CHATS": "Nie znaleziono czatów"
+    },
+    "ATTACHED_CHAT_ITEMS": {
+      "TEXT_FILE": "Plik",
+      "TEXT_ATTACH_FAILED": "Nie udało się dołączyć",
+      "ATTACHED_CONTEXT_ITEM": {
+        "TEXT_COLLECTION": "Kolekcja",
+        "TEXT_WEBPAGE": "Strona WWW",
+        "TEXT_WEBPAGE_ERROR": "Nie udało się dołączyć",
+        "TEXT_CHAT": "Czat"
+      }
+    },
+    "ATTACHED_IMAGE_ITEM": {
+      "TEXT_UPLOAD_FAILED": "Błąd przesyłania"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "Prośba o dane",
+      "TEXT_REQUIRED": "wymagane",
+      "TEXT_UNSUPPORTED_INPUT_FORMAT": "Nieobsługiwany format danych",
+      "BUTTON_SUBMIT": "Wyślij",
+      "BUTTON_DECLINE": "Odrzuć",
+      "BUTTON_CANCEL": "Anuluj",
+      "TEXT_OPEN_LINK": "Otwórz ten link, aby kontynuować:"
+    },
+    "ELICITATION_FIELD_ERROR": {
+      "ERROR_REQUIRED": "To pole jest wymagane",
+      "ERROR_TOO_SHORT": {
+        "one": "Co najmniej {{count}} znak",
+        "few": "Co najmniej {{count}} znaki",
+        "many": "Co najmniej {{count}} znaków",
+        "other": "Co najmniej {{count}} znaku"
+      },
+      "ERROR_INVALID_EMAIL": "Wprowadź adres e-mail",
+      "ERROR_INVALID_DATE": "Wprowadź datę w formacie RRRR-MM-DD",
+      "ERROR_BELOW_MINIMUM": "Minimalna wartość: {{value}}",
+      "ERROR_ABOVE_MAXIMUM": "Maksymalna wartość: {{value}}",
+      "ERROR_NOT_A_NUMBER": "Wprowadź liczbę",
+      "ERROR_NOT_A_WHOLE_NUMBER": "Wprowadź liczbę całkowitą",
+      "ERROR_TOO_FEW_CHOICES": "Minimalna liczba opcji: {{count}}",
+      "ERROR_TOO_MANY_CHOICES": "Maksymalna liczba opcji: {{count}}"
+    },
+    "FEEDBACK_ALERT": {
+      "TEXT_TITLE": "Twoja opinia się liczy",
+      "TEXT_MESSAGE": "Podoba Ci się Open MobileUI? Możesz zostawić opinię lub wesprzeć nas darowizną.",
+      "BUTTON_RATE_APP": "Oceń aplikację",
+      "BUTTON_SUPPORT_US": "Wesprzyj nas",
+      "BUTTON_MAYBE_LATER": "Może później"
+    }
+  }
+}

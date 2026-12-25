@@ -1,0 +1,140 @@
+{
+  "SHARED": {
+    "VALIDATION": {
+      "TEXT_INVALID_EMAIL": "Wprowadź prawidłowy adres e-mail",
+      "TEXT_REQUIRED_EMAIL": "Wprowadź adres e-mail",
+      "TEXT_REQUIRED_USERNAME": "Wprowadź nazwę użytkownika",
+      "TEXT_REQUIRED_PASSWORD": "Wprowadź hasło",
+      "TEXT_INVALID_URL": "Wprowadź prawidłowy adres URL serwera, np. https://your.domain lub http://192.168.1.10:3000",
+      "TEXT_REQUIRED_FOLDER_NAME": "Wprowadź nazwę folderu",
+      "TEXT_REQUIRED_MESSAGE": "Wprowadź wiadomość",
+      "TEXT_REQUIRED_PROFILE_NAME": "Wprowadź nazwę profilu",
+      "TEXT_REQUIRED_CURRENT_PASSWORD": "Wprowadź obecne hasło",
+      "TEXT_REQUIRED_NEW_PASSWORD": "Wprowadź nowe hasło",
+      "TEXT_REQUIRED_CONFIRM_PASSWORD": "Potwierdź nowe hasło",
+      "TEXT_PASSWORDS_DO_NOT_MATCH": "Hasła nie są zgodne",
+      "TEXT_PASSWORD_TOO_SHORT": "Hasło musi mieć co najmniej 8 znaków"
+    },
+    "COMMON": {
+      "TEXT_FEATURE_NOT_IMPLEMENTED_YET": "Ta funkcja nie jest jeszcze dostępna.",
+      "TEXT_NEW_CHAT": "Nowy czat",
+      "BUTTON_CANCEL": "Anuluj",
+      "BUTTON_CONFIRM": "Potwierdź",
+      "BUTTON_OK": "OK",
+      "BUTTON_OPEN_SETTINGS": "Otwórz ustawienia",
+      "TEXT_UNABLE_TO_OPEN_SETTINGS": "Nie można otworzyć ustawień",
+      "TEXT_UNABLE_TO_OPEN_LINK": "Nie można otworzyć linku",
+      "TEXT_SETTINGS": "Ustawienia",
+      "TEXT_DISABLED_IN_OFFLINE_MODE": "Niedostępne w trybie offline",
+      "ACTIONS_BOTTOM_SHEET": {
+        "BUTTON_CANCEL": "Anuluj"
+      },
+      "TEXT_COPIED_TO_CLIPBOARD": "Skopiowano do schowka"
+    },
+    "API_ERRORS": {
+      "TEXT_SOMETHING_WENT_WRONG": "Coś poszło nie tak",
+      "TEXT_YOUR_SESSION_HAS_EXPIRED": "Sesja wygasła. Zaloguj się ponownie",
+      "TEXT_FORBIDDEN_ERROR": "Brak dostępu do tej akcji",
+      "TEXT_PROXY_REJECTION": "Proxy przed serwerem zablokowało to urządzenie. Sprawdź sieć lub VPN albo zapytaj administratora serwera",
+      "TEXT_INTERNAL_SERVER_ERROR": "Błąd ładowania danych",
+      "TEXT_NOT_FOUND_ERROR": "Nie znaleziono danych",
+      "TEXT_SERVER_CONNECTION_FAILED": "Nie udało się połączyć z serwerem"
+    },
+    "DATES": {
+      "TEXT_TODAY": "Dzisiaj",
+      "TEXT_YESTERDAY": "Wczoraj",
+      "TEXT_LAST_DAYS": "Ostatnie {{days}} dni",
+      "TEXT_AT_TIME": "o {{time}}",
+      "TEXT_TODAY_TIME": "Dzisiaj {{time}}",
+      "TEXT_YESTERDAY_TIME": "Wczoraj {{time}}"
+    },
+    "CODE_BLOCK": {
+      "TEXT_COPIED_TO_CLIPBOARD": "Skopiowano do schowka",
+      "TEXT_COPY": "Kopiuj"
+    },
+    "IMAGE_PICKER_SERVICE": {
+      "TEXT_ACCESS_DENIED": "Odmowa dostępu"
+    },
+    "ACTION_BUTTONS_MODAL": {
+      "BUTTON_CONFIRM": "Potwierdź",
+      "BUTTON_CANCEL": "Anuluj",
+      "TEXT_TITLE_CAN_NOT_BE_EMPTY": "Tytuł nie może być pusty"
+    },
+    "MEDIA_LIBRARY_SERVICE": {
+      "TEXT_SUCCESSFULLY_SAVED": "Zapisano obraz",
+      "TEXT_ERROR_DURING_SAVING": "Wystąpił błąd podczas zapisywania obrazu",
+      "TEXT_SETTINGS": "Ustawienia",
+      "TEXT_SETTINGS_MESSAGE": "Aby zapisywać obrazy, zezwól aplikacji na dodawanie zdjęć. Ustawienia > Open MobileUI > Zdjęcia > Tylko dodawanie zdjęć"
+    },
+    "FILE_SYSTEM_SERVICE": {
+      "TEXT_SHARE": "Udostępnij {{fileName}}",
+      "TEXT_SHARING_IS_NOT_AVAILABLE": "Udostępnianie nie jest dostępne na tym urządzeniu"
+    },
+    "USE_AUDIO_RECORDER": {
+      "TEXT_NO_ACCESS": "Brak dostępu",
+      "TEXT_APP_NEEDS_ACCESS": "Aplikacja potrzebuje dostępu do mikrofonu urządzenia"
+    },
+    "NO_CONNECTION_BANNER": {
+      "TEXT_YOU_ARE_OFFLINE": "Jesteś offline!"
+    },
+    "PRESSABLE_SEARCH_INPUT": {
+      "TEXT_SEARCH_CHATS": "Szukaj czatów"
+    },
+    "CHAT_ACTIONS_MENU_SHEET": {
+      "TEXT_PIN": "Przypnij",
+      "TEXT_UNPIN": "Odepnij",
+      "TEXT_RENAME": "Zmień nazwę",
+      "TEXT_CLONE": "Sklonuj",
+      "TEXT_ARCHIVE": "Archiwizuj",
+      "TEXT_RESTORE": "Przywróć",
+      "TEXT_SHARE": "Udostępnij",
+      "TEXT_DOWNLOAD": "Pobierz",
+      "TEXT_DELETE": "Usuń",
+      "TEXT_KEEP": "Zachowaj",
+      "TEXT_RENAME_CHAT": "Zmień nazwę czatu",
+      "TEXT_DELETE_CHAT": "Usunąć czat?",
+      "TEXT_THIS_WILL_DELETE": "Spowoduje to usunięcie {{name}}",
+      "TEXT_CLONE_OF": "Kopia {{title}}",
+      "TEXT_MOVE_TO_FOLDER": "Przenieś do folderu",
+      "TEXT_CHAT_MOVED": "Przeniesiono czat",
+      "DOWNLOAD_CHAT_OPTIONS_SHEET": {
+        "TEXT_EXPORT_CHAT_JSON": "Eksportuj czat (.json)",
+        "TEXT_PLAIN_TEXT": "Zwykły tekst (.txt)"
+      },
+      "MOVE_CHAT_TO_FOLDER_MODAL": {
+        "TEXT_SEARCH_FOLDER": "Szukaj folderu",
+        "TEXT_CREATE_NEW_FOLDER": "Utwórz folder",
+        "TEXT_NO_FOLDER": "Brak folderu"
+      }
+    },
+    "SEARCH_INPUT": {
+      "BUTTON_CANCEL": "Anuluj",
+      "TEXT_SEARCH_CHATS": "Szukaj czatów"
+    },
+    "USE_ATTACHED_FILES": {
+      "TEXT_IMAGE_UPLOAD_FAILED": "Nie udało się przesłać zdjęcia. Sprawdź połączenie i spróbuj ponownie"
+    },
+    "MARKDOWN_VIEW": {
+      "DIAGRAM_BLOCK": {
+        "BUTTON_CODE": "Kod",
+        "BUTTON_DIAGRAM": "Diagram",
+        "TEXT_SHOW_CODE": "Pokaż kod",
+        "TEXT_SHOW_DIAGRAM": "Pokaż diagram",
+        "TEXT_OPEN_FULLSCREEN": "Otwórz diagram na pełnym ekranie"
+      }
+    },
+    "MODEL_CONTROLS": {
+      "TEXT_CONTROL_NAME": "„{{control}}”",
+      "TEXT_CONTROLS_SEPARATOR": ", ",
+      "TEXT_STALE_CHOICE": {
+        "one": "Opcja wybrana dla {{controls}} nie jest już dostępna — używana jest opcja domyślna",
+        "few": "Opcje wybrane dla {{controls}} nie są już dostępne — używane są opcje domyślne",
+        "many": "Opcje wybrane dla {{controls}} nie są już dostępne — używane są opcje domyślne",
+        "other": "Opcje wybrane dla {{controls}} nie są już dostępne — używane są opcje domyślne"
+      }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "Nie udało się odczytać odpowiedzi na głos"
+    }
+  }
+}
