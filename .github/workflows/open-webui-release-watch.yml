@@ -8,7 +8,7 @@ on:
       dev_watch_threshold_hours:
         description: "Warn when the Open WebUI dev watch has had no successful run for this many hours"
         type: number
-        default: 24
+        default: 48
 
 permissions:
   contents: write
@@ -151,9 +151,9 @@ jobs:
           THRESHOLD_HOURS: ${{ inputs.dev_watch_threshold_hours }}
         run: |
           set -euo pipefail
-          # NOTE: the schedule passes no inputs. A default in the expression (`|| 24`) would turn a 0 from
-          # the form into 24, and the check below could never reject it
-          THRESHOLD_HOURS=${THRESHOLD_HOURS:-24}
+          # NOTE: the schedule passes no inputs. A default in the expression (`|| 48`) would turn a 0 from
+          # the form into 48, and the check below could never reject it
+          THRESHOLD_HOURS=${THRESHOLD_HOURS:-48}
           if [[ ! "$THRESHOLD_HOURS" =~ ^[0-9]+$ ]] || [ "$THRESHOLD_HOURS" -eq 0 ]; then
             echo "The threshold must be a whole number of hours above 0: $THRESHOLD_HOURS" >&2
             exit 1
