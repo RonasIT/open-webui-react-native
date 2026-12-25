@@ -4,6 +4,7 @@ import {
   chatApi,
   ChatGenerationOption,
   chatQueriesKeys,
+  chatQueueState$,
   ChatResponse,
   chatSelectionState$,
   chatSystemPromptState$,
@@ -97,6 +98,8 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
         meta: {},
       });
 
+      // NOTE: A new temporary conversation can reuse the previous one's socket-based id.
+      chatQueueState$[id].delete();
       queryClient.setQueryData<ChatResponse>(chatQueriesKeys.get(id).queryKey, chatResponse);
       adoptNewChat(id);
       clearPendingSystemPrompt();

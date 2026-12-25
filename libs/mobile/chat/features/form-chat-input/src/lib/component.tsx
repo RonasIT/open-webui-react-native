@@ -121,7 +121,7 @@ export function FormChatInput<T extends FieldValues>({
   });
   const { data: models } = modelsApi.useGetModels();
   const { data: userSettings } = usersApi.useGetUserSettings();
-  const stopChatTasksMutation = tasksApi.useStopChatTasks();
+  const stopChatTasksMutation = tasksApi.useStopChatTasks(chat?.id);
 
   const { field } = useController({ control, name });
 

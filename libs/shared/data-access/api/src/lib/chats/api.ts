@@ -39,6 +39,7 @@ import {
 } from './models';
 import { chatService } from './service';
 import {
+  getChatReplySnapshot,
   getSearchChatsQueryKey,
   handleChatSocketEvent,
   invalidateArchivedChatListQuery,
@@ -47,6 +48,7 @@ import {
   normalizeChatResponse,
   patchChatQueryData,
   resetChatStreamBuffer,
+  resolveUnfinishedReply,
 } from './utils';
 
 function useGetChatList(): UseInfiniteQueryResult<Array<ChatListItem>, AxiosError<ApiErrorData>> {
@@ -121,7 +123,23 @@ export const getChatQueryOptions = (
   options?: Omit<UseQueryOptions<ChatResponse, AxiosError<ApiErrorData>>, 'queryKey' | 'queryFn'>,
 ): UseQueryOptions<ChatResponse, AxiosError<ApiErrorData>> => ({
   queryKey: chatQueriesKeys.get(id).queryKey,
-  queryFn: () => chatService.get(id),
+  queryFn: async ({ queryKey }) => {
+    const cached = queryClient.getQueryData<ChatResponse>(queryKey);
+
+    // NOTE: Reopening during a send must not replace the pending reply with an older history and release the queue.
+    if (cached && queryClient.isMutating({ mutationKey: chatServiceConfig.getSendMessageMutationKey(id) })) {
+      return cached;
+    }
+
+    const previous = getChatReplySnapshot(id);
+    const response = await chatService.get(id);
+
+    return resolveUnfinishedReply({
+      chatId: id,
+      response,
+      previous,
+    });
+  },
   staleTime: 5000,
   ...options,
   // NOTE: `online` would never run the query while offline, so the local database would not be read.
@@ -391,8 +409,16 @@ export function useDeleteMessage(
   options?: UseMutationOptions<ChatResponse, AxiosError<ApiErrorData>, { chatId: string; messageId: string }>,
 ): UseMutationResult<ChatResponse, AxiosError<ApiErrorData>, { chatId: string; messageId: string }> {
   return useMutation({
-    mutationFn: async ({ chatId, messageId }) =>
-      normalizeChatResponse(await chatService.deleteMessage(chatId, messageId)),
+    mutationFn: async ({ chatId, messageId }) => {
+      const previous = getChatReplySnapshot(chatId);
+      const response = normalizeChatResponse(await chatService.deleteMessage(chatId, messageId));
+
+      return resolveUnfinishedReply({
+        chatId,
+        response,
+        previous,
+      });
+    },
     onSuccess: (chat, { chatId }) => {
       // NOTE: Replaced, not patched: patchChatQueryData merges deeply and would keep the deleted messages.
       queryClient.setQueryData(chatQueriesKeys.get(chatId).queryKey, chat);

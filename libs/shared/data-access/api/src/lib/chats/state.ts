@@ -1,6 +1,22 @@
 import { Observable, observable } from '@legendapp/state';
+import { AttachedListItem, ImageData } from '@open-webui-react-native/shared/data-access/common';
 import { cancelAllElicitations, elicitationState$ } from './elicitation';
 import { ChatGenerationOption, ToolApprovalMode } from './enums';
+
+interface QueuedMessage {
+  inputValue: string;
+  modelId: string;
+  toolIds?: Array<string>;
+  options: Array<ChatGenerationOption>;
+  attachedItems: Array<AttachedListItem>;
+  attachedImages: Array<ImageData>;
+}
+
+// NOTE: In-memory per chat for the session: leaving the chat screen keeps its queue for when the
+// person returns, and the next account must not inherit it.
+export const chatQueueState$: Observable<Record<string, Array<QueuedMessage>>> = observable<
+  Record<string, Array<QueuedMessage>>
+>({});
 
 interface ToolApprovalState {
   // NOTE: Session-scoped rather than persisted with the chat: the mode is only meaningful while a
@@ -68,6 +84,7 @@ export const chatTerminalState$: Observable<Record<string, string>> = observable
 export function resetChatSessionState(): void {
   toolApprovalState$.mode.set(ToolApprovalMode.FULL);
   chatSelectionState$.set({});
+  chatQueueState$.set({});
   chatSystemPromptState$.set({});
   chatTerminalState$.set({});
   // NOTE: Answering first keeps the backend from waiting out its timeout for a person who has left.

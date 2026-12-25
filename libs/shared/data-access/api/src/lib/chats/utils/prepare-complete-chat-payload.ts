@@ -44,6 +44,12 @@ export interface PrepareCompleteChatPayloadArgs {
   // Added on top of the chat's current selection (or the model defaults), e.g. voice mode sends
   // `voice` together with the web search / image generation toggles, as the web client does.
   generationOptions?: Array<ChatGenerationOption>;
+  // NOTE: Set only for a queued message: the options captured when it was queued are the complete set
+  // and replace the chat's current selection (including toggles changed while it waited), not add to it.
+  isGenerationOptionsSnapshot?: boolean;
+  // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the tools picked
+  // when it was queued; absent means the captured model's defaults.
+  toolIds?: Array<string>;
   // The parent user message of the assistant turn being generated. The backend uses it to
   // link the assistant's parentId; omitting it orphans the user message (drops from the branch).
   userMessage?: Message;
@@ -62,6 +68,8 @@ export function prepareCompleteChatPayload({
   sessionId,
   model,
   generationOptions,
+  isGenerationOptionsSnapshot,
+  toolIds,
   userMessage,
   assistantMessageId,
   regenerationPrompt,
@@ -118,24 +126,27 @@ export function prepareCompleteChatPayload({
 
   // The backend resolves tools only from `tool_ids` — it applies neither the model's nor the user's
   // defaults — so the client has to send them, exactly as the web interface does. Tools and
-  // generation options are read from the shared selection rather than threaded through every
-  // completion entry point, so that a follow-up, a regenerate, an edit and a queued message all use
-  // what the chat is actually set up with. An empty tools array would be sent as `tool_ids: []`, so
-  // it collapses to `undefined` instead.
+  // generation options are read from the shared selection (or the queued message's snapshot)
+  // rather than threaded through every completion entry point, so that a follow-up, a regenerate,
+  // an edit and a queued message all use what the chat is actually set up with. An empty tools array
+  // would be sent as `tool_ids: []`, so it collapses to `undefined` instead.
   const selection = getChatSelectionForModel(chatSelectionState$[chatId].peek(), model);
+  const selectedToolIds = isGenerationOptionsSnapshot ? toolIds : selection.toolIds;
   const resolvedToolIds =
-    selection.toolIds ??
+    selectedToolIds ??
     resolveDefaultToolIds({
       model: cachedModel,
       tools: queryClient.getQueryData<Array<Tool>>(toolsApiConfig.getToolsQueryKey),
       uiSettings: userSettings?.ui,
     });
   const availableGenerationOptions = getAvailableGenerationOptions(cachedModel, configuration);
-  const resolvedGenerationOptions = uniq([
-    ...(selection.generationOptions ??
-      resolveDefaultGenerationOptions({ model: cachedModel, availableOptions: availableGenerationOptions })),
-    ...(generationOptions ?? []),
-  ]);
+  const resolvedGenerationOptions = isGenerationOptionsSnapshot
+    ? (generationOptions ?? [])
+    : uniq([
+        ...(selection.generationOptions ??
+          resolveDefaultGenerationOptions({ model: cachedModel, availableOptions: availableGenerationOptions })),
+        ...(generationOptions ?? []),
+      ]);
 
   const prepareChatMessages = (): Array<ChatMessage> => {
     const chatSystemPrompt = (chatResponse?.chat.params?.system as string | undefined)?.trim();
