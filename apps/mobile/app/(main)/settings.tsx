@@ -10,7 +10,12 @@ export default function SettingsScreen(): ReactElement {
   const translate = useTranslation('APP.SETTINGS_SCREEN');
 
   return (
-    <AppScreen noOutsideSpacing header={<AppHeader title={translate('TEXT_SETTINGS')} onGoBack={router.back} />}>
+    <AppScreen
+      noOutsideSpacing
+      header={<AppHeader
+        title={translate('TEXT_SETTINGS')}
+        onGoBack={router.back}
+        titleClassName='max-w-[65%]' />}>
       <Settings />
     </AppScreen>
   );
