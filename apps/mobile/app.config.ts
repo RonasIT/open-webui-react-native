@@ -111,6 +111,22 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
           },
         },
       ],
+      [
+        'expo-sharing',
+        {
+          ios: {
+            enabled: true,
+            activationRule: {
+              supportsImageWithMaxCount: 10,
+            },
+          },
+          android: {
+            enabled: true,
+            singleShareMimeTypes: ['image/*'],
+            multipleShareMimeTypes: ['image/*'],
+          },
+        },
+      ],
       'expo-asset',
       [
         'expo-splash-screen',

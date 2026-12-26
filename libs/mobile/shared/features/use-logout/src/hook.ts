@@ -1,4 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
+import { clearSharedPayloads } from 'expo-sharing';
+import { pendingSharedImagesState$ } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { authService, resetChatSessionState } from '@open-webui-react-native/shared/data-access/api';
 import { sessionService } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
@@ -33,6 +35,9 @@ export const useLogout = (): { logout: (options?: LogoutOptions) => Promise<void
       authState$.clearCustomHeaders();
     }
 
+    // NOTE: Photos shared into this account must not attach under the next person on this device.
+    pendingSharedImagesState$.set([]);
+    clearSharedPayloads();
     queryClient.removeQueries();
     resetChatSessionState();
     cookieService.clearAll();
