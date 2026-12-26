@@ -56,7 +56,7 @@ export default function ChatScreen(): ReactElement {
   } = modelsApi.useGetModels();
   // NOTE: Temporary chats are never persisted, so there's nothing to fetch — read the client-seeded cache only.
   const { data: chat, isLoading: isChatLoading } = chatApi.useGet(id, { enabled: !isTemporaryChat });
-  const { modelId, modelName, onSelectModel } = useSetSelectedModel(id);
+  const { modelId, pickedModelId, modelName, onSelectModel } = useSetSelectedModel(id);
 
   const selectableModels = useMemo(() => getSelectableModels(models), [models]);
 
@@ -143,6 +143,7 @@ export default function ChatScreen(): ReactElement {
         chatId={id}
         isNewChat={!!isNewChat}
         selectedModelId={modelId}
+        pickedModelId={pickedModelId}
         resetToChatsList={handleResetToChatsList} />
       <ChatActionsMenuSheet
         ref={chatActionsSheetRef}

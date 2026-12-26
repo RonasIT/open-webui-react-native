@@ -7,6 +7,7 @@ interface QueuedMessage {
   inputValue: string;
   modelId: string;
   toolIds?: Array<string>;
+  terminalId?: string;
   options: Array<ChatGenerationOption>;
   attachedItems: Array<AttachedListItem>;
   attachedImages: Array<ImageData>;
