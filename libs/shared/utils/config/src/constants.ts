@@ -24,6 +24,7 @@ export const availableLanguages = [
   { code: LanguageCode.POLISH, label: 'Polski' },
   { code: LanguageCode.UKRAINIAN, label: 'Українська' },
   { code: LanguageCode.DUTCH, label: 'Nederlands' },
+  { code: LanguageCode.KOREAN, label: '한국어' },
 ] as const;
 
 export const availableMarkdownRenderers = [

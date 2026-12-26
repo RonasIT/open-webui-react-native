@@ -19,6 +19,7 @@ const languagePatterns: Partial<Record<string, RegExp>> = {
   [LanguageCode.JAPANESE]: cjkPattern,
   [LanguageCode.ARABIC]: arabicPattern,
   [LanguageCode.HINDI]: devanagariPattern,
+  [LanguageCode.KOREAN]: /\p{Script=Hangul}/gu,
 };
 
 const countLetters = (text: string, pattern: RegExp): number => text.match(pattern)?.length ?? 0;

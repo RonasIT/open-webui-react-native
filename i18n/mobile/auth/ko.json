@@ -1,0 +1,158 @@
+{
+  "AUTH": {
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "BUTTON_SIGN_IN": "로그인",
+      "BUTTON_SIGN_OUT": "로그아웃",
+      "TEXT_DESCRIPTION": "계속하려면 Cloudflare Access에 다시 로그인해 주세요. Open WebUI 로그인 상태는 유지됩니다.",
+      "TEXT_TITLE": "Cloudflare Access 세션 만료"
+    },
+    "CUSTOM_HEADERS": {
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Cloudflare Access용 헤더 추가"
+      },
+      "HEADER_ROW": {
+        "BUTTON_DELETE": "삭제",
+        "BUTTON_EDIT": "편집"
+      },
+      "HEADER_SHEET": {
+        "LABEL_NAME": "이름",
+        "LABEL_VALUE": "값",
+        "PLACEHOLDER_NAME": "헤더 이름 입력",
+        "PLACEHOLDER_VALUE": "값",
+        "TEXT_ADD_TITLE": "사용자 지정 헤더 추가",
+        "TEXT_EDIT_TITLE": "사용자 지정 헤더 편집",
+        "VALIDATION": {
+          "TEXT_NAME_INVALID": "공백 없이 영문자, 숫자, - 또는 _ 등의 기호를 사용해 주세요",
+          "TEXT_NAME_REQUIRED": "헤더 이름을 입력해 주세요",
+          "TEXT_NAME_RESERVED": "앱에서 설정한 헤더이므로 변경할 수 없습니다",
+          "TEXT_NAME_TAKEN": "같은 이름의 헤더가 이미 있습니다",
+          "TEXT_VALUE_INVALID": "영문자, 숫자, 표준 기호만 사용해 주세요",
+          "TEXT_VALUE_REQUIRED": "헤더 값을 입력해 주세요"
+        }
+      },
+      "TEXT_DESCRIPTION": "특정 헤더가 있는 요청만 허용하는 프록시나 게이트웨이를 사용한다면 HTTP 헤더를 설정해 주세요.",
+      "TEXT_HEADERS_IN_USE": "사용 중인 헤더",
+      "TEXT_NO_HEADERS": "아직 추가한 사용자 지정 요청 헤더가 없습니다",
+      "TEXT_TITLE": "사용자 지정 요청 헤더"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "BUTTON_EDIT_HEADERS": "헤더 편집",
+      "BUTTON_SIGN_OUT": "로그아웃",
+      "TEXT_DESCRIPTION": "헤더를 확인한 후 다시 시도해 주세요. Open WebUI 로그인 상태는 유지됩니다.",
+      "TEXT_TITLE": "서버에서 요청을 거부했습니다"
+    },
+    "MFA_AUTHENTICATOR_SETUP": {
+      "BUTTON_BACK_TO_SIGN_IN": "로그인으로 돌아가기",
+      "BUTTON_CONTINUE": "계속",
+      "BUTTON_TRY_AGAIN": "다시 시도하기",
+      "TEXT_AUTHENTICATOR_CODE": "인증 앱 코드",
+      "TEXT_DESCRIPTION": "인증 앱에서 QR 코드를 스캔하거나 키를 입력한 다음 6자리 코드를 입력하세요.",
+      "TEXT_FAILED_TO_LOAD_KEY": "인증 앱 키를 불러오지 못했습니다. 다시 시도해 주세요.",
+      "TEXT_TAP_TO_COPY_KEY": "탭하여 키 복사",
+      "TEXT_TITLE": "인증 앱 설정",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "코드를 입력해 주세요"
+      }
+    },
+    "MFA_RECOVERY": {
+      "BUTTON_BACK_TO_SIGN_IN": "로그인으로 돌아가기",
+      "BUTTON_CONTINUE": "계속",
+      "TEXT_DESCRIPTION": "관리자가 제공한 복구 토큰을 입력하세요.",
+      "TEXT_RECOVERY_TOKEN": "복구 토큰",
+      "TEXT_TITLE": "인증 앱 복구",
+      "VALIDATION": {
+        "TEXT_REQUIRED_RECOVERY_TOKEN": "복구 토큰을 입력해 주세요"
+      }
+    },
+    "MFA_RECOVERY_CODES": {
+      "BUTTON_BACK_TO_SIGN_IN": "로그인으로 돌아가기",
+      "BUTTON_CONTINUE": "계속",
+      "BUTTON_LEAVE": "나가기",
+      "TEXT_DESCRIPTION": "복구 코드를 안전한 곳에 보관하세요. 이 코드는 다시 표시되지 않습니다.\n각 코드는 한 번만 사용할 수 있습니다.",
+      "TEXT_I_HAVE_SAVED_CODES": "복구 코드를 저장했습니다",
+      "TEXT_LEAVE_CONFIRM_MESSAGE": "복구 코드는 다시 표시되지 않습니다.",
+      "TEXT_LEAVE_CONFIRM_TITLE": "코드를 저장하지 않고 나가시겠습니까?",
+      "TEXT_RECOVERY_CODES": "복구 코드",
+      "TEXT_TAP_TO_COPY_CODES": "탭하여 코드 복사",
+      "TEXT_TITLE": "복구 코드 저장"
+    },
+    "MFA_VERIFICATION": {
+      "BUTTON_BACK_TO_SIGN_IN": "로그인으로 돌아가기",
+      "BUTTON_CONTINUE": "계속",
+      "BUTTON_USE_AUTHENTICATOR_CODE": "인증 앱 코드 사용",
+      "BUTTON_USE_RECOVERY_CODE": "복구 코드 사용",
+      "TEXT_AUTHENTICATOR_CODE": "인증 앱 코드",
+      "TEXT_DESCRIPTION": "인증 앱의 6자리 코드를 입력하세요.",
+      "TEXT_RECOVERY_CODE": "복구 코드",
+      "TEXT_RECOVERY_CODE_DESCRIPTION": "저장해 둔 복구 코드 중 하나를 사용하세요.",
+      "TEXT_TITLE": "로그인 확인",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "코드를 입력해 주세요"
+      }
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "BUTTON_SIGN_OUT": "로그아웃",
+      "TEXT_DESCRIPTION": "이 서버는 Open WebUI {{version}} 버전을 사용 중입니다. 앱을 사용하려면 {{minVersion}} 이상이 필요합니다. 관리자에게 서버 업데이트를 요청해 주세요.",
+      "TEXT_TITLE": "서버 업데이트 필요"
+    },
+    "SIGN_IN": {
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "BUTTON_CLOSE": "닫기",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Cloudflare Access에 로그인하지 못했습니다. 다시 시도해 주세요.",
+        "TEXT_TITLE": "Cloudflare Access에 로그인"
+      },
+      "EMAIL_FORM": {
+        "BUTTON_CONTINUE_WITH_EMAIL": "이메일로 계속",
+        "BUTTON_CONTINUE_WITH_LDAP": "LDAP로 계속",
+        "BUTTON_SIGN_IN": "로그인",
+        "TEXT_ACCOUNT_PENDING_APPROVAL": "계정이 관리자 승인을 기다리고 있습니다.",
+        "TEXT_EMAIL_ADDRESS": "이메일 주소",
+        "TEXT_ENTER_YOUR_PASSWORD": "비밀번호 입력",
+        "TEXT_PASSWORD": "비밀번호",
+        "TEXT_USERNAME": "사용자 이름"
+      },
+      "OAUTH_SIGN_IN": {
+        "BUTTON_CONTINUE_WITH": "{{provider}}로 계속",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "이 로그인 방식을 사용할 수 없습니다. 다른 방법으로 로그인해 주세요."
+      },
+      "OAUTH_WEB_VIEW_MODAL": {
+        "BUTTON_CLOSE": "닫기",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "이 로그인 방식을 사용할 수 없습니다. 다른 방법으로 로그인해 주세요."
+      },
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · Cloudflare Access 경유",
+      "TEXT_TITLE_EXTERNAL": "로그인",
+      "TEXT_TITLE_LDAP": "LDAP로 로그인",
+      "TEXT_YOU_LOGGED_IN": "로그인되었습니다."
+    },
+    "SIGN_IN_TO_API": {
+      "BUTTON_CONTINUE": "계속",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Cloudflare로 로그인",
+        "TEXT_DESCRIPTION": "API 서버가 Cloudflare Access로 보호되는 것 같습니다. 계속하려면 Cloudflare로 로그인해 주세요.",
+        "TEXT_TITLE": "Cloudflare로 로그인"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "추가 연결 설정",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "사용자 지정 요청 헤더",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Cloudflare Access로 보호되거나 사용자 지정 HTTP 헤더가 필요한 프록시를 사용하는 서버에 연결할 때 설정하세요."
+      },
+      "TEXT_API_URL": "API URL",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "서버에서 사용자 지정 요청 헤더를 거부했습니다. 헤더 이름과 값을 확인해 주세요.",
+      "TEXT_DESCRIPTION": "로그인할 API 서버의 URL을 입력해 주세요",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "서버가 응답했지만 Open WebUI 서버가 아닙니다. 주소를 확인해 주세요.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "이 서버는 Cloudflare Access로 보호됩니다",
+      "TEXT_SERVER_TOO_OLD": "이 서버는 Open WebUI {{version}} 버전을 사용 중입니다. 앱을 사용하려면 {{minVersion}} 이상이 필요합니다. 관리자에게 서버 업데이트를 요청해 주세요.",
+      "TEXT_SERVER_UNREACHABLE": "서버에 연결할 수 없습니다. 주소와 네트워크 연결을 확인해 주세요. 로컬 HTTP 서버라면 주소 앞에 http://를 붙여 주세요.",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Cloudflare Access에 로그인했습니다",
+      "TEXT_SSO_MISCONFIGURED": "이 서버에 로그인 방식이 설정되어 있지 않습니다. 관리자에게 문의해 주세요.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "앱에서 아직 지원하지 않는 로그인 방식입니다. 다른 방법으로 로그인해 주세요.",
+      "TEXT_TITLE": "로그인",
+      "TEXT_YOU_LOGGED_IN": "로그인되었습니다."
+    },
+    "SUPPORT_LINK": {
+      "TEXT_EMAIL_RONAS_IT": "Ronas IT에 이메일 보내기",
+      "TEXT_NEED_HELP_OR_FEEDBACK": "도움이 필요하거나 의견이 있으신가요?",
+      "TEXT_NO_EMAIL_APP_FOUND": "이메일 앱을 찾을 수 없습니다. {{email}} 주소로 이메일을 보내 주세요."
+    }
+  }
+}
