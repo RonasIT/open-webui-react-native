@@ -120,33 +120,37 @@ export function ChatActionsMenuSheet({ goToChat, ref, isInChat }: ChatActionsMen
         async (action: ChatAction): Promise<void> => {
           setIsLoading(true);
 
-          switch (action) {
-            case ChatAction.MOVE_TO_FOLDER:
-              await moveToFolderHandler();
-              break;
-            case ChatAction.PIN:
-              await pinChatHandler();
-              break;
-            case ChatAction.RENAME:
-              await openRenameModal();
-              break;
-            case ChatAction.CLONE:
-              await cloneChatHandler();
-              break;
-            case ChatAction.ARCHIVE:
-              await archiveChatHandler();
-              break;
-            case ChatAction.RESTORE:
-              await restoreChatHandler();
-              break;
-            case ChatAction.DELETE:
-              await onDeleteConfirm();
-              break;
-            case ChatAction.CLOSE:
-              closeModals();
-              break;
+          try {
+            switch (action) {
+              case ChatAction.MOVE_TO_FOLDER:
+                await moveToFolderHandler();
+                break;
+              case ChatAction.PIN:
+                await pinChatHandler();
+                break;
+              case ChatAction.RENAME:
+                await openRenameModal();
+                break;
+              case ChatAction.CLONE:
+                await cloneChatHandler();
+                break;
+              case ChatAction.ARCHIVE:
+                await archiveChatHandler();
+                break;
+              case ChatAction.RESTORE:
+                await restoreChatHandler();
+                break;
+              case ChatAction.DELETE:
+                await onDeleteConfirm();
+                break;
+              case ChatAction.CLOSE:
+                closeModals();
+                break;
+            }
+          } finally {
+            debouncedAction.cancel();
+            delay(() => setIsLoading(false), 500);
           }
-          delay(() => setIsLoading(false), 500);
         },
         1000,
         { leading: true, trailing: false },
