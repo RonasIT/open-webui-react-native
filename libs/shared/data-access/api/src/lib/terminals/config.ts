@@ -1,3 +1,5 @@
+import type { TerminalSession } from './types';
+
 export const terminalsApiConfig = {
   route: 'v1/terminals',
   machinesRoute: 'v1/machines',
@@ -7,5 +9,25 @@ export const terminalsApiConfig = {
     'terminals',
     'get',
     serverVersion,
+  ],
+  getCwdQueryKey: ({ terminalId, chatId = '' }: TerminalSession): Array<string> => [
+    'terminals',
+    'cwd',
+    terminalId,
+    chatId,
+  ],
+  getFilesQueryKey: ({ terminalId, chatId = '' }: TerminalSession, directory: string): Array<string> => [
+    'terminals',
+    'files',
+    terminalId,
+    chatId,
+    directory,
+  ],
+  getFileContentQueryKey: ({ terminalId, chatId = '' }: TerminalSession, path: string): Array<string> => [
+    'terminals',
+    'file-content',
+    terminalId,
+    chatId,
+    path,
   ],
 };
