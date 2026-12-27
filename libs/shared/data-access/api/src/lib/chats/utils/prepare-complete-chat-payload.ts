@@ -233,7 +233,7 @@ export function prepareCompleteChatPayload({
 
   const request = new CompleteChatRequest({
     backgroundTasks: new BackgroundTasks({
-      followUpGeneration: true,
+      followUpGeneration: userSettings?.ui.autoFollowUps ?? true,
       titleGeneration: isFirstExchange,
       tagsGeneration: isFirstExchange,
     }),
