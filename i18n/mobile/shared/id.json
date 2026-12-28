@@ -1,0 +1,137 @@
+{
+  "SHARED": {
+    "ACTION_BUTTONS_MODAL": {
+      "BUTTON_CANCEL": "Batal",
+      "BUTTON_CONFIRM": "Konfirmasi",
+      "TEXT_TITLE_CAN_NOT_BE_EMPTY": "Judul tidak boleh kosong"
+    },
+    "API_ERRORS": {
+      "TEXT_FORBIDDEN_ERROR": "Anda tidak memiliki izin untuk melakukan tindakan ini",
+      "TEXT_INTERNAL_SERVER_ERROR": "Gagal memuat data",
+      "TEXT_NOT_FOUND_ERROR": "Data tidak ditemukan",
+      "TEXT_PROXY_REJECTION": "Proksi di depan server memblokir perangkat ini. Periksa jaringan atau VPN Anda, atau hubungi administrator server",
+      "TEXT_SERVER_CONNECTION_FAILED": "Koneksi server gagal",
+      "TEXT_SOMETHING_WENT_WRONG": "Terjadi kesalahan",
+      "TEXT_YOUR_SESSION_HAS_EXPIRED": "Sesi Anda telah berakhir. Silakan masuk kembali"
+    },
+    "CHAT_ACTIONS_MENU_SHEET": {
+      "DOWNLOAD_CHAT_OPTIONS_SHEET": {
+        "TEXT_EXPORT_CHAT_JSON": "Ekspor obrolan (.json)",
+        "TEXT_PLAIN_TEXT": "Teks biasa (.txt)"
+      },
+      "MOVE_CHAT_TO_FOLDER_MODAL": {
+        "TEXT_CREATE_NEW_FOLDER": "Buat folder",
+        "TEXT_NO_FOLDER": "Tanpa folder",
+        "TEXT_SEARCH_FOLDER": "Cari folder"
+      },
+      "TEXT_ARCHIVE": "Arsipkan",
+      "TEXT_CHAT_MOVED": "Obrolan berhasil dipindahkan",
+      "TEXT_CLONE": "Gandakan",
+      "TEXT_CLONE_OF": "Duplikat dari {{title}}",
+      "TEXT_DELETE": "Hapus",
+      "TEXT_DELETE_CHAT": "Hapus obrolan?",
+      "TEXT_DOWNLOAD": "Unduh",
+      "TEXT_KEEP": "Pertahankan",
+      "TEXT_MOVE_TO_FOLDER": "Pindahkan ke folder",
+      "TEXT_PIN": "Sematkan",
+      "TEXT_RENAME": "Ganti nama",
+      "TEXT_RENAME_CHAT": "Ganti nama obrolan",
+      "TEXT_RESTORE": "Pulihkan",
+      "TEXT_SHARE": "Bagikan",
+      "TEXT_THIS_WILL_DELETE": "{{name}} akan dihapus",
+      "TEXT_UNPIN": "Lepas sematan"
+    },
+    "CODE_BLOCK": {
+      "TEXT_COPIED_TO_CLIPBOARD": "Disalin ke papan klip",
+      "TEXT_COPY": "Salin"
+    },
+    "COMMON": {
+      "ACTIONS_BOTTOM_SHEET": {
+        "BUTTON_CANCEL": "Batal"
+      },
+      "BUTTON_CANCEL": "Batal",
+      "BUTTON_CONFIRM": "Konfirmasi",
+      "BUTTON_OK": "OK",
+      "BUTTON_OPEN_SETTINGS": "Buka pengaturan",
+      "TEXT_COPIED_TO_CLIPBOARD": "Disalin ke papan klip",
+      "TEXT_DISABLED_IN_OFFLINE_MODE": "Dinonaktifkan dalam mode luring",
+      "TEXT_FEATURE_NOT_IMPLEMENTED_YET": "Fitur ini belum tersedia.",
+      "TEXT_NEW_CHAT": "Obrolan baru",
+      "TEXT_SETTINGS": "Pengaturan",
+      "TEXT_UNABLE_TO_OPEN_LINK": "Tidak dapat membuka tautan",
+      "TEXT_UNABLE_TO_OPEN_SETTINGS": "Tidak dapat membuka pengaturan"
+    },
+    "DATES": {
+      "TEXT_AT_TIME": "pukul {{time}}",
+      "TEXT_LAST_DAYS": "{{days}} hari terakhir",
+      "TEXT_TODAY": "Hari ini",
+      "TEXT_TODAY_TIME": "Hari ini pukul {{time}}",
+      "TEXT_YESTERDAY": "Kemarin",
+      "TEXT_YESTERDAY_TIME": "Kemarin pukul {{time}}"
+    },
+    "FILE_SYSTEM_SERVICE": {
+      "TEXT_SHARE": "Bagikan {{fileName}}",
+      "TEXT_SHARING_IS_NOT_AVAILABLE": "Fitur berbagi tidak tersedia di perangkat ini"
+    },
+    "IMAGE_PICKER_SERVICE": {
+      "TEXT_ACCESS_DENIED": "Akses ditolak"
+    },
+    "MARKDOWN_VIEW": {
+      "DIAGRAM_BLOCK": {
+        "BUTTON_CODE": "Kode",
+        "BUTTON_DIAGRAM": "Diagram",
+        "TEXT_OPEN_FULLSCREEN": "Buka diagram dalam layar penuh",
+        "TEXT_SHOW_CODE": "Tampilkan kode",
+        "TEXT_SHOW_DIAGRAM": "Tampilkan diagram"
+      }
+    },
+    "MEDIA_LIBRARY_SERVICE": {
+      "TEXT_ERROR_DURING_SAVING": "Terjadi kesalahan saat menyimpan gambar",
+      "TEXT_SETTINGS": "Pengaturan",
+      "TEXT_SETTINGS_MESSAGE": "Untuk menyimpan gambar, izinkan aplikasi menambahkan foto. Pengaturan > Open MobileUI > Foto > Hanya Tambah Foto",
+      "TEXT_SUCCESSFULLY_SAVED": "Gambar berhasil disimpan"
+    },
+    "MODEL_CONTROLS": {
+      "TEXT_CONTROLS_SEPARATOR": ", ",
+      "TEXT_CONTROL_NAME": "“{{control}}”",
+      "TEXT_STALE_CHOICE": {
+        "other": "Pilihan untuk {{controls}} tidak lagi tersedia. Opsi bawaan digunakan"
+      }
+    },
+    "NO_CONNECTION_BANNER": {
+      "TEXT_YOU_ARE_OFFLINE": "Anda sedang luring!"
+    },
+    "PRESSABLE_SEARCH_INPUT": {
+      "TEXT_SEARCH_CHATS": "Cari obrolan"
+    },
+    "SEARCH_INPUT": {
+      "BUTTON_CANCEL": "Batal",
+      "TEXT_SEARCH_CHATS": "Cari obrolan"
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "Gagal membacakan tanggapan"
+    },
+    "USE_ATTACHED_FILES": {
+      "TEXT_IMAGE_UPLOAD_FAILED": "Gagal mengunggah foto. Periksa koneksi Anda dan coba lagi"
+    },
+    "USE_AUDIO_RECORDER": {
+      "TEXT_APP_NEEDS_ACCESS": "Aplikasi memerlukan akses ke mikrofon perangkat Anda",
+      "TEXT_NO_ACCESS": "Tidak ada akses"
+    },
+    "VALIDATION": {
+      "TEXT_INVALID_EMAIL": "Masukkan alamat email yang valid",
+      "TEXT_INVALID_URL": "Masukkan URL server yang valid, misalnya https://your.domain atau http://192.168.1.10:3000",
+      "TEXT_PASSWORDS_DO_NOT_MATCH": "Kata sandi tidak cocok",
+      "TEXT_PASSWORD_TOO_SHORT": "Kata sandi harus terdiri dari minimal 8 karakter",
+      "TEXT_REQUIRED_CONFIRM_PASSWORD": "Konfirmasikan kata sandi baru Anda",
+      "TEXT_REQUIRED_CURRENT_PASSWORD": "Masukkan kata sandi Anda saat ini",
+      "TEXT_REQUIRED_EMAIL": "Masukkan email Anda",
+      "TEXT_REQUIRED_FOLDER_NAME": "Masukkan nama folder",
+      "TEXT_REQUIRED_MESSAGE": "Masukkan pesan",
+      "TEXT_REQUIRED_NEW_PASSWORD": "Masukkan kata sandi baru",
+      "TEXT_REQUIRED_PASSWORD": "Masukkan kata sandi Anda",
+      "TEXT_REQUIRED_PROFILE_NAME": "Masukkan nama profil",
+      "TEXT_REQUIRED_USERNAME": "Masukkan nama pengguna Anda"
+    }
+  }
+}

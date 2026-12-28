@@ -22,6 +22,11 @@ const getInitialLocale = (): LanguageCode => {
 
   const deviceLanguageCode = getLocales()[0]?.languageCode;
 
+  // NOTE: Android versions before 15 can report Indonesian with its legacy code.
+  if (deviceLanguageCode === 'in') {
+    return LanguageCode.INDONESIAN;
+  }
+
   return isSupportedLocale(deviceLanguageCode) ? deviceLanguageCode : constants.defaultLocale;
 };
 
