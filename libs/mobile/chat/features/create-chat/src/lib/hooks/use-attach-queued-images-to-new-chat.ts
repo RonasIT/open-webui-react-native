@@ -14,8 +14,7 @@ import { PickedImageData } from '@open-webui-react-native/shared/data-access/com
 import { showOfflineToast } from '@open-webui-react-native/shared/features/network';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 
-// NOTE: Runs on the new chat screen. Takes the photos `useQueueSharedImages` queued, prepares them
-// and attaches them to the composer. Nothing is sent until the person presses send.
+// NOTE: Takes the photos queued by `useQueueSharedImages` and attaches them to the new chat composer.
 export function useAttachQueuedImagesToNewChat(handleImageUploaded: (image: PickedImageData) => Promise<void>): {
   isAttachingSharedImages: boolean;
 } {
@@ -25,18 +24,13 @@ export function useAttachQueuedImagesToNewChat(handleImageUploaded: (image: Pick
   const pendingSharedImages = useSelector(pendingSharedImagesState$);
   const attachingSharesCount = useSelector(attachingSharesCountState$);
 
-  // NOTE: A buried new chat (one under the chat it created) must not eat a share meant for the
-  // new chat pushed on top, so only the focused composer attaches. Shared photos are prepared
-  // and cleared together: clearing drops the copies the system keeps, and offline they are
-  // dropped with the same toast as a pasted image, so reopening cannot attach them twice.
   useEffect(() => {
-    // NOTE: NetInfo reports `null` until the first reading; treating that as online would upload a
-    // cold-start share while the phone is already offline, then clear the files so a retry cannot attach them.
+    // NOTE: Two new chats can be in the stack: only the visible one takes the photos.
+    // `isConnected` is `null` until the network state is known: wait for it before uploading.
     if (!isFocused || pendingSharedImages.length === 0 || isConnected === null) {
       return;
     }
 
-    // NOTE: Legend's selector types array items as `string | undefined`; the writer only stores URIs.
     const sharedImageUris = pendingSharedImages.flatMap((uri) => (uri ? [uri] : []));
     pendingSharedImagesState$.set([]);
 

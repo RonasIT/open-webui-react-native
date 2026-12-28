@@ -12,12 +12,11 @@ const chatPathPrefix = `/${navigationConfig.main.chat.index}/`;
 const folderPathPrefix = `/${navigationConfig.main.folder.index}/`;
 const settingsPath = `/${navigationConfig.main.settings}`;
 
-// NOTE: iOS hides the app above 10 images (its activation rule); Android shows it for any count, so the extra photos are cut here.
+// NOTE: iOS does not offer the app for more than 10 images; Android does, so the extra ones are cut here.
 const MAX_SHARED_IMAGES = 10;
 
-// NOTE: CreateChat and logout sit outside this hook, so they cannot call the `clearSharedPayloads`
-// that `useIncomingShare` returns. The native clear deletes the files but leaves the hook's last
-// payload list in place; the next share of the same Android URI then looks unchanged and is skipped.
+// NOTE: The clear from `useIncomingShare` also resets the list the hook compares with. After the native
+// clear alone, sharing the same photo again on Android looks unchanged and is skipped.
 let clearIncomingShareFromHook: (() => void) | undefined;
 
 export function clearIncomingSharedImages(): void {
@@ -34,8 +33,8 @@ interface UseQueueSharedImagesArgs {
   onOpenNewChat: () => void;
 }
 
-// NOTE: Runs at the app root. Puts the photos shared from another app into the queue and opens a new chat
-// when the current screen cannot take them. It does not attach them: `useAttachQueuedImagesToNewChat` does.
+// NOTE: Queues the photos shared from another app and opens a new chat, where
+// `useAttachQueuedImagesToNewChat` attaches them.
 export function useQueueSharedImages({ onOpenNewChat }: UseQueueSharedImagesArgs): void {
   const { resolvedSharedPayloads, clearSharedPayloads: clearIncomingShare } = useIncomingShare();
   const pendingSharedImages = useSelector(pendingSharedImagesState$);
@@ -51,8 +50,7 @@ export function useQueueSharedImages({ onOpenNewChat }: UseQueueSharedImagesArgs
     };
   }, [clearIncomingShare]);
 
-  // NOTE: Depends on the payloads alone: run again for anything else, it would queue the photos the composer
-  // has already taken and not yet cleared, and they would attach twice.
+  // NOTE: Depends on the payloads alone: any other dependency would queue the same photos twice.
   useEffect(() => {
     const imageUris = resolvedSharedPayloads
       .flatMap((payload) => (payload.contentType === 'image' && payload.contentUri ? [payload.contentUri] : []))
@@ -66,8 +64,7 @@ export function useQueueSharedImages({ onOpenNewChat }: UseQueueSharedImagesArgs
     }
   }, [resolvedSharedPayloads]);
 
-  // NOTE: Only these screens have no composer to take the photos and nothing else opening one: on `/` and
-  // on the sign-in screens the app resets to a new chat itself, and the photos wait in the queue.
+  // NOTE: Only these screens need it: from `/` and sign-in the app opens a new chat itself.
   useEffect(() => {
     const isScreenWithoutNewChat =
       (pathname.startsWith(chatPathPrefix) && pathname !== createChatPath) ||
