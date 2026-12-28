@@ -14,7 +14,9 @@ import { PickedImageData } from '@open-webui-react-native/shared/data-access/com
 import { showOfflineToast } from '@open-webui-react-native/shared/features/network';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 
-export function useAttachSharedImages(handleImageUploaded: (image: PickedImageData) => Promise<void>): {
+// NOTE: Runs on the new chat screen. Takes the photos `useQueueSharedImages` queued, prepares them
+// and attaches them to the composer. Nothing is sent until the person presses send.
+export function useAttachQueuedImagesToNewChat(handleImageUploaded: (image: PickedImageData) => Promise<void>): {
   isAttachingSharedImages: boolean;
 } {
   const translate = useTranslation('SHARED.USE_ATTACHED_FILES');

@@ -1,3 +1,3 @@
 export * from './state';
 export * from './use-attached-files';
-export { clearIncomingSharedImages, useIncomingSharedImages } from './use-incoming-shared-images';
+export { clearIncomingSharedImages, useQueueSharedImages } from './use-queue-shared-images';

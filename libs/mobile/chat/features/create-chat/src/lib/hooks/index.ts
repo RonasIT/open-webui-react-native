@@ -1,1 +1,1 @@
-export * from './use-attach-shared-images';
+export * from './use-attach-queued-images-to-new-chat';

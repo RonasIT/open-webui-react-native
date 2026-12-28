@@ -1,7 +1,7 @@
 import { useSelector } from '@legendapp/state/react';
 import { usePathname } from 'expo-router';
 import { clearSharedPayloads, useIncomingShare } from 'expo-sharing';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { navigationConfig } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
@@ -30,19 +30,18 @@ export function clearIncomingSharedImages(): void {
   clearSharedPayloads();
 }
 
-interface UseIncomingSharedImagesArgs {
+interface UseQueueSharedImagesArgs {
   onOpenNewChat: () => void;
 }
 
-// NOTE: One share must attach its photos once. The signature is forgotten when the payloads clear
-// (the new-chat composer clears them after attaching), so sharing the same photo again later works.
-export function useIncomingSharedImages({ onOpenNewChat }: UseIncomingSharedImagesArgs): void {
-  const { resolvedSharedPayloads, isResolving, clearSharedPayloads: clearIncomingShare } = useIncomingShare();
+// NOTE: Runs at the app root. Puts the photos shared from another app into the queue and opens a new chat
+// when the current screen cannot take them. It does not attach them: `useAttachQueuedImagesToNewChat` does.
+export function useQueueSharedImages({ onOpenNewChat }: UseQueueSharedImagesArgs): void {
+  const { resolvedSharedPayloads, clearSharedPayloads: clearIncomingShare } = useIncomingShare();
+  const pendingSharedImages = useSelector(pendingSharedImagesState$);
   const isAuthenticated = useSelector(authState$.isAuthenticated);
   const isInitialLoadingFinished = useSelector(appState$.isInitialLoadingFinished);
   const pathname = usePathname();
-  const handledSignatureRef = useRef<string>('');
-  const navigatedSignatureRef = useRef<string>('');
 
   useEffect(() => {
     clearIncomingShareFromHook = clearIncomingShare;
@@ -52,58 +51,31 @@ export function useIncomingSharedImages({ onOpenNewChat }: UseIncomingSharedImag
     };
   }, [clearIncomingShare]);
 
+  // NOTE: Depends on the payloads alone: run again for anything else, it would queue the photos the composer
+  // has already taken and not yet cleared, and they would attach twice.
   useEffect(() => {
-    if (resolvedSharedPayloads.length === 0) {
-      handledSignatureRef.current = '';
-      navigatedSignatureRef.current = '';
-
-      return;
-    }
-
-    if (isResolving) {
-      return;
-    }
-
     const imageUris = resolvedSharedPayloads
       .flatMap((payload) => (payload.contentType === 'image' && payload.contentUri ? [payload.contentUri] : []))
       .slice(0, MAX_SHARED_IMAGES);
 
-    if (imageUris.length === 0) {
-      return;
-    }
-
-    const signature = imageUris.join('|');
-
-    if (handledSignatureRef.current !== signature) {
-      handledSignatureRef.current = signature;
+    if (imageUris.length > 0) {
       pendingSharedImagesState$.set((pending) => [
         ...pending.filter((uri) => uri && !imageUris.includes(uri)),
         ...imageUris,
       ]);
     }
+  }, [resolvedSharedPayloads]);
 
-    const isMainAppPath =
-      pathname === createChatPath ||
-      pathname.startsWith(chatPathPrefix) ||
+  // NOTE: Only these screens have no composer to take the photos and nothing else opening one: on `/` and
+  // on the sign-in screens the app resets to a new chat itself, and the photos wait in the queue.
+  useEffect(() => {
+    const isScreenWithoutNewChat =
+      (pathname.startsWith(chatPathPrefix) && pathname !== createChatPath) ||
       pathname.startsWith(folderPathPrefix) ||
       pathname === settingsPath;
 
-    // NOTE: Signed out, the photos wait for the new chat after sign-in. On `/` the index screen
-    // is already resetting to a new chat, and on the new chat itself the composer reads the pending
-    // list; pushing another one would stack a second empty chat. Auth screens stay until sign-in
-    // itself resets to a new chat.
-    if (
-      !isAuthenticated ||
-      !isInitialLoadingFinished ||
-      !isMainAppPath ||
-      pathname === '/' ||
-      pathname === createChatPath ||
-      navigatedSignatureRef.current === signature
-    ) {
-      return;
+    if (pendingSharedImages.length > 0 && isAuthenticated && isInitialLoadingFinished && isScreenWithoutNewChat) {
+      onOpenNewChat();
     }
-
-    navigatedSignatureRef.current = signature;
-    onOpenNewChat();
-  }, [resolvedSharedPayloads, isResolving, isAuthenticated, isInitialLoadingFinished, pathname, onOpenNewChat]);
+  }, [pendingSharedImages, isAuthenticated, isInitialLoadingFinished, pathname, onOpenNewChat]);
 }

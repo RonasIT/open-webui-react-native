@@ -1,7 +1,7 @@
 // NOTE: The share extension opens `{scheme}://expo-sharing` (iOS may also deliver
 // `{scheme}:///expo-sharing`). That host is not a screen: without this rewrite Expo Router
 // shows Unmatched Route. Cold start has to land on `/` so `index` can send a signed-out
-// person to sign-in. A running app stays where it is (`null`); `useIncomingSharedImages`
+// person to sign-in. A running app stays where it is (`null`); `useQueueSharedImages`
 // then opens the new chat, or the open new-chat composer attaches the photos.
 function isIncomingSharePath(path: string): boolean {
   try {

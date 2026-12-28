@@ -22,7 +22,7 @@ import { appState$ } from '@open-webui-react-native/shared/data-access/app-state
 import { webSocketState$ } from '@open-webui-react-native/shared/data-access/websocket';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { SearchFolderView, SearchModelView } from './components';
-import { useAttachSharedImages } from './hooks';
+import { useAttachQueuedImagesToNewChat } from './hooks';
 
 interface CreateChatProps {
   onChatCreated: (id: string) => void;
@@ -57,7 +57,7 @@ export function CreateChat({
   // NOTE: The screen stays mounted under the created chat; a remounted input picks the model's default Terminal again.
   const [chatInputKey, setChatInputKey] = useState(0);
 
-  const { isAttachingSharedImages } = useAttachSharedImages(handleImageUploaded);
+  const { isAttachingSharedImages } = useAttachQueuedImagesToNewChat(handleImageUploaded);
 
   const handleChatCreated = (id: string): void => {
     reset();
