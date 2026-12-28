@@ -80,6 +80,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
     plugins: compact([
       'expo-router',
       './plugins/with-font-scale-config-change',
+      './plugins/with-share-intent-once',
       [
         'expo-dev-client',
         {
