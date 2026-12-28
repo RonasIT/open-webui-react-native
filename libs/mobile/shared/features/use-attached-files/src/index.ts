@@ -1,3 +1,3 @@
 export * from './state';
 export * from './use-attached-files';
-export * from './use-incoming-shared-images';
+export { clearIncomingSharedImages, useIncomingSharedImages } from './use-incoming-shared-images';

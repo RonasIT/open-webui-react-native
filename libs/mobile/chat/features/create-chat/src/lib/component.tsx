@@ -1,7 +1,7 @@
 import { useSelector } from '@legendapp/state/react';
+import { useNetInfo } from '@react-native-community/netinfo';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { useIsFocused, useLocalSearchParams } from 'expo-router';
-import { clearSharedPayloads } from 'expo-sharing';
 import { ReactElement, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import {
@@ -11,6 +11,7 @@ import {
 } from '@open-webui-react-native/mobile/chat/features/form-chat-input';
 import { useCreateNewChat } from '@open-webui-react-native/mobile/chat/features/use-create-new-chat';
 import {
+  clearIncomingSharedImages,
   pendingSharedImagesState$,
   useAttachedFiles,
 } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
@@ -47,6 +48,7 @@ export function CreateChat({
   const translateChatScreen = useTranslation('CHAT.CHAT_SCREEN');
   const translateAttachedFiles = useTranslation('SHARED.USE_ATTACHED_FILES');
   const isFocused = useIsFocused();
+  const { isConnected } = useNetInfo();
   const { folderId: existedFolderId } = useLocalSearchParams();
   const isSocketConnected = useSelector(webSocketState$.isSocketConnected);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
@@ -74,7 +76,9 @@ export function CreateChat({
   // and cleared together: clearing drops the copies the system keeps, and offline they are
   // dropped with the same toast as a pasted image, so reopening cannot attach them twice.
   useEffect(() => {
-    if (!isFocused || pendingSharedImages.length === 0) {
+    // NOTE: NetInfo reports `null` until the first reading; treating that as online would upload a
+    // cold-start share while the phone is already offline, then clear the files so a retry cannot attach them.
+    if (!isFocused || pendingSharedImages.length === 0 || isConnected === null) {
       return;
     }
 
@@ -83,9 +87,15 @@ export function CreateChat({
     pendingSharedImagesState$.set([]);
 
     const attachSharedImages = async (): Promise<void> => {
+      const clearIfNoNewerShare = (): void => {
+        if (pendingSharedImagesState$.get().length === 0) {
+          clearIncomingSharedImages();
+        }
+      };
+
       if (appState$.isOfflineMode.get()) {
         showOfflineToast();
-        clearSharedPayloads();
+        clearIfNoNewerShare();
 
         return;
       }
@@ -98,11 +108,11 @@ export function CreateChat({
         }
       }
 
-      clearSharedPayloads();
+      clearIfNoNewerShare();
     };
 
     void attachSharedImages();
-  }, [pendingSharedImages, handleImageUploaded, isFocused, translateAttachedFiles]);
+  }, [pendingSharedImages, handleImageUploaded, isFocused, translateAttachedFiles, isConnected]);
 
   const handleChatCreated = (id: string): void => {
     reset();

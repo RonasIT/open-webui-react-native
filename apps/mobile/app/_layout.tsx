@@ -36,6 +36,7 @@ import {
   DarkTheme,
   DefaultTheme,
   LocaleProvider,
+  router,
   SplashScreen,
   Stack,
   ThemeProvider,
@@ -225,7 +226,12 @@ function App(): ReactElement | null {
   };
 
   useSocket({ isAuthenticated, isOfflineMode });
-  useIncomingSharedImages();
+
+  const handleOpenNewChatForShare = (): void => {
+    router.push(`/${navigationConfig.main.chat.index}/${navigationConfig.main.chat.create}`);
+  };
+
+  useIncomingSharedImages({ onOpenNewChat: handleOpenNewChatForShare });
 
   useEffect(() => {
     appState$.init();

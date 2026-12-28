@@ -26,7 +26,14 @@ export const prepareOriginalImage = async (uri: string): Promise<PickedImageData
 
   // NOTE: The compressor may return the original file when re-encoding would make it larger, so the
   // MIME type is read from the returned file. The OS reports an empty type for an unreadable file.
-  const preparedUri = isGif ? gifCopyUri : await compressImage(uri, ORIGINAL_IMAGE_COMPRESSION);
+  // A shared original is deleted when the payloads clear, so that unchanged file is copied first.
+  let preparedUri = isGif ? gifCopyUri : await compressImage(uri, ORIGINAL_IMAGE_COMPRESSION);
+
+  if (preparedUri === uri) {
+    const copiedUri = new File(Paths.cache, `original-image-${Date.now()}.jpg`).uri;
+    await copyAsync({ from: uri, to: copiedUri });
+    preparedUri = copiedUri;
+  }
 
   return { uri: preparedUri, mimeType: new File(preparedUri).type || undefined };
 };
