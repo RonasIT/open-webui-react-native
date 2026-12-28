@@ -1,6 +1,7 @@
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
 import dayjs, { Dayjs } from 'dayjs';
 import 'dayjs/locale/ar';
+import indonesianLocale from 'dayjs/locale/id';
 import koreanLocale from 'dayjs/locale/ko';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import { values } from 'lodash';
@@ -8,6 +9,11 @@ import { LanguageCode } from '@open-webui-react-native/shared/utils/config';
 import { DateTimeFormat } from './enums';
 
 dayjs.extend(isSameOrAfter);
+
+const dateFormats: Partial<Record<string, ILocale['formats']>> = {
+  [LanguageCode.INDONESIAN]: indonesianLocale.formats,
+  [LanguageCode.KOREAN]: koreanLocale.formats,
+};
 
 const arabicLocale = dayjs.Ls[LanguageCode.ARABIC];
 
@@ -36,9 +42,9 @@ export function formatDateTime(
     dateTime = dayjs(rawDateTime);
   }
 
-  const isKorean = i18n.locale === LanguageCode.KOREAN;
-  const dayjsLocale = isKorean || i18n.locale === LanguageCode.ARABIC ? i18n.locale : LanguageCode.ENGLISH;
-  const timeFormat = isKorean ? koreanLocale.formats.LT : 'h:mm A';
+  const formats = dateFormats[i18n.locale];
+  const dayjsLocale = formats || i18n.locale === LanguageCode.ARABIC ? i18n.locale : LanguageCode.ENGLISH;
+  const timeFormat = formats?.LT ?? 'h:mm A';
 
   if ((values(DateTimeFormat) as Array<string>).includes(format)) {
     return dateTime.locale(dayjsLocale).format(format);
@@ -83,9 +89,7 @@ export function formatDateTime(
             return `${i18n.t('SHARED.DATES.TEXT_YESTERDAY_TIME', { time: timeString })}`;
 
           default:
-            return dateTime
-              .locale(dayjsLocale)
-              .format(isKorean ? koreanLocale.formats.LL : DateTimeFormat.DATE_RELATIVE);
+            return dateTime.locale(dayjsLocale).format(formats?.LL ?? DateTimeFormat.DATE_RELATIVE);
         }
       }
 
@@ -102,7 +106,7 @@ export function formatDateTime(
             return `${i18n.t('SHARED.DATES.TEXT_YESTERDAY_TIME', { time: timeString })}`;
 
           default: {
-            const dateFormat = isKorean ? koreanLocale.formats.L : DateTimeFormat.DATE_SLASH;
+            const dateFormat = formats?.L ?? DateTimeFormat.DATE_SLASH;
 
             return `${dateTime.locale(dayjsLocale).format(dateFormat)} ${i18n.t('SHARED.DATES.TEXT_AT_TIME', { time: timeString })}`;
           }
