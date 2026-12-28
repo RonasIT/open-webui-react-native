@@ -239,7 +239,7 @@ function App(): ReactElement | null {
 
   useEffect(() => {
     if (isUnauthorized && !isOfflineMode) {
-      logout();
+      logout({ shouldKeepSharedImages: true });
     }
   }, [isUnauthorized, isOfflineMode]);
 

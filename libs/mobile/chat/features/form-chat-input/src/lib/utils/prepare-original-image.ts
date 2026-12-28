@@ -15,25 +15,17 @@ const ORIGINAL_IMAGE_COMPRESSION = {
 } as const;
 
 export const prepareOriginalImage = async (uri: string): Promise<PickedImageData> => {
-  // NOTE: GIFs (including keyboard stickers) keep their animation, so they are copied instead of
-  // re-encoded: a shared GIF's original is deleted when the share payloads clear right after attaching.
-  const isGif = new File(uri).type === 'image/gif';
-  const gifCopyUri = new File(Paths.cache, `original-image-${Date.now()}.gif`).uri;
+  const original = new File(uri);
+  // NOTE: A shared original is deleted once the share is cleared, while the thumbnail still reads the
+  // file, so everything below works on a copy. The copy keeps the extension: the MIME type is read
+  // from it, and the compressor returns its input when re-encoding would make the file larger.
+  const copyUri = new File(Paths.cache, `original-image-${Date.now()}${original.extension}`).uri;
+  await copyAsync({ from: uri, to: copyUri });
 
-  if (isGif) {
-    await copyAsync({ from: uri, to: gifCopyUri });
-  }
+  // NOTE: GIFs (including keyboard stickers) are not re-encoded, so they keep their animation.
+  const preparedUri =
+    original.type === 'image/gif' ? copyUri : await compressImage(copyUri, ORIGINAL_IMAGE_COMPRESSION);
 
-  // NOTE: The compressor may return the original file when re-encoding would make it larger, so the
-  // MIME type is read from the returned file. The OS reports an empty type for an unreadable file.
-  // A shared original is deleted when the payloads clear, so that unchanged file is copied first.
-  let preparedUri = isGif ? gifCopyUri : await compressImage(uri, ORIGINAL_IMAGE_COMPRESSION);
-
-  if (preparedUri === uri) {
-    const copiedUri = new File(Paths.cache, `original-image-${Date.now()}.jpg`).uri;
-    await copyAsync({ from: uri, to: copiedUri });
-    preparedUri = copiedUri;
-  }
-
+  // NOTE: The OS reports an empty type for an unreadable file.
   return { uri: preparedUri, mimeType: new File(preparedUri).type || undefined };
 };

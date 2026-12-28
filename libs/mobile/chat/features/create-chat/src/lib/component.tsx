@@ -1,20 +1,11 @@
 import { useSelector } from '@legendapp/state/react';
-import { useNetInfo } from '@react-native-community/netinfo';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
-import { useIsFocused, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { ReactElement, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import {
-  FormChatInput,
-  FormChatInputSchema,
-  prepareOriginalImage,
-} from '@open-webui-react-native/mobile/chat/features/form-chat-input';
+import { FormChatInput, FormChatInputSchema } from '@open-webui-react-native/mobile/chat/features/form-chat-input';
 import { useCreateNewChat } from '@open-webui-react-native/mobile/chat/features/use-create-new-chat';
-import {
-  clearIncomingSharedImages,
-  pendingSharedImagesState$,
-  useAttachedFiles,
-} from '@open-webui-react-native/mobile/shared/features/use-attached-files';
+import { useAttachedFiles } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { useSetSelectedModel } from '@open-webui-react-native/mobile/shared/features/use-set-selected-model';
 import { AppText, Icon, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { FormValues } from '@open-webui-react-native/mobile/shared/utils/form';
@@ -29,9 +20,9 @@ import {
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { webSocketState$ } from '@open-webui-react-native/shared/data-access/websocket';
-import { showOfflineToast } from '@open-webui-react-native/shared/features/network';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { SearchFolderView, SearchModelView } from './components';
+import { useAttachSharedImages } from './hooks';
 
 interface CreateChatProps {
   onChatCreated: (id: string) => void;
@@ -46,9 +37,6 @@ export function CreateChat({
 }: CreateChatProps): ReactElement {
   const translate = useTranslation('CHAT.CREATE_CHAT');
   const translateChatScreen = useTranslation('CHAT.CHAT_SCREEN');
-  const translateAttachedFiles = useTranslation('SHARED.USE_ATTACHED_FILES');
-  const isFocused = useIsFocused();
-  const { isConnected } = useNetInfo();
   const { folderId: existedFolderId } = useLocalSearchParams();
   const isSocketConnected = useSelector(webSocketState$.isSocketConnected);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
@@ -69,50 +57,7 @@ export function CreateChat({
   // NOTE: The screen stays mounted under the created chat; a remounted input picks the model's default Terminal again.
   const [chatInputKey, setChatInputKey] = useState(0);
 
-  const pendingSharedImages = useSelector(pendingSharedImagesState$);
-
-  // NOTE: A buried new chat (one under the chat it created) must not eat a share meant for the
-  // new chat pushed on top, so only the focused composer attaches. Shared photos are prepared
-  // and cleared together: clearing drops the copies the system keeps, and offline they are
-  // dropped with the same toast as a pasted image, so reopening cannot attach them twice.
-  useEffect(() => {
-    // NOTE: NetInfo reports `null` until the first reading; treating that as online would upload a
-    // cold-start share while the phone is already offline, then clear the files so a retry cannot attach them.
-    if (!isFocused || pendingSharedImages.length === 0 || isConnected === null) {
-      return;
-    }
-
-    // NOTE: Legend's selector types array items as `string | undefined`; the writer only stores URIs.
-    const sharedImageUris = pendingSharedImages.flatMap((uri) => (uri ? [uri] : []));
-    pendingSharedImagesState$.set([]);
-
-    const attachSharedImages = async (): Promise<void> => {
-      const clearIfNoNewerShare = (): void => {
-        if (pendingSharedImagesState$.get().length === 0) {
-          clearIncomingSharedImages();
-        }
-      };
-
-      if (appState$.isOfflineMode.get()) {
-        showOfflineToast();
-        clearIfNoNewerShare();
-
-        return;
-      }
-
-      for (const uri of sharedImageUris) {
-        try {
-          await handleImageUploaded(await prepareOriginalImage(uri));
-        } catch {
-          ToastService.showError(translateAttachedFiles('TEXT_IMAGE_UPLOAD_FAILED'));
-        }
-      }
-
-      clearIfNoNewerShare();
-    };
-
-    void attachSharedImages();
-  }, [pendingSharedImages, handleImageUploaded, isFocused, translateAttachedFiles, isConnected]);
+  const { isAttachingSharedImages } = useAttachSharedImages(handleImageUploaded);
 
   const handleChatCreated = (id: string): void => {
     reset();
@@ -185,7 +130,7 @@ export function CreateChat({
         name='inputValue'
         onSubmit={onSubmit}
         // NOTE: Offline the socket is down by design: the composer stays editable and FormChatInput blocks sending.
-        isLoading={isCreating || (!isSocketConnected && !isOfflineMode)}
+        isLoading={isCreating || isAttachingSharedImages || (!isSocketConnected && !isOfflineMode)}
         isSuggestionShown={true}
         attachedItems={attachedItems}
         onItemAttached={handleItemAttached}
