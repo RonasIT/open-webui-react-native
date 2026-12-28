@@ -1,2 +1,2 @@
 export * from './component';
-export { prepareOriginalImage } from './utils/prepare-original-image';
+export { copyAndCompressImage } from './utils/copy-and-compress-image';

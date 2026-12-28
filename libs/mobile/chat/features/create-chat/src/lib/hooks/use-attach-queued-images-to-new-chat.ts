@@ -3,7 +3,7 @@ import { useNetInfo } from '@react-native-community/netinfo';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { useIsFocused } from 'expo-router';
 import { useEffect } from 'react';
-import { prepareOriginalImage } from '@open-webui-react-native/mobile/chat/features/form-chat-input';
+import { copyAndCompressImage } from '@open-webui-react-native/mobile/chat/features/form-chat-input';
 import {
   attachingSharesCountState$,
   clearIncomingSharedImages,
@@ -42,7 +42,7 @@ export function useAttachQueuedImagesToNewChat(handleImageUploaded: (image: Pick
       } else {
         for (const uri of sharedImageUris) {
           try {
-            await handleImageUploaded(await prepareOriginalImage(uri));
+            await handleImageUploaded(await copyAndCompressImage(uri));
           } catch {
             ToastService.showError(translate('TEXT_IMAGE_UPLOAD_FAILED'));
           }

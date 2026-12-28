@@ -14,7 +14,7 @@ const ORIGINAL_IMAGE_COMPRESSION = {
   maxHeight: 100_000,
 } as const;
 
-export const prepareOriginalImage = async (uri: string): Promise<PickedImageData> => {
+export const copyAndCompressImage = async (uri: string): Promise<PickedImageData> => {
   const original = new File(uri);
   // NOTE: A shared original is deleted once the share is cleared, while the thumbnail still reads the
   // file, so everything below works on a copy. The copy keeps the extension: the MIME type is read

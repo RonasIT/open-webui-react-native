@@ -62,7 +62,7 @@ import {
   TerminalButton,
 } from './components';
 import { useTerminalLabels } from './hooks';
-import { insertTextAtSelection, prepareOriginalImage, TextSelection } from './utils';
+import { copyAndCompressImage, insertTextAtSelection, TextSelection } from './utils';
 
 interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   name: Path<T>;
@@ -317,7 +317,7 @@ export function FormChatInput<T extends FieldValues>({
   const attachPastedImages = withOfflineGuard(async (uris: Array<string>): Promise<void> => {
     for (const uri of uris) {
       try {
-        onImageUploaded(await prepareOriginalImage(uri));
+        onImageUploaded(await copyAndCompressImage(uri));
       } catch {
         continue;
       }
