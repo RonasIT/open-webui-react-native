@@ -7,6 +7,7 @@ const ukrainianPattern = /[іїєґ]/giu;
 const cjkPattern = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
 const arabicPattern = /\p{Script=Arabic}/gu;
 const devanagariPattern = /\p{Script=Devanagari}/gu;
+const hangulPattern = /\p{Script=Hangul}/gu;
 const kanaPattern = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const minLetterCount = 20;
 const minUnmarkedCyrillicCount = 60;
@@ -19,7 +20,7 @@ const languagePatterns: Partial<Record<string, RegExp>> = {
   [LanguageCode.JAPANESE]: cjkPattern,
   [LanguageCode.ARABIC]: arabicPattern,
   [LanguageCode.HINDI]: devanagariPattern,
-  [LanguageCode.KOREAN]: /\p{Script=Hangul}/gu,
+  [LanguageCode.KOREAN]: hangulPattern,
 };
 
 const countLetters = (text: string, pattern: RegExp): number => text.match(pattern)?.length ?? 0;
@@ -51,6 +52,11 @@ const getDominantScriptLanguage = (text: string): LanguageCode | undefined => {
   const cjkCount = countLetters(text, cjkPattern);
   const arabicCount = countLetters(text, arabicPattern);
   const devanagariCount = countLetters(text, devanagariPattern);
+  const hangulCount = countLetters(text, hangulPattern);
+
+  if (hangulCount > Math.max(latinCount, cyrillicCount, cjkCount, arabicCount, devanagariCount)) {
+    return LanguageCode.KOREAN;
+  }
 
   if (!latinCount && !cyrillicCount && !cjkCount && !arabicCount && !devanagariCount) {
     return undefined;
