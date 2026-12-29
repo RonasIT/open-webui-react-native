@@ -1,6 +1,7 @@
 import { Observable, observable } from '@legendapp/state';
 import { cookieService } from '@open-webui-react-native/shared/data-access/cookie';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
+import { isSameServer } from '@open-webui-react-native/shared/utils/config';
 import { readSavedCustomHeaders } from './utils/read-saved-custom-headers';
 
 export interface AccessPass {
@@ -14,8 +15,8 @@ export interface CustomHeader {
 }
 
 export interface CustomHeadersState {
-  // NOTE: Null while the person is still connecting: the headers are what they entered for the address in the field,
-  // and the server check binds them to the server once it passes. Only a bound set is sent with every request.
+  // NOTE: The address the headers are bound to; null only when there are no headers. A set is stored with its address
+  // as soon as it is saved, so it is never sent to another server.
   serverUrl: string | null;
   headers: Array<CustomHeader>;
 }
@@ -50,11 +51,10 @@ const readSavedAccessPass = (): AccessPass | null => {
   }
 };
 
-// NOTE: Default and cleared custom headers: not bound to a server yet, none to send on the wire.
+// NOTE: Default and cleared custom headers: no server and none to send on the wire.
 const emptyCustomHeaders: CustomHeadersState = { serverUrl: null, headers: [] };
 
-// NOTE: Only a set bound to a server is stored. The entered ones stay in memory, so headers typed for one address
-// are not applied to whatever address the person connects to after the app restarts.
+// NOTE: A saved set is stored with its server address, so the app remembers where it belongs after a restart.
 const persistCustomHeaders = (customHeaders: CustomHeadersState): void => {
   if (customHeaders.serverUrl) {
     appStorageService.customHeaders.set(JSON.stringify(customHeaders));
@@ -101,23 +101,23 @@ export const authState$: Observable<AuthState> = observable<AuthState>({
       return;
     }
 
-    const boundServerUrl = authState$.customHeaders.serverUrl.get();
-    persistCustomHeaders({ serverUrl: boundServerUrl === serverUrl ? boundServerUrl : null, headers });
+    persistCustomHeaders({ serverUrl, headers });
   },
   // NOTE: Called whenever the person picks a server, once its check passes. The Access pass and the custom headers
-  // of another server are dropped, so coming back asks for them again; the headers entered for this address become
-  // this server's.
+  // of another server are dropped, so coming back asks for them again.
   selectServer: (serverUrl) => {
     const accessPass = authState$.accessPass.get();
     const { serverUrl: boundServerUrl, headers } = authState$.customHeaders.get();
 
-    if (accessPass && accessPass.serverUrl !== serverUrl) {
+    if (accessPass && !isSameServer(accessPass.serverUrl, serverUrl)) {
       authState$.clearAccessPass();
     }
 
-    if (boundServerUrl && boundServerUrl !== serverUrl) {
+    if (boundServerUrl && !isSameServer(boundServerUrl, serverUrl)) {
       authState$.clearCustomHeaders();
-    } else if (!boundServerUrl && headers.length) {
+    } else if (boundServerUrl && boundServerUrl !== serverUrl) {
+      // NOTE: The headers follow the selected address, so a restart restores the address the person last connected
+      // to, not an alias the headers were entered with.
       persistCustomHeaders({ serverUrl, headers });
     }
   },

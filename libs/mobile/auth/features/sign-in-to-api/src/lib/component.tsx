@@ -32,7 +32,7 @@ import { useNavigateOnce } from '@open-webui-react-native/shared/utils/navigatio
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { CloudflareAccessSheet, CustomHeadersRow } from './components';
 import { SignInToApiFormSchema } from './forms';
-import { hasSupportedSignIn, isOpenWebUiConfig, usesEmptyCredentialSignIn } from './utils';
+import { getInitialApiUrl, hasSupportedSignIn, isOpenWebUiConfig, usesEmptyCredentialSignIn } from './utils';
 
 const apiUrlPlaceholder = 'https://yoururl.com/api';
 
@@ -48,6 +48,8 @@ export function SignInToApi(): ReactElement {
   const { resetToCreateChatScreen } = useInitialNavigation();
   const navigateOnce = useNavigateOnce();
 
+  const savedHeadersServerUrl = useSelector(authState$.customHeaders.serverUrl);
+
   const accessSheetRef = useRef<BottomSheetModal>(null);
   // NOTE: Results are shown only for the address and the custom headers checked by "Continue" here, not for ones
   // cached from earlier: another set of headers is another check.
@@ -60,7 +62,9 @@ export function SignInToApi(): ReactElement {
     getValues,
     formState: { isValid, errors },
   } = useForm<SignInToApiFormSchema>({
-    defaultValues: new SignInToApiFormSchema({ url: appStorageService.apiUrl.get() ?? '' }),
+    defaultValues: new SignInToApiFormSchema({
+      url: getInitialApiUrl(appStorageService.apiUrl.get() ?? '', savedHeadersServerUrl),
+    }),
     resolver: yupResolver(SignInToApiFormSchema.validationSchema),
     mode: 'onChange',
   });
@@ -78,6 +82,7 @@ export function SignInToApi(): ReactElement {
   const checkResult =
     serverCheck?.apiUrl === apiUrl && isEqual(serverCheck.customHeaders, customHeaders) ? serverCheck : undefined;
   const isAccessRequired = isCloudflareAccessError(checkResult?.error);
+  // NOTE: The headers row waits for a valid address too: there is no server to bind headers to without one.
   const isContinueDisabled = !isValid || !serverUrl;
 
   const handleSignInWithoutAuth = (response: SignInResponse): void => {
@@ -131,9 +136,6 @@ export function SignInToApi(): ReactElement {
 
     navigateOnce(`/${navigationConfig.auth.signIn}`);
   };
-
-  const handleCustomHeadersPress = (): void =>
-    navigateOnce(`/${navigationConfig.auth.customHeaders({ serverUrl: apiUrl })}`);
 
   const handleAccessPass = (value: string): void => {
     accessSheetRef.current?.dismiss();
@@ -221,8 +223,8 @@ export function SignInToApi(): ReactElement {
         />
         <CustomHeadersRow
           count={customHeaders.length}
-          isDisabled={isChecking}
-          onPress={handleCustomHeadersPress} />
+          isDisabled={isChecking || isContinueDisabled}
+          onPress={() => navigateOnce(`/${navigationConfig.auth.customHeaders({ serverUrl })}`)} />
         <AppButton
           text={translate('BUTTON_CONTINUE')}
           testID='connect-continue'

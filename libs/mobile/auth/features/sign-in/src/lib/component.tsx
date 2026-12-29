@@ -12,7 +12,7 @@ import { AppSafeAreaView, AppText, View } from '@open-webui-react-native/mobile/
 import { appConfigurationApi, supportedOauthProviders } from '@open-webui-react-native/shared/data-access/api';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
-import { getHost, isTestApiUrl, resolveApiUrl } from '@open-webui-react-native/shared/utils/config';
+import { getHost, isSameServer, isTestApiUrl, resolveApiUrl } from '@open-webui-react-native/shared/utils/config';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 
 export interface SignInProps {
@@ -43,8 +43,9 @@ export function SignIn({ onSuccess }: SignInProps): ReactElement {
   const server = config
     ? `${getHost(serverUrl)} · ${[config.name, config.version].filter(Boolean).join(' ')}`
     : getHost(serverUrl);
-  const subtitle =
-    accessPassServerUrl === apiUrl ? translate('TEXT_SERVER_VIA_CLOUDFLARE_ACCESS', { server }) : server;
+  const subtitle = isSameServer(accessPassServerUrl, apiUrl)
+    ? translate('TEXT_SERVER_VIA_CLOUDFLARE_ACCESS', { server })
+    : server;
 
   const handleSuccess = (): void => {
     onSuccess();

@@ -7,7 +7,6 @@ type GetConfigurationOptions = {
   url?: string;
   skipToast?: boolean;
   skipSentryReport?: boolean;
-  headers?: Record<string, string>;
 } & RequestOptions;
 
 export class AppConfigurationService {
@@ -15,13 +14,12 @@ export class AppConfigurationService {
     url,
     skipToast,
     skipSentryReport,
-    headers,
     timeout,
   }: GetConfigurationOptions = {}): Promise<Configuration> {
     const data: Configuration = await getApiService(url).get(
       appConfigurationApiConfig.route,
       { skipToast, skipSentryReport },
-      { timeout, headers },
+      { timeout },
     );
 
     return plainToInstance(Configuration, data, {
