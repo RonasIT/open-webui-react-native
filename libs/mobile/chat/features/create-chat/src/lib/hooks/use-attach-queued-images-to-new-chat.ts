@@ -6,7 +6,7 @@ import { useEffect, useEffectEvent } from 'react';
 import { copyAndCompressImage } from '@open-webui-react-native/mobile/chat/features/form-chat-input';
 import {
   attachingSharesCountState$,
-  clearIncomingSharedImages,
+  clearAttachedSharedImages,
   pendingSharedImagesState$,
 } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { authApi } from '@open-webui-react-native/shared/data-access/api';
@@ -58,7 +58,7 @@ export function useAttachQueuedImagesToNewChat(handleImageUploaded: (image: Pick
     attachingSharesCountState$.set((count) => count - 1);
 
     if (attachingSharesCountState$.get() === 0 && pendingSharedImagesState$.get().length === 0) {
-      clearIncomingSharedImages();
+      clearAttachedSharedImages();
     }
   });
 
