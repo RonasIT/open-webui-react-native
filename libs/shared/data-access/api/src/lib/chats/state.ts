@@ -20,13 +20,13 @@ export const chatQueueState$: Observable<Record<string, Array<QueuedMessage>>> =
 >({});
 
 interface ToolApprovalState {
-  // NOTE: Session-scoped rather than persisted with the chat: the mode is only meaningful while a
-  // completion is running, and the backend defaults a resumed turn to `ask` on its own.
-  mode: ToolApprovalMode;
+  // NOTE: The mode last picked in the app, for chats without one saved on the server (`getPickedToolApprovalMode`):
+  // new and temporary ones, or opened from an old server. Unset until the user picks a mode.
+  mode?: ToolApprovalMode;
 }
 
 export const toolApprovalState$: Observable<ToolApprovalState> = observable<ToolApprovalState>({
-  mode: ToolApprovalMode.FULL,
+  mode: undefined,
 });
 
 export interface ChatSelection {
@@ -83,7 +83,7 @@ export const chatTerminalState$: Observable<Record<string, string>> = observable
 // open, so they must not outlive the session — the next account would inherit selections for
 // chat ids it has no access to. Called from `useLogout`, which also covers the forced 401 logout.
 export function resetChatSessionState(): void {
-  toolApprovalState$.mode.set(ToolApprovalMode.FULL);
+  toolApprovalState$.mode.set(undefined);
   chatSelectionState$.set({});
   chatQueueState$.set({});
   chatSystemPromptState$.set({});

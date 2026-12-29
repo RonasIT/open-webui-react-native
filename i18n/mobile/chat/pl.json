@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Nie ustawiono",
         "TEXT_MODEL_CONTROLS": "Kontrolki modelu",
         "TEXT_TOOLS": "Narzędzia",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "Pełny dostęp dla narzędzi",
+        "TEXT_TOOL_PERMISSIONS": "Uprawnienia narzędzi",
         "TEXT_CURRENT_TERMINAL": "Bieżący terminal",
         "TEXT_CHANGE_TERMINAL": "Zmień terminal",
         "TEXT_CURRENT_MACHINE": "Bieżąca maszyna",
         "TEXT_CHANGE_MACHINE": "Zmień maszynę",
         "TEXT_TERMINAL_NOT_SET": "Nie ustawiono",
         "BUTTON_CLOSE": "Zamknij"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "Uprawnienia narzędzi",
+        "TEXT_FULL": "Pełny dostęp",
+        "TEXT_FULL_DESCRIPTION": "Uruchamiaj narzędzia bez pytania o zatwierdzenie.",
+        "TEXT_ASK": "Poproś o zatwierdzenie",
+        "TEXT_ASK_DESCRIPTION": "Wstrzymuj każde wywołanie narzędzia, aż na nie zezwolisz lub je odrzucisz.",
+        "TEXT_AUTO": "Auto",
+        "TEXT_AUTO_DESCRIPTION": "Uruchamiaj automatycznie narzędzia o niskim ryzyku. Pytaj przed ryzykownymi lub niejasnymi działaniami."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "Narzędzia",

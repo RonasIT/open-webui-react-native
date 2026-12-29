@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Não definido",
         "TEXT_MODEL_CONTROLS": "Controles do modelo",
         "TEXT_TOOLS": "Ferramentas",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "Acesso total",
+        "TEXT_TOOL_PERMISSIONS": "Permissões de Ferramentas",
         "TEXT_CURRENT_TERMINAL": "Terminal atual",
         "TEXT_CHANGE_TERMINAL": "Alterar terminal",
         "TEXT_CURRENT_MACHINE": "Máquina atual",
         "TEXT_CHANGE_MACHINE": "Alterar máquina",
         "TEXT_TERMINAL_NOT_SET": "Não definido",
         "BUTTON_CLOSE": "Fechar"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "Permissões de Ferramentas",
+        "TEXT_FULL": "Acesso total",
+        "TEXT_FULL_DESCRIPTION": "Execute ferramentas sem solicitar aprovação.",
+        "TEXT_ASK": "Solicitar aprovação",
+        "TEXT_ASK_DESCRIPTION": "Pare antes de cada chamada de ferramenta até que você a permita ou negue.",
+        "TEXT_AUTO": "Auto",
+        "TEXT_AUTO_DESCRIPTION": "Executa automaticamente as ferramentas de baixo risco. Pergunta antes de ações arriscadas ou pouco claras."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "Ferramentas",

@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Nesetat",
         "TEXT_MODEL_CONTROLS": "Controale model",
         "TEXT_TOOLS": "Instrumente",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "Acces complet",
+        "TEXT_TOOL_PERMISSIONS": "Permisiuni pentru instrumente",
         "TEXT_CURRENT_TERMINAL": "Terminal curent",
         "TEXT_CHANGE_TERMINAL": "Schimbă terminalul",
         "TEXT_CURRENT_MACHINE": "Calculator curent",
         "TEXT_CHANGE_MACHINE": "Schimbă calculatorul",
         "TEXT_TERMINAL_NOT_SET": "Nesetat",
         "BUTTON_CLOSE": "Închide"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "Permisiuni pentru instrumente",
+        "TEXT_FULL": "Acces complet",
+        "TEXT_FULL_DESCRIPTION": "Execută instrumentele fără a cere aprobare.",
+        "TEXT_ASK": "Solicită aprobare",
+        "TEXT_ASK_DESCRIPTION": "Se oprește înainte de fiecare apel de instrument până când îl permiteți sau îl refuzați.",
+        "TEXT_AUTO": "Auto",
+        "TEXT_AUTO_DESCRIPTION": "Execută automat instrumentele cu risc scăzut. Solicită aprobarea înaintea acțiunilor riscante sau neclare."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "Instrumente",

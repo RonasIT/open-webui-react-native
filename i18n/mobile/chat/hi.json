@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "सेट नहीं है",
         "TEXT_MODEL_CONTROLS": "मॉडल नियंत्रण",
         "TEXT_TOOLS": "टूल",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "टूल के लिए पूर्ण पहुँच",
+        "TEXT_TOOL_PERMISSIONS": "टूल की अनुमतियाँ",
         "TEXT_CURRENT_TERMINAL": "मौजूदा टर्मिनल",
         "TEXT_CHANGE_TERMINAL": "टर्मिनल बदलें",
         "TEXT_CURRENT_MACHINE": "मौजूदा मशीन",
         "TEXT_CHANGE_MACHINE": "मशीन बदलें",
         "TEXT_TERMINAL_NOT_SET": "सेट नहीं है",
         "BUTTON_CLOSE": "बंद करें"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "टूल की अनुमतियाँ",
+        "TEXT_FULL": "पूर्ण पहुँच",
+        "TEXT_FULL_DESCRIPTION": "अनुमोदन माँगे बिना टूल चलाएँ.",
+        "TEXT_ASK": "स्वीकृति माँगें",
+        "TEXT_ASK_DESCRIPTION": "हर टूल कॉल से पहले रुकें, जब तक आप उसे अनुमति या अस्वीकृति न दें.",
+        "TEXT_AUTO": "स्वतः",
+        "TEXT_AUTO_DESCRIPTION": "कम जोखिम वाले टूल अपने-आप चलाएँ. जोखिम भरी या अस्पष्ट कार्रवाइयों से पहले पूछें."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "टूल",

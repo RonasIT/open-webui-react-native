@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Не задано",
         "TEXT_MODEL_CONTROLS": "Параметры модели",
         "TEXT_TOOLS": "Инструменты",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "Полный доступ",
+        "TEXT_TOOL_PERMISSIONS": "Разрешения инструментов",
         "TEXT_CURRENT_TERMINAL": "Текущий терминал",
         "TEXT_CHANGE_TERMINAL": "Сменить терминал",
         "TEXT_CURRENT_MACHINE": "Текущая машина",
         "TEXT_CHANGE_MACHINE": "Сменить машину",
         "TEXT_TERMINAL_NOT_SET": "Не задано",
         "BUTTON_CLOSE": "Закрыть"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "Разрешения инструментов",
+        "TEXT_FULL": "Полный доступ",
+        "TEXT_FULL_DESCRIPTION": "Запускать инструменты без запроса одобрения.",
+        "TEXT_ASK": "Запрашивать одобрение",
+        "TEXT_ASK_DESCRIPTION": "Останавливаться перед каждым вызовом инструмента, пока вы не разрешите или не отклоните его.",
+        "TEXT_AUTO": "Автоматически",
+        "TEXT_AUTO_DESCRIPTION": "Автоматически запускать инструменты с низким риском. Запрашивать одобрение перед рискованными или неоднозначными действиями."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "Инструменты",

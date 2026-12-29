@@ -83,6 +83,10 @@ export class Features {
   @Expose({ name: 'enable_tool_permissions' })
   public enableToolPermissions: boolean;
 
+  // NOTE: Open WebUI 0.13.1+ sends it: `true` when an admin offers the Auto mode on top of tool permissions.
+  @Expose({ name: 'enable_tool_permissions_auto' })
+  public enableToolPermissionsAuto?: boolean;
+
   constructor(partial: Partial<Features>) {
     Object.assign(this, partial);
   }

@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Не задано",
         "TEXT_MODEL_CONTROLS": "Керування моделлю",
         "TEXT_TOOLS": "Інструменти",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "Повний доступ для інструментів",
+        "TEXT_TOOL_PERMISSIONS": "Дозволи інструментів",
         "TEXT_CURRENT_TERMINAL": "Поточний термінал",
         "TEXT_CHANGE_TERMINAL": "Змінити термінал",
         "TEXT_CURRENT_MACHINE": "Поточна машина",
         "TEXT_CHANGE_MACHINE": "Змінити машину",
         "TEXT_TERMINAL_NOT_SET": "Не задано",
         "BUTTON_CLOSE": "Закрити"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "Дозволи інструментів",
+        "TEXT_FULL": "Повний доступ",
+        "TEXT_FULL_DESCRIPTION": "Запускати інструменти без запиту схвалення.",
+        "TEXT_ASK": "Запитувати схвалення",
+        "TEXT_ASK_DESCRIPTION": "Зупинятися перед кожним викликом інструмента, доки ви не дозволите або не відхилите його.",
+        "TEXT_AUTO": "Авто",
+        "TEXT_AUTO_DESCRIPTION": "Автоматично запускати інструменти з низьким ризиком. Запитувати схвалення перед ризикованими або незрозумілими діями."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "Інструменти",

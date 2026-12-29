@@ -208,7 +208,7 @@
         "TEXT_CHANGE_TERMINAL": "Ganti terminal",
         "TEXT_CURRENT_MACHINE": "Mesin saat ini",
         "TEXT_CURRENT_TERMINAL": "Terminal saat ini",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "Akses penuh untuk alat",
+        "TEXT_TOOL_PERMISSIONS": "Izin Alat",
         "TEXT_MODEL_CONTROLS": "Kontrol model",
         "TEXT_SYSTEM_PROMPT": "Prompt sistem",
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Belum diatur",
@@ -232,6 +232,15 @@
       "TEXT_MACHINE": "Mesin",
       "TEXT_MODEL_NOT_SELECTED": "Model belum dipilih",
       "TEXT_TERMINAL": "Terminal",
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "Izin Alat",
+        "TEXT_FULL": "Akses penuh",
+        "TEXT_FULL_DESCRIPTION": "Jalankan alat tanpa meminta persetujuan.",
+        "TEXT_ASK": "Minta persetujuan",
+        "TEXT_ASK_DESCRIPTION": "Berhenti sebelum setiap pemanggilan alat sampai Anda mengizinkan atau menolaknya.",
+        "TEXT_AUTO": "Otomatis",
+        "TEXT_AUTO_DESCRIPTION": "Jalankan alat berisiko rendah secara otomatis. Minta persetujuan sebelum tindakan berisiko atau tidak jelas."
+      },
       "TOOLS_SHEET": {
         "TEXT_NOTHING_FOUND": "Tidak ada hasil",
         "TEXT_NO_TOOLS_AVAILABLE": "Tidak ada alat yang tersedia",

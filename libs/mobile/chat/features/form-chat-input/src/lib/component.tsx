@@ -456,6 +456,7 @@ export function FormChatInput<T extends FieldValues>({
                       chat={chat}
                       model={model}
                       isToolPermissionsEnabled={config?.features.enableToolPermissions}
+                      isAutoToolPermissionsEnabled={config?.features.enableToolPermissionsAuto}
                     />
                   </View>
                   {isDictationPermitted && (
