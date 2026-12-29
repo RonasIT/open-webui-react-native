@@ -2,7 +2,9 @@ import { useMutation, UseMutationOptions, UseMutationResult, useQuery, UseQueryR
 import { AxiosError } from 'axios';
 import {
   ApiErrorData,
+  checkSession,
   ExchangeSsoSignInCodeParams,
+  getApiService,
   PendingSsoSignIn,
   RequestOptions,
   sessionService,
@@ -40,6 +42,15 @@ function useStartSsoSignIn(): UseMutationResult<PendingSsoSignIn, AxiosError<Api
 function useExchangeSsoSignInCode(): UseMutationResult<string, AxiosError<ApiErrorData>, ExchangeSsoSignInCodeParams> {
   return useMutation<string, AxiosError<ApiErrorData>, ExchangeSsoSignInCodeParams>({
     mutationFn: (params) => sessionService.exchangeSsoSignInCode(params),
+  });
+}
+
+// NOTE: Resolves to false only for an expired session, and the 401 behind it starts the sign-out.
+function useCheckSession(): UseMutationResult<boolean, AxiosError<ApiErrorData>, void> {
+  return useMutation<boolean, AxiosError<ApiErrorData>, void>({
+    mutationFn: () => checkSession(getApiService()),
+    // NOTE: A paused mutation would never settle; without a connection the check answers that the session is kept.
+    networkMode: 'always',
   });
 }
 
@@ -83,6 +94,7 @@ export const authApi = {
   useSignInWithLdap,
   useStartSsoSignIn,
   useExchangeSsoSignInCode,
+  useCheckSession,
   useGetProfile,
   useUpdateProfile,
   useUpdatePassword,

@@ -7,6 +7,7 @@ import { AppAlert } from '@open-webui-react-native/mobile/shared/features/alert'
 import { InAppPurchasesProvider } from '@open-webui-react-native/mobile/shared/features/in-app-purchases-provider';
 import { DiagramRenderer } from '@open-webui-react-native/mobile/shared/features/markdown-view';
 import { ToastProvider } from '@open-webui-react-native/mobile/shared/features/toast';
+import { useQueueSharedImages } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { useLogout } from '@open-webui-react-native/mobile/shared/features/use-logout';
 import { colors, fonts, useColorScheme } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { StatusBar, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
@@ -35,6 +36,7 @@ import {
   DarkTheme,
   DefaultTheme,
   LocaleProvider,
+  router,
   SplashScreen,
   Stack,
   ThemeProvider,
@@ -241,13 +243,19 @@ function App(): ReactElement | null {
 
   useSocket({ isAuthenticated, isOfflineMode });
 
+  const handleOpenNewChatForShare = (): void => {
+    router.push(`/${navigationConfig.main.chat.index}/${navigationConfig.main.chat.create}`);
+  };
+
+  useQueueSharedImages({ onOpenNewChat: handleOpenNewChatForShare });
+
   useEffect(() => {
     appState$.init();
   }, []);
 
   useEffect(() => {
     if (isUnauthorized && !isOfflineMode) {
-      logout();
+      logout({ shouldKeepSharedImages: true });
     }
   }, [isUnauthorized, isOfflineMode]);
 

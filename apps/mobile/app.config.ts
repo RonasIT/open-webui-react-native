@@ -105,6 +105,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
     plugins: compact([
       'expo-router',
       './plugins/with-font-scale-config-change',
+      './plugins/with-share-intent-once',
       [
         'expo-dev-client',
         {
@@ -135,6 +136,22 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
               'ko',
               'id',
             ],
+          },
+        },
+      ],
+      [
+        'expo-sharing',
+        {
+          ios: {
+            enabled: true,
+            activationRule: {
+              supportsImageWithMaxCount: 10,
+            },
+          },
+          android: {
+            enabled: true,
+            singleShareMimeTypes: ['image/*'],
+            multipleShareMimeTypes: ['image/*'],
           },
         },
       ],

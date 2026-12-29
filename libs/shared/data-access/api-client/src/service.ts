@@ -30,7 +30,7 @@ let sessionCheck: Promise<boolean> | null = null;
 // expired Access pass the session is kept.
 export const checkSession = (service: ApiService): Promise<boolean> => {
   sessionCheck ??= service
-    .get<{ role?: UserRole }>('v1/auths/', { skipToast: true })
+    .get<{ role?: UserRole }>('v1/auths/', { skipToast: true }, { timeout: apiConfig.initRequestTimeout })
     .then(({ role }) => {
       authState$.isCustomHeadersRejected.set(false);
 

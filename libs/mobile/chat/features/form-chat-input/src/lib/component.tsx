@@ -62,7 +62,7 @@ import {
   TerminalButton,
 } from './components';
 import { useTerminalLabels } from './hooks';
-import { insertTextAtSelection, preparePastedImage, TextSelection } from './utils';
+import { copyAndCompressImage, insertTextAtSelection, TextSelection } from './utils';
 
 interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   name: Path<T>;
@@ -79,6 +79,8 @@ interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   pickedModelId?: string;
   onChatCreated?: (id: string) => void;
   isLoading?: boolean;
+  // NOTE: Blocks only the send button: typing and the other buttons stay available.
+  isSubmitLoading?: boolean;
   isSuggestionShown?: boolean;
   isResponseGenerating?: boolean;
   isMessageQueueEnabled?: boolean;
@@ -105,6 +107,7 @@ export function FormChatInput<T extends FieldValues>({
   pickedModelId,
   onChatCreated,
   isLoading,
+  isSubmitLoading,
   isSuggestionShown,
   isResponseGenerating,
   isMessageQueueEnabled,
@@ -317,7 +320,7 @@ export function FormChatInput<T extends FieldValues>({
   const attachPastedImages = withOfflineGuard(async (uris: Array<string>): Promise<void> => {
     for (const uri of uris) {
       try {
-        onImageUploaded(await preparePastedImage(uri));
+        onImageUploaded(await copyAndCompressImage(uri));
       } catch {
         continue;
       }
@@ -405,7 +408,7 @@ export function FormChatInput<T extends FieldValues>({
                 isResponseGenerating={isResponseGenerating}
                 isMessageQueueEnabled={isMessageQueueEnabled}
                 isSubmitInactive={isOfflineMode}
-                isLoading={isLoading || isMicrophonePreparing}>
+                isLoading={isLoading || isSubmitLoading || isMicrophonePreparing}>
                 <View className='flex-row flex-1 justify-between'>
                   <View className='gap-16 flex-row shrink'>
                     <AttachmentsMenuSheet

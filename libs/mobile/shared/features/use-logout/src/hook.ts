@@ -1,4 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
+import {
+  clearIncomingSharedImages,
+  pendingSharedImagesState$,
+} from '@open-webui-react-native/mobile/shared/features/use-attached-files';
 import { authService, resetChatSessionState } from '@open-webui-react-native/shared/data-access/api';
 import { sessionService } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$ } from '@open-webui-react-native/shared/data-access/auth';
@@ -11,12 +15,14 @@ interface LogoutOptions {
   // NOTE: Only a sign-out the person chooses drops the proxy credentials (the Access pass and the custom headers);
   // an expired session keeps them.
   shouldClearProxyCredentials?: boolean;
+  // NOTE: An expired session keeps the photos just shared, so they attach after signing in again.
+  shouldKeepSharedImages?: boolean;
 }
 
 export const useLogout = (): { logout: (options?: LogoutOptions) => Promise<void> } => {
   const queryClient = useQueryClient();
 
-  const logout = async ({ shouldClearProxyCredentials }: LogoutOptions = {}): Promise<void> => {
+  const logout = async ({ shouldClearProxyCredentials, shouldKeepSharedImages }: LogoutOptions = {}): Promise<void> => {
     const token = appStorageService.token.get();
 
     // Not awaited: an unreachable server would block the logout until the system request timeout.
@@ -31,6 +37,12 @@ export const useLogout = (): { logout: (options?: LogoutOptions) => Promise<void
     if (shouldClearProxyCredentials) {
       authState$.clearAccessPass();
       authState$.clearCustomHeaders();
+    }
+
+    // NOTE: Photos shared into this account must not attach under the next person on this device.
+    if (!shouldKeepSharedImages) {
+      pendingSharedImagesState$.set([]);
+      clearIncomingSharedImages();
     }
 
     queryClient.removeQueries();
