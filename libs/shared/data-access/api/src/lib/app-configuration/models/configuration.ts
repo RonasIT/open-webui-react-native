@@ -17,8 +17,9 @@ export class Configuration {
   @Expose()
   public name: string;
 
+  // NOTE: Open WebUI newer than 0.14.3 sends it only to a signed-in person.
   @Expose()
-  public version: string;
+  public version?: string;
 
   @Expose({ name: 'default_locale' })
   public defaultLocale: string;
