@@ -2,13 +2,14 @@ import { useSelector } from '@legendapp/state/react';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { useIsFocused } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 import { copyAndCompressImage } from '@open-webui-react-native/mobile/chat/features/form-chat-input';
 import {
   attachingSharesCountState$,
   clearIncomingSharedImages,
   pendingSharedImagesState$,
 } from '@open-webui-react-native/mobile/shared/features/use-attached-files';
+import { authApi } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { PickedImageData } from '@open-webui-react-native/shared/data-access/common';
 import { showOfflineToast } from '@open-webui-react-native/shared/features/network';
@@ -20,24 +21,23 @@ export function useAttachQueuedImagesToNewChat(handleImageUploaded: (image: Pick
 } {
   const translate = useTranslation('SHARED.USE_ATTACHED_FILES');
   const isFocused = useIsFocused();
+  const { mutateAsync: checkSession } = authApi.useCheckSession();
   const { isConnected } = useNetInfo();
   const pendingSharedImages = useSelector(pendingSharedImagesState$);
   const attachingSharesCount = useSelector(attachingSharesCountState$);
 
-  useEffect(() => {
-    // NOTE: Two new chats can be in the stack: only the visible one takes the photos.
-    // `isConnected` is `null` until the network state is known: wait for it before uploading.
-    if (!isFocused || pendingSharedImages.length === 0 || isConnected === null) {
-      return;
-    }
-
-    const sharedImageUris = pendingSharedImages.flatMap((uri) => (uri ? [uri] : []));
-    pendingSharedImagesState$.set([]);
-
+  const attachSharedImages = useEffectEvent(async (isCancelled: () => boolean): Promise<void> => {
     const showUploadError = (): void => ToastService.showError(translate('TEXT_IMAGE_UPLOAD_FAILED'));
 
-    const attachSharedImages = async (): Promise<void> => {
-      attachingSharesCountState$.set((count) => count + 1);
+    attachingSharesCountState$.set((count) => count + 1);
+
+    // NOTE: New chat opens from the cache before the server has answered. The photos leave the queue only once the
+    // session is confirmed, so an expired one keeps them for the next sign-in.
+    const isSessionActive = appState$.isOfflineMode.get() || (await checkSession());
+
+    if (isSessionActive && !isCancelled()) {
+      const sharedImageUris = pendingSharedImagesState$.get().flatMap((uri) => (uri ? [uri] : []));
+      pendingSharedImagesState$.set([]);
 
       if (appState$.isOfflineMode.get()) {
         showOfflineToast();
@@ -53,16 +53,30 @@ export function useAttachQueuedImagesToNewChat(handleImageUploaded: (image: Pick
           }
         }
       }
+    }
 
-      attachingSharesCountState$.set((count) => count - 1);
+    attachingSharesCountState$.set((count) => count - 1);
 
-      if (attachingSharesCountState$.get() === 0 && pendingSharedImagesState$.get().length === 0) {
-        clearIncomingSharedImages();
-      }
+    if (attachingSharesCountState$.get() === 0 && pendingSharedImagesState$.get().length === 0) {
+      clearIncomingSharedImages();
+    }
+  });
+
+  useEffect(() => {
+    // NOTE: Two new chats can be in the stack: only the visible one takes the photos.
+    // `isConnected` is `null` until the network state is known: wait for it before uploading.
+    if (!isFocused || pendingSharedImages.length === 0 || isConnected === null) {
+      return;
+    }
+
+    // NOTE: Without the cancel, a new chat closed during the session check would still take the photos.
+    let isCancelled = false;
+    void attachSharedImages(() => isCancelled);
+
+    return () => {
+      isCancelled = true;
     };
-
-    void attachSharedImages();
-  }, [pendingSharedImages, handleImageUploaded, isFocused, translate, isConnected]);
+  }, [pendingSharedImages, isFocused, isConnected]);
 
   return { isAttachingSharedImages: attachingSharesCount > 0 };
 }
