@@ -10,7 +10,7 @@ import { ReactElement } from 'react';
 
 export default function SignInScreen(): ReactElement {
   const router = useRouter();
-  const { resetToCreateChatScreen } = useInitialNavigation();
+  const { resetToInitialChatScreen } = useInitialNavigation();
 
   const isOfflineMode = useSelector(appState$.isOfflineMode);
 
@@ -20,7 +20,7 @@ export default function SignInScreen(): ReactElement {
       safeAreaProps={{ edges: [] }}
       screenProps={{ header: <AppHeader title='' onGoBack={router.back} /> }}>
       <NoConnectionBanner isVisible={isOfflineMode} />
-      <SignIn onSuccess={resetToCreateChatScreen} />
+      <SignIn onSuccess={resetToInitialChatScreen} />
     </ScreenWrapper>
   );
 }

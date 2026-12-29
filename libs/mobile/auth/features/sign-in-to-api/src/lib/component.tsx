@@ -44,7 +44,7 @@ interface ServerCheck {
 
 export function SignInToApi(): ReactElement {
   const translate = useTranslation('AUTH.SIGN_IN_TO_API');
-  const { resetToCreateChatScreen } = useInitialNavigation();
+  const { resetToInitialChatScreen } = useInitialNavigation();
   const navigateOnce = useNavigateOnce();
 
   const accessSheetRef = useRef<BottomSheetModal>(null);
@@ -84,7 +84,7 @@ export function SignInToApi(): ReactElement {
       return;
     }
 
-    resetToCreateChatScreen();
+    resetToInitialChatScreen();
     setTimeout(() => ToastService.showSuccess(translate('TEXT_YOU_LOGGED_IN')), 250);
   };
 
