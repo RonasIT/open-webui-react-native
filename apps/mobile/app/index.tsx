@@ -8,7 +8,7 @@ import { ReactElement, useEffect } from 'react';
 
 export default function RootScreen(): ReactElement {
   const router = useRouter();
-  const { resetToCreateChatScreen } = useInitialNavigation();
+  const { resetToInitialChatScreen } = useInitialNavigation();
 
   const isAuthenticated = useSelector(authState$.isAuthenticated);
   const isInitialLoadingFinished = useSelector(appState$.isInitialLoadingFinished);
@@ -21,7 +21,7 @@ export default function RootScreen(): ReactElement {
 
       return;
     }
-    resetToCreateChatScreen();
+    resetToInitialChatScreen();
   }, [isInitialLoadingFinished, isAuthenticated]);
 
   return <AppSplashScreen />;

@@ -28,7 +28,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
   return {
     name: process.env.EXPO_PUBLIC_APP_NAME as string,
     slug: process.env.EXPO_PUBLIC_APP_SLUG as string,
-    scheme: process.env.EXPO_PUBLIC_APP_SCHEME as string,
+    scheme: process.env.EXPO_PUBLIC_APP_SCHEME || 'openmobileui',
     owner: process.env.EXPO_PUBLIC_APP_OWNER as string,
     version: '1.21.2',
     userInterfaceStyle: 'automatic',

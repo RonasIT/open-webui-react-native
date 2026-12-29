@@ -18,7 +18,7 @@ interface UseMfaNavigationUsage {
 
 export function useMfaNavigation(): UseMfaNavigationUsage {
   const router = useRouter();
-  const { resetToCreateChatScreen } = useInitialNavigation();
+  const { resetToInitialChatScreen } = useInitialNavigation();
 
   const openStep: UseMfaNavigationUsage['openStep'] = (challenge, shouldReplace) => {
     mfaState$.set({ challengeToken: challenge.challengeToken });
@@ -40,7 +40,7 @@ export function useMfaNavigation(): UseMfaNavigationUsage {
     await sessionService.signIn(sessionToken);
     //NOTE The main stack is registered only after the auth state re-renders the root layout.
     setTimeout(() => {
-      resetToCreateChatScreen();
+      resetToInitialChatScreen();
       mfaState$.set({});
       ToastService.showSuccess(i18n.t('AUTH.SIGN_IN.TEXT_YOU_LOGGED_IN'));
     }, 100);
