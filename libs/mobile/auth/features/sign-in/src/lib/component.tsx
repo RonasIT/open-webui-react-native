@@ -40,7 +40,9 @@ export function SignIn({ onSuccess }: SignInProps): ReactElement {
   );
 
   const title = signInMode === SignInMode.LDAP ? translate('TEXT_TITLE_LDAP') : translate('TEXT_TITLE_EXTERNAL');
-  const server = config ? `${getHost(serverUrl)} · ${config.name} ${config.version}` : getHost(serverUrl);
+  const server = config
+    ? `${getHost(serverUrl)} · ${[config.name, config.version].filter(Boolean).join(' ')}`
+    : getHost(serverUrl);
   const subtitle =
     accessPassServerUrl === apiUrl ? translate('TEXT_SERVER_VIA_CLOUDFLARE_ACCESS', { server }) : server;
 
