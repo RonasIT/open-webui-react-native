@@ -130,7 +130,8 @@ export function CreateChat({
         name='inputValue'
         onSubmit={onSubmit}
         // NOTE: Offline the socket is down by design: the composer stays editable and FormChatInput blocks sending.
-        isLoading={isCreating || isAttachingSharedImages || (!isSocketConnected && !isOfflineMode)}
+        isLoading={isCreating || (!isSocketConnected && !isOfflineMode)}
+        isSubmitLoading={isAttachingSharedImages}
         isSuggestionShown={true}
         attachedItems={attachedItems}
         onItemAttached={handleItemAttached}

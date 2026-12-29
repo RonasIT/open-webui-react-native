@@ -1,5 +1,6 @@
 import { File, Paths } from 'expo-file-system';
 import { copyAsync } from 'expo-file-system/legacy';
+import { fileSystemService } from '@open-webui-react-native/mobile/shared/data-access/file-system-service';
 import { compressImage } from '@open-webui-react-native/mobile/shared/utils/compressor';
 import { PickedImageData } from '@open-webui-react-native/shared/data-access/common';
 
@@ -27,5 +28,9 @@ export const copyAndCompressImage = async (uri: string): Promise<PickedImageData
     original.type === 'image/gif' ? copyUri : await compressImage(copyUri, ORIGINAL_IMAGE_COMPRESSION);
 
   // NOTE: The OS reports an empty type for an unreadable file.
-  return { uri: preparedUri, mimeType: new File(preparedUri).type || undefined };
+  return {
+    uri: preparedUri,
+    mimeType: new File(preparedUri).type || undefined,
+    base64: await fileSystemService.convertToBase64(preparedUri),
+  };
 };

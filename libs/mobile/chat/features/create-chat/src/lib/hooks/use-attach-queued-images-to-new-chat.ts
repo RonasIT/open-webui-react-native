@@ -34,6 +34,8 @@ export function useAttachQueuedImagesToNewChat(handleImageUploaded: (image: Pick
     const sharedImageUris = pendingSharedImages.flatMap((uri) => (uri ? [uri] : []));
     pendingSharedImagesState$.set([]);
 
+    const showUploadError = (): void => ToastService.showError(translate('TEXT_IMAGE_UPLOAD_FAILED'));
+
     const attachSharedImages = async (): Promise<void> => {
       attachingSharesCountState$.set((count) => count + 1);
 
@@ -42,9 +44,12 @@ export function useAttachQueuedImagesToNewChat(handleImageUploaded: (image: Pick
       } else {
         for (const uri of sharedImageUris) {
           try {
-            await handleImageUploaded(await copyAndCompressImage(uri));
+            const image = await copyAndCompressImage(uri);
+            // NOTE: Not awaited: the composer is locked only until the copies are made, and an uploading photo
+            // blocks sending by itself.
+            handleImageUploaded(image).catch(showUploadError);
           } catch {
-            ToastService.showError(translate('TEXT_IMAGE_UPLOAD_FAILED'));
+            showUploadError();
           }
         }
       }
