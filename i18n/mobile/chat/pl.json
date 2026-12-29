@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Bieżąca maszyna",
         "TEXT_CHANGE_MACHINE": "Zmień maszynę",
         "TEXT_TERMINAL_NOT_SET": "Nie ustawiono",
+        "TEXT_FILES": "Pliki",
         "BUTTON_CLOSE": "Zamknij"
       },
       "TOOLS_SHEET": {

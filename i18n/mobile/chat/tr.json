@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Mevcut makine",
         "TEXT_CHANGE_MACHINE": "Makineyi değiştir",
         "TEXT_TERMINAL_NOT_SET": "Ayarlanmadı",
+        "TEXT_FILES": "Dosyalar",
         "BUTTON_CLOSE": "Kapat"
       },
       "TOOLS_SHEET": {

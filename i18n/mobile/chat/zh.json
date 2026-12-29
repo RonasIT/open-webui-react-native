@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "当前机器",
         "TEXT_CHANGE_MACHINE": "更换机器",
         "TEXT_TERMINAL_NOT_SET": "未设置",
+        "TEXT_FILES": "文件",
         "BUTTON_CLOSE": "关闭"
       },
       "TOOLS_SHEET": {

@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "現在のマシン",
         "TEXT_CHANGE_MACHINE": "マシンを変更",
         "TEXT_TERMINAL_NOT_SET": "未設定",
+        "TEXT_FILES": "ファイル",
         "BUTTON_CLOSE": "閉じる"
       },
       "TOOLS_SHEET": {

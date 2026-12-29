@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Machine actuelle",
         "TEXT_CHANGE_MACHINE": "Changer de machine",
         "TEXT_TERMINAL_NOT_SET": "Non défini",
+        "TEXT_FILES": "Fichiers",
         "BUTTON_CLOSE": "Fermer"
       },
       "TOOLS_SHEET": {

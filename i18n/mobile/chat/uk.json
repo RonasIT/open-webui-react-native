@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Поточна машина",
         "TEXT_CHANGE_MACHINE": "Змінити машину",
         "TEXT_TERMINAL_NOT_SET": "Не задано",
+        "TEXT_FILES": "Файли",
         "BUTTON_CLOSE": "Закрити"
       },
       "TOOLS_SHEET": {
