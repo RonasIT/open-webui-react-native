@@ -1,0 +1,310 @@
+{
+  "CHAT": {
+    "AI_MESSAGE": {
+      "ASK_USER_CARD": {
+        "BUTTON_DENY": "Lewati",
+        "BUTTON_NEXT": "Berikutnya",
+        "BUTTON_SUBMIT": "Kirim",
+        "TEXT_OTHER": "Lainnya",
+        "TEXT_OTHER_PLACEHOLDER": "Ketik jawaban Anda"
+      },
+      "REASONING_CARD": {
+        "TEXT_THINKING": "Sedang berpikir…",
+        "TEXT_THOUGHT": "Berpikir",
+        "TEXT_THOUGHT_FOR_HOURS": {
+          "other": "Berpikir selama {{count}} jam"
+        },
+        "TEXT_THOUGHT_FOR_LESS_THAN_SECOND": "Berpikir kurang dari satu detik",
+        "TEXT_THOUGHT_FOR_MINUTES": {
+          "other": "Berpikir selama {{count}} menit"
+        },
+        "TEXT_THOUGHT_FOR_SECONDS": {
+          "other": "Berpikir selama {{count}} detik"
+        }
+      },
+      "TOOL_APPROVAL_CARD": {
+        "BUTTON_ALLOW": "Izinkan",
+        "BUTTON_DENY": "Tolak",
+        "TEXT_ALLOW_PREFIX": "Izinkan"
+      },
+      "TOOL_CALL_CARD": {
+        "TEXT_EXECUTING_PREFIX": "Menjalankan",
+        "TEXT_FAILED_PREFIX": "Gagal",
+        "TEXT_PREPARING_PREFIX": "Menyiapkan",
+        "TEXT_REJECTED_PREFIX": "Ditolak",
+        "TEXT_SAVE_FAILED": "Gagal menyimpan berkas",
+        "TEXT_VIEW_RESULT_PREFIX": "Lihat hasil dari"
+      },
+      "TOOL_OUTPUT_SHEET": {
+        "TEXT_INPUT": "Masukan",
+        "TEXT_OUTPUT": "Keluaran"
+      }
+    },
+    "AI_MESSAGE_ACTIONS": {
+      "REGENERATE_MESSAGE_ACTION_SHEET": {
+        "TEXT_ADD_DETAILS": "Tambah detail",
+        "TEXT_MORE_CONCISE": "Lebih ringkas",
+        "TEXT_SUGGEST_A_CHANGE": "Sarankan perubahan",
+        "TEXT_TRY_AGAIN": "Coba lagi"
+      },
+      "TEXT_CONTINUE_RESPONSE": "Lanjutkan tanggapan",
+      "TEXT_COPY": "Salin",
+      "TEXT_DELETE": "Hapus",
+      "TEXT_EDIT": "Edit",
+      "TEXT_READ_ALOUD": "Baca dengan keras",
+      "TEXT_REGENERATE": "Buat ulang",
+      "TEXT_STOP_READING_ALOUD": "Berhenti"
+    },
+    "ARCHIVED_CHATS_FILTERS_SHEET": {
+      "USE_SEARCH_FILTERS": {
+        "TEXT_A-Z": "A-Z",
+        "TEXT_MOST_RECENT": "Terbaru",
+        "TEXT_OLDEST": "Terlama",
+        "TEXT_Z-A": "Z-A"
+      }
+    },
+    "ARCHIVED_CHATS_LIST": {
+      "ARCHIVED_CHATS_ACTIONS_SHEET": {
+        "BUTTON_EXPORT_ALL_CHATS": "Ekspor semua obrolan",
+        "BUTTON_RESTORE_ALL_CHATS": "Pulihkan semua obrolan",
+        "TEXT_ARE_YOU_SURE": "Apakah Anda yakin ingin mengeluarkan semua obrolan dari arsip?",
+        "TEXT_UNARCHIVE_CHATS": "Keluarkan semua obrolan dari arsip?"
+      },
+      "CHAT_ITEM": {
+        "TEXT_DELETE": "Hapus",
+        "TEXT_DELETE_CHAT": "Hapus obrolan?",
+        "TEXT_EXPORT": "Ekspor",
+        "TEXT_KEEP": "Pertahankan",
+        "TEXT_RESTORE": "Pulihkan",
+        "TEXT_THIS_WILL_DELETE": "{{name}} akan dihapus"
+      },
+      "TEXT_ARCHIVED_CHATS": "Obrolan yang diarsipkan",
+      "TEXT_NO_CHATS": "Belum ada obrolan yang diarsipkan."
+    },
+    "ATTACHED_CHAT_ITEMS": {
+      "ATTACHED_CONTEXT_ITEM": {
+        "TEXT_CHAT": "Obrolan",
+        "TEXT_COLLECTION": "Koleksi",
+        "TEXT_WEBPAGE": "Halaman web",
+        "TEXT_WEBPAGE_ERROR": "Gagal melampirkan"
+      },
+      "TEXT_ATTACH_FAILED": "Gagal melampirkan",
+      "TEXT_FILE": "Berkas"
+    },
+    "ATTACHED_FILE_ITEM": {
+      "FILE_INFO_MODAL": {
+        "TEXT_EXTRACTED_LINES": {
+          "other": "{{count}} baris diekstrak"
+        },
+        "TEXT_FORMATTING_DISCLAIMER": "Formatnya mungkin berbeda dari sumber aslinya.",
+        "TEXT_NO_PREVIEW_AVAILABLE": "Pratinjau tidak tersedia"
+      }
+    },
+    "ATTACHED_IMAGE_ITEM": {
+      "TEXT_UPLOAD_FAILED": "Unggahan gagal"
+    },
+    "ATTACH_KNOWLEDGE_SHEET": {
+      "TEXT_NO_FILES": "Tidak ada berkas di basis pengetahuan ini.",
+      "TEXT_NO_KNOWLEDGE": "Belum ada pengetahuan.",
+      "TEXT_SEARCH_FILES": "Cari berkas",
+      "TEXT_SEARCH_KNOWLEDGE": "Cari pengetahuan",
+      "TEXT_TITLE": "Pengetahuan"
+    },
+    "CHAT": {
+      "TEXT_INPUT_PLACEHOLDER": "Kirim pesan",
+      "TEXT_MESSAGE_QUEUED": "Pesan masuk antrean",
+      "TEXT_MODEL_NOT_SELECTED": "Model belum dipilih",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Obrolan ini belum tersedia secara luring",
+      "TEXT_READ_ONLY": "Hanya baca"
+    },
+    "CHAT_MENU_LIST": {
+      "PINNED_CHAT_LIST": {
+        "TEXT_PINNED": "Disematkan"
+      },
+      "TEXT_MY_FOLDERS": "Folder saya",
+      "TEXT_NEW_CHAT": "Obrolan baru",
+      "TEXT_SEARCH": "Cari",
+      "TEXT_SHARED_WITH_ME": "Dibagikan kepada saya",
+      "TEXT_THERE_ARE_NO_CHATS": "Belum ada obrolan"
+    },
+    "CHAT_SCREEN": {
+      "TEXT_LOADING": "Memuat...",
+      "TEXT_SELECT_A_MODEL": "Pilih model",
+      "TEXT_TEMPORARY_CHAT": "Obrolan sementara"
+    },
+    "CREATE_CHAT": {
+      "SEARCH_FOLDER_VIEW": {
+        "TEXT_CREATE_NEW_FOLDER": "Buat folder baru",
+        "TEXT_NO_FOLDER": "Tanpa folder",
+        "TEXT_SEARCH_FOLDER": "Cari folder"
+      },
+      "SEARCH_MODEL_VIEW": {
+        "TEXT_SEARCH_MODEL": "Cari model",
+        "TEXT_SELECT_A_MODEL": "Pilih model"
+      },
+      "SUGGESTIONS_LIST": {
+        "TEXT_SUGGESTED": "Disarankan"
+      },
+      "TEXT_MODEL_NOT_SELECTED": "Model belum dipilih",
+      "TEXT_NEW_CHAT": "Obrolan baru",
+      "TEXT_PLACEHOLDER": "Ada yang bisa saya bantu hari ini?",
+      "TEXT_SELECT_A_MODEL": "Pilih model"
+    },
+    "EDIT_MESSAGE_INPUT": {
+      "BUTTON_CANCEL": "Batal",
+      "BUTTON_SAVE": "Simpan",
+      "BUTTON_SAVE_AS_COPY": "Simpan sebagai salinan",
+      "BUTTON_SEND": "Kirim",
+      "TEXT_EDIT_MESSAGE": "Edit pesan"
+    },
+    "ELICITATION_FIELD_ERROR": {
+      "ERROR_ABOVE_MAXIMUM": "Nilai maksimal {{value}}",
+      "ERROR_BELOW_MINIMUM": "Nilai minimal {{value}}",
+      "ERROR_INVALID_DATE": "Masukkan tanggal dalam format YYYY-MM-DD",
+      "ERROR_INVALID_EMAIL": "Masukkan alamat email yang valid",
+      "ERROR_NOT_A_NUMBER": "Masukkan angka",
+      "ERROR_NOT_A_WHOLE_NUMBER": "Masukkan bilangan bulat",
+      "ERROR_REQUIRED": "Kolom ini wajib diisi",
+      "ERROR_TOO_FEW_CHOICES": "Pilih minimal {{count}}",
+      "ERROR_TOO_MANY_CHOICES": "Pilih maksimal {{count}}",
+      "ERROR_TOO_SHORT": {
+        "other": "Minimal {{count}} karakter"
+      }
+    },
+    "ELICITATION_SHEET": {
+      "BUTTON_CANCEL": "Batal",
+      "BUTTON_DECLINE": "Tolak",
+      "BUTTON_SUBMIT": "Kirim",
+      "TEXT_OPEN_LINK": "Buka tautan ini untuk melanjutkan:",
+      "TEXT_REQUIRED": "wajib",
+      "TEXT_TITLE": "Masukan diperlukan",
+      "TEXT_UNSUPPORTED_INPUT_FORMAT": "Format input tidak didukung"
+    },
+    "FEEDBACK_ALERT": {
+      "BUTTON_MAYBE_LATER": "Mungkin nanti",
+      "BUTTON_RATE_APP": "Beri nilai aplikasi",
+      "BUTTON_SUPPORT_US": "Dukung kami",
+      "TEXT_MESSAGE": "Suka Open MobileUI? Beri kami masukan atau dukung kami dengan donasi.",
+      "TEXT_TITLE": "Masukan Anda penting"
+    },
+    "FORM_CHAT_INPUT": {
+      "ATTACHMENTS_ACTIONS_POPUP": {
+        "TEXT_ATTACH_KNOWLEDGE": "Lampirkan pengetahuan",
+        "TEXT_ATTACH_WEBPAGE": "Lampirkan halaman web",
+        "TEXT_CAPTURE": "Ambil foto",
+        "TEXT_CHOOSE_FROM_GALLERY": "Pilih dari galeri",
+        "TEXT_REFERENCE_CHATS": "Obrolan referensi",
+        "TEXT_UPLOAD_FILES": "Unggah berkas",
+        "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Anda tidak dapat mengunggah berkas kosong."
+      },
+      "ATTACH_WEBPAGE_SHEET": {
+        "TEXT_INVALID_URL": "Masukkan URL yang valid, misalnya https://example.com",
+        "TEXT_TITLE": "Lampirkan halaman web",
+        "TEXT_WEBPAGE_URLS": "URL halaman web"
+      },
+      "CHAT_SETTINGS_SHEET": {
+        "BUTTON_CLOSE": "Tutup",
+        "TEXT_CHANGE_MACHINE": "Ganti mesin",
+        "TEXT_CHANGE_TERMINAL": "Ganti terminal",
+        "TEXT_CURRENT_MACHINE": "Mesin saat ini",
+        "TEXT_CURRENT_TERMINAL": "Terminal saat ini",
+        "TEXT_FULL_ACCESS_FOR_TOOLS": "Akses penuh untuk alat",
+        "TEXT_MODEL_CONTROLS": "Kontrol model",
+        "TEXT_SYSTEM_PROMPT": "Prompt sistem",
+        "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Belum diatur",
+        "TEXT_TERMINAL_NOT_SET": "Belum diatur",
+        "TEXT_TOOLS": "Alat"
+      },
+      "SYSTEM_PROMPT_SHEET": {
+        "TEXT_PLACEHOLDER": "Masukkan prompt sistem untuk obrolan ini",
+        "TEXT_TITLE": "Prompt sistem"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_MACHINES": "Mesin",
+        "TEXT_NOTHING_FOUND": "Tidak ada hasil",
+        "TEXT_SEARCH_MACHINES": "Cari mesin",
+        "TEXT_SEARCH_TERMINALS": "Cari terminal",
+        "TEXT_TERMINALS": "Terminal",
+        "TEXT_TITLE_MACHINE": "Pilih mesin",
+        "TEXT_TITLE_TERMINAL": "Pilih terminal",
+        "TEXT_YOUR_DEVICES": "Perangkat Anda"
+      },
+      "TEXT_MACHINE": "Mesin",
+      "TEXT_MODEL_NOT_SELECTED": "Model belum dipilih",
+      "TEXT_TERMINAL": "Terminal",
+      "TOOLS_SHEET": {
+        "TEXT_NOTHING_FOUND": "Tidak ada hasil",
+        "TEXT_NO_TOOLS_AVAILABLE": "Tidak ada alat yang tersedia",
+        "TEXT_SEARCH_TOOLS": "Cari alat",
+        "TEXT_SIGN_IN_REQUIRED": "{{name}} — masuk melalui web",
+        "TEXT_TITLE": "Alat"
+      }
+    },
+    "MESSAGE_FOLLOW_UPS": {
+      "TEXT_FOLLOW_UP": "Tindak lanjut"
+    },
+    "MODEL_CONTROLS_SHEET": {
+      "MODEL_CONTROL_MENU_SHEET": {
+        "TEXT_DEFAULT": "Bawaan",
+        "TEXT_DEFAULT_WITH_OPTION": "Bawaan · {{option}}"
+      },
+      "MODEL_CONTROL_ROW": {
+        "TEXT_DEFAULT": "Bawaan",
+        "TEXT_RESET_TO_DEFAULT": "Kembalikan ke bawaan",
+        "TEXT_RESET_TO_DEFAULT_WITH_OPTION": "Kembalikan ke bawaan ({{option}})"
+      },
+      "TEXT_SAVE_FAILED": "Gagal menyimpan kontrol model. Coba lagi.",
+      "TEXT_TITLE": "Kontrol model"
+    },
+    "REFERENCE_CHATS_SHEET": {
+      "TEXT_NO_CHATS": "Obrolan tidak ditemukan",
+      "TEXT_SEARCH_CHATS": "Cari obrolan",
+      "TEXT_TITLE": "Obrolan"
+    },
+    "SEARCH_CHATS_LIST": {
+      "TEXT_THERE_ARE_NO_CHATS": "Belum ada obrolan"
+    },
+    "SHARE_CHAT_MODAL": {
+      "BUTTON_COPY_LINK": "Salin tautan",
+      "BUTTON_UPDATE_AND_COPY_LINK": "Perbarui dan salin tautan",
+      "TEXT_BEFORE_LINK": "sebelumnya",
+      "TEXT_DELETE_LINK": "menghapus tautan ini",
+      "TEXT_DESCRIPTION_NOT_SHARED": "Pesan yang Anda kirim setelah membuat tautan tidak akan dibagikan. Siapa pun yang memiliki URL dapat melihat obrolan yang dibagikan.",
+      "TEXT_DESCRIPTION_SHARED_1": "Anda sudah membagikan obrolan ini",
+      "TEXT_DESCRIPTION_SHARED_2": "Ketuk di sini untuk",
+      "TEXT_DESCRIPTION_SHARED_3": "dan membuat tautan berbagi baru.",
+      "TEXT_LINK_COPIED": "Tautan disalin ke papan klip",
+      "TEXT_SHARE_CHAT": "Bagikan obrolan"
+    },
+    "SOURCE_CITATION_MODAL": {
+      "TEXT_CITATION": "Kutipan",
+      "TEXT_CONTENT": "Konten",
+      "TEXT_NO_PREVIEW_AVAILABLE": "Pratinjau tidak tersedia",
+      "TEXT_RELEVANCE": "Relevansi",
+      "TEXT_SOURCE": "Sumber"
+    },
+    "SUGGEST_CHANGE_INPUT": {
+      "BUTTON_CANCEL": "Batal",
+      "TEXT_SUGGEST_A_CHANGE": "Sarankan perubahan"
+    },
+    "USER_MESSAGE_ACTIONS": {
+      "TEXT_COPY": "Salin",
+      "TEXT_DELETE": "Hapus",
+      "TEXT_EDIT": "Edit"
+    },
+    "USE_DELETE_MESSAGE": {
+      "BUTTON_DELETE": "Hapus",
+      "TEXT_CANNOT_BE_UNDONE": "Tindakan ini tidak dapat dibatalkan. Apakah Anda ingin melanjutkan?",
+      "TEXT_DELETE_MESSAGE": "Hapus pesan?"
+    },
+    "VOICE_MODE_MODAL": {
+      "IMAGE_SOURCE_SHEET": {
+        "TEXT_CHOOSE_FROM_GALLERY": "Pilih dari galeri",
+        "TEXT_TAKE_PHOTO": "Ambil foto"
+      },
+      "TEXT_LISTENING": "Mendengarkan...",
+      "TEXT_TAP_TO_INTERRUPT": "Ketuk untuk menyela",
+      "TEXT_THINKING": "Berpikir..."
+    }
+  }
+}

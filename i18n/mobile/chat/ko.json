@@ -1,0 +1,310 @@
+{
+  "CHAT": {
+    "AI_MESSAGE": {
+      "ASK_USER_CARD": {
+        "BUTTON_DENY": "건너뛰기",
+        "BUTTON_NEXT": "다음",
+        "BUTTON_SUBMIT": "보내기",
+        "TEXT_OTHER": "기타",
+        "TEXT_OTHER_PLACEHOLDER": "답변 입력"
+      },
+      "REASONING_CARD": {
+        "TEXT_THINKING": "생각 중…",
+        "TEXT_THOUGHT": "생각",
+        "TEXT_THOUGHT_FOR_HOURS": {
+          "other": "{{count}}시간 동안 생각함"
+        },
+        "TEXT_THOUGHT_FOR_LESS_THAN_SECOND": "1초 미만 동안 생각함",
+        "TEXT_THOUGHT_FOR_MINUTES": {
+          "other": "{{count}}분 동안 생각함"
+        },
+        "TEXT_THOUGHT_FOR_SECONDS": {
+          "other": "{{count}}초 동안 생각함"
+        }
+      },
+      "TOOL_APPROVAL_CARD": {
+        "BUTTON_ALLOW": "허용",
+        "BUTTON_DENY": "거부",
+        "TEXT_ALLOW_PREFIX": "실행 허용 대상:"
+      },
+      "TOOL_CALL_CARD": {
+        "TEXT_EXECUTING_PREFIX": "실행 중",
+        "TEXT_FAILED_PREFIX": "실행 실패",
+        "TEXT_PREPARING_PREFIX": "준비 중",
+        "TEXT_REJECTED_PREFIX": "실행 거부됨",
+        "TEXT_SAVE_FAILED": "파일을 저장하지 못했습니다",
+        "TEXT_VIEW_RESULT_PREFIX": "결과 보기"
+      },
+      "TOOL_OUTPUT_SHEET": {
+        "TEXT_INPUT": "입력",
+        "TEXT_OUTPUT": "출력"
+      }
+    },
+    "AI_MESSAGE_ACTIONS": {
+      "REGENERATE_MESSAGE_ACTION_SHEET": {
+        "TEXT_ADD_DETAILS": "세부 정보 추가",
+        "TEXT_MORE_CONCISE": "더 간결하게",
+        "TEXT_SUGGEST_A_CHANGE": "변경 제안",
+        "TEXT_TRY_AGAIN": "다시 시도하기"
+      },
+      "TEXT_CONTINUE_RESPONSE": "응답 이어 받기",
+      "TEXT_COPY": "복사",
+      "TEXT_DELETE": "삭제",
+      "TEXT_EDIT": "편집",
+      "TEXT_READ_ALOUD": "읽어주기",
+      "TEXT_REGENERATE": "재생성",
+      "TEXT_STOP_READING_ALOUD": "정지"
+    },
+    "ARCHIVED_CHATS_FILTERS_SHEET": {
+      "USE_SEARCH_FILTERS": {
+        "TEXT_A-Z": "제목 오름차순",
+        "TEXT_MOST_RECENT": "최신순",
+        "TEXT_OLDEST": "오래된 순",
+        "TEXT_Z-A": "제목 내림차순"
+      }
+    },
+    "ARCHIVED_CHATS_LIST": {
+      "ARCHIVED_CHATS_ACTIONS_SHEET": {
+        "BUTTON_EXPORT_ALL_CHATS": "모든 채팅 내보내기",
+        "BUTTON_RESTORE_ALL_CHATS": "모든 채팅 복원",
+        "TEXT_ARE_YOU_SURE": "정말 보관된 모든 채팅을 보관 해제하시겠습니까?",
+        "TEXT_UNARCHIVE_CHATS": "모든 채팅을 보관 해제하시겠습니까?"
+      },
+      "CHAT_ITEM": {
+        "TEXT_DELETE": "삭제",
+        "TEXT_DELETE_CHAT": "채팅을 삭제하시겠습니까?",
+        "TEXT_EXPORT": "내보내기",
+        "TEXT_KEEP": "유지",
+        "TEXT_RESTORE": "복원",
+        "TEXT_THIS_WILL_DELETE": "‘{{name}}’ 채팅이 삭제됩니다"
+      },
+      "TEXT_ARCHIVED_CHATS": "보관된 채팅",
+      "TEXT_NO_CHATS": "보관된 채팅이 없습니다."
+    },
+    "ATTACHED_CHAT_ITEMS": {
+      "ATTACHED_CONTEXT_ITEM": {
+        "TEXT_CHAT": "채팅",
+        "TEXT_COLLECTION": "컬렉션",
+        "TEXT_WEBPAGE": "웹페이지",
+        "TEXT_WEBPAGE_ERROR": "첨부 실패"
+      },
+      "TEXT_ATTACH_FAILED": "첨부 실패",
+      "TEXT_FILE": "파일"
+    },
+    "ATTACHED_FILE_ITEM": {
+      "FILE_INFO_MODAL": {
+        "TEXT_EXTRACTED_LINES": {
+          "other": "{{count}}줄 추출됨"
+        },
+        "TEXT_FORMATTING_DISCLAIMER": "원본과 서식이 다를 수 있습니다.",
+        "TEXT_NO_PREVIEW_AVAILABLE": "미리보기를 사용할 수 없습니다"
+      }
+    },
+    "ATTACHED_IMAGE_ITEM": {
+      "TEXT_UPLOAD_FAILED": "업로드 실패"
+    },
+    "ATTACH_KNOWLEDGE_SHEET": {
+      "TEXT_NO_FILES": "이 지식 기반에 파일이 없습니다.",
+      "TEXT_NO_KNOWLEDGE": "지식 기반이 없습니다.",
+      "TEXT_SEARCH_FILES": "파일 검색",
+      "TEXT_SEARCH_KNOWLEDGE": "지식 기반 검색",
+      "TEXT_TITLE": "지식 기반"
+    },
+    "CHAT": {
+      "TEXT_INPUT_PLACEHOLDER": "메시지 보내기",
+      "TEXT_MESSAGE_QUEUED": "메시지가 큐에 추가되었습니다",
+      "TEXT_MODEL_NOT_SELECTED": "모델이 선택되지 않았습니다.",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "아직 오프라인에서 이 채팅을 볼 수 없습니다",
+      "TEXT_READ_ONLY": "읽기 전용"
+    },
+    "CHAT_MENU_LIST": {
+      "PINNED_CHAT_LIST": {
+        "TEXT_PINNED": "고정됨"
+      },
+      "TEXT_MY_FOLDERS": "내 폴더",
+      "TEXT_NEW_CHAT": "새 채팅",
+      "TEXT_SEARCH": "검색",
+      "TEXT_SHARED_WITH_ME": "나와 공유된 항목",
+      "TEXT_THERE_ARE_NO_CHATS": "채팅이 없습니다"
+    },
+    "CHAT_SCREEN": {
+      "TEXT_LOADING": "로딩 중...",
+      "TEXT_SELECT_A_MODEL": "모델 선택",
+      "TEXT_TEMPORARY_CHAT": "임시 채팅"
+    },
+    "CREATE_CHAT": {
+      "SEARCH_FOLDER_VIEW": {
+        "TEXT_CREATE_NEW_FOLDER": "새 폴더 만들기",
+        "TEXT_NO_FOLDER": "폴더 없음",
+        "TEXT_SEARCH_FOLDER": "폴더 검색"
+      },
+      "SEARCH_MODEL_VIEW": {
+        "TEXT_SEARCH_MODEL": "모델 검색",
+        "TEXT_SELECT_A_MODEL": "모델 선택"
+      },
+      "SUGGESTIONS_LIST": {
+        "TEXT_SUGGESTED": "제안"
+      },
+      "TEXT_MODEL_NOT_SELECTED": "모델이 선택되지 않았습니다.",
+      "TEXT_NEW_CHAT": "새 채팅",
+      "TEXT_PLACEHOLDER": "무엇을 도와드릴까요?",
+      "TEXT_SELECT_A_MODEL": "모델 선택"
+    },
+    "EDIT_MESSAGE_INPUT": {
+      "BUTTON_CANCEL": "취소",
+      "BUTTON_SAVE": "저장",
+      "BUTTON_SAVE_AS_COPY": "사본으로 저장",
+      "BUTTON_SEND": "보내기",
+      "TEXT_EDIT_MESSAGE": "메시지 편집"
+    },
+    "ELICITATION_FIELD_ERROR": {
+      "ERROR_ABOVE_MAXIMUM": "{{value}} 이하여야 합니다",
+      "ERROR_BELOW_MINIMUM": "{{value}} 이상이어야 합니다",
+      "ERROR_INVALID_DATE": "날짜를 YYYY-MM-DD 형식으로 입력해 주세요",
+      "ERROR_INVALID_EMAIL": "올바른 이메일 주소를 입력해 주세요",
+      "ERROR_NOT_A_NUMBER": "숫자를 입력해 주세요",
+      "ERROR_NOT_A_WHOLE_NUMBER": "정수를 입력해 주세요",
+      "ERROR_REQUIRED": "필수 입력 항목입니다",
+      "ERROR_TOO_FEW_CHOICES": "최소 {{count}}개를 선택해 주세요",
+      "ERROR_TOO_MANY_CHOICES": "최대 {{count}}개까지 선택할 수 있습니다",
+      "ERROR_TOO_SHORT": {
+        "other": "{{count}}자 이상 입력해 주세요"
+      }
+    },
+    "ELICITATION_SHEET": {
+      "BUTTON_CANCEL": "취소",
+      "BUTTON_DECLINE": "거절",
+      "BUTTON_SUBMIT": "제출",
+      "TEXT_OPEN_LINK": "계속하려면 이 링크를 여세요.",
+      "TEXT_REQUIRED": "필수",
+      "TEXT_TITLE": "입력 요청",
+      "TEXT_UNSUPPORTED_INPUT_FORMAT": "지원하지 않는 입력 형식"
+    },
+    "FEEDBACK_ALERT": {
+      "BUTTON_MAYBE_LATER": "나중에",
+      "BUTTON_RATE_APP": "앱 평가",
+      "BUTTON_SUPPORT_US": "후원하기",
+      "TEXT_MESSAGE": "Open MobileUI가 마음에 드시나요? 의견을 남기거나 프로젝트를 후원해 주세요.",
+      "TEXT_TITLE": "여러분의 의견이 중요합니다"
+    },
+    "FORM_CHAT_INPUT": {
+      "ATTACHMENTS_ACTIONS_POPUP": {
+        "TEXT_ATTACH_KNOWLEDGE": "지식 기반 첨부",
+        "TEXT_ATTACH_WEBPAGE": "웹페이지 첨부",
+        "TEXT_CAPTURE": "캡처",
+        "TEXT_CHOOSE_FROM_GALLERY": "갤러리에서 선택",
+        "TEXT_REFERENCE_CHATS": "채팅 참조",
+        "TEXT_UPLOAD_FILES": "파일 업로드",
+        "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "빈 파일은 업로드할 수 없습니다."
+      },
+      "ATTACH_WEBPAGE_SHEET": {
+        "TEXT_INVALID_URL": "올바른 URL을 입력해 주세요. 예를 들어 https://example.com 형식입니다.",
+        "TEXT_TITLE": "웹페이지 첨부",
+        "TEXT_WEBPAGE_URLS": "웹페이지 URL"
+      },
+      "CHAT_SETTINGS_SHEET": {
+        "BUTTON_CLOSE": "닫기",
+        "TEXT_CHANGE_MACHINE": "컴퓨터 변경",
+        "TEXT_CHANGE_TERMINAL": "터미널 변경",
+        "TEXT_CURRENT_MACHINE": "현재 컴퓨터",
+        "TEXT_CURRENT_TERMINAL": "현재 터미널",
+        "TEXT_FULL_ACCESS_FOR_TOOLS": "도구에 전체 접근 권한 부여",
+        "TEXT_MODEL_CONTROLS": "모델 제어",
+        "TEXT_SYSTEM_PROMPT": "시스템 프롬프트",
+        "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "설정 안 함",
+        "TEXT_TERMINAL_NOT_SET": "설정 안 함",
+        "TEXT_TOOLS": "도구"
+      },
+      "SYSTEM_PROMPT_SHEET": {
+        "TEXT_PLACEHOLDER": "이 채팅에 사용할 시스템 프롬프트를 입력하세요",
+        "TEXT_TITLE": "시스템 프롬프트"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_MACHINES": "컴퓨터",
+        "TEXT_NOTHING_FOUND": "검색 결과가 없습니다",
+        "TEXT_SEARCH_MACHINES": "컴퓨터 검색",
+        "TEXT_SEARCH_TERMINALS": "터미널 검색",
+        "TEXT_TERMINALS": "터미널",
+        "TEXT_TITLE_MACHINE": "컴퓨터 선택",
+        "TEXT_TITLE_TERMINAL": "터미널 선택",
+        "TEXT_YOUR_DEVICES": "내 기기"
+      },
+      "TEXT_MACHINE": "컴퓨터",
+      "TEXT_MODEL_NOT_SELECTED": "모델이 선택되지 않았습니다.",
+      "TEXT_TERMINAL": "터미널",
+      "TOOLS_SHEET": {
+        "TEXT_NOTHING_FOUND": "검색 결과가 없습니다",
+        "TEXT_NO_TOOLS_AVAILABLE": "사용 가능한 도구가 없습니다",
+        "TEXT_SEARCH_TOOLS": "도구 검색",
+        "TEXT_SIGN_IN_REQUIRED": "{{name}} — 웹에서 로그인하세요",
+        "TEXT_TITLE": "도구"
+      }
+    },
+    "MESSAGE_FOLLOW_UPS": {
+      "TEXT_FOLLOW_UP": "후속 질문"
+    },
+    "MODEL_CONTROLS_SHEET": {
+      "MODEL_CONTROL_MENU_SHEET": {
+        "TEXT_DEFAULT": "기본값",
+        "TEXT_DEFAULT_WITH_OPTION": "기본값 · {{option}}"
+      },
+      "MODEL_CONTROL_ROW": {
+        "TEXT_DEFAULT": "기본값",
+        "TEXT_RESET_TO_DEFAULT": "기본값으로 재설정",
+        "TEXT_RESET_TO_DEFAULT_WITH_OPTION": "기본값으로 재설정 ({{option}})"
+      },
+      "TEXT_SAVE_FAILED": "모델 제어 설정을 저장하지 못했습니다. 다시 시도해 주세요.",
+      "TEXT_TITLE": "모델 제어"
+    },
+    "REFERENCE_CHATS_SHEET": {
+      "TEXT_NO_CHATS": "채팅을 찾을 수 없습니다",
+      "TEXT_SEARCH_CHATS": "채팅 검색",
+      "TEXT_TITLE": "채팅"
+    },
+    "SEARCH_CHATS_LIST": {
+      "TEXT_THERE_ARE_NO_CHATS": "채팅이 없습니다"
+    },
+    "SHARE_CHAT_MODAL": {
+      "BUTTON_COPY_LINK": "링크 복사",
+      "BUTTON_UPDATE_AND_COPY_LINK": "링크 업데이트 및 복사",
+      "TEXT_BEFORE_LINK": "기존 링크 복사",
+      "TEXT_DELETE_LINK": "기존 링크를 삭제한 후",
+      "TEXT_DESCRIPTION_NOT_SHARED": "링크를 만든 후에 보내는 메시지는 공유되지 않습니다. URL을 아는 사용자는 공유된 채팅을 볼 수 있습니다.",
+      "TEXT_DESCRIPTION_SHARED_1": "이 채팅은 이미 공유되었습니다.",
+      "TEXT_DESCRIPTION_SHARED_2": "채팅을 다시 공유하려면",
+      "TEXT_DESCRIPTION_SHARED_3": "새 링크를 만드세요.",
+      "TEXT_LINK_COPIED": "링크가 클립보드에 복사되었습니다",
+      "TEXT_SHARE_CHAT": "채팅 공유"
+    },
+    "SOURCE_CITATION_MODAL": {
+      "TEXT_CITATION": "인용",
+      "TEXT_CONTENT": "내용",
+      "TEXT_NO_PREVIEW_AVAILABLE": "미리보기를 사용할 수 없습니다",
+      "TEXT_RELEVANCE": "관련도",
+      "TEXT_SOURCE": "출처"
+    },
+    "SUGGEST_CHANGE_INPUT": {
+      "BUTTON_CANCEL": "취소",
+      "TEXT_SUGGEST_A_CHANGE": "변경 제안"
+    },
+    "USER_MESSAGE_ACTIONS": {
+      "TEXT_COPY": "복사",
+      "TEXT_DELETE": "삭제",
+      "TEXT_EDIT": "편집"
+    },
+    "USE_DELETE_MESSAGE": {
+      "BUTTON_DELETE": "삭제",
+      "TEXT_CANNOT_BE_UNDONE": "이 작업은 되돌릴 수 없습니다. 계속하시겠습니까?",
+      "TEXT_DELETE_MESSAGE": "메시지를 삭제하시겠습니까?"
+    },
+    "VOICE_MODE_MODAL": {
+      "IMAGE_SOURCE_SHEET": {
+        "TEXT_CHOOSE_FROM_GALLERY": "갤러리에서 선택",
+        "TEXT_TAKE_PHOTO": "사진 촬영"
+      },
+      "TEXT_LISTENING": "듣는 중...",
+      "TEXT_TAP_TO_INTERRUPT": "탭하여 중단",
+      "TEXT_THINKING": "생각 중..."
+    }
+  }
+}

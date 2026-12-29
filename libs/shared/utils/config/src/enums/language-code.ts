@@ -15,4 +15,6 @@ export enum LanguageCode {
   POLISH = 'pl',
   UKRAINIAN = 'uk',
   DUTCH = 'nl',
+  KOREAN = 'ko',
+  INDONESIAN = 'id',
 }

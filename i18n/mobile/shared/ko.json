@@ -1,0 +1,137 @@
+{
+  "SHARED": {
+    "ACTION_BUTTONS_MODAL": {
+      "BUTTON_CANCEL": "취소",
+      "BUTTON_CONFIRM": "확인",
+      "TEXT_TITLE_CAN_NOT_BE_EMPTY": "제목을 입력해 주세요"
+    },
+    "API_ERRORS": {
+      "TEXT_FORBIDDEN_ERROR": "이 작업을 수행할 권한이 없습니다",
+      "TEXT_INTERNAL_SERVER_ERROR": "데이터를 불러오지 못했습니다",
+      "TEXT_NOT_FOUND_ERROR": "데이터를 찾을 수 없습니다",
+      "TEXT_PROXY_REJECTION": "서버 앞단의 프록시가 이 기기의 접근을 차단했습니다. 네트워크나 VPN을 확인하거나 서버 관리자에게 문의해 주세요",
+      "TEXT_SERVER_CONNECTION_FAILED": "서버 연결 실패",
+      "TEXT_SOMETHING_WENT_WRONG": "문제가 발생했습니다",
+      "TEXT_YOUR_SESSION_HAS_EXPIRED": "세션이 만료되었습니다. 다시 로그인해 주세요"
+    },
+    "CHAT_ACTIONS_MENU_SHEET": {
+      "DOWNLOAD_CHAT_OPTIONS_SHEET": {
+        "TEXT_EXPORT_CHAT_JSON": "채팅 내보내기 (.json)",
+        "TEXT_PLAIN_TEXT": "일반 텍스트(.txt)"
+      },
+      "MOVE_CHAT_TO_FOLDER_MODAL": {
+        "TEXT_CREATE_NEW_FOLDER": "폴더 생성",
+        "TEXT_NO_FOLDER": "폴더 없음",
+        "TEXT_SEARCH_FOLDER": "폴더 검색"
+      },
+      "TEXT_ARCHIVE": "보관",
+      "TEXT_CHAT_MOVED": "채팅을 이동했습니다",
+      "TEXT_CLONE": "복제",
+      "TEXT_CLONE_OF": "{{title}}의 복제본",
+      "TEXT_DELETE": "삭제",
+      "TEXT_DELETE_CHAT": "채팅을 삭제하시겠습니까?",
+      "TEXT_DOWNLOAD": "다운로드",
+      "TEXT_KEEP": "유지",
+      "TEXT_MOVE_TO_FOLDER": "폴더로 이동",
+      "TEXT_PIN": "고정",
+      "TEXT_RENAME": "이름 변경",
+      "TEXT_RENAME_CHAT": "채팅 이름 변경",
+      "TEXT_RESTORE": "복원",
+      "TEXT_SHARE": "공유",
+      "TEXT_THIS_WILL_DELETE": "‘{{name}}’ 채팅이 삭제됩니다",
+      "TEXT_UNPIN": "고정 해제"
+    },
+    "CODE_BLOCK": {
+      "TEXT_COPIED_TO_CLIPBOARD": "클립보드에 복사되었습니다",
+      "TEXT_COPY": "복사"
+    },
+    "COMMON": {
+      "ACTIONS_BOTTOM_SHEET": {
+        "BUTTON_CANCEL": "취소"
+      },
+      "BUTTON_CANCEL": "취소",
+      "BUTTON_CONFIRM": "확인",
+      "BUTTON_OK": "확인",
+      "BUTTON_OPEN_SETTINGS": "설정 열기",
+      "TEXT_COPIED_TO_CLIPBOARD": "클립보드에 복사되었습니다",
+      "TEXT_DISABLED_IN_OFFLINE_MODE": "오프라인에서는 사용할 수 없습니다",
+      "TEXT_FEATURE_NOT_IMPLEMENTED_YET": "아직 구현되지 않은 기능입니다.",
+      "TEXT_NEW_CHAT": "새 채팅",
+      "TEXT_SETTINGS": "설정",
+      "TEXT_UNABLE_TO_OPEN_LINK": "링크를 열 수 없습니다",
+      "TEXT_UNABLE_TO_OPEN_SETTINGS": "설정을 열 수 없습니다"
+    },
+    "DATES": {
+      "TEXT_AT_TIME": "{{time}}",
+      "TEXT_LAST_DAYS": "지난 {{days}}일",
+      "TEXT_TODAY": "오늘",
+      "TEXT_TODAY_TIME": "오늘 {{time}}",
+      "TEXT_YESTERDAY": "어제",
+      "TEXT_YESTERDAY_TIME": "어제 {{time}}"
+    },
+    "FILE_SYSTEM_SERVICE": {
+      "TEXT_SHARE": "{{fileName}} 공유",
+      "TEXT_SHARING_IS_NOT_AVAILABLE": "이 기기에서는 공유할 수 없습니다"
+    },
+    "IMAGE_PICKER_SERVICE": {
+      "TEXT_ACCESS_DENIED": "접근이 거부되었습니다"
+    },
+    "MARKDOWN_VIEW": {
+      "DIAGRAM_BLOCK": {
+        "BUTTON_CODE": "코드",
+        "BUTTON_DIAGRAM": "다이어그램",
+        "TEXT_OPEN_FULLSCREEN": "전체 화면으로 다이어그램 보기",
+        "TEXT_SHOW_CODE": "코드 보기",
+        "TEXT_SHOW_DIAGRAM": "다이어그램 보기"
+      }
+    },
+    "MEDIA_LIBRARY_SERVICE": {
+      "TEXT_ERROR_DURING_SAVING": "이미지를 저장하는 중에 오류가 발생했습니다",
+      "TEXT_SETTINGS": "설정",
+      "TEXT_SETTINGS_MESSAGE": "이미지를 저장하려면 설정 > Open MobileUI > 사진 > 사진 추가만 허용에서 앱이 사진을 추가할 수 있도록 허용해 주세요.",
+      "TEXT_SUCCESSFULLY_SAVED": "이미지가 저장되었습니다"
+    },
+    "MODEL_CONTROLS": {
+      "TEXT_CONTROLS_SEPARATOR": ", ",
+      "TEXT_CONTROL_NAME": "“{{control}}”",
+      "TEXT_STALE_CHOICE": {
+        "other": "{{controls}}에서 선택한 옵션을 더 이상 사용할 수 없어 기본 옵션이 적용됩니다"
+      }
+    },
+    "NO_CONNECTION_BANNER": {
+      "TEXT_YOU_ARE_OFFLINE": "오프라인 상태입니다!"
+    },
+    "PRESSABLE_SEARCH_INPUT": {
+      "TEXT_SEARCH_CHATS": "채팅 검색"
+    },
+    "SEARCH_INPUT": {
+      "BUTTON_CANCEL": "취소",
+      "TEXT_SEARCH_CHATS": "채팅 검색"
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "답변을 소리 내어 읽을 수 없습니다"
+    },
+    "USE_ATTACHED_FILES": {
+      "TEXT_IMAGE_UPLOAD_FAILED": "사진을 업로드하지 못했습니다. 네트워크 연결을 확인한 후 다시 시도해 주세요"
+    },
+    "USE_AUDIO_RECORDER": {
+      "TEXT_APP_NEEDS_ACCESS": "앱에서 기기의 마이크에 접근할 수 있도록 허용해 주세요",
+      "TEXT_NO_ACCESS": "접근 권한 없음"
+    },
+    "VALIDATION": {
+      "TEXT_INVALID_EMAIL": "올바른 이메일 주소를 입력해 주세요",
+      "TEXT_INVALID_URL": "올바른 서버 URL을 입력해 주세요. 예를 들어 https://your.domain 또는 http://192.168.1.10:3000 형식입니다.",
+      "TEXT_PASSWORDS_DO_NOT_MATCH": "비밀번호가 일치하지 않습니다",
+      "TEXT_PASSWORD_TOO_SHORT": "비밀번호는 8자 이상이어야 합니다",
+      "TEXT_REQUIRED_CONFIRM_PASSWORD": "새 비밀번호를 다시 입력해 주세요",
+      "TEXT_REQUIRED_CURRENT_PASSWORD": "현재 비밀번호를 입력해 주세요",
+      "TEXT_REQUIRED_EMAIL": "이메일 주소를 입력해 주세요",
+      "TEXT_REQUIRED_FOLDER_NAME": "폴더 이름을 입력해 주세요",
+      "TEXT_REQUIRED_MESSAGE": "메시지를 입력해 주세요",
+      "TEXT_REQUIRED_NEW_PASSWORD": "새 비밀번호를 입력해 주세요",
+      "TEXT_REQUIRED_PASSWORD": "비밀번호를 입력해 주세요",
+      "TEXT_REQUIRED_PROFILE_NAME": "프로필 이름을 입력해 주세요",
+      "TEXT_REQUIRED_USERNAME": "사용자 이름을 입력해 주세요"
+    }
+  }
+}

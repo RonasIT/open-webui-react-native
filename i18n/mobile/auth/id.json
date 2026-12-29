@@ -1,0 +1,158 @@
+{
+  "AUTH": {
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "BUTTON_SIGN_IN": "Masuk",
+      "BUTTON_SIGN_OUT": "Keluar",
+      "TEXT_DESCRIPTION": "Masuk kembali ke Cloudflare Access untuk melanjutkan. Anda tetap masuk ke Open WebUI.",
+      "TEXT_TITLE": "Sesi Cloudflare Access telah berakhir"
+    },
+    "CUSTOM_HEADERS": {
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Tambahkan header untuk Cloudflare Access:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_DELETE": "Hapus",
+        "BUTTON_EDIT": "Edit"
+      },
+      "HEADER_SHEET": {
+        "LABEL_NAME": "Nama",
+        "LABEL_VALUE": "Nilai",
+        "PLACEHOLDER_NAME": "Masukkan nama header",
+        "PLACEHOLDER_VALUE": "Nilai",
+        "TEXT_ADD_TITLE": "Tambah header khusus",
+        "TEXT_EDIT_TITLE": "Edit header khusus",
+        "VALIDATION": {
+          "TEXT_NAME_INVALID": "Gunakan huruf Latin, angka, dan simbol seperti - atau _ tanpa spasi",
+          "TEXT_NAME_REQUIRED": "Masukkan nama header",
+          "TEXT_NAME_RESERVED": "Aplikasi mengatur header ini dan Anda tidak dapat mengubahnya",
+          "TEXT_NAME_TAKEN": "Header dengan nama ini sudah ada",
+          "TEXT_VALUE_INVALID": "Gunakan hanya huruf Latin, angka, dan simbol standar",
+          "TEXT_VALUE_REQUIRED": "Masukkan nilai header"
+        }
+      },
+      "TEXT_DESCRIPTION": "Atur header HTTP jika Anda menggunakan proksi atau gateway yang hanya meneruskan permintaan dengan header tertentu.",
+      "TEXT_HEADERS_IN_USE": "Header yang digunakan",
+      "TEXT_NO_HEADERS": "Belum ada header permintaan khusus",
+      "TEXT_TITLE": "Header permintaan khusus"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "BUTTON_EDIT_HEADERS": "Edit header",
+      "BUTTON_SIGN_OUT": "Keluar",
+      "TEXT_DESCRIPTION": "Periksa header dan coba lagi. Anda tetap masuk ke Open WebUI.",
+      "TEXT_TITLE": "Server menolak permintaan"
+    },
+    "MFA_AUTHENTICATOR_SETUP": {
+      "BUTTON_BACK_TO_SIGN_IN": "Kembali ke halaman masuk",
+      "BUTTON_CONTINUE": "Lanjutkan",
+      "BUTTON_TRY_AGAIN": "Coba lagi",
+      "TEXT_AUTHENTICATOR_CODE": "Kode autentikator",
+      "TEXT_DESCRIPTION": "Pindai kode QR atau masukkan kunci di aplikasi autentikator Anda, lalu masukkan kode enam digit.",
+      "TEXT_FAILED_TO_LOAD_KEY": "Gagal memuat kunci autentikator. Coba lagi.",
+      "TEXT_TAP_TO_COPY_KEY": "Ketuk untuk menyalin kunci",
+      "TEXT_TITLE": "Siapkan autentikator Anda",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "Masukkan kode"
+      }
+    },
+    "MFA_RECOVERY": {
+      "BUTTON_BACK_TO_SIGN_IN": "Kembali ke halaman masuk",
+      "BUTTON_CONTINUE": "Lanjutkan",
+      "TEXT_DESCRIPTION": "Masukkan token pemulihan dari administrator Anda.",
+      "TEXT_RECOVERY_TOKEN": "Token pemulihan",
+      "TEXT_TITLE": "Pulihkan autentikator Anda",
+      "VALIDATION": {
+        "TEXT_REQUIRED_RECOVERY_TOKEN": "Masukkan token pemulihan"
+      }
+    },
+    "MFA_RECOVERY_CODES": {
+      "BUTTON_BACK_TO_SIGN_IN": "Kembali ke halaman masuk",
+      "BUTTON_CONTINUE": "Lanjutkan",
+      "BUTTON_LEAVE": "Keluar",
+      "TEXT_DESCRIPTION": "Simpan kode pemulihan di tempat yang aman. Kode ini tidak akan ditampilkan lagi.\nSetiap kode hanya dapat digunakan sekali.",
+      "TEXT_I_HAVE_SAVED_CODES": "Saya telah menyimpan kode pemulihan saya",
+      "TEXT_LEAVE_CONFIRM_MESSAGE": "Kode pemulihan tidak akan ditampilkan lagi.",
+      "TEXT_LEAVE_CONFIRM_TITLE": "Keluar tanpa menyimpan kode?",
+      "TEXT_RECOVERY_CODES": "Kode pemulihan",
+      "TEXT_TAP_TO_COPY_CODES": "Ketuk untuk menyalin kode",
+      "TEXT_TITLE": "Simpan kode pemulihan Anda"
+    },
+    "MFA_VERIFICATION": {
+      "BUTTON_BACK_TO_SIGN_IN": "Kembali ke halaman masuk",
+      "BUTTON_CONTINUE": "Lanjutkan",
+      "BUTTON_USE_AUTHENTICATOR_CODE": "Gunakan kode autentikator",
+      "BUTTON_USE_RECOVERY_CODE": "Gunakan kode pemulihan",
+      "TEXT_AUTHENTICATOR_CODE": "Kode autentikator",
+      "TEXT_DESCRIPTION": "Masukkan kode enam digit dari aplikasi autentikator Anda.",
+      "TEXT_RECOVERY_CODE": "Kode pemulihan",
+      "TEXT_RECOVERY_CODE_DESCRIPTION": "Gunakan salah satu kode pemulihan yang telah Anda simpan.",
+      "TEXT_TITLE": "Verifikasi proses masuk Anda",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "Masukkan kode"
+      }
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "BUTTON_SIGN_OUT": "Keluar",
+      "TEXT_DESCRIPTION": "Server ini menjalankan Open WebUI {{version}}. Aplikasi memerlukan versi {{minVersion}} atau yang lebih baru. Minta administrator Anda memperbarui server.",
+      "TEXT_TITLE": "Server perlu diperbarui"
+    },
+    "SIGN_IN": {
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "BUTTON_CLOSE": "Tutup",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Gagal masuk ke Cloudflare Access. Coba lagi.",
+        "TEXT_TITLE": "Masuk ke Cloudflare Access"
+      },
+      "EMAIL_FORM": {
+        "BUTTON_CONTINUE_WITH_EMAIL": "Lanjutkan dengan email",
+        "BUTTON_CONTINUE_WITH_LDAP": "Lanjutkan dengan LDAP",
+        "BUTTON_SIGN_IN": "Masuk",
+        "TEXT_ACCOUNT_PENDING_APPROVAL": "Akun Anda sedang menunggu persetujuan administrator.",
+        "TEXT_EMAIL_ADDRESS": "Alamat email",
+        "TEXT_ENTER_YOUR_PASSWORD": "Masukkan kata sandi Anda",
+        "TEXT_PASSWORD": "Kata sandi",
+        "TEXT_USERNAME": "Nama pengguna"
+      },
+      "OAUTH_SIGN_IN": {
+        "BUTTON_CONTINUE_WITH": "Lanjutkan dengan {{provider}}",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Metode masuk ini tidak tersedia. Pilih metode lain untuk melanjutkan."
+      },
+      "OAUTH_WEB_VIEW_MODAL": {
+        "BUTTON_CLOSE": "Tutup",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Metode masuk ini tidak tersedia. Pilih metode lain untuk melanjutkan."
+      },
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · melalui Cloudflare Access",
+      "TEXT_TITLE_EXTERNAL": "Masuk",
+      "TEXT_TITLE_LDAP": "Masuk dengan LDAP",
+      "TEXT_YOU_LOGGED_IN": "Anda sekarang sudah masuk."
+    },
+    "SIGN_IN_TO_API": {
+      "BUTTON_CONTINUE": "Lanjutkan",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Masuk dengan Cloudflare",
+        "TEXT_DESCRIPTION": "Sepertinya server API dilindungi oleh Cloudflare Access. Masuk dengan Cloudflare untuk melanjutkan.",
+        "TEXT_TITLE": "Masuk dengan Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Pengaturan koneksi tambahan",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Header permintaan khusus",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Atur koneksi ke server yang dilindungi Cloudflare Access atau proksi yang memerlukan header HTTP khusus"
+      },
+      "TEXT_API_URL": "URL API",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "Server menolak header permintaan khusus. Periksa nama dan nilainya.",
+      "TEXT_DESCRIPTION": "Masukkan URL server API untuk masuk",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "Server merespons, tetapi bukan server Open WebUI. Periksa alamatnya.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Server ini dilindungi oleh Cloudflare Access",
+      "TEXT_SERVER_TOO_OLD": "Server ini menjalankan Open WebUI {{version}}. Aplikasi memerlukan versi {{minVersion}} atau yang lebih baru. Minta administrator Anda memperbarui server.",
+      "TEXT_SERVER_UNREACHABLE": "Tidak dapat menjangkau server. Periksa alamat dan koneksi Anda. Untuk server HTTP lokal, awali alamat dengan http://.",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Berhasil masuk ke Cloudflare Access",
+      "TEXT_SSO_MISCONFIGURED": "Metode masuk belum diatur di server ini. Hubungi administrator Anda.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Aplikasi belum mendukung metode masuk ini. Coba metode lain.",
+      "TEXT_TITLE": "Masuk",
+      "TEXT_YOU_LOGGED_IN": "Anda sekarang sudah masuk."
+    },
+    "SUPPORT_LINK": {
+      "TEXT_EMAIL_RONAS_IT": "Kirim email ke Ronas IT",
+      "TEXT_NEED_HELP_OR_FEEDBACK": "Perlu bantuan atau ingin memberi masukan?",
+      "TEXT_NO_EMAIL_APP_FOUND": "Aplikasi email tidak ditemukan. Silakan kirim email ke {{email}}."
+    }
+  }
+}

@@ -43,7 +43,7 @@ import {
   useNavigationContainerRef,
 } from 'expo-router';
 import { useMakePlural } from 'i18n-js';
-import { ar, de, en, es, fr, hi, it, ja, nl, pl, pt, ro, ru, tr, uk, zh } from 'make-plural';
+import { ar, de, en, es, fr, hi, id, it, ja, ko, nl, pl, pt, ro, ru, tr, uk, zh } from 'make-plural';
 import { ReactElement, useEffect } from 'react';
 import { DevSettings, I18nManager, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -181,11 +181,27 @@ const translations = {
     ...require('i18n/mobile/chat/nl.json'),
     ...require('i18n/mobile/folder/nl.json'),
   },
+  [LanguageCode.KOREAN]: {
+    ...require('i18n/mobile/app/ko.json'),
+    ...require('i18n/mobile/shared/ko.json'),
+    ...require('i18n/mobile/auth/ko.json'),
+    ...require('i18n/mobile/chat/ko.json'),
+    ...require('i18n/mobile/folder/ko.json'),
+  },
+  [LanguageCode.INDONESIAN]: {
+    ...require('i18n/mobile/app/id.json'),
+    ...require('i18n/mobile/shared/id.json'),
+    ...require('i18n/mobile/auth/id.json'),
+    ...require('i18n/mobile/chat/id.json'),
+    ...require('i18n/mobile/folder/id.json'),
+  },
 };
 
-Object.entries({ en, ru, es, pt, fr, de, zh, ja, ro, it, ar, hi, tr, pl, uk, nl }).forEach(([locale, pluralizer]) => {
-  i18n.pluralization.register(locale, useMakePlural({ pluralizer }));
-});
+Object.entries({ ar, de, en, es, fr, hi, id, it, ja, ko, nl, pl, pt, ro, ru, tr, uk, zh }).forEach(
+  ([locale, pluralizer]) => {
+    i18n.pluralization.register(locale, useMakePlural({ pluralizer }));
+  },
+);
 
 const useLanguage = setLanguage(translations, constants.defaultLocale);
 

@@ -43,6 +43,31 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
     updates: {
       url: `https://u.expo.dev/${projectId}`,
     },
+    locales: {
+      id: {
+        ios: {
+          NSCameraUsageDescription:
+            'Open MobileUI menggunakan kamera agar Anda dapat mengambil foto dan langsung membagikannya dalam obrolan.',
+          NSMicrophoneUsageDescription:
+            'Open MobileUI menggunakan mikrofon agar Anda dapat merekam dan mengirim pesan suara dalam obrolan.',
+          NSPhotoLibraryAddUsageDescription:
+            'Open MobileUI menyimpan gambar yang Anda unduh dari obrolan ke perpustakaan foto.',
+          NSPhotoLibraryUsageDescription:
+            'Open MobileUI mengakses perpustakaan foto agar Anda dapat memilih foto untuk dibagikan dalam obrolan atau dijadikan foto profil.',
+        },
+      },
+      ko: {
+        ios: {
+          NSCameraUsageDescription: 'Open MobileUI에서 사진을 찍어 채팅에 바로 공유할 수 있도록 카메라를 사용합니다.',
+          NSMicrophoneUsageDescription:
+            'Open MobileUI에서 음성 메시지를 녹음해 채팅에 보낼 수 있도록 마이크를 사용합니다.',
+          NSPhotoLibraryAddUsageDescription:
+            'Open MobileUI에서 채팅으로 공유된 이미지를 다운로드할 때 사진 보관함에 저장합니다.',
+          NSPhotoLibraryUsageDescription:
+            'Open MobileUI에서 사진을 골라 채팅에 공유하거나 프로필 사진으로 설정할 수 있도록 사진 보관함에 접근합니다.',
+        },
+      },
+    },
     ios: {
       bundleIdentifier: appId,
       appStoreUrl: `https://apps.apple.com/app/id${iosAppStoreId}`,
@@ -108,6 +133,8 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
               'pl',
               'uk',
               'nl',
+              'ko',
+              'id',
             ],
           },
         },
