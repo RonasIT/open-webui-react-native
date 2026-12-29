@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "مطالبة النظام",
         "TEXT_PLACEHOLDER": "أدخل مطالبة نظام لهذه المحادثة"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "هذا المجلد فارغ",
+          "TEXT_LOAD_ERROR": "تعذّر فتح المجلد",
+          "TEXT_SHARE_ERROR": "تعذّرت مشاركة الملف"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "تعذّر فتح الملف"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

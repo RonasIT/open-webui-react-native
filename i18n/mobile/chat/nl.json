@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Systeemprompt",
         "TEXT_PLACEHOLDER": "Voer een systeemprompt in voor deze chat"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Deze map is leeg",
+          "TEXT_LOAD_ERROR": "Deze map kon niet worden geopend",
+          "TEXT_SHARE_ERROR": "Het bestand kon niet worden gedeeld"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Het bestand kon niet worden geopend"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Sistem Promptu",
         "TEXT_PLACEHOLDER": "Bu sohbet için bir sistem promptu girin"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Bu klasör boş",
+          "TEXT_LOAD_ERROR": "Bu klasör açılamadı",
+          "TEXT_SHARE_ERROR": "Dosya paylaşılamadı"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Dosya açılamadı"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Aviso del sistema",
         "TEXT_PLACEHOLDER": "Introduce un aviso del sistema para este chat"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Esta carpeta está vacía",
+          "TEXT_LOAD_ERROR": "No se pudo abrir la carpeta",
+          "TEXT_SHARE_ERROR": "No se pudo compartir el archivo"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "No se pudo abrir el archivo"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

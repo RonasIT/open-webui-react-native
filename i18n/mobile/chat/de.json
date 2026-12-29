@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Systemaufforderung",
         "TEXT_PLACEHOLDER": "Systemprompt für diesen Chat eingeben"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Dieser Ordner ist leer",
+          "TEXT_LOAD_ERROR": "Ordner konnte nicht geöffnet werden",
+          "TEXT_SHARE_ERROR": "Datei konnte nicht geteilt werden"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Datei konnte nicht geöffnet werden"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

@@ -219,6 +219,16 @@
         "TEXT_PLACEHOLDER": "Masukkan prompt sistem untuk obrolan ini",
         "TEXT_TITLE": "Prompt sistem"
       },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Folder ini kosong",
+          "TEXT_LOAD_ERROR": "Gagal membuka folder",
+          "TEXT_SHARE_ERROR": "Gagal membagikan berkas"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Gagal membuka berkas"
+        }
+      },
       "TERMINAL_SHEET": {
         "TEXT_MACHINES": "Mesin",
         "TEXT_NOTHING_FOUND": "Tidak ada hasil",

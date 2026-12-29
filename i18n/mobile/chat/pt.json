@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Prompt do sistema",
         "TEXT_PLACEHOLDER": "Digite um prompt do sistema para esta conversa"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Esta pasta está vazia",
+          "TEXT_LOAD_ERROR": "Não foi possível abrir a pasta",
+          "TEXT_SHARE_ERROR": "Não foi possível compartilhar o arquivo"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Não foi possível abrir o arquivo"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

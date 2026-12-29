@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Системний промт",
         "TEXT_PLACEHOLDER": "Введіть системний промт для цього чату"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Ця папка порожня",
+          "TEXT_LOAD_ERROR": "Не вдалося відкрити цю папку",
+          "TEXT_SHARE_ERROR": "Не вдалося поділитися файлом"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Не вдалося відкрити файл"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

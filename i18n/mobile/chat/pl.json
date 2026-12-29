@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Prompt systemowy",
         "TEXT_PLACEHOLDER": "Wprowadź prompt systemowy dla tego czatu"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Ten folder jest pusty",
+          "TEXT_LOAD_ERROR": "Nie udało się otworzyć tego folderu",
+          "TEXT_SHARE_ERROR": "Nie udało się udostępnić pliku"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Nie udało się otworzyć pliku"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

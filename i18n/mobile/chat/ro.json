@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Prompt de sistem",
         "TEXT_PLACEHOLDER": "Introduceți un prompt de sistem pentru acest chat"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Acest folder este gol",
+          "TEXT_LOAD_ERROR": "Folderul nu a putut fi deschis",
+          "TEXT_SHARE_ERROR": "Fișierul nu a putut fi partajat"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Fișierul nu a putut fi deschis"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

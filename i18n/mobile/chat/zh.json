@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "系统提示词",
         "TEXT_PLACEHOLDER": "为此聊天输入系统提示词"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "此文件夹为空",
+          "TEXT_LOAD_ERROR": "无法打开文件夹",
+          "TEXT_SHARE_ERROR": "无法分享文件"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "无法打开文件"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "सिस्टम प्रॉम्प्ट",
         "TEXT_PLACEHOLDER": "इस चैट के लिए सिस्टम प्रॉम्प्ट दर्ज करें"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "यह फ़ोल्डर खाली है",
+          "TEXT_LOAD_ERROR": "यह फ़ोल्डर खोला नहीं जा सका",
+          "TEXT_SHARE_ERROR": "फ़ाइल साझा नहीं की जा सकी"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "फ़ाइल खोली नहीं जा सकी"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

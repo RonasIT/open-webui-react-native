@@ -76,6 +76,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Системный промпт",
         "TEXT_PLACEHOLDER": "Введите системный промпт для этого чата"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Папка пуста",
+          "TEXT_LOAD_ERROR": "Не удалось открыть папку",
+          "TEXT_SHARE_ERROR": "Не удалось поделиться файлом"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Не удалось открыть файл"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {
