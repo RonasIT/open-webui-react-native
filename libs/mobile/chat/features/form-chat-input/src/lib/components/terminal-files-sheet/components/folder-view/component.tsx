@@ -46,11 +46,7 @@ export function FolderView({ session, onOpenTextFile, onClose }: FolderViewProps
   const [imageUrl, setImageUrl] = useState<string>();
   const [sharingPath, setSharingPath] = useState<string>();
 
-  const {
-    data: cwd,
-    isLoading: isCwdLoading,
-    isError: isCwdError,
-  } = terminalsApi.useGetTerminalCwd(session, { enabled: !directory });
+  const { data: cwd, isLoading: isCwdLoading } = terminalsApi.useGetTerminalCwd(session, { enabled: !directory });
   const rootDirectory = cwd?.root?.path || '/';
   const currentDirectory = directory ?? (cwd && clampToTerminalRoot(cwd.cwd || cwd.home || '/', rootDirectory));
 
@@ -60,7 +56,9 @@ export function FolderView({ session, onOpenTextFile, onClose }: FolderViewProps
     isError: isFilesError,
   } = terminalsApi.useGetTerminalFiles(session, currentDirectory ?? '', { enabled: !!currentDirectory });
 
-  const visibleFiles = getSortedVisibleTerminalFiles(files ?? []);
+  // NOTE: After a failed refetch the query still holds the old files, though access to the Terminal may be gone.
+  const loadedFiles = isFilesError ? undefined : files;
+  const visibleFiles = getSortedVisibleTerminalFiles(loadedFiles ?? []);
   const parentDirectory = currentDirectory && getParentTerminalPath(currentDirectory, rootDirectory);
 
   // NOTE: The index leaves 0 as soon as the sheet starts closing, unlike `onDismiss`.
@@ -124,7 +122,8 @@ export function FolderView({ session, onOpenTextFile, onClose }: FolderViewProps
       return <AppSpinner className='mt-16' />;
     }
 
-    const description = isCwdError || isFilesError ? translate('TEXT_LOAD_ERROR') : translate('TEXT_EMPTY_FOLDER');
+    // NOTE: Offline a request waits with neither files nor an error, and such a folder must not be called empty.
+    const description = loadedFiles ? translate('TEXT_EMPTY_FOLDER') : translate('TEXT_LOAD_ERROR');
 
     return <ListEmptyComponent containerClassName='mt-16' description={description} />;
   };
@@ -142,7 +141,7 @@ export function FolderView({ session, onOpenTextFile, onClose }: FolderViewProps
         </AppText>
       )}
       <AppBottomSheetFlashList
-        // NOTE: Without the key a cached folder opens at the scroll offset of the previous one.
+        // NOTE: A folder opens at the top; without the key it can keep the scroll offset of the previous one.
         key={currentDirectory}
         data={visibleFiles}
         renderItem={renderItem}
@@ -159,7 +158,7 @@ export function FolderView({ session, onOpenTextFile, onClose }: FolderViewProps
           ) : null
         }
         ListEmptyComponent={renderEmptyState()}
-        // NOTE: Cached files show first; holding the position would hide '..' when the fresh list has a new first row.
+        // NOTE: A reconnect reloads the open folder; holding the position would hide '..' when a new first row comes.
         maintainVisibleContentPosition={{ disabled: true }}
         className='flex-1'
       />

@@ -21,7 +21,7 @@ function useGetTerminals(
   });
 }
 
-// NOTE: Files change on the Terminal at any time, so these are read again on every open and never persisted.
+// NOTE: Files change on the Terminal at any time, so these are read again on every open and never cached or persisted.
 function useGetTerminalCwd(
   session: TerminalSession,
   props?: Partial<UseQueryOptions<CwdResponse, AxiosError<ApiErrorData>>>,
@@ -30,6 +30,7 @@ function useGetTerminalCwd(
     queryFn: () => terminalsService.getCwd(session),
     queryKey: terminalsApiConfig.getCwdQueryKey(session),
     retry: false,
+    gcTime: 0,
     meta: { persist: false },
     ...props,
   });
@@ -44,6 +45,7 @@ function useGetTerminalFiles(
     queryFn: () => terminalsService.getFiles(session, directory),
     queryKey: terminalsApiConfig.getFilesQueryKey(session, directory),
     retry: false,
+    gcTime: 0,
     meta: { persist: false },
     ...props,
   });
