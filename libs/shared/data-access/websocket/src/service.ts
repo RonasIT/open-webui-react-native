@@ -82,10 +82,18 @@ export class SocketService {
       this.stopHeartbeat();
       onDisconnect();
 
-      // NOTE: As Socket.IO does: a close by this app or by the server's own choice is not retried.
-      if (reason !== 'io client disconnect' && reason !== 'io server disconnect') {
-        this.scheduleReconnect();
+      // NOTE: A close by this app is not retried.
+      if (reason === 'io client disconnect') {
+        return;
       }
+
+      // NOTE: Open WebUI also closes live sessions (a sign-out on another device, a changed password or role), so the
+      // app connects again, as the web does. A revoked session still connects, so only REST tells it has ended.
+      if (reason === 'io server disconnect') {
+        this.checkSessionOnce();
+      }
+
+      this.scheduleReconnect();
     });
 
     // NOTE: The service connects again on its own, so no toast: a toast every few seconds is noise, and a server
