@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Sil",
       "TEXT_KEEP": "Sakla",
       "TEXT_DELETE_FOLDER": "Klasör silinsin mi?",
-      "TEXT_THIS_WILL_DELETE": "Bu işlem şunu silecek: {{name}}"
+      "TEXT_THIS_WILL_DELETE": "Bu işlem şunu tüm sohbetleri ve alt klasörleriyle birlikte silecek: {{name}}"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Klasörü paylaş",

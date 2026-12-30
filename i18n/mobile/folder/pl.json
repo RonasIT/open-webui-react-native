@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Usuń",
       "TEXT_KEEP": "Zachowaj",
       "TEXT_DELETE_FOLDER": "Usunąć folder?",
-      "TEXT_THIS_WILL_DELETE": "Spowoduje to usunięcie {{name}}"
+      "TEXT_THIS_WILL_DELETE": "Spowoduje to usunięcie {{name}} wraz ze wszystkimi czatami i podfolderami"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Udostępnij folder",

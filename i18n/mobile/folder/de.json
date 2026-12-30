@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Löschen",
       "TEXT_KEEP": "Behalten",
       "TEXT_DELETE_FOLDER": "Ordner löschen?",
-      "TEXT_THIS_WILL_DELETE": "Dadurch wird {{name}} gelöscht"
+      "TEXT_THIS_WILL_DELETE": "Dadurch wird {{name}} mit allen Chats und Unterordnern gelöscht"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Ordner teilen",

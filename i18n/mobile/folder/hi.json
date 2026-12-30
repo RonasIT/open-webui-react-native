@@ -10,7 +10,7 @@
       "TEXT_DELETE": "हटाएँ",
       "TEXT_KEEP": "रखें",
       "TEXT_DELETE_FOLDER": "फ़ोल्डर हटाएँ?",
-      "TEXT_THIS_WILL_DELETE": "इससे {{name}} हट जाएगा"
+      "TEXT_THIS_WILL_DELETE": "इससे {{name}} अपने सभी चैट और सबफ़ोल्डर सहित हट जाएगा"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "फ़ोल्डर साझा करें",

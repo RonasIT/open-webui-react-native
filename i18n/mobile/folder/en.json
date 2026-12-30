@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Delete",
       "TEXT_KEEP": "Keep",
       "TEXT_DELETE_FOLDER": "Delete folder?",
-      "TEXT_THIS_WILL_DELETE": "This will delete {{name}}"
+      "TEXT_THIS_WILL_DELETE": "This will delete {{name}} with all its chats and subfolders"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Share folder",

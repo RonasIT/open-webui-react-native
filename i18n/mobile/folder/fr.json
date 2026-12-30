@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Supprimer",
       "TEXT_KEEP": "Conserver",
       "TEXT_DELETE_FOLDER": "Supprimer le dossier ?",
-      "TEXT_THIS_WILL_DELETE": "Cela supprimera {{name}}"
+      "TEXT_THIS_WILL_DELETE": "Cela supprimera {{name}} avec toutes ses conversations et ses sous-dossiers"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Partager le dossier",

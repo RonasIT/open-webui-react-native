@@ -10,7 +10,7 @@
       "TEXT_EXPORT_MY_CHATS": "Ekspor obrolan saya",
       "TEXT_KEEP": "Pertahankan",
       "TEXT_SHARE": "Bagikan",
-      "TEXT_THIS_WILL_DELETE": "{{name}} akan dihapus"
+      "TEXT_THIS_WILL_DELETE": "{{name}} akan dihapus beserta semua obrolan dan subfoldernya"
     },
     "SELECT_KNOWLEDGE_SHEET": {
       "TEXT_COLLECTIONS": "Koleksi",
