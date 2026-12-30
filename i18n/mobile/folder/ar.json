@@ -10,7 +10,7 @@
       "TEXT_DELETE": "حذف",
       "TEXT_KEEP": "الاحتفاظ",
       "TEXT_DELETE_FOLDER": "حذف المجلد؟",
-      "TEXT_THIS_WILL_DELETE": "سيؤدي هذا إلى حذف {{name}}"
+      "TEXT_THIS_WILL_DELETE": "سيؤدي هذا إلى حذف {{name}} مع جميع محادثاته ومجلداته الفرعية"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "مشاركة المجلد",

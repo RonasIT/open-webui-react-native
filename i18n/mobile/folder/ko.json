@@ -10,7 +10,7 @@
       "TEXT_EXPORT_MY_CHATS": "내 채팅 내보내기",
       "TEXT_KEEP": "유지",
       "TEXT_SHARE": "공유",
-      "TEXT_THIS_WILL_DELETE": "‘{{name}}’ 폴더가 삭제됩니다"
+      "TEXT_THIS_WILL_DELETE": "‘{{name}}’ 폴더와 그 안의 모든 채팅 및 하위 폴더가 삭제됩니다"
     },
     "SELECT_KNOWLEDGE_SHEET": {
       "TEXT_COLLECTIONS": "컬렉션",

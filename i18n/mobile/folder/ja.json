@@ -10,7 +10,7 @@
       "TEXT_DELETE": "削除",
       "TEXT_KEEP": "保持",
       "TEXT_DELETE_FOLDER": "フォルダを削除しますか？",
-      "TEXT_THIS_WILL_DELETE": "{{name}} が削除されます"
+      "TEXT_THIS_WILL_DELETE": "{{name}} と、その中のすべてのチャットとサブフォルダが削除されます"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "フォルダを共有",
