@@ -13,8 +13,11 @@ import { merge, uniqBy } from 'lodash-es';
 import { ApiErrorData } from '@open-webui-react-native/shared/data-access/api-client';
 import { getNextPageParam } from '@open-webui-react-native/shared/data-access/common';
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
+import { FeatureID, isFeatureEnabled } from '@open-webui-react-native/shared/utils/feature-flag';
 import { authApi } from '../auth/api';
 import { ChatResponse } from '../chats/models/chat-response';
+import { terminalsApi } from '../terminals/api';
+import { getSelectableTerminals } from '../terminals/utils/get-selectable-terminals';
 import { foldersApiConfig } from './config';
 import {
   CreateFolderRequest,
@@ -26,6 +29,8 @@ import {
   UpdateFolderRequest,
 } from './models';
 import { foldersService } from './service';
+import { FolderTerminal, getFolderTerminal } from './utils/get-folder-terminal';
+import { isFolderTerminalSupported } from './utils/is-folder-terminal-supported';
 
 function useGetFolder(
   id: string,
@@ -36,6 +41,30 @@ function useGetFolder(
     queryKey: foldersApiConfig.getFolderQueryKey(id),
     ...props,
   });
+}
+
+function useGetFolderTerminal(folderId?: string | null): { folderTerminal?: FolderTerminal; isLoading: boolean } {
+  const id = folderId ?? '';
+
+  const { data: terminals, isError: isTerminalListFailed } = terminalsApi.useGetTerminals({
+    enabled: isFeatureEnabled(FeatureID.TERMINAL),
+  });
+  const {
+    data: folder,
+    isFetching,
+    isFetchedAfterMount,
+  } = useQuery<FolderResponse, AxiosError<ApiErrorData>>({
+    queryFn: () => foldersService.getChatFolder(id),
+    queryKey: foldersApiConfig.getChatFolderQueryKey(id),
+    enabled: Boolean(id) && isFolderTerminalSupported(),
+    staleTime: 60 * 1000, // 1 minute
+    retry: false,
+  });
+
+  return {
+    folderTerminal: getFolderTerminal(folder, getSelectableTerminals(terminals, isTerminalListFailed)),
+    isLoading: isFetching && !isFetchedAfterMount,
+  };
 }
 
 function useCreateFolder(
@@ -179,6 +208,7 @@ function useGetFolderChats(
 
 export const foldersApi = {
   useGetFolder,
+  useGetFolderTerminal,
   useCreateFolder,
   useUpdateFolder,
   useUpdateFolderAccess,

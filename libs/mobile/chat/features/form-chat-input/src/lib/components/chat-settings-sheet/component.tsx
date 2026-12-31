@@ -38,6 +38,7 @@ export interface ChatSettingsSheetProps {
   selectedTerminal?: Terminal;
   onSelectTerminal: (id?: string) => void;
   isTerminalLocked?: boolean;
+  isTerminalSetByFolder?: boolean;
   chat?: ChatResponse;
   model?: AIModel;
   disabled?: boolean;
@@ -52,6 +53,7 @@ export function ChatSettingsSheet({
   selectedTerminal,
   onSelectTerminal,
   isTerminalLocked,
+  isTerminalSetByFolder,
   chat,
   model,
   disabled,
@@ -167,6 +169,7 @@ export function ChatSettingsSheet({
                   </View>
                   <ActionSheetItem
                     title={selectedTerminal ? terminalLabels.changeLabel : terminalLabels.sheetTitle}
+                    value={isTerminalSetByFolder ? translate('TEXT_SET_BY_FOLDER') : undefined}
                     iconName='monitorChange'
                     disabled={isTerminalLocked}
                     onPress={handleTerminalRowPress}

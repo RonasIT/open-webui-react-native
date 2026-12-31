@@ -210,6 +210,7 @@
         "TEXT_CURRENT_TERMINAL": "Terminal saat ini",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "Akses penuh untuk alat",
         "TEXT_MODEL_CONTROLS": "Kontrol model",
+        "TEXT_SET_BY_FOLDER": "Diatur oleh folder",
         "TEXT_SYSTEM_PROMPT": "Prompt sistem",
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Belum diatur",
         "TEXT_TERMINAL_NOT_SET": "Belum diatur",

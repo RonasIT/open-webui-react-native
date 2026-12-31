@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "الجهاز الحالي",
         "TEXT_CHANGE_MACHINE": "تغيير الجهاز",
         "TEXT_TERMINAL_NOT_SET": "غير محدد",
+        "TEXT_SET_BY_FOLDER": "محدد من المجلد",
         "BUTTON_CLOSE": "إغلاق"
       },
       "TOOLS_SHEET": {

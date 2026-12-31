@@ -331,6 +331,9 @@ function RootLayout(): ReactElement | null {
               dehydrateOptions: {
                 // NOTE: Restored chat queries still carry the old meta, so the key drops them on the next save.
                 shouldDehydrateQuery: (query) => query.meta?.persist !== false && !isChatByIdQuery(query.queryKey),
+                // NOTE: A restored mutation has no function to run: a Terminal save waiting for its turn would come back
+                // stuck and block the chat's next ones.
+                shouldDehydrateMutation: () => false,
               },
             }}>
             <ToastProvider>

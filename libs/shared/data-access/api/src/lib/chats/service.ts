@@ -2,7 +2,7 @@ import { createEntityInstance, EntityPartial } from '@ronas-it/rtkq-entity-api';
 import { onlineManager } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
-import { mapValues } from 'lodash-es';
+import { mapValues, omit } from 'lodash-es';
 import { getApiService } from '@open-webui-react-native/shared/data-access/api-client';
 import { EntityPromiseService } from '@open-webui-react-native/shared/data-access/base-entity';
 import { Role } from '@open-webui-react-native/shared/data-access/common';
@@ -15,8 +15,10 @@ import {
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { authApiConfig } from '../auth/config';
 import { SignInResponse } from '../auth/models/sign-in-response';
+import { getVersionedTerminalId } from '../terminals/utils/get-versioned-terminal-id';
 import { chatServiceConfig } from './configs';
 import {
+  Chat,
   ChatListItem,
   ChatResponse,
   CompleteChatRequest,
@@ -34,13 +36,14 @@ import { BackgroundRequestOptions, getBackgroundRequestConfig } from './utils/ba
 import { normalizeChatResponse } from './utils/normalize-chat-response';
 import { prepareOutputForSave } from './utils/prepare-output-for-save';
 
-// NOTE: Converts on a copy — the query cache must keep the parsed `output` shape.
+// NOTE: Converts on a copy — the query cache must keep the parsed `output` shape. The Terminal is left out: only
+// `saveChatTerminal` writes it.
 const prepareChatForSave = (entity: ChatResponse): Record<string, unknown> => {
-  const { chat } = entity;
-
-  if (!chat) {
+  if (!entity.chat) {
     return { ...entity };
   }
+
+  const chat = omit(entity.chat, ['terminalId', 'machineId']);
 
   const withSavableOutput = (message: Message): Message => ({
     ...message,
@@ -80,6 +83,11 @@ export const saveChatLocally = (chat: LocalChat, generation: number): Promise<vo
 
   return localDbService.upsertChat(chat, generation);
 };
+
+export interface SaveChatTerminalArgs {
+  chatId: string;
+  terminalId: string | null;
+}
 
 export class ChatService extends EntityPromiseService<ChatResponse> {
   constructor() {
@@ -219,6 +227,19 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
       `${this.endpoint}/${updatedEntity.id}`,
       prepareChatForSave(updatedEntity),
     );
+    void saveChatLocally(response, generation);
+
+    return createEntityInstance<ChatResponse>(ChatResponse, response);
+  }
+
+  // NOTE: As on the web, the working folder is cleared: it was picked on the previous Terminal.
+  public async saveChatTerminal({ chatId, terminalId }: SaveChatTerminalArgs): Promise<ChatResponse> {
+    const chat = instanceToPlain(new Chat({ ...getVersionedTerminalId(terminalId), workingDirectory: '' }), {
+      exposeUnsetFields: false,
+    });
+
+    const generation = localDbService.getGeneration();
+    const response = await getApiService().post<LocalChat>(chatServiceConfig.getChatRoute(chatId), { chat });
     void saveChatLocally(response, generation);
 
     return createEntityInstance<ChatResponse>(ChatResponse, response);

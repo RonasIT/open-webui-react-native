@@ -58,7 +58,7 @@ export class CompleteChatRequest {
   public toolIds?: Array<string>;
 
   // NOTE: Open WebUI up to 0.13.4 reads `terminal_id`, 0.13.5+ `machine_id`; only one of them is sent, chosen by the
-  // server version in `prepareCompleteChatPayload`.
+  // server version in `getVersionedTerminalId`.
   @Expose({ name: 'terminal_id' })
   public terminalId?: string;
 

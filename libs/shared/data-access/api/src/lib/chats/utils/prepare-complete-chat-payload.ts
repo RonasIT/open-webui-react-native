@@ -9,9 +9,11 @@ import { splitStaleModelControlChoices } from '../../ai-models/utils/split-stale
 import { appConfigurationApiConfig } from '../../app-configuration/config';
 import { Configuration } from '../../app-configuration/models';
 import { isServerVersionAtLeast } from '../../app-configuration/utils/is-server-version-at-least';
-import { terminalsApiConfig } from '../../terminals/config';
-import { Terminal } from '../../terminals/models';
-import { getSelectableTerminals } from '../../terminals/utils/get-selectable-terminals';
+import { foldersApiConfig } from '../../folders/config';
+import { FolderResponse } from '../../folders/models/folder-response';
+import { getFolderTerminal } from '../../folders/utils/get-folder-terminal';
+import { getCachedSelectableTerminals } from '../../terminals/utils/get-cached-selectable-terminals';
+import { getVersionedTerminalId } from '../../terminals/utils/get-versioned-terminal-id';
 import { toolsApiConfig } from '../../tools/config';
 import { Tool } from '../../tools/models';
 import { usersApiConfig } from '../../users/config';
@@ -31,7 +33,9 @@ import {
 import { chatSelectionState$, chatTerminalState$, getChatSelectionForModel, toolApprovalState$ } from '../state';
 import { getAvailableGenerationOptions } from './get-available-generation-options';
 import { getCompletionFiles } from './get-completion-files';
+import { isTerminalSavedWithChat } from './is-terminal-saved-with-chat';
 import { removeStaleModelControlChoices } from './remove-stale-model-control-choices';
+import { resolveChatTerminalId } from './resolve-chat-terminal-id';
 import { resolveDefaultGenerationOptions } from './resolve-default-generation-options';
 import { resolveDefaultToolIds } from './resolve-default-tool-ids';
 
@@ -50,8 +54,8 @@ export interface PrepareCompleteChatPayloadArgs {
   // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the tools picked
   // when it was queued; absent means the captured model's defaults.
   toolIds?: Array<string>;
-  // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the Terminal picked when it was
-  // queued, or none. A model picked while the message waits brings its own default Terminal to the chat.
+  // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the Terminal selected when it was
+  // queued, or none. Ignored where the server keeps the Terminal with the chat: as on the web, the current one is sent.
   terminalId?: string;
   // The parent user message of the assistant turn being generated. The backend uses it to
   // link the assistant's parentId; omitting it orphans the user message (drops from the branch).
@@ -216,20 +220,21 @@ export function prepareCompleteChatPayload({
   const historyMessagesCount = Object.keys(chatResponse?.chat.history.messages ?? {}).length;
   const isFirstExchange = historyMessagesCount > 0 && historyMessagesCount <= 2;
 
-  // NOTE: Read from the chat's state like the tools, so that no completion entry point can leave the Terminal out.
-  const selectedTerminalId = isGenerationOptionsSnapshot ? terminalId : chatTerminalState$[chatId].peek();
-  const terminalsState = queryClient.getQueryState<Array<Terminal>>(
-    terminalsApiConfig.getTerminalsQueryKey(configuration?.version),
-  );
-  // NOTE: Only the Terminal the chat input shows: one dropped from the list or a failed list would be sent unseen,
-  // and the server answers 503 to a Terminal the person lost access to.
-  const isTerminalSelectable = getSelectableTerminals(terminalsState?.data, terminalsState?.status === 'error').some(
-    ({ id }) => id === selectedTerminalId,
-  );
-  const chatTerminalId = isTerminalSelectable ? selectedTerminalId : undefined;
-  // NOTE: Open WebUI 0.12.0–0.13.4 reads `terminal_id`, 0.13.5+ `machine_id` (the old name is only a fallback there);
-  // remove with 0.13.4 support.
-  const isMachineServer = isServerVersionAtLeast('0.13.5');
+  const terminals = getCachedSelectableTerminals();
+  const folder = chatResponse?.folderId
+    ? queryClient.getQueryData<FolderResponse>(foldersApiConfig.getChatFolderQueryKey(chatResponse.folderId))
+    : undefined;
+  // NOTE: Read from the cache and the chat's state, so that no completion entry point can leave the Terminal out.
+  const selectedTerminalId =
+    isGenerationOptionsSnapshot && !isTerminalSavedWithChat(chatId)
+      ? terminalId
+      : resolveChatTerminalId({
+          chat: chatResponse,
+          pickedTerminalId: chatTerminalState$[chatId].peek(),
+          folderTerminal: getFolderTerminal(folder, terminals),
+          terminals,
+        });
+  const chatTerminalId = terminals.find(({ id }) => id === selectedTerminalId)?.id;
 
   const request = new CompleteChatRequest({
     backgroundTasks: new BackgroundTasks({
@@ -249,8 +254,7 @@ export function prepareCompleteChatPayload({
     }),
     params,
     toolIds: resolvedToolIds.length > 0 ? resolvedToolIds : undefined,
-    terminalId: isMachineServer ? undefined : chatTerminalId,
-    machineId: isMachineServer ? chatTerminalId : undefined,
+    ...getVersionedTerminalId(chatTerminalId),
     stream: true,
     model,
     messages: prepareChatMessages(),

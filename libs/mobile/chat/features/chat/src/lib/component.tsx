@@ -32,19 +32,23 @@ import {
   chatQueueState$,
   chatSelectionState$,
   chatTerminalState$,
+  foldersApi,
   leaveElicitationChat,
   createMessagesList,
   getChatSelectionForModel,
   getPendingToolCall,
   isFeaturePermitted,
   isTemporaryChatId,
+  isTerminalSavedWithChat,
   setElicitationChatOnScreen,
+  terminalsApi,
   usersApi,
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { useSubscribeToQueryCache } from '@open-webui-react-native/shared/data-access/query-client';
 import { webSocketConfig, webSocketState$ } from '@open-webui-react-native/shared/data-access/websocket';
+import { FeatureID, isFeatureEnabled } from '@open-webui-react-native/shared/utils/feature-flag';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { useAppStateChange } from '@open-webui-react-native/shared/utils/use-app-state-change';
 import { ElicitationSheet } from './components/elicitation-sheet';
@@ -104,6 +108,9 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
     isSuccess,
     fetchStatus,
   } = chatApi.useGet(chatId, { enabled: !isTemporaryChat });
+  const { folderTerminal, isLoading: isFolderTerminalLoading } = foldersApi.useGetFolderTerminal(chat?.folderId);
+  const { isFetching: isTerminalListFetching, isFetchedAfterMount: isTerminalListFetchedAfterMount } =
+    terminalsApi.useGetTerminals({ enabled: isFeatureEnabled(FeatureID.TERMINAL) });
   const { data: profile } = authApi.useGetProfile();
   const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat });
 
@@ -156,8 +163,14 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
 
   const firstMessageGeneratedRef = useRef(false);
 
+  // NOTE: The first message already carries the chat's Terminal, so the chat opens once its folder and, for a chat with
+  // a Terminal, the Terminal list are read.
+  const hasTerminal = Boolean(chat?.chat.terminalId || folderTerminal);
+  const isChatTerminalLoading =
+    isFolderTerminalLoading || (hasTerminal && isTerminalListFetching && !isTerminalListFetchedAfterMount);
   // NOTE: Only the first fetch after mount hides the chat; foreground refetches update it in place.
-  const shouldHideContent = isLoading || (isRefetching && !isFetchedAfterMount) || !isMessagesListLoaded;
+  const shouldHideContent =
+    isLoading || (isRefetching && !isFetchedAfterMount) || isChatTerminalLoading || !isMessagesListLoaded;
   // NOTE: A paused query has missed the local database and waits for the network.
   const isUnavailableOffline = isOfflineMode && !chat && fetchStatus === 'paused';
 
@@ -201,11 +214,13 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
   // NOTE: Pushed screens keep the chat mounted, so reading aloud stops on blur too
   useFocusEffect(useCallback(() => () => void speechStreamingService.stopContentSpeaking(), [chatId]));
 
-  // NOTE: The server does not keep the Terminal with the chat, so a reopened chat starts without one. On unmount, not
-  // on blur: a pushed screen keeps the chat open.
+  // NOTE: A Terminal the server does not keep with the chat lasts while the chat is open (unmount, not blur: a pushed
+  // screen keeps it open). A pick being saved stays for a quick return, `useSaveChatTerminal` clears it.
   useEffect(
     () => () => {
-      chatTerminalState$[chatId].delete();
+      if (!isTerminalSavedWithChat(chatId)) {
+        chatTerminalState$[chatId].delete();
+      }
     },
     [chatId],
   );
@@ -268,7 +283,7 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
     handleQuickSuggestion(messageId, translateRegeneratePrompt('TEXT_MORE_CONCISE'));
   };
 
-  const onSubmit = (options: Array<ChatGenerationOption>): Promise<void> =>
+  const onSubmit = (options: Array<ChatGenerationOption>, terminalId?: string): Promise<void> =>
     handleSubmit(({ inputValue }: FormValues<FormChatInputSchema>): void => {
       if (!selectedModelId) {
         return ToastService.showError(translate('TEXT_MODEL_NOT_SELECTED'));
@@ -285,7 +300,7 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
             inputValue,
             modelId: selectedModelId,
             toolIds: selection.toolIds,
-            terminalId: chatTerminalState$[chatId].peek(),
+            terminalId,
             options,
             attachedItems: attachedItems.get(),
             attachedImages: attachedImages.get(),

@@ -1,5 +1,5 @@
 import { BaseEntity } from '@ronas-it/rtkq-entity-api';
-import { Expose, Type } from 'class-transformer';
+import { Expose, Transform, Type } from 'class-transformer';
 import {
   AttachedChat,
   AttachedFile,
@@ -7,6 +7,7 @@ import {
   AttachedWebpage,
   FileType,
 } from '@open-webui-react-native/shared/data-access/common';
+import { readTerminalId } from '../../terminals/utils/read-terminal-id';
 import { History } from './history';
 
 export class Chat extends BaseEntity<string> {
@@ -43,6 +44,18 @@ export class Chat extends BaseEntity<string> {
 
   @Expose()
   public tags?: Array<string>;
+
+  // NOTE: `null` once the person removed the Terminal. A request sets only one of the two fields, chosen by the server
+  // version in `getVersionedTerminalId`.
+  @Expose({ name: 'terminal_id' })
+  @Transform(readTerminalId, { toClassOnly: true })
+  public terminalId?: string | null;
+
+  @Expose({ name: 'machine_id', toPlainOnly: true })
+  public machineId?: string | null;
+
+  @Expose({ name: 'working_directory', toPlainOnly: true })
+  public workingDirectory?: string;
 
   constructor(chat: Partial<Chat>) {
     super();
