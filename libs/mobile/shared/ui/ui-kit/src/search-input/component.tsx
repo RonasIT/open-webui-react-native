@@ -42,7 +42,7 @@ export function SearchInput({
       </View>
       <PressableComponent
         onPress={onCancel}
-        className='ml-10'
+        className='ms-10'
         hitSlop={8}>
         <AppText className='text-brand-primary text-sm-sm sm:text-sm'>{translate('BUTTON_CANCEL')}</AppText>
       </PressableComponent>

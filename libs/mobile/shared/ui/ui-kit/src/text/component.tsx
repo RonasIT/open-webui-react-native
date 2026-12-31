@@ -7,7 +7,7 @@ export interface AppTextProps extends Omit<TextProps, 'className'> {
 }
 
 export const AppText = ({ children, className, ...restProps }: AppTextProps): ReactElement => {
-  const baseTextClasses = ['font-inter', 'text-md-sm', 'sm:text-md', 'text-text-primary'];
+  const baseTextClasses = ['font-inter', 'text-md-sm', 'sm:text-md', 'text-text-primary', 'text-left'];
 
   return (
     <Text className={cn(baseTextClasses, className)} {...restProps}>

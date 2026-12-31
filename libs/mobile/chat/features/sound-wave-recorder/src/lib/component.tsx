@@ -9,7 +9,6 @@ import { soundWaveConfig } from './config';
 
 interface SoundWaveRecorderProps {
   isRecordingStarted: boolean;
-  onStartRecording: () => void;
   onCompleteRecording: (text: string) => void;
   onStopRecording: () => void;
 }
@@ -20,7 +19,6 @@ const animationDuration = (waveBarsAmount * 1000) / hz;
 
 export function SoundWaveRecorder({
   isRecordingStarted,
-  onStartRecording,
   onCompleteRecording,
   onStopRecording,
 }: SoundWaveRecorderProps): ReactElement {
@@ -39,7 +37,6 @@ export function SoundWaveRecorder({
     stopSpeechRecording,
     metering,
   } = useDictateMode({
-    onStartRecording,
     onCompleteRecording,
     onStopRecording,
   });

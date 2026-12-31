@@ -1,0 +1,116 @@
+{
+  "APP": {
+    "CHAT_LIST_SCREEN": {
+      "TEXT_CHATS": "Sohbetler"
+    },
+    "SETTINGS_SCREEN": {
+      "TEXT_SETTINGS": "Profil ve ayarlar",
+      "TEXT_SECTION_GENERAL": "Genel",
+      "TEXT_SECTION_PROFILE": "Profil",
+      "TEXT_SECTION_FEEDBACK": "Geri bildirim",
+      "TEXT_SECTION_CHATS": "Sohbetler",
+      "TEXT_DEFAULT_MODEL": "Varsayılan model",
+      "TEXT_DEFAULT_SYSTEM_PROMPT": "Varsayılan sistem promptu",
+      "TEXT_LANGUAGE": "Dil",
+      "TEXT_NOT_SET": "Ayarlanmadı",
+      "TEXT_LOAD_ERROR": "Yüklenemedi",
+      "TEXT_PROFILE_NAME": "Profil adı",
+      "TEXT_AVATAR": "Avatar",
+      "TEXT_CHANGE_PASSWORD": "Şifreyi değiştir",
+      "TEXT_LOGOUT": "Çıkış yap",
+      "TEXT_REPORT_A_BUG": "Hata bildir",
+      "TEXT_RATE_APP": "Uygulamayı puanla",
+      "TEXT_SUPPORT_THE_PROJECT": "Projeyi destekle",
+      "TEXT_ARCHIVED_CHATS": "Arşivlenmiş sohbetler",
+      "TEXT_EXPORT_ALL_CHATS": "Tüm sohbetleri dışa aktar",
+      "TEXT_ARCHIVE_ALL": "Tümünü arşivle",
+      "TEXT_ARCHIVE_ALL_CHATS_TITLE": "Tüm Sohbetleri Arşivle",
+      "TEXT_ARCHIVE_ALL_CHATS_MESSAGE": "Tüm sohbetleri arşivlemek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+      "TEXT_DELETE_ALL": "Tümünü sil",
+      "TEXT_DELETE_ALL_CHATS_TITLE": "Tüm Sohbetleri Sil",
+      "TEXT_DELETE_ALL_CHATS_MESSAGE": "Tüm sohbetleri silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+      "TEXT_ALWAYS_ON_WEB_SEARCH": "Web araması hep açık",
+      "TEXT_HAPTIC_FEEDBACK": "Dokunsal geri bildirim",
+      "TEXT_ENABLE_MESSAGE_QUEUE": "Mesaj kuyruğunu etkinleştir",
+      "TEXT_CHAT_BUBBLE_UI": "Sohbet balonu arayüzü",
+      "TEXT_TEMPORARY_CHAT_BY_DEFAULT": "Varsayılan olarak geçici sohbet",
+      "TEXT_RENDER_MARKDOWN_IN_USER_MESSAGE": "Kullanıcı mesajında markdown işle",
+      "TEXT_MARKDOWN_RENDERER": "Markdown işleyici",
+      "TEXT_MARKDOWN_RENDERER_DEFAULT": "Varsayılan",
+      "TEXT_MARKDOWN_RENDERER_NITRO": "Deneysel",
+      "TEXT_APP_VERSION": "Open MobileUI sürüm {{version}}",
+      "TEXT_APP_AUTHOR": "Ronas IT tarafından",
+      "PROFILE_AVATAR_SHEET": {
+        "TEXT_TITLE": "Profil avatarı",
+        "BUTTON_UPLOAD_PROFILE_IMAGE": "Profil resmi yükle",
+        "BUTTON_RESTORE_DEFAULT_AVATAR": "Varsayılan avatara dön",
+        "TEXT_IMAGE_TOO_LARGE": "Bu görsel çok büyük. Lütfen daha küçük bir görsel seçin",
+        "TEXT_UPLOAD_FAILED": "Görsel işlenemedi. Lütfen başka bir görsel deneyin"
+      },
+      "PROFILE_NAME_SHEET": {
+        "TEXT_TITLE": "Profil adı",
+        "TEXT_PROFILE_NAME": "Profil adı"
+      },
+      "CHANGE_PASSWORD_SHEET": {
+        "TEXT_TITLE": "Şifreyi değiştir",
+        "TEXT_CURRENT_PASSWORD": "Mevcut şifre",
+        "TEXT_ENTER_CURRENT_PASSWORD": "Mevcut şifrenizi girin",
+        "TEXT_NEW_PASSWORD": "Yeni şifre",
+        "TEXT_ENTER_NEW_PASSWORD": "Yeni şifrenizi girin",
+        "TEXT_CONFIRM_NEW_PASSWORD": "Yeni şifreyi onaylayın",
+        "TEXT_ENTER_CONFIRM_NEW_PASSWORD": "Yeni şifrenizi tekrar girin",
+        "TEXT_PASSWORD_CHANGED": "Şifre güncellendi. Lütfen tekrar oturum açın."
+      },
+      "DEFAULT_MODEL_MODAL": {
+        "TEXT_SEARCH_MODEL": "Model ara"
+      },
+      "DEFAULT_SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "Varsayılan sistem promptu",
+        "TEXT_LABEL": "Varsayılan sistem promptu"
+      },
+      "CONTACT_SUPPORT_SHEET": {
+        "TEXT_REPORT_BUG": "Hata bildir",
+        "TEXT_YOUR_EMAIL": "E-posta adresiniz",
+        "TEXT_YOUR_MESSAGE": "Mesajınız",
+        "TEXT_MESSAGE_SENT": "Geri bildiriminiz için teşekkürler! Mesajınız başarıyla gönderildi",
+        "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Ekran görüntüsü veya video ekle",
+        "TEXT_ATTACHMENTS_LIMIT_REACHED": "En fazla {{count}} dosya ekleyebilirsiniz"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "TEXT_TITLE": "Projeyi destekle",
+        "TEXT_THANK_YOU": "Open Mobile UI’ı desteklemek istediğiniz için teşekkürler. En küçük bahşiş bile büyük fark yaratır.",
+        "TEXT_PAYMENT_PENDING": "Ödeme onay bekliyor.",
+        "TEXT_TIP_RESTORED": "Önceki bahşişiniz geri yüklendi.",
+        "TEXT_TIP_RECOVERY_FAILED": "Önceki bahşişiniz geri yüklenemedi. Daha sonra tekrar deneyin.",
+        "TEXT_SELECT_TIP": "Size en uygun bahşiş tutarını seçin",
+        "TEXT_TIP_SMALL": "Küçük bahşiş",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Ekibe bir kahve. Teşekkürler!",
+        "TEXT_TIP_MEDIUM": "Orta bahşiş",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Ekibe bir öğle yemeği. Teşekkürler!",
+        "TEXT_TIP_LARGE": "Büyük bahşiş",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Ekibe kocaman bir teşekkür.",
+        "TEXT_LOAD_ERROR": "Seçenekler yüklenemedi. Daha sonra tekrar deneyin.",
+        "BUTTON_TRY_AGAIN": "Tekrar dene",
+        "BUTTON_NOT_THIS_TIME": "Bu sefer değil",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Desteğiniz için teşekkürler!"
+      },
+      "LANGUAGE_SHEET": {
+        "TEXT_TITLE": "Dil"
+      },
+      "MARKDOWN_RENDERER_SHEET": {
+        "TEXT_TITLE": "Markdown işleyici"
+      },
+      "TEXT_PRIVACY_POLICY": "Gizlilik Politikası",
+      "TEXT_DELETE_ACCOUNT": "Hesabı Sil",
+      "TEXT_DELETE_ACCOUNT_TITLE": "Hesabınızı silmek istediğinizden emin misiniz?",
+      "TEXT_DELETE_ACCOUNT_MESSAGE": "Önümüzdeki 30 gün içinde sizden haber almazsak bu işlem kalıcı veri kaybıyla sonuçlanır.",
+      "BUTTON_DELETE_ACCOUNT": "Evet, hesabımı sil",
+      "BUTTON_DONT_DELETE": "Silme",
+      "TEXT_ACCOUNT_DELETION_REQUEST": "Hesap silme talebiniz gönderildi.",
+      "TEXT_LOGOUT_TITLE": "Çıkış yapılsın mı?",
+      "TEXT_LOGOUT_MESSAGE": "Çıkış yapmak istediğinizden emin misiniz?",
+      "BUTTON_LOGOUT": "Çıkış yap",
+      "BUTTON_CANCEL": "İptal"
+    }
+  }
+}

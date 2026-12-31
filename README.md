@@ -70,11 +70,12 @@ While Open WebUI works in mobile browsers, Open MobileUI provides:
 - 📸 **Media Support** – Image uploads, file attachments, and rich media handling
 - 🌙 **Dark Mode** – System-aware theme support for comfortable viewing in any lighting
 - ⌨️ **Keyboard Optimization** – Intelligent keyboard handling and input management
+- 🌍 **Internationalization** – Multi-language support
+- 🎙️ **Voice Mode** – Hands-free voice input
 
 ### Coming Soon
 
-- 🌍 **Internationalization** – Multi-language support
-- 🎙️ **Voice Mode** – Hands-free voice input
+- 🖥️ **Terminal** – Run commands on connected Open Terminals from chat
 
 ---
 

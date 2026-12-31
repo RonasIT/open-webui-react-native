@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Удалить",
       "TEXT_KEEP": "Оставить",
       "TEXT_DELETE_FOLDER": "Удалить папку?",
-      "TEXT_THIS_WILL_DELETE": "Будет удалено: {{name}}"
+      "TEXT_THIS_WILL_DELETE": "Будет удалено: {{name}}, вместе со всеми чатами и подпапками"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Поделиться папкой",
@@ -27,7 +27,9 @@
       "TEXT_GROUPS": "Группы",
       "TEXT_USERS": "Пользователи",
       "TEXT_NOBODY_TO_SHARE_WITH": "Больше некому дать доступ к этой папке.",
-      "TEXT_SELECTED_COUNT": "Групп: {{groupsCount}}, пользователей: {{usersCount}}",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "Групп: {{count}}",
+      "TEXT_SELECTED_USERS": "пользователей: {{count}}",
       "BUTTON_ADD_SELECTED": "Добавить выбранные"
     },
     "UPSERT_FOLDER_SHEET": {

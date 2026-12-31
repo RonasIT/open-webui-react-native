@@ -2,7 +2,13 @@ import { ReactElement, ReactNode, useState } from 'react';
 import { StyleProp, TextStyle, ViewStyle } from 'react-native';
 import CodeHighlighter from 'react-native-code-highlighter';
 import { github, stackoverflowDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
-import { screenWidth, spacings, useColorScheme } from '@open-webui-react-native/mobile/shared/ui/styles';
+import {
+  ltrLayoutStyle,
+  ltrLayoutTextStyle,
+  screenWidth,
+  spacings,
+  useColorScheme,
+} from '@open-webui-react-native/mobile/shared/ui/styles';
 import { View, AppText } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { CodeBlockHeader } from './components';
 
@@ -38,7 +44,7 @@ export function CodeBlock({
     return (
       <View className='gap-4'>
         <CodeBlockHeader content={content} actions={headerActions} />
-        <AppText style={fenceStyle} className={'bg-background-tertiary rounded-lg p-12'}>
+        <AppText style={[fenceStyle, ltrLayoutTextStyle]} className={'bg-background-tertiary rounded-lg p-12'}>
           {formattedContent}
         </AppText>
       </View>
@@ -65,6 +71,7 @@ export function CodeBlock({
               width: codeBlockWidth,
               borderRadius: 10,
               backgroundColor: 'transparent',
+              ...ltrLayoutStyle,
             },
             scrollViewStyle,
           ],
@@ -72,9 +79,10 @@ export function CodeBlock({
           showsHorizontalScrollIndicator: false,
           style: {
             backgroundColor: 'transparent',
+            ...ltrLayoutStyle,
           },
         }}
-        textStyle={textStyle}>
+        textStyle={[textStyle, ltrLayoutTextStyle]}>
         {content}
       </CodeHighlighter>
     </View>

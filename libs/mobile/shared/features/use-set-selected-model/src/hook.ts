@@ -13,11 +13,15 @@ export interface UseSetSelectedModelResult {
   isLoading: boolean;
   onSelectModel: (id: string) => void;
   modelId?: string;
+  pickedModelId?: string;
   modelName?: string;
 }
 
 export const useSetSelectedModel = (chatId?: string): UseSetSelectedModelResult => {
   const [modelId, setModelId] = useState<string | undefined>(undefined);
+  // NOTE: Kept apart from modelId, which can also be the screen's fallback: only a model the person picks brings its
+  // default Terminal to an opened chat, a pick of the model already shown included.
+  const [pickedModelId, setPickedModelId] = useState<string>();
 
   const {
     data: settings,
@@ -90,10 +94,16 @@ export const useSetSelectedModel = (chatId?: string): UseSetSelectedModelResult 
     setModelId(defaultModelId);
   }, [defaultModelId]);
 
+  const pickModel = (id: string): void => {
+    setModelId(id);
+    setPickedModelId(id);
+  };
+
   return {
     isLoading,
-    onSelectModel: setModelId,
+    onSelectModel: pickModel,
     modelId,
+    pickedModelId,
     modelName: models?.find((model) => model.id === modelId)?.name,
   };
 };

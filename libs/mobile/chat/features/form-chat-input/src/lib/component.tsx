@@ -1,14 +1,15 @@
-import { Observable } from '@legendapp/state';
+import { Observable, when } from '@legendapp/state';
 import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { PasteEventPayload, TextInputWrapper } from 'expo-paste-input';
 import { xor } from 'lodash-es';
-import { ReactElement, useMemo, useState } from 'react';
+import { ReactElement, useEffect, useMemo, useRef, useState } from 'react';
 import { Control, FieldValues, Path, useController } from 'react-hook-form';
+import { TextInputInstance } from 'react-native';
 import { AttachedChatItems } from '@open-webui-react-native/mobile/chat/features/attached-chat-items';
 import { SoundWaveRecorder } from '@open-webui-react-native/mobile/chat/features/sound-wave-recorder';
 import { SuggestionsList } from '@open-webui-react-native/mobile/chat/features/suggestions-list';
-import { useVoiceModeModal } from '@open-webui-react-native/mobile/chat/features/voice-mode-modal';
+import { useVoiceModeModal, voiceModeState$ } from '@open-webui-react-native/mobile/chat/features/voice-mode-modal';
 import { speechStreamingService } from '@open-webui-react-native/mobile/shared/data-access/speech-streaming-service';
 import {
   ImagePreviewModal,
@@ -20,16 +21,20 @@ import {
   ChatGenerationOption,
   chatSelectionState$,
   ChatResponse,
+  chatTerminalState$,
   filesApi,
   ProcessStatusResponse,
   getAvailableGenerationOptions,
   getChatSelectionForModel,
+  getSelectableTerminals,
   isFeaturePermitted,
   modelsApi,
   NEW_CHAT_SELECTION_KEY,
   resolveDefaultGenerationOptions,
   resolveDefaultToolIds,
   tasksApi,
+  Terminal,
+  terminalsApi,
   toolsApi,
   updateChatSelection,
   usersApi,
@@ -49,8 +54,15 @@ import { withOfflineGuard } from '@open-webui-react-native/shared/features/netwo
 import { FeatureID, isFeatureEnabled } from '@open-webui-react-native/shared/utils/feature-flag';
 import { toDataUrl } from '@open-webui-react-native/shared/utils/files';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
-import { AttachmentsMenuSheet, ChatInputBottomRow, ChatSettingsSheet, SelectOptionIcon } from './components';
-import { preparePastedImage } from './utils';
+import {
+  AttachmentsMenuSheet,
+  ChatInputBottomRow,
+  ChatSettingsSheet,
+  SelectOptionIcon,
+  TerminalButton,
+} from './components';
+import { useTerminalLabels } from './hooks';
+import { copyAndCompressImage, insertTextAtSelection, TextSelection } from './utils';
 
 interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   name: Path<T>;
@@ -64,11 +76,15 @@ interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   onDeleteImagePress: (fileName: string) => void;
   chat?: ChatResponse;
   modelId?: string;
+  pickedModelId?: string;
   onChatCreated?: (id: string) => void;
   isLoading?: boolean;
+  // NOTE: Blocks only the send button: typing and the other buttons stay available.
+  isSubmitLoading?: boolean;
   isSuggestionShown?: boolean;
   isResponseGenerating?: boolean;
   isMessageQueueEnabled?: boolean;
+  isTerminalLocked?: boolean;
   inputRerenderKey?: number;
 }
 
@@ -88,21 +104,33 @@ export function FormChatInput<T extends FieldValues>({
   onDeleteImagePress,
   chat,
   modelId,
+  pickedModelId,
   onChatCreated,
   isLoading,
+  isSubmitLoading,
   isSuggestionShown,
   isResponseGenerating,
   isMessageQueueEnabled,
+  isTerminalLocked,
   inputRerenderKey,
   ...restProps
 }: FormChatInputProps<T>): ReactElement {
   const translate = useTranslation('CHAT.FORM_CHAT_INPUT');
+  const terminalLabels = useTerminalLabels();
+  const isTerminalEnabled = isFeatureEnabled(FeatureID.TERMINAL);
 
   const { data: config } = appConfigurationApi.useGetAppConfiguration();
   const { data: tools } = toolsApi.useGetTools();
+  const {
+    data: terminals,
+    isError: isTerminalListFailed,
+    isFetching: isTerminalListFetching,
+  } = terminalsApi.useGetTerminals({
+    enabled: isTerminalEnabled,
+  });
   const { data: models } = modelsApi.useGetModels();
   const { data: userSettings } = usersApi.useGetUserSettings();
-  const stopChatTasksMutation = tasksApi.useStopChatTasks();
+  const stopChatTasksMutation = tasksApi.useStopChatTasks(chat?.id);
 
   const { field } = useController({ control, name });
 
@@ -145,6 +173,12 @@ export function FormChatInput<T extends FieldValues>({
     ...polledFileProcessStatuses,
   };
 
+  const inputRef = useRef<TextInputInstance>(null);
+  const inputSelectionRef = useRef<TextSelection | null>(null);
+  const shouldFocusInputRef = useRef<boolean>(false);
+  // NOTE: Chat replaces the input while a message is edited or a change suggested. Back, the input must not apply the
+  // pick's default again over a Terminal chosen since, so it starts from the pick; one picked meanwhile brings none.
+  const terminalModelIdRef = useRef(chat ? pickedModelId : undefined);
   const [isMicrophonePreparing, setIsMicrophonePreparing] = useState<boolean>(false);
   const [isDictateMode, setIsDictateMode] = useState<boolean>(false);
   // NOTE: Open WebUI answers 403 to transcription without `chat.stt`; Voice mode also needs `chat.call`, as in the web.
@@ -157,8 +191,20 @@ export function FormChatInput<T extends FieldValues>({
   const selectionKey = chat?.id ?? NEW_CHAT_SELECTION_KEY;
   const storedSelection = useSelector(chatSelectionState$[selectionKey]);
   const selection = getChatSelectionForModel(storedSelection, modelId);
+  const selectedTerminalId = useSelector(chatTerminalState$[selectionKey]);
 
   const model = models?.find(({ id }) => id === modelId);
+
+  // NOTE: As on the web, a row without a name gets the web's default and is searched by it.
+  const availableTerminals = getSelectableTerminals(terminals, isTerminalListFailed).map(
+    (terminal) => new Terminal({ ...terminal, name: terminal.name || terminalLabels.defaultName }),
+  );
+  const selectedTerminal = availableTerminals.find(({ id }) => id === selectedTerminalId);
+  const defaultTerminalId = availableTerminals.find(({ id }) => id === model?.info?.meta?.terminalId)?.id;
+  const isTerminalListSettled = !isTerminalListFetching && (Boolean(terminals) || isTerminalListFailed);
+  // NOTE: The model whose default Terminal the input takes: a new chat's model; in an opened chat only one the person
+  // picks, so opening a chat changes nothing, a model the screen falls back to included.
+  const terminalModelId = chat ? pickedModelId : modelId;
 
   const defaultToolIds = useMemo(
     () => resolveDefaultToolIds({ model, tools, uiSettings: userSettings?.ui }),
@@ -208,11 +254,23 @@ export function FormChatInput<T extends FieldValues>({
     setIsMicrophonePreparing(true);
     await openVoiceModeModal({ chatId: chat?.id, modelId });
     setIsMicrophonePreparing(false);
+
+    // NOTE: Voice mode creates the new chat itself, and the chat takes this Terminal; once Voice mode closes, the next
+    // new chat starts from the model's default Terminal again.
+    if (!chat && defaultTerminalId) {
+      await when(() => !voiceModeState$.isVisible.get());
+
+      if (!chatTerminalState$[selectionKey].peek()) {
+        chatTerminalState$[selectionKey].set(defaultTerminalId);
+      }
+    }
   });
 
   const handleSubmitPress = withOfflineGuard(() => onSubmit(selectedGenerationOptions));
 
   const handleSuggestionPress = (suggestion: string): void => {
+    // NOTE: iOS doesn't fire onSelectionChange for a programmatic value, so the old cursor would land inside it.
+    inputSelectionRef.current = null;
     field.onChange(suggestion);
   };
 
@@ -224,25 +282,45 @@ export function FormChatInput<T extends FieldValues>({
     updateChatSelection(selectionKey, modelId, { toolIds });
   };
 
+  // NOTE: A Terminal picked by hand settles the model: its default, arriving with a fresh Terminal list, must not
+  // replace the pick.
+  const handleSelectTerminal = (id?: string): void => {
+    terminalModelIdRef.current = terminalModelId;
+
+    if (id) {
+      chatTerminalState$[selectionKey].set(id);
+    } else {
+      chatTerminalState$[selectionKey].delete();
+    }
+  };
+
   const handleDictateModePress = withOfflineGuard(() => {
     void speechStreamingService.stopContentSpeaking();
     setIsDictateMode(true);
   });
 
-  const onStartRecording = (): void => {
-    setIsDictateMode(true);
-    field.onChange('');
+  const closeDictateModeAndFocusInput = (): void => {
+    shouldFocusInputRef.current = true;
+    setIsDictateMode(false);
   };
 
   const onCompleteRecording = (text: string): void => {
-    setIsDictateMode(false);
-    field.onChange(text);
+    closeDictateModeAndFocusInput();
+
+    const value = field.value ?? '';
+    const result = insertTextAtSelection(value, text, inputSelectionRef.current);
+
+    if (result.value !== value) {
+      field.onChange(result.value);
+    }
+
+    inputSelectionRef.current = result.selection;
   };
 
   const attachPastedImages = withOfflineGuard(async (uris: Array<string>): Promise<void> => {
     for (const uri of uris) {
       try {
-        onImageUploaded(await preparePastedImage(uri));
+        onImageUploaded(await copyAndCompressImage(uri));
       } catch {
         continue;
       }
@@ -261,20 +339,49 @@ export function FormChatInput<T extends FieldValues>({
     stopChatTasksMutation.mutate({ chatId: chat.id, lastMessageId: chat.chat.history.currentId });
   };
 
+  useEffect(() => {
+    if (!isDictateMode && shouldFocusInputRef.current) {
+      shouldFocusInputRef.current = false;
+      const selection = inputSelectionRef.current;
+      inputRef.current?.focus();
+
+      if (selection) {
+        inputRef.current?.setSelection(selection.start, selection.end);
+      }
+    }
+  }, [isDictateMode]);
+
+  // NOTE: As on the web, the model of terminalModelId brings its default Terminal. The Terminal list can arrive after
+  // the model, and a list kept from before can lack the model's Terminal, so the default waits for the request to end.
+  useEffect(() => {
+    if (!isTerminalListSettled || terminalModelId === terminalModelIdRef.current) {
+      return;
+    }
+
+    terminalModelIdRef.current = terminalModelId;
+
+    if (defaultTerminalId) {
+      chatTerminalState$[selectionKey].set(defaultTerminalId);
+    }
+  }, [terminalModelId, isTerminalListSettled, defaultTerminalId, selectionKey]);
+
   return (
     <View>
       {isDictateMode ? (
         <SoundWaveRecorder
           isRecordingStarted={isDictateMode}
-          onStartRecording={onStartRecording}
           onCompleteRecording={onCompleteRecording}
-          onStopRecording={() => setIsDictateMode(false)}
+          onStopRecording={closeDictateModeAndFocusInput}
         />
       ) : (
         <TextInputWrapper key={inputRerenderKey} onPaste={handlePaste}>
           <AppTextInput
+            ref={inputRef}
             value={field.value}
             onChangeText={field.onChange}
+            onSelectionChange={(event) => {
+              inputSelectionRef.current = event.nativeEvent.selection;
+            }}
             onBlur={field.onBlur}
             maxHeight={300}
             editable={!isLoading}
@@ -301,9 +408,9 @@ export function FormChatInput<T extends FieldValues>({
                 isResponseGenerating={isResponseGenerating}
                 isMessageQueueEnabled={isMessageQueueEnabled}
                 isSubmitInactive={isOfflineMode}
-                isLoading={isLoading || isMicrophonePreparing}>
+                isLoading={isLoading || isSubmitLoading || isMicrophonePreparing}>
                 <View className='flex-row flex-1 justify-between'>
-                  <View className='gap-16 flex-row '>
+                  <View className='gap-16 flex-row shrink'>
                     <AttachmentsMenuSheet
                       onItemAttached={onItemAttached}
                       disabled={isLoading}
@@ -329,11 +436,23 @@ export function FormChatInput<T extends FieldValues>({
                         isSelected={selectedGenerationOptions.includes(ChatGenerationOption.WEB_SEARCH)}
                       />
                     )}
+                    {availableTerminals.length > 0 && (
+                      <TerminalButton
+                        disabled={isLoading || isTerminalLocked}
+                        terminals={availableTerminals}
+                        selectedTerminal={selectedTerminal}
+                        onSelectTerminal={handleSelectTerminal}
+                      />
+                    )}
                     <ChatSettingsSheet
                       disabled={isLoading}
                       tools={tools ?? []}
                       selectedToolIds={selectedToolIds}
                       onApplyToolIds={onApplyToolIds}
+                      terminals={availableTerminals}
+                      selectedTerminal={selectedTerminal}
+                      onSelectTerminal={handleSelectTerminal}
+                      isTerminalLocked={isTerminalLocked}
                       chat={chat}
                       model={model}
                       isToolPermissionsEnabled={config?.features.enableToolPermissions}
@@ -344,7 +463,7 @@ export function FormChatInput<T extends FieldValues>({
                       disabled={isLoading}
                       isInactive={isOfflineMode}
                       iconName='microphone'
-                      className='p-0 mr-16'
+                      className='p-0 me-16'
                       onPress={handleDictateModePress}
                     />
                   )}
@@ -355,7 +474,8 @@ export function FormChatInput<T extends FieldValues>({
           />
         </TextInputWrapper>
       )}
-      {isSuggestionShown && (
+      {/* NOTE: A suggestion replaces the whole value, so the list stays hidden while dictation inserts into it. */}
+      {isSuggestionShown && !isDictateMode && (
         <SuggestionsList
           onPress={handleSuggestionPress}
           searchText={field.value}

@@ -24,6 +24,7 @@ import {
   FullScreenSearchModalMethods,
 } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { useInitialNavigation } from '@open-webui-react-native/mobile/shared/utils/navigation';
+import { alertService } from '@open-webui-react-native/shared/data-access/alert-service';
 import {
   Chat,
   chatApi,
@@ -34,7 +35,6 @@ import {
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { withOfflineGuard } from '@open-webui-react-native/shared/features/network';
-import { alertService } from '@open-webui-react-native/shared/utils/alert-service';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { ChatAction } from './enums';
 
@@ -120,33 +120,37 @@ export function ChatActionsMenuSheet({ goToChat, ref, isInChat }: ChatActionsMen
         async (action: ChatAction): Promise<void> => {
           setIsLoading(true);
 
-          switch (action) {
-            case ChatAction.MOVE_TO_FOLDER:
-              await moveToFolderHandler();
-              break;
-            case ChatAction.PIN:
-              await pinChatHandler();
-              break;
-            case ChatAction.RENAME:
-              await openRenameModal();
-              break;
-            case ChatAction.CLONE:
-              await cloneChatHandler();
-              break;
-            case ChatAction.ARCHIVE:
-              await archiveChatHandler();
-              break;
-            case ChatAction.RESTORE:
-              await restoreChatHandler();
-              break;
-            case ChatAction.DELETE:
-              await onDeleteConfirm();
-              break;
-            case ChatAction.CLOSE:
-              closeModals();
-              break;
+          try {
+            switch (action) {
+              case ChatAction.MOVE_TO_FOLDER:
+                await moveToFolderHandler();
+                break;
+              case ChatAction.PIN:
+                await pinChatHandler();
+                break;
+              case ChatAction.RENAME:
+                await openRenameModal();
+                break;
+              case ChatAction.CLONE:
+                await cloneChatHandler();
+                break;
+              case ChatAction.ARCHIVE:
+                await archiveChatHandler();
+                break;
+              case ChatAction.RESTORE:
+                await restoreChatHandler();
+                break;
+              case ChatAction.DELETE:
+                await onDeleteConfirm();
+                break;
+              case ChatAction.CLOSE:
+                closeModals();
+                break;
+            }
+          } finally {
+            debouncedAction.cancel();
+            delay(() => setIsLoading(false), 500);
           }
-          delay(() => setIsLoading(false), 500);
         },
         1000,
         { leading: true, trailing: false },

@@ -9,4 +9,12 @@ export enum LanguageCode {
   JAPANESE = 'ja',
   ROMANIAN = 'ro',
   ITALIAN = 'it',
+  ARABIC = 'ar',
+  HINDI = 'hi',
+  TURKISH = 'tr',
+  POLISH = 'pl',
+  UKRAINIAN = 'uk',
+  DUTCH = 'nl',
+  KOREAN = 'ko',
+  INDONESIAN = 'id',
 }

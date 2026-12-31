@@ -1,0 +1,140 @@
+{
+  "SHARED": {
+    "VALIDATION": {
+      "TEXT_INVALID_EMAIL": "Введіть коректну адресу ел. пошти",
+      "TEXT_REQUIRED_EMAIL": "Введіть ел. пошту",
+      "TEXT_REQUIRED_USERNAME": "Введіть ім’я користувача",
+      "TEXT_REQUIRED_PASSWORD": "Введіть пароль",
+      "TEXT_INVALID_URL": "Введіть коректну URL-адресу сервера, напр. https://your.domain або http://192.168.1.10:3000",
+      "TEXT_REQUIRED_FOLDER_NAME": "Введіть назву папки",
+      "TEXT_REQUIRED_MESSAGE": "Введіть повідомлення",
+      "TEXT_REQUIRED_PROFILE_NAME": "Введіть ім’я профілю",
+      "TEXT_REQUIRED_CURRENT_PASSWORD": "Введіть поточний пароль",
+      "TEXT_REQUIRED_NEW_PASSWORD": "Введіть новий пароль",
+      "TEXT_REQUIRED_CONFIRM_PASSWORD": "Підтвердьте новий пароль",
+      "TEXT_PASSWORDS_DO_NOT_MATCH": "Паролі не збігаються",
+      "TEXT_PASSWORD_TOO_SHORT": "Пароль має містити щонайменше 8 символів"
+    },
+    "COMMON": {
+      "TEXT_FEATURE_NOT_IMPLEMENTED_YET": "Цю функцію ще не реалізовано.",
+      "TEXT_NEW_CHAT": "Новий чат",
+      "BUTTON_CANCEL": "Скасувати",
+      "BUTTON_CONFIRM": "Підтвердити",
+      "BUTTON_OK": "OK",
+      "BUTTON_OPEN_SETTINGS": "Відкрити налаштування",
+      "TEXT_UNABLE_TO_OPEN_SETTINGS": "Не вдалося відкрити налаштування",
+      "TEXT_UNABLE_TO_OPEN_LINK": "Не вдалося відкрити посилання",
+      "TEXT_SETTINGS": "Налаштування",
+      "TEXT_DISABLED_IN_OFFLINE_MODE": "Вимкнено в режимі офлайн",
+      "ACTIONS_BOTTOM_SHEET": {
+        "BUTTON_CANCEL": "Скасувати"
+      },
+      "TEXT_COPIED_TO_CLIPBOARD": "Скопійовано в буфер обміну"
+    },
+    "API_ERRORS": {
+      "TEXT_SOMETHING_WENT_WRONG": "Щось пішло не так",
+      "TEXT_YOUR_SESSION_HAS_EXPIRED": "Ваш сеанс завершився. Увійдіть знову",
+      "TEXT_FORBIDDEN_ERROR": "У вас немає доступу до цієї дії",
+      "TEXT_PROXY_REJECTION": "Проксі перед сервером заблокував цей пристрій. Перевірте мережу чи VPN або зверніться до адміністратора сервера",
+      "TEXT_INTERNAL_SERVER_ERROR": "Помилка завантаження даних",
+      "TEXT_NOT_FOUND_ERROR": "Дані не знайдено",
+      "TEXT_SERVER_CONNECTION_FAILED": "Не вдалося підключитися до сервера"
+    },
+    "DATES": {
+      "TEXT_TODAY": "Сьогодні",
+      "TEXT_YESTERDAY": "Вчора",
+      "TEXT_LAST_DAYS": "Останні {{days}} дн.",
+      "TEXT_AT_TIME": "о {{time}}",
+      "TEXT_TODAY_TIME": "Сьогодні, {{time}}",
+      "TEXT_YESTERDAY_TIME": "Вчора, {{time}}"
+    },
+    "CODE_BLOCK": {
+      "TEXT_COPIED_TO_CLIPBOARD": "Скопійовано в буфер обміну",
+      "TEXT_COPY": "Копіювати"
+    },
+    "IMAGE_PICKER_SERVICE": {
+      "TEXT_ACCESS_DENIED": "Доступ заборонено"
+    },
+    "ACTION_BUTTONS_MODAL": {
+      "BUTTON_CONFIRM": "Підтвердити",
+      "BUTTON_CANCEL": "Скасувати",
+      "TEXT_TITLE_CAN_NOT_BE_EMPTY": "Назва не може бути порожньою"
+    },
+    "MEDIA_LIBRARY_SERVICE": {
+      "TEXT_SUCCESSFULLY_SAVED": "Зображення збережено",
+      "TEXT_ERROR_DURING_SAVING": "Під час збереження зображення сталася помилка",
+      "TEXT_SETTINGS": "Налаштування",
+      "TEXT_SETTINGS_MESSAGE": "Щоб зберігати зображення, дозвольте застосунку додавати фото. Налаштування > Open MobileUI > Фото > Лише додавання фото"
+    },
+    "FILE_SYSTEM_SERVICE": {
+      "TEXT_SHARE": "Поділитися «{{fileName}}»",
+      "TEXT_SHARING_IS_NOT_AVAILABLE": "Поширення недоступне на цьому пристрої"
+    },
+    "USE_AUDIO_RECORDER": {
+      "TEXT_NO_ACCESS": "Немає доступу",
+      "TEXT_APP_NEEDS_ACCESS": "Застосунку потрібен доступ до мікрофона пристрою"
+    },
+    "NO_CONNECTION_BANNER": {
+      "TEXT_YOU_ARE_OFFLINE": "Ви офлайн!"
+    },
+    "PRESSABLE_SEARCH_INPUT": {
+      "TEXT_SEARCH_CHATS": "Пошук в чатах"
+    },
+    "CHAT_ACTIONS_MENU_SHEET": {
+      "TEXT_PIN": "Зачепити",
+      "TEXT_UNPIN": "Відчепити",
+      "TEXT_RENAME": "Перейменувати",
+      "TEXT_CLONE": "Клонувати",
+      "TEXT_ARCHIVE": "Архівувати",
+      "TEXT_RESTORE": "Відновити",
+      "TEXT_SHARE": "Поділитися",
+      "TEXT_DOWNLOAD": "Завантажити",
+      "TEXT_DELETE": "Видалити",
+      "TEXT_KEEP": "Залишити",
+      "TEXT_RENAME_CHAT": "Перейменувати чат",
+      "TEXT_DELETE_CHAT": "Видалити чат?",
+      "TEXT_THIS_WILL_DELETE": "Буде видалено «{{name}}»",
+      "TEXT_CLONE_OF": "Клон «{{title}}»",
+      "TEXT_MOVE_TO_FOLDER": "Перемістити в папку",
+      "TEXT_CHAT_MOVED": "Чат переміщено",
+      "DOWNLOAD_CHAT_OPTIONS_SHEET": {
+        "TEXT_EXPORT_CHAT_JSON": "Експорт чату (.json)",
+        "TEXT_PLAIN_TEXT": "Простий текст (.txt)"
+      },
+      "MOVE_CHAT_TO_FOLDER_MODAL": {
+        "TEXT_SEARCH_FOLDER": "Пошук папки",
+        "TEXT_CREATE_NEW_FOLDER": "Створити папку",
+        "TEXT_NO_FOLDER": "Без папки"
+      }
+    },
+    "SEARCH_INPUT": {
+      "BUTTON_CANCEL": "Скасувати",
+      "TEXT_SEARCH_CHATS": "Пошук в чатах"
+    },
+    "USE_ATTACHED_FILES": {
+      "TEXT_IMAGE_UPLOAD_FAILED": "Не вдалося завантажити фото. Перевірте з’єднання та спробуйте ще раз"
+    },
+    "MARKDOWN_VIEW": {
+      "DIAGRAM_BLOCK": {
+        "BUTTON_CODE": "Код",
+        "BUTTON_DIAGRAM": "Діаграма",
+        "TEXT_SHOW_CODE": "Показати код",
+        "TEXT_SHOW_DIAGRAM": "Показати діаграму",
+        "TEXT_OPEN_FULLSCREEN": "Відкрити діаграму на весь екран"
+      }
+    },
+    "MODEL_CONTROLS": {
+      "TEXT_CONTROL_NAME": "«{{control}}»",
+      "TEXT_CONTROLS_SEPARATOR": ", ",
+      "TEXT_STALE_CHOICE": {
+        "one": "Вибраний варіант для {{controls}} більше недоступний — використовується варіант за замовчуванням",
+        "few": "Вибрані варіанти для {{controls}} більше недоступні — використовуються варіанти за замовчуванням",
+        "many": "Вибрані варіанти для {{controls}} більше недоступні — використовуються варіанти за замовчуванням",
+        "other": "Вибрані варіанти для {{controls}} більше недоступні — використовуються варіанти за замовчуванням"
+      }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "Не вдалося озвучити відповідь"
+    }
+  }
+}

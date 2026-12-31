@@ -14,3 +14,4 @@ export * from './tasks';
 export * from './supabase';
 export * from './tools';
 export * from './teams';
+export * from './terminals';

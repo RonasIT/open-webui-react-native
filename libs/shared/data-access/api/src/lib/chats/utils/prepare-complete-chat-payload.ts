@@ -9,6 +9,9 @@ import { splitStaleModelControlChoices } from '../../ai-models/utils/split-stale
 import { appConfigurationApiConfig } from '../../app-configuration/config';
 import { Configuration } from '../../app-configuration/models';
 import { isServerVersionAtLeast } from '../../app-configuration/utils/is-server-version-at-least';
+import { terminalsApiConfig } from '../../terminals/config';
+import { Terminal } from '../../terminals/models';
+import { getSelectableTerminals } from '../../terminals/utils/get-selectable-terminals';
 import { toolsApiConfig } from '../../tools/config';
 import { Tool } from '../../tools/models';
 import { usersApiConfig } from '../../users/config';
@@ -25,7 +28,7 @@ import {
   Features,
   Message,
 } from '../models';
-import { chatSelectionState$, getChatSelectionForModel, toolApprovalState$ } from '../state';
+import { chatSelectionState$, chatTerminalState$, getChatSelectionForModel, toolApprovalState$ } from '../state';
 import { getAvailableGenerationOptions } from './get-available-generation-options';
 import { getCompletionFiles } from './get-completion-files';
 import { removeStaleModelControlChoices } from './remove-stale-model-control-choices';
@@ -41,6 +44,15 @@ export interface PrepareCompleteChatPayloadArgs {
   // Added on top of the chat's current selection (or the model defaults), e.g. voice mode sends
   // `voice` together with the web search / image generation toggles, as the web client does.
   generationOptions?: Array<ChatGenerationOption>;
+  // NOTE: Set only for a queued message: the options captured when it was queued are the complete set
+  // and replace the chat's current selection (including toggles changed while it waited), not add to it.
+  isGenerationOptionsSnapshot?: boolean;
+  // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the tools picked
+  // when it was queued; absent means the captured model's defaults.
+  toolIds?: Array<string>;
+  // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the Terminal picked when it was
+  // queued, or none. A model picked while the message waits brings its own default Terminal to the chat.
+  terminalId?: string;
   // The parent user message of the assistant turn being generated. The backend uses it to
   // link the assistant's parentId; omitting it orphans the user message (drops from the branch).
   userMessage?: Message;
@@ -59,6 +71,9 @@ export function prepareCompleteChatPayload({
   sessionId,
   model,
   generationOptions,
+  isGenerationOptionsSnapshot,
+  toolIds,
+  terminalId,
   userMessage,
   assistantMessageId,
   regenerationPrompt,
@@ -115,24 +130,27 @@ export function prepareCompleteChatPayload({
 
   // The backend resolves tools only from `tool_ids` — it applies neither the model's nor the user's
   // defaults — so the client has to send them, exactly as the web interface does. Tools and
-  // generation options are read from the shared selection rather than threaded through every
-  // completion entry point, so that a follow-up, a regenerate, an edit and a queued message all use
-  // what the chat is actually set up with. An empty tools array would be sent as `tool_ids: []`, so
-  // it collapses to `undefined` instead.
+  // generation options are read from the shared selection (or the queued message's snapshot)
+  // rather than threaded through every completion entry point, so that a follow-up, a regenerate,
+  // an edit and a queued message all use what the chat is actually set up with. An empty tools array
+  // would be sent as `tool_ids: []`, so it collapses to `undefined` instead.
   const selection = getChatSelectionForModel(chatSelectionState$[chatId].peek(), model);
+  const selectedToolIds = isGenerationOptionsSnapshot ? toolIds : selection.toolIds;
   const resolvedToolIds =
-    selection.toolIds ??
+    selectedToolIds ??
     resolveDefaultToolIds({
       model: cachedModel,
       tools: queryClient.getQueryData<Array<Tool>>(toolsApiConfig.getToolsQueryKey),
       uiSettings: userSettings?.ui,
     });
   const availableGenerationOptions = getAvailableGenerationOptions(cachedModel, configuration);
-  const resolvedGenerationOptions = uniq([
-    ...(selection.generationOptions ??
-      resolveDefaultGenerationOptions({ model: cachedModel, availableOptions: availableGenerationOptions })),
-    ...(generationOptions ?? []),
-  ]);
+  const resolvedGenerationOptions = isGenerationOptionsSnapshot
+    ? (generationOptions ?? [])
+    : uniq([
+        ...(selection.generationOptions ??
+          resolveDefaultGenerationOptions({ model: cachedModel, availableOptions: availableGenerationOptions })),
+        ...(generationOptions ?? []),
+      ]);
 
   const prepareChatMessages = (): Array<ChatMessage> => {
     const chatSystemPrompt = (chatResponse?.chat.params?.system as string | undefined)?.trim();
@@ -198,9 +216,24 @@ export function prepareCompleteChatPayload({
   const historyMessagesCount = Object.keys(chatResponse?.chat.history.messages ?? {}).length;
   const isFirstExchange = historyMessagesCount > 0 && historyMessagesCount <= 2;
 
+  // NOTE: Read from the chat's state like the tools, so that no completion entry point can leave the Terminal out.
+  const selectedTerminalId = isGenerationOptionsSnapshot ? terminalId : chatTerminalState$[chatId].peek();
+  const terminalsState = queryClient.getQueryState<Array<Terminal>>(
+    terminalsApiConfig.getTerminalsQueryKey(configuration?.version),
+  );
+  // NOTE: Only the Terminal the chat input shows: one dropped from the list or a failed list would be sent unseen,
+  // and the server answers 503 to a Terminal the person lost access to.
+  const isTerminalSelectable = getSelectableTerminals(terminalsState?.data, terminalsState?.status === 'error').some(
+    ({ id }) => id === selectedTerminalId,
+  );
+  const chatTerminalId = isTerminalSelectable ? selectedTerminalId : undefined;
+  // NOTE: Open WebUI 0.12.0–0.13.4 reads `terminal_id`, 0.13.5+ `machine_id` (the old name is only a fallback there);
+  // remove with 0.13.4 support.
+  const isMachineServer = isServerVersionAtLeast('0.13.5');
+
   const request = new CompleteChatRequest({
     backgroundTasks: new BackgroundTasks({
-      followUpGeneration: true,
+      followUpGeneration: userSettings?.ui.autoFollowUps ?? true,
       titleGeneration: isFirstExchange,
       tagsGeneration: isFirstExchange,
     }),
@@ -216,6 +249,8 @@ export function prepareCompleteChatPayload({
     }),
     params,
     toolIds: resolvedToolIds.length > 0 ? resolvedToolIds : undefined,
+    terminalId: isMachineServer ? undefined : chatTerminalId,
+    machineId: isMachineServer ? chatTerminalId : undefined,
     stream: true,
     model,
     messages: prepareChatMessages(),

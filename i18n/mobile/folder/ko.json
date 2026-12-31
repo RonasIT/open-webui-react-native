@@ -1,0 +1,59 @@
+{
+  "FOLDER": {
+    "CHATS_LIST": {
+      "TEXT_NO_CHATS": "이 폴더에 채팅이 없습니다."
+    },
+    "FOLDER_ACTIONS_SHEET": {
+      "TEXT_DELETE": "삭제",
+      "TEXT_DELETE_FOLDER": "폴더를 삭제하시겠습니까?",
+      "TEXT_EDIT": "편집",
+      "TEXT_EXPORT_MY_CHATS": "내 채팅 내보내기",
+      "TEXT_KEEP": "유지",
+      "TEXT_SHARE": "공유",
+      "TEXT_THIS_WILL_DELETE": "‘{{name}}’ 폴더와 그 안의 모든 채팅 및 하위 폴더가 삭제됩니다"
+    },
+    "SELECT_KNOWLEDGE_SHEET": {
+      "TEXT_COLLECTIONS": "컬렉션",
+      "TEXT_FILES": "파일",
+      "TEXT_NO_FILES": "파일이 없습니다.",
+      "TEXT_NO_KNOWLEDGE": "지식 기반이 없습니다.",
+      "TEXT_SEARCH_KNOWLEDGE": "지식 기반 검색",
+      "TEXT_SELECT_KNOWLEDGE": "지식 기반 선택"
+    },
+    "SHARE_FOLDER_SHEET": {
+      "BUTTON_ADD": "추가",
+      "TEXT_ACCESS_LIST": "접근 권한이 있는 그룹 및 사용자",
+      "TEXT_PRIVATE": "비공개",
+      "TEXT_PRIVATE_DESCRIPTION": "권한이 있는 사용자와 그룹만 접근할 수 있습니다.",
+      "TEXT_READ": "읽기",
+      "TEXT_SHARE_FOLDER": "폴더 공유",
+      "TEXT_WRITE": "작성"
+    },
+    "SHARE_WITH_SHEET": {
+      "BUTTON_ADD_SELECTED": "선택한 항목 추가",
+      "TEXT_GROUPS": "그룹",
+      "TEXT_NOBODY_TO_SHARE_WITH": "이 폴더를 공유할 대상이 더 이상 없습니다.",
+      "TEXT_SEARCH": "검색",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "그룹 {{count}}개",
+      "TEXT_SELECTED_USERS": "사용자 {{count}}명",
+      "TEXT_SHARE_WITH": "공유 대상 선택",
+      "TEXT_USERS": "사용자"
+    },
+    "UPSERT_FOLDER_SHEET": {
+      "BUTTON_SELECT_KNOWLEDGE": "지식 기반 선택",
+      "BUTTON_UPLOAD_FILES": "파일 업로드",
+      "TEXT_COLLECTION": "컬렉션",
+      "TEXT_DOCUMENT": "문서",
+      "TEXT_EDIT_FOLDER": "폴더 편집",
+      "TEXT_FILE": "파일",
+      "TEXT_FOLDER_NAME": "폴더 이름",
+      "TEXT_FOLDER_NAME_PLACEHOLDER": "예시 폴더",
+      "TEXT_KNOWLEDGE": "지식 기반",
+      "TEXT_NEW_FOLDER": "새 폴더",
+      "TEXT_SYSTEM_PROMPT": "시스템 프롬프트",
+      "TEXT_UNSUPPORTED_TYPE": "지원하지 않는 유형입니다.",
+      "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "빈 파일은 업로드할 수 없습니다."
+    }
+  }
+}

@@ -19,6 +19,9 @@ export class UiSettings {
   public memory?: boolean;
 
   @Expose()
+  public autoFollowUps?: boolean;
+
+  @Expose()
   public tools?: Array<string>;
 
   @Expose()

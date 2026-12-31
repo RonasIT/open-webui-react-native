@@ -13,7 +13,13 @@ export function SettingsSectionItem({ option }: SettingsSectionItemProps): React
   const titleContent = (
     <Fragment>
       {iconName && <Icon name={iconName} className={cn('shrink-0', isDanger && 'color-status-danger')} />}
-      <AppText className={cn(isDanger && 'text-status-danger')}>{label}</AppText>
+      <AppText
+        // NOTE: Without it Android may cut the last word of an Arabic label when the screen opens again. A switch label
+        // is long and has to wrap.
+        numberOfLines={option.type === 'switch' ? undefined : 1}
+        className={cn(isDanger && 'text-status-danger')}>
+        {label}
+      </AppText>
     </Fragment>
   );
 

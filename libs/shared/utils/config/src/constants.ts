@@ -18,6 +18,14 @@ export const availableLanguages = [
   { code: LanguageCode.JAPANESE, label: '日本語' },
   { code: LanguageCode.ROMANIAN, label: 'Română' },
   { code: LanguageCode.ITALIAN, label: 'Italiano' },
+  { code: LanguageCode.ARABIC, label: 'العربية' },
+  { code: LanguageCode.HINDI, label: 'हिन्दी' },
+  { code: LanguageCode.TURKISH, label: 'Türkçe' },
+  { code: LanguageCode.POLISH, label: 'Polski' },
+  { code: LanguageCode.UKRAINIAN, label: 'Українська' },
+  { code: LanguageCode.DUTCH, label: 'Nederlands' },
+  { code: LanguageCode.KOREAN, label: '한국어' },
+  { code: LanguageCode.INDONESIAN, label: 'Bahasa Indonesia' },
 ] as const;
 
 export const availableMarkdownRenderers = [

@@ -1,0 +1,158 @@
+{
+  "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "Zaloguj się",
+      "TEXT_DESCRIPTION": "Wprowadź adres URL serwera API, aby zalogować się do",
+      "TEXT_API_URL": "Adres URL API",
+      "BUTTON_CONTINUE": "Dalej",
+      "TEXT_SERVER_UNREACHABLE": "Nie można połączyć się z serwerem. Sprawdź adres i połączenie. W przypadku lokalnego serwera HTTP zacznij adres od http://.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "Serwer odpowiedział, ale nie jest to serwer Open WebUI. Sprawdź adres.",
+      "TEXT_SERVER_TOO_OLD": "Ten serwer działa na Open WebUI {{version}}. Aplikacja wymaga wersji {{minVersion}} lub nowszej. Poproś administratora o aktualizację serwera.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "Serwer odrzucił niestandardowe nagłówki żądania. Sprawdź ich nazwy i wartości.",
+      "TEXT_SSO_MISCONFIGURED": "Logowanie nie jest skonfigurowane na tym serwerze. Skontaktuj się z administratorem.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Aplikacja nie obsługuje jeszcze tej metody logowania. Wybierz inną opcję logowania.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Ten serwer jest chroniony przez Cloudflare Access",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Zalogowano do Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "Logowanie zakończone.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "Zaloguj się przez Cloudflare",
+        "TEXT_DESCRIPTION": "Wygląda na to, że serwer API jest chroniony przez Cloudflare Access. Zaloguj się przez Cloudflare, aby kontynuować logowanie.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Zaloguj przez Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Dodatkowe ustawienia połączenia",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Niestandardowe nagłówki żądań",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Skonfiguruj, aby połączyć się z serwerem za Cloudflare Access lub proxy wymagającym niestandardowych nagłówków HTTP"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Niestandardowe nagłówki żądań",
+      "TEXT_DESCRIPTION": "Skonfiguruj nagłówki HTTP, jeśli korzystasz z proxy lub bramy, które przepuszczają tylko żądania z określonymi nagłówkami.",
+      "TEXT_HEADERS_IN_USE": "Używane nagłówki",
+      "TEXT_NO_HEADERS": "Nie dodano jeszcze niestandardowych nagłówków żądań",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Dodaj nagłówki dla Cloudflare Access:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Edytuj",
+        "BUTTON_DELETE": "Usuń"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Dodaj nagłówek",
+        "TEXT_EDIT_TITLE": "Edytuj nagłówek",
+        "LABEL_NAME": "Nazwa",
+        "PLACEHOLDER_NAME": "Wprowadź nazwę nagłówka",
+        "LABEL_VALUE": "Wartość",
+        "PLACEHOLDER_VALUE": "Wartość",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Wprowadź nazwę nagłówka",
+          "TEXT_NAME_RESERVED": "Ten nagłówek jest ustawiany przez aplikację i nie można go zmienić",
+          "TEXT_NAME_TAKEN": "Nagłówek o tej nazwie już istnieje",
+          "TEXT_NAME_INVALID": "Użyj liter łacińskich, cyfr i symboli takich jak - lub _, bez spacji",
+          "TEXT_VALUE_REQUIRED": "Wprowadź wartość nagłówka",
+          "TEXT_VALUE_INVALID": "Użyj tylko liter łacińskich, cyfr i standardowych symboli"
+        }
+      }
+    },
+    "SIGN_IN": {
+      "TEXT_TITLE_EXTERNAL": "Zaloguj się",
+      "TEXT_TITLE_LDAP": "Zaloguj się przez LDAP",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · przez Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "Logowanie zakończone.",
+      "EMAIL_FORM": {
+        "TEXT_EMAIL_ADDRESS": "Adres e-mail",
+        "TEXT_USERNAME": "Nazwa użytkownika",
+        "TEXT_PASSWORD": "Hasło",
+        "TEXT_ENTER_YOUR_PASSWORD": "Wprowadź hasło",
+        "BUTTON_SIGN_IN": "Zaloguj się",
+        "BUTTON_CONTINUE_WITH_EMAIL": "Kontynuuj z e-mailem",
+        "BUTTON_CONTINUE_WITH_LDAP": "Kontynuuj z LDAP",
+        "TEXT_ACCOUNT_PENDING_APPROVAL": "Konto oczekuje na zatwierdzenie przez administratora."
+      },
+      "OAUTH_SIGN_IN": {
+        "BUTTON_CONTINUE_WITH": "Kontynuuj z {{provider}}",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Ta metoda logowania jest niedostępna. Wybierz inną opcję, aby kontynuować."
+      },
+      "OAUTH_WEB_VIEW_MODAL": {
+        "BUTTON_CLOSE": "Zamknij",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Ta metoda logowania jest niedostępna. Wybierz inną opcję, aby kontynuować."
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "Logowanie do Cloudflare Access",
+        "BUTTON_CLOSE": "Zamknij",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Nie udało się zalogować do Cloudflare Access. Spróbuj ponownie."
+      }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "Potrzebujesz pomocy lub masz uwagi?",
+      "TEXT_EMAIL_RONAS_IT": "Napisz do Ronas IT",
+      "TEXT_NO_EMAIL_APP_FOUND": "Nie znaleziono aplikacji pocztowej. Napisz na adres {{email}}."
+    },
+    "MFA_VERIFICATION": {
+      "TEXT_TITLE": "Zweryfikuj logowanie",
+      "TEXT_DESCRIPTION": "Wprowadź sześciocyfrowy kod z aplikacji uwierzytelniającej.",
+      "TEXT_RECOVERY_CODE_DESCRIPTION": "Użyj jednego z zapisanych kodów odzyskiwania.",
+      "TEXT_AUTHENTICATOR_CODE": "Kod z aplikacji uwierzytelniającej",
+      "TEXT_RECOVERY_CODE": "Kod odzyskiwania",
+      "BUTTON_USE_RECOVERY_CODE": "Użyj kodu odzyskiwania",
+      "BUTTON_USE_AUTHENTICATOR_CODE": "Użyj kodu z aplikacji",
+      "BUTTON_CONTINUE": "Dalej",
+      "BUTTON_BACK_TO_SIGN_IN": "Wróć do logowania",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "Wprowadź kod"
+      }
+    },
+    "MFA_AUTHENTICATOR_SETUP": {
+      "TEXT_TITLE": "Skonfiguruj aplikację uwierzytelniającą",
+      "TEXT_DESCRIPTION": "Zeskanuj kod QR lub wpisz klucz w aplikacji uwierzytelniającej, a następnie wprowadź sześciocyfrowy kod.",
+      "TEXT_TAP_TO_COPY_KEY": "Dotknij, aby skopiować klucz",
+      "TEXT_FAILED_TO_LOAD_KEY": "Nie udało się załadować klucza. Spróbuj ponownie.",
+      "BUTTON_TRY_AGAIN": "Spróbuj ponownie",
+      "TEXT_AUTHENTICATOR_CODE": "Kod z aplikacji uwierzytelniającej",
+      "BUTTON_CONTINUE": "Dalej",
+      "BUTTON_BACK_TO_SIGN_IN": "Wróć do logowania",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "Wprowadź kod"
+      }
+    },
+    "MFA_RECOVERY_CODES": {
+      "TEXT_TITLE": "Zapisz kody odzyskiwania",
+      "TEXT_DESCRIPTION": "Zapisz kody odzyskiwania w bezpiecznym miejscu. Nie zostaną pokazane ponownie.\nKażdy kod działa tylko raz.",
+      "TEXT_RECOVERY_CODES": "Kody odzyskiwania",
+      "TEXT_TAP_TO_COPY_CODES": "Dotknij, aby skopiować kody",
+      "TEXT_I_HAVE_SAVED_CODES": "Moje kody odzyskiwania są zapisane",
+      "BUTTON_CONTINUE": "Dalej",
+      "BUTTON_BACK_TO_SIGN_IN": "Wróć do logowania",
+      "TEXT_LEAVE_CONFIRM_TITLE": "Wyjść bez zapisania kodów?",
+      "TEXT_LEAVE_CONFIRM_MESSAGE": "Kody odzyskiwania nie zostaną pokazane ponownie.",
+      "BUTTON_LEAVE": "Wyjdź"
+    },
+    "MFA_RECOVERY": {
+      "TEXT_TITLE": "Odzyskaj aplikację uwierzytelniającą",
+      "TEXT_DESCRIPTION": "Wprowadź token odzyskiwania otrzymany od administratora.",
+      "TEXT_RECOVERY_TOKEN": "Token odzyskiwania",
+      "BUTTON_CONTINUE": "Dalej",
+      "BUTTON_BACK_TO_SIGN_IN": "Wróć do logowania",
+      "VALIDATION": {
+        "TEXT_REQUIRED_RECOVERY_TOKEN": "Wprowadź token odzyskiwania"
+      }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "Sesja Cloudflare Access wygasła",
+      "TEXT_DESCRIPTION": "Zaloguj się ponownie do Cloudflare Access, aby kontynuować. Sesja w Open WebUI pozostaje aktywna.",
+      "BUTTON_SIGN_IN": "Zaloguj się",
+      "BUTTON_SIGN_OUT": "Wyloguj"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "Serwer odrzucił żądanie",
+      "TEXT_DESCRIPTION": "Sprawdź nagłówki i spróbuj ponownie. Sesja w Open WebUI pozostaje aktywna.",
+      "BUTTON_EDIT_HEADERS": "Edytuj nagłówki",
+      "BUTTON_SIGN_OUT": "Wyloguj"
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "TEXT_TITLE": "Wymagana aktualizacja serwera",
+      "TEXT_DESCRIPTION": "Ten serwer działa na Open WebUI {{version}}. Aplikacja wymaga wersji {{minVersion}} lub nowszej. Poproś administratora o aktualizację serwera.",
+      "BUTTON_SIGN_OUT": "Wyloguj"
+    }
+  }
+}

@@ -10,7 +10,6 @@ import { getSpeechFormData } from './utils';
 
 export interface UseDictateModeArgs {
   onCompleteRecording?: (text: string) => void;
-  onStartRecording?: () => void;
   onStopRecording?: () => void;
   updateIntervalMillis?: number;
   // NOTE: A recording that never gets louder isn't transcribed; omit to always transcribe
@@ -31,7 +30,6 @@ export interface UseDictateModeResult {
 
 export const useDictateMode = ({
   onCompleteRecording,
-  onStartRecording,
   onStopRecording,
   updateIntervalMillis = 400,
   speechThreshold,
@@ -131,7 +129,6 @@ export const useDictateMode = ({
 
     hasSpeechRef.current = false;
     setIsRecording(true);
-    onStartRecording?.();
 
     return true;
   };

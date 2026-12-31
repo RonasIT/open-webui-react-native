@@ -5,6 +5,7 @@ import { ReactElement, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form';
 import { TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ltrLayoutTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppBottomSheet,
   AppBottomSheetKeyboardAwareScrollView,
@@ -90,6 +91,7 @@ export function HeaderSheet({ headers, onSave, ref }: HeaderSheetProps): ReactEl
                 inputRef={nameInputRef}
                 label={translate('LABEL_NAME')}
                 placeholder={translate('PLACEHOLDER_NAME')}
+                style={ltrLayoutTextStyle}
                 autoCapitalize='none'
                 autoCorrect={false}
               />
@@ -99,6 +101,7 @@ export function HeaderSheet({ headers, onSave, ref }: HeaderSheetProps): ReactEl
                 isPassword
                 label={translate('LABEL_VALUE')}
                 placeholder={translate('PLACEHOLDER_VALUE')}
+                style={ltrLayoutTextStyle}
                 autoCapitalize='none'
                 autoCorrect={false}
                 autoComplete='off'

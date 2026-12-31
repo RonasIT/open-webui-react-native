@@ -5,7 +5,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import * as MediaLibrary from 'expo-media-library/legacy';
 
 import { getRequestHeaders } from '@open-webui-react-native/shared/data-access/api-client';
-import { permissionAlertService } from '@open-webui-react-native/shared/utils/permission-alert';
+import { permissionAlertService } from '@open-webui-react-native/shared/data-access/permission-alert';
 
 export class MediaLibraryService {
   public async saveImage(source: string): Promise<string | void> {

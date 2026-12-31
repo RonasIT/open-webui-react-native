@@ -1,0 +1,59 @@
+{
+  "FOLDER": {
+    "CHATS_LIST": {
+      "TEXT_NO_CHATS": "Belum ada obrolan di folder ini."
+    },
+    "FOLDER_ACTIONS_SHEET": {
+      "TEXT_DELETE": "Hapus",
+      "TEXT_DELETE_FOLDER": "Hapus folder?",
+      "TEXT_EDIT": "Edit",
+      "TEXT_EXPORT_MY_CHATS": "Ekspor obrolan saya",
+      "TEXT_KEEP": "Pertahankan",
+      "TEXT_SHARE": "Bagikan",
+      "TEXT_THIS_WILL_DELETE": "{{name}} akan dihapus beserta semua obrolan dan subfoldernya"
+    },
+    "SELECT_KNOWLEDGE_SHEET": {
+      "TEXT_COLLECTIONS": "Koleksi",
+      "TEXT_FILES": "Berkas",
+      "TEXT_NO_FILES": "Belum ada berkas.",
+      "TEXT_NO_KNOWLEDGE": "Belum ada pengetahuan.",
+      "TEXT_SEARCH_KNOWLEDGE": "Cari pengetahuan",
+      "TEXT_SELECT_KNOWLEDGE": "Pilih pengetahuan"
+    },
+    "SHARE_FOLDER_SHEET": {
+      "BUTTON_ADD": "Tambah",
+      "TEXT_ACCESS_LIST": "Grup dan pengguna yang memiliki akses",
+      "TEXT_PRIVATE": "Pribadi",
+      "TEXT_PRIVATE_DESCRIPTION": "Hanya pengguna dan grup terpilih yang memiliki izin yang dapat mengaksesnya",
+      "TEXT_READ": "Baca",
+      "TEXT_SHARE_FOLDER": "Bagikan folder",
+      "TEXT_WRITE": "Tulis"
+    },
+    "SHARE_WITH_SHEET": {
+      "BUTTON_ADD_SELECTED": "Tambahkan yang dipilih",
+      "TEXT_GROUPS": "Grup",
+      "TEXT_NOBODY_TO_SHARE_WITH": "Tidak ada lagi pengguna atau grup yang bisa Anda tambahkan.",
+      "TEXT_SEARCH": "Cari",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "{{count}} grup",
+      "TEXT_SELECTED_USERS": "{{count}} pengguna",
+      "TEXT_SHARE_WITH": "Bagikan kepada...",
+      "TEXT_USERS": "Pengguna"
+    },
+    "UPSERT_FOLDER_SHEET": {
+      "BUTTON_SELECT_KNOWLEDGE": "Pilih pengetahuan",
+      "BUTTON_UPLOAD_FILES": "Unggah berkas",
+      "TEXT_COLLECTION": "Koleksi",
+      "TEXT_DOCUMENT": "Dokumen",
+      "TEXT_EDIT_FOLDER": "Edit folder",
+      "TEXT_FILE": "Berkas",
+      "TEXT_FOLDER_NAME": "Nama folder",
+      "TEXT_FOLDER_NAME_PLACEHOLDER": "Misalnya, Folder Saya",
+      "TEXT_KNOWLEDGE": "Pengetahuan",
+      "TEXT_NEW_FOLDER": "Folder baru",
+      "TEXT_SYSTEM_PROMPT": "Prompt sistem",
+      "TEXT_UNSUPPORTED_TYPE": "Jenis tidak didukung.",
+      "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Anda tidak dapat mengunggah berkas kosong."
+    }
+  }
+}

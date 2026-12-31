@@ -1,5 +1,6 @@
 import { createEntityInstance, EntityPartial } from '@ronas-it/rtkq-entity-api';
 import { onlineManager } from '@tanstack/react-query';
+import { AxiosError } from 'axios';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { mapValues } from 'lodash-es';
 import { getApiService } from '@open-webui-react-native/shared/data-access/api-client';
@@ -73,7 +74,7 @@ const isChatStreaming = (chat: LocalChat): boolean => {
 export const saveChatLocally = (chat: LocalChat, generation: number): Promise<void> => {
   const profile = queryClient.getQueryData<SignInResponse>(authApiConfig.getProfileQueryKey);
 
-  if (!profile || chat.user_id !== profile.id || isChatStreaming(chat)) {
+  if (!profile || chat.user_id !== profile.id || chat.archived || isChatStreaming(chat)) {
     return Promise.resolve();
   }
 
@@ -100,7 +101,7 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
 
     const response = await this.fetchChat(id);
 
-    return createEntityInstance<ChatResponse>(ChatResponse, response);
+    return normalizeChatResponse(createEntityInstance(ChatResponse, response));
   }
 
   // NOTE: Raw server JSON; the background sync calls it directly, so the local DB rules stay in this service.
@@ -341,15 +342,16 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
     return data;
   }
 
-  public async getAllArchivedChats(): Promise<Array<ChatListItem>> {
-    const response = await getApiService().get<Array<ChatListItem>>(`${chatServiceConfig.versionedRoute}/all/archived`);
+  public async unarchiveAllChats(): Promise<void> {
+    const generation = localDbService.getGeneration();
+    const isUnarchived = await getApiService().post<boolean>(`${chatServiceConfig.versionedRoute}/unarchive/all`);
 
-    return response.map((item) =>
-      plainToInstance(ChatListItem, item, {
-        excludeExtraneousValues: true,
-        enableImplicitConversion: true,
-      }),
-    );
+    // NOTE: A 200 response can contain false or a proxy login page.
+    if (isUnarchived !== true) {
+      throw new AxiosError(undefined, AxiosError.ERR_BAD_RESPONSE);
+    }
+
+    await localDbService.unarchiveAllChats(generation);
   }
 
   // NOTE: Archived chats are not part of the synced list, so they leave the local DB like deleted ones.

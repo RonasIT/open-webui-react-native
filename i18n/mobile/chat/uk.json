@@ -1,0 +1,325 @@
+{
+  "CHAT": {
+    "CHAT_SCREEN": {
+      "TEXT_LOADING": "Завантаження...",
+      "TEXT_SELECT_A_MODEL": "Виберіть модель",
+      "TEXT_TEMPORARY_CHAT": "Тимчасовий чат"
+    },
+    "CHAT": {
+      "TEXT_INPUT_PLACEHOLDER": "Надіслати повідомлення",
+      "TEXT_READ_ONLY": "Лише читання",
+      "TEXT_MODEL_NOT_SELECTED": "Модель не вибрано",
+      "TEXT_MESSAGE_QUEUED": "Повідомлення в черзі",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Цей чат поки недоступний офлайн"
+    },
+    "CHAT_MENU_LIST": {
+      "PINNED_CHAT_LIST": {
+        "TEXT_PINNED": "Зачеплено"
+      },
+      "TEXT_SHARED_WITH_ME": "Поділилися зі мною",
+      "TEXT_MY_FOLDERS": "Мої папки",
+      "TEXT_NEW_CHAT": "Новий чат",
+      "TEXT_SEARCH": "Пошук",
+      "TEXT_THERE_ARE_NO_CHATS": "Чатів немає"
+    },
+    "SEARCH_CHATS_LIST": {
+      "TEXT_THERE_ARE_NO_CHATS": "Чатів немає"
+    },
+    "FORM_CHAT_INPUT": {
+      "TEXT_MODEL_NOT_SELECTED": "Модель не вибрано",
+      "TEXT_TERMINAL": "Термінал",
+      "TEXT_MACHINE": "Машина",
+      "ATTACHMENTS_ACTIONS_POPUP": {
+        "TEXT_CAPTURE": "Зробити фото",
+        "TEXT_CHOOSE_FROM_GALLERY": "Вибрати з галереї",
+        "TEXT_UPLOAD_FILES": "Завантажити файли",
+        "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Не можна завантажити порожній файл.",
+        "TEXT_ATTACH_WEBPAGE": "Прикріпити вебсторінку",
+        "TEXT_ATTACH_KNOWLEDGE": "Прикріпити знання",
+        "TEXT_REFERENCE_CHATS": "Довідкові чати"
+      },
+      "ATTACH_WEBPAGE_SHEET": {
+        "TEXT_TITLE": "Прикріпити вебсторінку",
+        "TEXT_WEBPAGE_URLS": "URL-адреси вебсторінок",
+        "TEXT_INVALID_URL": "Введіть коректну URL-адресу, напр. https://example.com"
+      },
+      "CHAT_SETTINGS_SHEET": {
+        "TEXT_SYSTEM_PROMPT": "Системний промт",
+        "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Не задано",
+        "TEXT_MODEL_CONTROLS": "Керування моделлю",
+        "TEXT_TOOLS": "Інструменти",
+        "TEXT_FULL_ACCESS_FOR_TOOLS": "Повний доступ для інструментів",
+        "TEXT_CURRENT_TERMINAL": "Поточний термінал",
+        "TEXT_CHANGE_TERMINAL": "Змінити термінал",
+        "TEXT_CURRENT_MACHINE": "Поточна машина",
+        "TEXT_CHANGE_MACHINE": "Змінити машину",
+        "TEXT_TERMINAL_NOT_SET": "Не задано",
+        "BUTTON_CLOSE": "Закрити"
+      },
+      "TOOLS_SHEET": {
+        "TEXT_TITLE": "Інструменти",
+        "TEXT_SEARCH_TOOLS": "Пошук інструментів",
+        "TEXT_NO_TOOLS_AVAILABLE": "Немає доступних інструментів",
+        "TEXT_NOTHING_FOUND": "Нічого не знайдено",
+        "TEXT_SIGN_IN_REQUIRED": "{{name}} — увійдіть у вебверсії"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "Виберіть термінал",
+        "TEXT_TITLE_MACHINE": "Виберіть машину",
+        "TEXT_SEARCH_TERMINALS": "Пошук терміналів",
+        "TEXT_SEARCH_MACHINES": "Пошук машин",
+        "TEXT_TERMINALS": "Термінали",
+        "TEXT_MACHINES": "Машини",
+        "TEXT_YOUR_DEVICES": "Ваші пристрої",
+        "TEXT_NOTHING_FOUND": "Нічого не знайдено"
+      },
+      "SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "Системний промт",
+        "TEXT_PLACEHOLDER": "Введіть системний промт для цього чату"
+      }
+    },
+    "SHARE_CHAT_MODAL": {
+      "TEXT_SHARE_CHAT": "Поділитися чатом",
+      "TEXT_DESCRIPTION_NOT_SHARED": "Повідомлення, надіслані після створення посилання, не будуть доступні іншим. Користувачі з URL-адресою зможуть переглядати спільний чат.",
+      "TEXT_DESCRIPTION_SHARED_1": "Ви вже поділилися цим чатом",
+      "TEXT_BEFORE_LINK": "раніше",
+      "TEXT_DESCRIPTION_SHARED_2": "Натисніть тут, щоб",
+      "TEXT_DELETE_LINK": "видалити це посилання",
+      "TEXT_DESCRIPTION_SHARED_3": "і створити нове спільне посилання.",
+      "BUTTON_COPY_LINK": "Копіювати посилання",
+      "BUTTON_UPDATE_AND_COPY_LINK": "Оновити й копіювати",
+      "TEXT_LINK_COPIED": "Посилання скопійовано в буфер обміну"
+    },
+    "CREATE_CHAT": {
+      "TEXT_NEW_CHAT": "Новий чат",
+      "TEXT_PLACEHOLDER": "Чим я можу допомогти вам сьогодні?",
+      "TEXT_MODEL_NOT_SELECTED": "Модель не вибрано",
+      "TEXT_SELECT_A_MODEL": "Виберіть модель",
+      "SEARCH_MODEL_VIEW": {
+        "TEXT_SELECT_A_MODEL": "Виберіть модель",
+        "TEXT_SEARCH_MODEL": "Пошук моделі"
+      },
+      "SEARCH_FOLDER_VIEW": {
+        "TEXT_SEARCH_FOLDER": "Пошук папки",
+        "TEXT_NO_FOLDER": "Без папки",
+        "TEXT_CREATE_NEW_FOLDER": "Створити нову папку"
+      },
+      "SUGGESTIONS_LIST": {
+        "TEXT_SUGGESTED": "Запропоновано"
+      }
+    },
+    "ATTACHED_FILE_ITEM": {
+      "FILE_INFO_MODAL": {
+        "TEXT_FORMATTING_DISCLAIMER": "Форматування може відрізнятися від оригіналу.",
+        "TEXT_NO_PREVIEW_AVAILABLE": "Попередній перегляд недоступний",
+        "TEXT_EXTRACTED_LINES": {
+          "one": "{{count}} видобутий рядок",
+          "few": "{{count}} видобуті рядки",
+          "many": "{{count}} видобутих рядків",
+          "other": "{{count}} видобутого рядка"
+        }
+      }
+    },
+    "SOURCE_CITATION_MODAL": {
+      "TEXT_CITATION": "Цитування",
+      "TEXT_SOURCE": "Джерело",
+      "TEXT_RELEVANCE": "Актуальність",
+      "TEXT_CONTENT": "Зміст",
+      "TEXT_NO_PREVIEW_AVAILABLE": "Попередній перегляд недоступний"
+    },
+    "ARCHIVED_CHATS_LIST": {
+      "TEXT_ARCHIVED_CHATS": "Архівовані чати",
+      "TEXT_NO_CHATS": "Архівованих чатів немає.",
+      "CHAT_ITEM": {
+        "TEXT_DELETE_CHAT": "Видалити чат?",
+        "TEXT_THIS_WILL_DELETE": "Буде видалено «{{name}}»",
+        "TEXT_RESTORE": "Відновити",
+        "TEXT_EXPORT": "Експортувати",
+        "TEXT_DELETE": "Видалити",
+        "TEXT_KEEP": "Залишити"
+      },
+      "ARCHIVED_CHATS_ACTIONS_SHEET": {
+        "TEXT_UNARCHIVE_CHATS": "Розархівувати всі чати?",
+        "TEXT_ARE_YOU_SURE": "Ви впевнені, що хочете розархівувати всі архівовані чати?",
+        "BUTTON_RESTORE_ALL_CHATS": "Відновити всі чати",
+        "BUTTON_EXPORT_ALL_CHATS": "Експортувати всі чати"
+      }
+    },
+    "USER_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "Редагувати",
+      "TEXT_COPY": "Копіювати",
+      "TEXT_DELETE": "Видалити"
+    },
+    "AI_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "Редагувати",
+      "TEXT_COPY": "Копіювати",
+      "TEXT_READ_ALOUD": "Читати вголос",
+      "TEXT_STOP_READING_ALOUD": "Зупинити",
+      "TEXT_CONTINUE_RESPONSE": "Продовжити відповідь",
+      "TEXT_REGENERATE": "Регенерувати",
+      "TEXT_DELETE": "Видалити",
+      "REGENERATE_MESSAGE_ACTION_SHEET": {
+        "TEXT_SUGGEST_A_CHANGE": "Запропонувати зміну",
+        "TEXT_TRY_AGAIN": "Спробувати ще раз",
+        "TEXT_ADD_DETAILS": "Додати деталі",
+        "TEXT_MORE_CONCISE": "Стисліше"
+      }
+    },
+    "USE_DELETE_MESSAGE": {
+      "TEXT_DELETE_MESSAGE": "Видалити повідомлення?",
+      "TEXT_CANNOT_BE_UNDONE": "Цю дію не можна скасувати. Продовжити?",
+      "BUTTON_DELETE": "Видалити"
+    },
+    "EDIT_MESSAGE_INPUT": {
+      "TEXT_EDIT_MESSAGE": "Редагувати повідомлення",
+      "BUTTON_SAVE": "Зберегти",
+      "BUTTON_SAVE_AS_COPY": "Зберегти як копію",
+      "BUTTON_SEND": "Надіслати",
+      "BUTTON_CANCEL": "Скасувати"
+    },
+    "SUGGEST_CHANGE_INPUT": {
+      "TEXT_SUGGEST_A_CHANGE": "Запропонувати зміну",
+      "BUTTON_CANCEL": "Скасувати"
+    },
+    "ARCHIVED_CHATS_FILTERS_SHEET": {
+      "USE_SEARCH_FILTERS": {
+        "TEXT_MOST_RECENT": "Найновіші",
+        "TEXT_OLDEST": "Найстаріші",
+        "TEXT_A-Z": "A-Z",
+        "TEXT_Z-A": "Z-A"
+      }
+    },
+    "VOICE_MODE_MODAL": {
+      "TEXT_LISTENING": "Слухаю...",
+      "TEXT_THINKING": "Думаю...",
+      "TEXT_TAP_TO_INTERRUPT": "Торкніться, щоб перервати",
+      "IMAGE_SOURCE_SHEET": {
+        "TEXT_TAKE_PHOTO": "Зробити фото",
+        "TEXT_CHOOSE_FROM_GALLERY": "Вибрати з галереї"
+      }
+    },
+    "MESSAGE_FOLLOW_UPS": {
+      "TEXT_FOLLOW_UP": "Уточнення"
+    },
+    "AI_MESSAGE": {
+      "TOOL_OUTPUT_SHEET": {
+        "TEXT_INPUT": "Введення",
+        "TEXT_OUTPUT": "Вивід"
+      },
+      "TOOL_CALL_CARD": {
+        "TEXT_PREPARING_PREFIX": "Підготовка",
+        "TEXT_EXECUTING_PREFIX": "Виконується",
+        "TEXT_VIEW_RESULT_PREFIX": "Переглянути результат від",
+        "TEXT_FAILED_PREFIX": "Помилка в",
+        "TEXT_REJECTED_PREFIX": "Відхилено",
+        "TEXT_SAVE_FAILED": "Не вдалося зберегти файл"
+      },
+      "REASONING_CARD": {
+        "TEXT_THINKING": "Думаю…",
+        "TEXT_THOUGHT": "Роздуми",
+        "TEXT_THOUGHT_FOR_LESS_THAN_SECOND": "Роздуми тривали менше секунди",
+        "TEXT_THOUGHT_FOR_SECONDS": {
+          "one": "Роздуми тривали {{count}} секунду",
+          "few": "Роздуми тривали {{count}} секунди",
+          "many": "Роздуми тривали {{count}} секунд",
+          "other": "Роздуми тривали {{count}} секунди"
+        },
+        "TEXT_THOUGHT_FOR_MINUTES": {
+          "one": "Роздуми тривали {{count}} хвилину",
+          "few": "Роздуми тривали {{count}} хвилини",
+          "many": "Роздуми тривали {{count}} хвилин",
+          "other": "Роздуми тривали {{count}} хвилини"
+        },
+        "TEXT_THOUGHT_FOR_HOURS": {
+          "one": "Роздуми тривали {{count}} годину",
+          "few": "Роздуми тривали {{count}} години",
+          "many": "Роздуми тривали {{count}} годин",
+          "other": "Роздуми тривали {{count}} години"
+        }
+      },
+      "TOOL_APPROVAL_CARD": {
+        "TEXT_ALLOW_PREFIX": "Дозволити",
+        "BUTTON_ALLOW": "Дозволити",
+        "BUTTON_DENY": "Відхилити"
+      },
+      "ASK_USER_CARD": {
+        "TEXT_OTHER": "Інше",
+        "TEXT_OTHER_PLACEHOLDER": "Введіть свою відповідь",
+        "BUTTON_NEXT": "Далі",
+        "BUTTON_SUBMIT": "Надіслати",
+        "BUTTON_DENY": "Пропустити"
+      }
+    },
+    "MODEL_CONTROLS_SHEET": {
+      "TEXT_TITLE": "Керування моделлю",
+      "TEXT_SAVE_FAILED": "Не вдалося зберегти параметри моделі. Спробуйте ще раз.",
+      "MODEL_CONTROL_ROW": {
+        "TEXT_DEFAULT": "За замовчуванням",
+        "TEXT_RESET_TO_DEFAULT": "Скинути до стандартного",
+        "TEXT_RESET_TO_DEFAULT_WITH_OPTION": "Скинути до стандартного ({{option}})"
+      },
+      "MODEL_CONTROL_MENU_SHEET": {
+        "TEXT_DEFAULT": "За замовчуванням",
+        "TEXT_DEFAULT_WITH_OPTION": "За замовчуванням · {{option}}"
+      }
+    },
+    "ATTACH_KNOWLEDGE_SHEET": {
+      "TEXT_TITLE": "Знання",
+      "TEXT_SEARCH_KNOWLEDGE": "Шукати знання",
+      "TEXT_NO_KNOWLEDGE": "Знань немає.",
+      "TEXT_SEARCH_FILES": "Пошук файлів",
+      "TEXT_NO_FILES": "У цій базі знань немає файлів."
+    },
+    "REFERENCE_CHATS_SHEET": {
+      "TEXT_TITLE": "Чати",
+      "TEXT_SEARCH_CHATS": "Пошук в чатах",
+      "TEXT_NO_CHATS": "Чатів не знайдено"
+    },
+    "ATTACHED_CHAT_ITEMS": {
+      "TEXT_FILE": "Файл",
+      "TEXT_ATTACH_FAILED": "Не вдалося прикріпити",
+      "ATTACHED_CONTEXT_ITEM": {
+        "TEXT_COLLECTION": "Колекція",
+        "TEXT_WEBPAGE": "Вебсторінка",
+        "TEXT_WEBPAGE_ERROR": "Не вдалося прикріпити",
+        "TEXT_CHAT": "Чат"
+      }
+    },
+    "ATTACHED_IMAGE_ITEM": {
+      "TEXT_UPLOAD_FAILED": "Помилка завантаження"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "Потрібне введення",
+      "TEXT_REQUIRED": "обов’язково",
+      "TEXT_UNSUPPORTED_INPUT_FORMAT": "Непідтримуваний формат введення",
+      "BUTTON_SUBMIT": "Надіслати",
+      "BUTTON_DECLINE": "Відхилити",
+      "BUTTON_CANCEL": "Скасувати",
+      "TEXT_OPEN_LINK": "Щоб продовжити, відкрийте це посилання:"
+    },
+    "ELICITATION_FIELD_ERROR": {
+      "ERROR_REQUIRED": "Це поле обов’язкове",
+      "ERROR_TOO_SHORT": {
+        "one": "Щонайменше {{count}} символ",
+        "few": "Щонайменше {{count}} символи",
+        "many": "Щонайменше {{count}} символів",
+        "other": "Щонайменше {{count}} символу"
+      },
+      "ERROR_INVALID_EMAIL": "Введіть адресу ел. пошти",
+      "ERROR_INVALID_DATE": "Введіть дату у форматі РРРР-ММ-ДД",
+      "ERROR_BELOW_MINIMUM": "Має бути не менше ніж {{value}}",
+      "ERROR_ABOVE_MAXIMUM": "Має бути не більше ніж {{value}}",
+      "ERROR_NOT_A_NUMBER": "Введіть число",
+      "ERROR_NOT_A_WHOLE_NUMBER": "Введіть ціле число",
+      "ERROR_TOO_FEW_CHOICES": "Мінімальна кількість варіантів: {{count}}",
+      "ERROR_TOO_MANY_CHOICES": "Максимальна кількість варіантів: {{count}}"
+    },
+    "FEEDBACK_ALERT": {
+      "TEXT_TITLE": "Ваш відгук важливий",
+      "TEXT_MESSAGE": "Подобається Open MobileUI? Залиште відгук або зробіть пожертву.",
+      "BUTTON_RATE_APP": "Оцінити застосунок",
+      "BUTTON_SUPPORT_US": "Підтримати нас",
+      "BUTTON_MAYBE_LATER": "Можливо, пізніше"
+    }
+  }
+}

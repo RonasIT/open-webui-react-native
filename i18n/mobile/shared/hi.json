@@ -1,0 +1,138 @@
+{
+  "SHARED": {
+    "VALIDATION": {
+      "TEXT_INVALID_EMAIL": "कृपया मान्य ईमेल पता दर्ज करें",
+      "TEXT_REQUIRED_EMAIL": "कृपया अपना ईमेल दर्ज करें",
+      "TEXT_REQUIRED_USERNAME": "कृपया अपना उपयोगकर्ता नाम दर्ज करें",
+      "TEXT_REQUIRED_PASSWORD": "कृपया अपना पासवर्ड दर्ज करें",
+      "TEXT_INVALID_URL": "कृपया मान्य सर्वर URL दर्ज करें, जैसे https://your.domain या http://192.168.1.10:3000",
+      "TEXT_REQUIRED_FOLDER_NAME": "कृपया फ़ोल्डर का नाम दर्ज करें",
+      "TEXT_REQUIRED_MESSAGE": "कृपया संदेश दर्ज करें",
+      "TEXT_REQUIRED_PROFILE_NAME": "कृपया प्रोफ़ाइल नाम दर्ज करें",
+      "TEXT_REQUIRED_CURRENT_PASSWORD": "कृपया अपना मौजूदा पासवर्ड दर्ज करें",
+      "TEXT_REQUIRED_NEW_PASSWORD": "कृपया नया पासवर्ड दर्ज करें",
+      "TEXT_REQUIRED_CONFIRM_PASSWORD": "कृपया अपने नए पासवर्ड की पुष्टि करें",
+      "TEXT_PASSWORDS_DO_NOT_MATCH": "पासवर्ड मेल नहीं खाते",
+      "TEXT_PASSWORD_TOO_SHORT": "पासवर्ड कम से कम 8 अक्षरों का होना चाहिए"
+    },
+    "COMMON": {
+      "TEXT_FEATURE_NOT_IMPLEMENTED_YET": "यह सुविधा अभी उपलब्ध नहीं है.",
+      "TEXT_NEW_CHAT": "नई चैट",
+      "BUTTON_CANCEL": "रद्द करें",
+      "BUTTON_CONFIRM": "पुष्टि करें",
+      "BUTTON_OK": "ठीक है",
+      "BUTTON_OPEN_SETTINGS": "सेटिंग्स खोलें",
+      "TEXT_UNABLE_TO_OPEN_SETTINGS": "सेटिंग्स नहीं खोली जा सकीं",
+      "TEXT_UNABLE_TO_OPEN_LINK": "लिंक नहीं खोला जा सका",
+      "TEXT_SETTINGS": "सेटिंग्स",
+      "TEXT_DISABLED_IN_OFFLINE_MODE": "ऑफ़लाइन मोड में बंद",
+      "ACTIONS_BOTTOM_SHEET": {
+        "BUTTON_CANCEL": "रद्द करें"
+      },
+      "TEXT_COPIED_TO_CLIPBOARD": "क्लिपबोर्ड पर कॉपी किया गया"
+    },
+    "API_ERRORS": {
+      "TEXT_SOMETHING_WENT_WRONG": "कुछ गलत हो गया",
+      "TEXT_YOUR_SESSION_HAS_EXPIRED": "आपका सत्र समाप्त हो गया है. कृपया फिर से साइन इन करें",
+      "TEXT_FORBIDDEN_ERROR": "आपको इस कार्रवाई की अनुमति नहीं है",
+      "TEXT_PROXY_REJECTION": "सर्वर के आगे लगी प्रॉक्सी ने इस डिवाइस को ब्लॉक कर दिया. अपना नेटवर्क या VPN जाँचें, या सर्वर के व्यवस्थापक से पूछें",
+      "TEXT_INTERNAL_SERVER_ERROR": "डेटा लोड करने में त्रुटि",
+      "TEXT_NOT_FOUND_ERROR": "डेटा नहीं मिला",
+      "TEXT_SERVER_CONNECTION_FAILED": "सर्वर से कनेक्शन विफल रहा"
+    },
+    "DATES": {
+      "TEXT_TODAY": "आज",
+      "TEXT_YESTERDAY": "कल",
+      "TEXT_LAST_DAYS": "पिछले {{days}} दिन",
+      "TEXT_AT_TIME": "{{time}} पर",
+      "TEXT_TODAY_TIME": "आज {{time}}",
+      "TEXT_YESTERDAY_TIME": "कल {{time}}"
+    },
+    "CODE_BLOCK": {
+      "TEXT_COPIED_TO_CLIPBOARD": "क्लिपबोर्ड पर कॉपी किया गया",
+      "TEXT_COPY": "कॉपी करें"
+    },
+    "IMAGE_PICKER_SERVICE": {
+      "TEXT_ACCESS_DENIED": "पहुँच अस्वीकृत"
+    },
+    "ACTION_BUTTONS_MODAL": {
+      "BUTTON_CONFIRM": "पुष्टि करें",
+      "BUTTON_CANCEL": "रद्द करें",
+      "TEXT_TITLE_CAN_NOT_BE_EMPTY": "शीर्षक खाली नहीं हो सकता"
+    },
+    "MEDIA_LIBRARY_SERVICE": {
+      "TEXT_SUCCESSFULLY_SAVED": "चित्र सहेज लिया गया",
+      "TEXT_ERROR_DURING_SAVING": "चित्र सहेजते समय त्रुटि हुई",
+      "TEXT_SETTINGS": "सेटिंग्स",
+      "TEXT_SETTINGS_MESSAGE": "चित्र सहेजने के लिए तस्वीरें जोड़ने की अनुमति दें. सेटिंग्स > Open MobileUI > तस्वीरें > केवल तस्वीरें जोड़ें"
+    },
+    "FILE_SYSTEM_SERVICE": {
+      "TEXT_SHARE": "{{fileName}} साझा करें",
+      "TEXT_SHARING_IS_NOT_AVAILABLE": "इस डिवाइस पर साझा करने की सुविधा उपलब्ध नहीं है"
+    },
+    "USE_AUDIO_RECORDER": {
+      "TEXT_NO_ACCESS": "पहुँच नहीं है",
+      "TEXT_APP_NEEDS_ACCESS": "ऐप को आपके डिवाइस के माइक्रोफ़ोन तक पहुँच चाहिए"
+    },
+    "NO_CONNECTION_BANNER": {
+      "TEXT_YOU_ARE_OFFLINE": "आप ऑफ़लाइन हैं!"
+    },
+    "PRESSABLE_SEARCH_INPUT": {
+      "TEXT_SEARCH_CHATS": "चैट खोजें"
+    },
+    "CHAT_ACTIONS_MENU_SHEET": {
+      "TEXT_PIN": "पिन करें",
+      "TEXT_UNPIN": "पिन हटाएँ",
+      "TEXT_RENAME": "नाम बदलें",
+      "TEXT_CLONE": "प्रतिलिपि बनाएँ",
+      "TEXT_ARCHIVE": "संग्रह में रखें",
+      "TEXT_RESTORE": "बहाल करें",
+      "TEXT_SHARE": "साझा करें",
+      "TEXT_DOWNLOAD": "डाउनलोड करें",
+      "TEXT_DELETE": "हटाएँ",
+      "TEXT_KEEP": "रखें",
+      "TEXT_RENAME_CHAT": "चैट का नाम बदलें",
+      "TEXT_DELETE_CHAT": "चैट हटाएँ?",
+      "TEXT_THIS_WILL_DELETE": "इससे {{name}} हट जाएगा",
+      "TEXT_CLONE_OF": "{{title}} की प्रतिलिपि",
+      "TEXT_MOVE_TO_FOLDER": "फ़ोल्डर में ले जाएँ",
+      "TEXT_CHAT_MOVED": "चैट ले जाई गई",
+      "DOWNLOAD_CHAT_OPTIONS_SHEET": {
+        "TEXT_EXPORT_CHAT_JSON": "चैट निर्यात करें (.json)",
+        "TEXT_PLAIN_TEXT": "सादा टेक्स्ट (.txt)"
+      },
+      "MOVE_CHAT_TO_FOLDER_MODAL": {
+        "TEXT_SEARCH_FOLDER": "फ़ोल्डर खोजें",
+        "TEXT_CREATE_NEW_FOLDER": "फ़ोल्डर बनाएँ",
+        "TEXT_NO_FOLDER": "कोई फ़ोल्डर नहीं"
+      }
+    },
+    "SEARCH_INPUT": {
+      "BUTTON_CANCEL": "रद्द करें",
+      "TEXT_SEARCH_CHATS": "चैट खोजें"
+    },
+    "USE_ATTACHED_FILES": {
+      "TEXT_IMAGE_UPLOAD_FAILED": "फ़ोटो अपलोड नहीं हो सकी. अपना कनेक्शन जाँचें और फिर से कोशिश करें"
+    },
+    "MARKDOWN_VIEW": {
+      "DIAGRAM_BLOCK": {
+        "BUTTON_CODE": "कोड",
+        "BUTTON_DIAGRAM": "आरेख",
+        "TEXT_SHOW_CODE": "कोड दिखाएँ",
+        "TEXT_SHOW_DIAGRAM": "आरेख दिखाएँ",
+        "TEXT_OPEN_FULLSCREEN": "आरेख पूरी स्क्रीन पर खोलें"
+      }
+    },
+    "MODEL_CONTROLS": {
+      "TEXT_CONTROL_NAME": "“{{control}}”",
+      "TEXT_CONTROLS_SEPARATOR": ", ",
+      "TEXT_STALE_CHOICE": {
+        "one": "{{controls}} के लिए चुना गया विकल्प अब उपलब्ध नहीं है — डिफ़ॉल्ट विकल्प इस्तेमाल हो रहा है",
+        "other": "{{controls}} के लिए चुने गए विकल्प अब उपलब्ध नहीं हैं — डिफ़ॉल्ट विकल्प इस्तेमाल हो रहे हैं"
+      }
+    },
+    "SPEECH_STREAMING_SERVICE": {
+      "TEXT_CANNOT_READ_ALOUD": "उत्तर को जोर से नहीं पढ़ा जा सका"
+    }
+  }
+}

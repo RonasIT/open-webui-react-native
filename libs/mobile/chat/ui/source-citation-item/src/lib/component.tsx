@@ -1,4 +1,5 @@
 import { ReactElement } from 'react';
+import { ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppPressable, AppText, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 
 interface SourceCitationItemProps {
@@ -15,7 +16,10 @@ export function SourceCitationItem({ index, fileName, onPress }: SourceCitationI
       <View className='rounded-xl items-center justify-center bg-background-tertiary px-8 py-[2]'>
         <AppText className='font-medium text-sm-sm sm:text-sm'>{index + 1}</AppText>
       </View>
-      <AppText numberOfLines={1} className='font-medium text-sm-sm sm:text-sm flex-shrink'>
+      <AppText
+        numberOfLines={1}
+        style={ltrTextStyle}
+        className='font-medium text-sm-sm sm:text-sm flex-shrink'>
         {fileName}
       </AppText>
     </AppPressable>

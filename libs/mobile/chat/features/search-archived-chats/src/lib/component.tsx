@@ -46,7 +46,7 @@ export function SearchArchivedChats({ onArchivedChatPress, onGoBack }: SearchArc
       item={item}
       onItemPress={onArchivedChatPress}
       accessoryRight={
-        <AppText className='text-xs-sm sm:text-xs text-text-secondary text-wrap text-right ml-8'>
+        <AppText className='text-xs-sm sm:text-xs text-text-secondary text-wrap text-right ms-8'>
           {formatDateTime(item.updatedAt, 'relative-time')}
         </AppText>
       }

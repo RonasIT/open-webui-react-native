@@ -1,19 +1,33 @@
 import { plainToInstance } from 'class-transformer';
+
 import { getApiService } from '@open-webui-react-native/shared/data-access/api-client';
-import { isServerVersionAtLeast } from '../app-configuration/utils/is-server-version-at-least';
-import { chatServiceConfig } from '../chats/configs/chat-service-config';
+
 import { tasksApiConfig } from './config';
-import { StopTaskResponse } from './models';
+import { ChatTasksResponse, StopTaskResponse } from './models';
 
 class TasksService {
+  public async hasActiveChatTasks(chatId: string): Promise<boolean> {
+    try {
+      const { list } = tasksApiConfig.getChatRoutes(chatId);
+      // NOTE: The probe runs in the background, so a server error must not toast.
+      const response = await getApiService().get<ChatTasksResponse>(list, { skipToast: true });
+      const { runIds, taskIds } = plainToInstance(ChatTasksResponse, response, {
+        excludeExtraneousValues: true,
+        enableImplicitConversion: true,
+      });
+      // NOTE: Open WebUI 0.12.0–0.13.5 returns task_ids, 0.14.0+ returns run_ids; remove with 0.13.5 support.
+      const ids = runIds ?? taskIds;
+
+      return !Array.isArray(ids) || ids.length > 0;
+    } catch {
+      // NOTE: A failed check cannot prove the reply stopped.
+      return true;
+    }
+  }
+
   public async stopChatTasks(chatId: string): Promise<StopTaskResponse> {
-    const encodedChatId = encodeURIComponent(chatId);
-    // NOTE: Open WebUI 0.12.0–0.13.5 stops a chat's replies at /tasks/chat/{id}/stop, 0.14.0+ at
-    // /v1/chats/{id}/runs/cancel; the answer is the same; remove with 0.13.5 support.
-    const route = isServerVersionAtLeast('0.14.0')
-      ? `${chatServiceConfig.getChatRoute(encodedChatId)}/runs/cancel`
-      : `${tasksApiConfig.route}/chat/${encodedChatId}/stop`;
-    const response = await getApiService().post<StopTaskResponse>(route);
+    const { stop } = tasksApiConfig.getChatRoutes(chatId);
+    const response = await getApiService().post<StopTaskResponse>(stop);
 
     return plainToInstance(StopTaskResponse, response, { excludeExtraneousValues: true });
   }

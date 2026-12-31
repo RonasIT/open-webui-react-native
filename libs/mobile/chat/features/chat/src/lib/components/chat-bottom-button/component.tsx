@@ -23,7 +23,7 @@ export default function ChatBottomButton({ isVisible, onPress }: ChatBottomButto
 
   // NOTE: The stop reading button sits under the scroll button, so both fit above the message bar
   return (
-    <AnimatedView style={containerStyle} className='absolute right-16 bottom-[130] items-end gap-24'>
+    <AnimatedView style={containerStyle} className='absolute end-16 bottom-[130] items-end gap-24'>
       <AnimatedView style={scrollButtonStyle}>
         <IconButton
           className='rounded-full border border-text-secondary bg-background-primary p-4'

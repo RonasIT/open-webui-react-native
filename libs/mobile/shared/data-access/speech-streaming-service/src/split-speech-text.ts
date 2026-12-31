@@ -1,4 +1,4 @@
-const sentenceEndings = ['. ', '! ', '? ', '\n'];
+const sentenceEndings = ['. ', '। ', '! ', '? ', '\n'];
 
 const getCutIndex = (text: string, maxLength: number): number => {
   const head = text.slice(0, maxLength);

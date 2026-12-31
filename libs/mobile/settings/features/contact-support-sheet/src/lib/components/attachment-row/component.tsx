@@ -1,4 +1,5 @@
 import { ReactElement } from 'react';
+import { ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppPressable, AppText, Icon, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { ImageData } from '@open-webui-react-native/shared/data-access/common';
 
@@ -14,7 +15,10 @@ export function AttachmentRow({ attachment, onRemove }: AttachmentRowProps): Rea
     <View className='pt-8 gap-12 flex-row items-center justify-between'>
       <View className='gap-12 flex-row items-center flex-1'>
         <Icon name='attachmentRound' />
-        <AppText className='text-sm-sm sm:text-sm flex-shrink' numberOfLines={2}>
+        <AppText
+          style={ltrTextStyle}
+          className='text-sm-sm sm:text-sm flex-shrink'
+          numberOfLines={2}>
           {fileName}
         </AppText>
       </View>

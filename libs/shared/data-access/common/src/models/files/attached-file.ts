@@ -1,4 +1,4 @@
-import { Expose, Transform, Type } from 'class-transformer';
+import { Expose, Type } from 'class-transformer';
 import { AttachmentStatus, FileType } from '../../enums';
 import { FileData } from './file-data';
 
@@ -17,7 +17,6 @@ export class AttachedFile {
   public url: string;
 
   @Expose()
-  @Transform(({ value }) => decodeURIComponent(value), { toClassOnly: true })
   public name: string;
 
   @Expose({ name: 'collection_name' })

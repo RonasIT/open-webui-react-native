@@ -29,8 +29,12 @@ import {
   chatApi,
   ChatGenerationOption,
   chatQueriesKeys,
+  chatQueueState$,
+  chatSelectionState$,
+  chatTerminalState$,
   leaveElicitationChat,
   createMessagesList,
+  getChatSelectionForModel,
   getPendingToolCall,
   isFeaturePermitted,
   isTemporaryChatId,
@@ -38,7 +42,7 @@ import {
   usersApi,
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
-import { AttachedListItem, ImageData, Role } from '@open-webui-react-native/shared/data-access/common';
+import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { useSubscribeToQueryCache } from '@open-webui-react-native/shared/data-access/query-client';
 import { webSocketConfig, webSocketState$ } from '@open-webui-react-native/shared/data-access/websocket';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
@@ -53,10 +57,11 @@ interface ChatProps {
   chatId: string;
   resetToChatsList: () => void;
   selectedModelId?: string;
+  pickedModelId?: string;
   isNewChat?: boolean;
 }
 
-export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: ChatProps): ReactElement {
+export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetToChatsList }: ChatProps): ReactElement {
   const translate = useTranslation('CHAT.CHAT');
   const translateRegeneratePrompt = useTranslation('CHAT.AI_MESSAGE_ACTIONS.REGENERATE_MESSAGE_ACTION_SHEET');
   const { handleNewChatReplyFinished, openSupportSheet } = useInAppPurchasesContext();
@@ -68,6 +73,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const isSocketConnected = useSelector(webSocketState$.isSocketConnected);
   const isOfflineMode = useSelector(appState$.isOfflineMode);
   const isVoiceModeVisible = useSelector(voiceModeState$.isVisible);
+  const chatQueue$ = chatQueueState$[chatId];
+  const queuedMessages = useSelector(() => chatQueue$.get());
   const { data: userSettings } = usersApi.useGetUserSettings();
   const isMessageQueueEnabled = userSettings?.ui.enableMessageQueue ?? true;
 
@@ -75,14 +82,6 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   const [isChatVisible, setIsChatVisible] = useState(false);
   const [activeInputMode, setActiveInputMode] = useState<ActiveInputMode | null>(null);
   const [inputRerenderKey, setInputRerenderKey] = useState(0);
-  const [queuedMessages, setQueuedMessages] = useState<
-    Array<{
-      inputValue: string;
-      options: Array<ChatGenerationOption>;
-      attachedItems: Array<AttachedListItem>;
-      attachedImages: Array<ImageData>;
-    }>
-  >([]);
 
   const isTemporaryChat = isTemporaryChatId(chatId);
 
@@ -138,7 +137,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   // spinner, the Stop button and the composer unless excluded here: a turn paused on tool approval
   // (the backend is waiting for the user), and a failed turn — the backend persists the error on the
   // message but never sets `done`, so reopening the chat brings the stuck state right back.
-  const isAwaitingToolApproval = Boolean(getPendingToolCall(currentMessage));
+  const pendingToolCall = getPendingToolCall(currentMessage);
+  const isAwaitingToolApproval = Boolean(pendingToolCall);
 
   const hasFailed = Boolean(currentMessage?.error?.content);
   const isAssistantMessage = currentMessage?.role === Role.ASSISTANT;
@@ -150,6 +150,9 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
   // the user can keep typing and submit the next message immediately (queued via `queuedMessages`). The
   // Stop button (isResponseGenerating prop below) still renders regardless, alongside the send button.
   const isComposerBlockedByGeneration = isResponseGenerating && !isMessageQueueEnabled;
+  // NOTE: As on the web, the Terminal is not switched in the middle of a reply: it is locked until the reply is done
+  // or fails, except while the model asks the person a question (`ask_user`).
+  const isTerminalLocked = isAssistantMessage && !currentMessage.done && !hasFailed && !pendingToolCall?.isAskUser;
 
   const firstMessageGeneratedRef = useRef(false);
 
@@ -197,6 +200,15 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
 
   // NOTE: Pushed screens keep the chat mounted, so reading aloud stops on blur too
   useFocusEffect(useCallback(() => () => void speechStreamingService.stopContentSpeaking(), [chatId]));
+
+  // NOTE: The server does not keep the Terminal with the chat, so a reopened chat starts without one. On unmount, not
+  // on blur: a pushed screen keeps the chat open.
+  useEffect(
+    () => () => {
+      chatTerminalState$[chatId].delete();
+    },
+    [chatId],
+  );
 
   const { control, handleSubmit, reset } = useForm<FormValues<FormChatInputSchema>>({
     defaultValues: {
@@ -263,12 +275,17 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       }
 
       if (isResponseGenerating && isMessageQueueEnabled) {
+        const selection = getChatSelectionForModel(chatSelectionState$[chatId].peek(), selectedModelId);
+
         // NOTE: Snapshot attachments now — they're cleared by resetAttachments() below and must not
         // be re-read live when this queued message is flushed later.
-        setQueuedMessages((queue) => [
-          ...queue,
+        chatQueue$.set((queue) => [
+          ...(queue ?? []),
           {
             inputValue,
+            modelId: selectedModelId,
+            toolIds: selection.toolIds,
+            terminalId: chatTerminalState$[chatId].peek(),
             options,
             attachedItems: attachedItems.get(),
             attachedImages: attachedImages.get(),
@@ -315,6 +332,8 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
 
   useEffect(() => {
     if (
+      !isFocused ||
+      isRefetching ||
       isResponseGenerating ||
       isAwaitingToolApproval ||
       !isSocketConnected ||
@@ -322,7 +341,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
       isSending ||
       !selectedModelId ||
       !chat ||
-      queuedMessages.length === 0
+      !queuedMessages?.length
     ) {
       return;
     }
@@ -333,13 +352,18 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     // isResponseGenerating turns true again and the rest wait for this reply to finish.
     sendMessage(
       queuedMessage.inputValue,
-      selectedModelId,
+      queuedMessage.modelId,
       queuedMessage.options,
       queuedMessage.attachedItems,
       queuedMessage.attachedImages,
+      true,
+      queuedMessage.toolIds,
+      queuedMessage.terminalId,
     );
-    setQueuedMessages(remainingQueuedMessages);
+    chatQueue$.set(remainingQueuedMessages);
   }, [
+    isFocused,
+    isRefetching,
     isResponseGenerating,
     isAwaitingToolApproval,
     isSocketConnected,
@@ -349,6 +373,7 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
     selectedModelId,
     chat,
     sendMessage,
+    chatQueue$,
   ]);
 
   // NOTE: Deleting, regenerating or switching a branch removes the message being read
@@ -445,8 +470,10 @@ export function Chat({ chatId, selectedModelId, isNewChat, resetToChatsList }: C
               onImageUploaded={handleImageUploaded}
               onDeleteImagePress={handleDeleteImage}
               modelId={selectedModelId}
+              pickedModelId={pickedModelId}
               isResponseGenerating={isResponseGenerating}
               isMessageQueueEnabled={isMessageQueueEnabled}
+              isTerminalLocked={isTerminalLocked}
               inputRerenderKey={inputRerenderKey}
               chat={chat}
             />

@@ -105,6 +105,21 @@ class LocalDbService {
     );
   }
 
+  // NOTE: Older builds stored opened archived chats. Restore does not advance updated_at,
+  // so the normal sync would skip their saved content.
+  public unarchiveAllChats(generation: number): Promise<void> {
+    return writeLocalDb(
+      'unarchiveAllChats',
+      async (db) => {
+        await db.runAsync(
+          `UPDATE chat_contents SET data = json_set(data, '$.archived', json('false'))
+          WHERE json_extract(data, '$.archived') = 1`,
+        );
+      },
+      generation,
+    );
+  }
+
   public deleteChat(id: string, generation: number): Promise<void> {
     return writeLocalDb(
       'deleteChat',

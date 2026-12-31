@@ -1,0 +1,116 @@
+{
+  "APP": {
+    "CHAT_LIST_SCREEN": {
+      "TEXT_CHATS": "Obrolan"
+    },
+    "SETTINGS_SCREEN": {
+      "BUTTON_CANCEL": "Batal",
+      "BUTTON_DELETE_ACCOUNT": "Ya, hapus akun saya",
+      "BUTTON_DONT_DELETE": "Jangan hapus",
+      "BUTTON_LOGOUT": "Keluar",
+      "CHANGE_PASSWORD_SHEET": {
+        "TEXT_CONFIRM_NEW_PASSWORD": "Konfirmasi kata sandi baru",
+        "TEXT_CURRENT_PASSWORD": "Kata sandi saat ini",
+        "TEXT_ENTER_CONFIRM_NEW_PASSWORD": "Ulangi kata sandi baru Anda",
+        "TEXT_ENTER_CURRENT_PASSWORD": "Masukkan kata sandi Anda saat ini",
+        "TEXT_ENTER_NEW_PASSWORD": "Masukkan kata sandi baru Anda",
+        "TEXT_NEW_PASSWORD": "Kata sandi baru",
+        "TEXT_PASSWORD_CHANGED": "Kata sandi diperbarui. Silakan masuk kembali.",
+        "TEXT_TITLE": "Ubah kata sandi"
+      },
+      "CONTACT_SUPPORT_SHEET": {
+        "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "Lampirkan tangkapan layar atau video",
+        "TEXT_ATTACHMENTS_LIMIT_REACHED": "Anda dapat melampirkan hingga {{count}} berkas",
+        "TEXT_MESSAGE_SENT": "Terima kasih atas masukan Anda! Pesan Anda berhasil dikirim",
+        "TEXT_REPORT_BUG": "Laporkan masalah",
+        "TEXT_YOUR_EMAIL": "Email Anda",
+        "TEXT_YOUR_MESSAGE": "Pesan Anda"
+      },
+      "DEFAULT_MODEL_MODAL": {
+        "TEXT_SEARCH_MODEL": "Cari model"
+      },
+      "DEFAULT_SYSTEM_PROMPT_SHEET": {
+        "TEXT_LABEL": "Prompt sistem default",
+        "TEXT_TITLE": "Prompt sistem default"
+      },
+      "LANGUAGE_SHEET": {
+        "TEXT_TITLE": "Bahasa"
+      },
+      "MARKDOWN_RENDERER_SHEET": {
+        "TEXT_TITLE": "Perender Markdown"
+      },
+      "PROFILE_AVATAR_SHEET": {
+        "BUTTON_RESTORE_DEFAULT_AVATAR": "Pulihkan avatar default",
+        "BUTTON_UPLOAD_PROFILE_IMAGE": "Unggah gambar profil",
+        "TEXT_IMAGE_TOO_LARGE": "Gambar ini terlalu besar. Pilih gambar yang lebih kecil",
+        "TEXT_TITLE": "Avatar profil",
+        "TEXT_UPLOAD_FAILED": "Gagal memproses gambar. Coba gambar lain"
+      },
+      "PROFILE_NAME_SHEET": {
+        "TEXT_PROFILE_NAME": "Nama profil",
+        "TEXT_TITLE": "Nama profil"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "BUTTON_NOT_THIS_TIME": "Lain kali saja",
+        "BUTTON_TRY_AGAIN": "Coba lagi",
+        "TEXT_LOAD_ERROR": "Gagal memuat pilihan. Coba lagi nanti.",
+        "TEXT_PAYMENT_PENDING": "Pembayaran menunggu konfirmasi.",
+        "TEXT_SELECT_TIP": "Pilih jumlah tip yang sesuai untuk Anda",
+        "TEXT_THANK_YOU": "Terima kasih atas niat Anda untuk mendukung Open MobileUI. Tip sekecil apa pun sangat berarti bagi kami.",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "Terima kasih atas dukungan Anda!",
+        "TEXT_TIP_LARGE": "Tip besar",
+        "TEXT_TIP_LARGE_DESCRIPTION": "Terima kasih yang sebesar-besarnya untuk tim.",
+        "TEXT_TIP_MEDIUM": "Tip sedang",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "Makan siang untuk tim. Terima kasih!",
+        "TEXT_TIP_RECOVERY_FAILED": "Gagal memulihkan tip Anda sebelumnya. Coba lagi nanti.",
+        "TEXT_TIP_RESTORED": "Tip Anda sebelumnya berhasil dipulihkan.",
+        "TEXT_TIP_SMALL": "Tip kecil",
+        "TEXT_TIP_SMALL_DESCRIPTION": "Secangkir kopi untuk tim. Terima kasih!",
+        "TEXT_TITLE": "Dukung proyek ini"
+      },
+      "TEXT_ACCOUNT_DELETION_REQUEST": "Permintaan penghapusan akun Anda telah dikirim.",
+      "TEXT_ALWAYS_ON_WEB_SEARCH": "Selalu aktifkan pencarian web",
+      "TEXT_APP_AUTHOR": "oleh Ronas IT",
+      "TEXT_APP_VERSION": "Open MobileUI versi {{version}}",
+      "TEXT_ARCHIVED_CHATS": "Obrolan yang diarsipkan",
+      "TEXT_ARCHIVE_ALL": "Arsipkan semua",
+      "TEXT_ARCHIVE_ALL_CHATS_MESSAGE": "Apakah Anda yakin ingin mengarsipkan semua obrolan? Tindakan ini tidak dapat dibatalkan.",
+      "TEXT_ARCHIVE_ALL_CHATS_TITLE": "Arsipkan semua obrolan",
+      "TEXT_AVATAR": "Avatar",
+      "TEXT_CHANGE_PASSWORD": "Ubah kata sandi",
+      "TEXT_CHAT_BUBBLE_UI": "UI gelembung obrolan",
+      "TEXT_DEFAULT_MODEL": "Model default",
+      "TEXT_DEFAULT_SYSTEM_PROMPT": "Prompt sistem default",
+      "TEXT_DELETE_ACCOUNT": "Hapus akun",
+      "TEXT_DELETE_ACCOUNT_MESSAGE": "Data Anda akan hilang secara permanen jika Anda tidak menghubungi kami dalam 30 hari ke depan.",
+      "TEXT_DELETE_ACCOUNT_TITLE": "Apakah Anda yakin ingin menghapus akun Anda?",
+      "TEXT_DELETE_ALL": "Hapus semua",
+      "TEXT_DELETE_ALL_CHATS_MESSAGE": "Apakah Anda yakin ingin menghapus semua obrolan? Tindakan ini tidak dapat dibatalkan.",
+      "TEXT_DELETE_ALL_CHATS_TITLE": "Hapus semua obrolan",
+      "TEXT_ENABLE_MESSAGE_QUEUE": "Aktifkan antrean pesan",
+      "TEXT_EXPORT_ALL_CHATS": "Ekspor semua obrolan",
+      "TEXT_HAPTIC_FEEDBACK": "Umpan balik haptik",
+      "TEXT_LANGUAGE": "Bahasa",
+      "TEXT_LOAD_ERROR": "Gagal memuat",
+      "TEXT_LOGOUT": "Keluar",
+      "TEXT_LOGOUT_MESSAGE": "Apakah Anda yakin ingin keluar?",
+      "TEXT_LOGOUT_TITLE": "Keluar?",
+      "TEXT_MARKDOWN_RENDERER": "Perender Markdown",
+      "TEXT_MARKDOWN_RENDERER_DEFAULT": "Bawaan",
+      "TEXT_MARKDOWN_RENDERER_NITRO": "Eksperimental",
+      "TEXT_NOT_SET": "Belum diatur",
+      "TEXT_PRIVACY_POLICY": "Kebijakan privasi",
+      "TEXT_PROFILE_NAME": "Nama profil",
+      "TEXT_RATE_APP": "Beri nilai aplikasi",
+      "TEXT_RENDER_MARKDOWN_IN_USER_MESSAGE": "Render Markdown di pesan pengguna",
+      "TEXT_REPORT_A_BUG": "Laporkan masalah",
+      "TEXT_SECTION_CHATS": "Obrolan",
+      "TEXT_SECTION_FEEDBACK": "Umpan balik",
+      "TEXT_SECTION_GENERAL": "Umum",
+      "TEXT_SECTION_PROFILE": "Profil",
+      "TEXT_SETTINGS": "Profil dan pengaturan",
+      "TEXT_SUPPORT_THE_PROJECT": "Dukung proyek ini",
+      "TEXT_TEMPORARY_CHAT_BY_DEFAULT": "Obrolan sementara secara default"
+    }
+  }
+}

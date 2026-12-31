@@ -42,7 +42,7 @@ export function SearchChatsList({ onChatPress, onCancelPress }: SearchChatsListP
         onPress={() => onChatPress(item.id)}
         title={item.title}
         accessoryRight={
-          <AppText className='text-xs-sm sm:text-xs text-text-secondary text-wrap text-right ml-8'>
+          <AppText className='text-xs-sm sm:text-xs text-text-secondary text-wrap text-right ms-8'>
             {formatDateTime(item.updatedAt, 'relative-time')}
           </AppText>
         }

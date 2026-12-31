@@ -5,12 +5,25 @@ import React, { ReactElement, ReactNode, useCallback, useMemo } from 'react';
 import Markdown, { ASTNode, MarkdownProps, RenderRules } from 'react-native-markdown-display';
 import { CitationPrefix } from '@open-webui-react-native/mobile/chat/features/use-citations';
 import { CodeBlock } from '@open-webui-react-native/mobile/shared/ui/code-block';
-import { colors, createStyles, useColorScheme, rem } from '@open-webui-react-native/mobile/shared/ui/styles';
+import {
+  colors,
+  createStyles,
+  ltrTextStyle,
+  useColorScheme,
+  rem,
+} from '@open-webui-react-native/mobile/shared/ui/styles';
 import { AppText, MathSvg, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import { openLink } from '@open-webui-react-native/mobile/shared/utils/navigation';
 import { MarkdownStyles } from '../../types';
 import { AppMarkdownViewProps } from '../../types/app-markdown-view-props';
-import { getDiagramLanguage, getOpenFenceBody, isOpenFenceContent } from '../../utils';
+import {
+  getDiagramLanguage,
+  getOpenFenceBody,
+  isOpenFenceContent,
+  isolateByFirstLetter,
+  isolateLeftToRight,
+  splitByBareUrls,
+} from '../../utils';
 import { DiagramBlock } from '../diagram-block';
 import { MarkdownImage } from '../markdown-image';
 import { MarkdownTableRenderer } from '../markdown-table-renderer';
@@ -97,8 +110,7 @@ export function DefaultMarkdownView({
     return {
       fence,
       text: (node: ASTNode, children: any, parent: any, styles: MarkdownStyles, inheritedStyles = {}) => {
-        const urlRegex = /(https?:\/\/[^\s]+)|(www\.[^\s]+)/gi;
-        const parts = node.content.split(urlRegex).filter(Boolean);
+        const parts = splitByBareUrls(node.content);
 
         return (
           <AppText
@@ -106,7 +118,7 @@ export function DefaultMarkdownView({
             style={[styles.text, inheritedStyles]}
             {...textProps}>
             {parts.map((part, index) => {
-              const isUrl = urlRegex.test(part);
+              const isUrl = index % 2 === 1;
 
               if (isUrl) {
                 const normalized = part.startsWith('http') ? part : `https://${part}`;
@@ -114,9 +126,9 @@ export function DefaultMarkdownView({
                 return (
                   <AppText
                     key={index}
-                    style={[styles.link]}
+                    style={[styles.link, ltrTextStyle]}
                     onPress={() => openLink(normalized)}>
-                    {`\u00A0${part}\u00A0`}
+                    {`\u00A0${isolateLeftToRight(part)}\u00A0`}
                   </AppText>
                 );
               }
@@ -177,9 +189,9 @@ export function DefaultMarkdownView({
       code_inline: (node: ASTNode, children: any, parent: any, styles: MarkdownStyles, inheritedStyles = {}) => (
         <AppText
           key={`code_inline-${node.key}`}
-          style={[styles.code_inline, inheritedStyles, markdownStyles.code_inline_color]}
+          style={[styles.code_inline, inheritedStyles, markdownStyles.code_inline_color, ltrTextStyle]}
           {...textProps}>
-          {`\u00A0${node.content}\u00A0`}
+          {`\u00A0${isolateLeftToRight(node.content)}\u00A0`}
         </AppText>
       ),
       // eslint-disable-next-line @typescript-eslint/naming-convention
@@ -213,7 +225,9 @@ export function DefaultMarkdownView({
               key={`link-${node.key}`}
               style={[styles.link, markdownStyles.citation_link]}
               onPress={() => onCitationPress?.(id)}>
-              {`\u00A0${content}\u00A0`}
+              {'\u00A0'}
+              {isolateByFirstLetter(content)}
+              {'\u00A0'}
             </AppText>
           );
         }
@@ -224,7 +238,7 @@ export function DefaultMarkdownView({
             style={[styles.link]}
             onPress={onOpenLink}
             {...textProps}>
-            {children}
+            {isolateByFirstLetter(children)}
           </AppText>
         );
       },

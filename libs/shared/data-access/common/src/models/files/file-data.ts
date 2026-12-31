@@ -1,4 +1,4 @@
-import { Expose, Transform, Type } from 'class-transformer';
+import { Expose, Type } from 'class-transformer';
 import { FileDataContent } from '../../types';
 import { FileMeta } from './file-meta';
 
@@ -13,7 +13,6 @@ export class FileData {
   public hash: string;
 
   @Expose()
-  @Transform(({ value }) => decodeURIComponent(value), { toClassOnly: true })
   public filename: string;
 
   @Expose({ name: 'collection_name' })

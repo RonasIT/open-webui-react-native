@@ -5,6 +5,7 @@ import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { ForwardedRef, ReactElement, useImperativeHandle, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Keyboard } from 'react-native';
+import { ltrLayoutTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppBottomSheet,
   AppText,
@@ -139,6 +140,7 @@ export function AttachWebpageSheet({ ref, onItemAttached }: AttachWebpageSheetPr
                     }}
                     onFocus={() => uiState$.isBottomSheetInputFocused.set(true)}
                     placeholder='https://example.com'
+                    style={ltrLayoutTextStyle}
                     autoCapitalize='none'
                     autoCorrect={false}
                     multiline

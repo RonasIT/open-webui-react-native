@@ -30,7 +30,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
     slug: process.env.EXPO_PUBLIC_APP_SLUG as string,
     scheme: process.env.EXPO_PUBLIC_APP_SCHEME as string,
     owner: process.env.EXPO_PUBLIC_APP_OWNER as string,
-    version: '1.21.2',
+    version: '1.23.0',
     userInterfaceStyle: 'automatic',
     orientation: 'portrait',
     icon: './assets/icon.png',
@@ -43,13 +43,38 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
     updates: {
       url: `https://u.expo.dev/${projectId}`,
     },
+    locales: {
+      id: {
+        ios: {
+          NSCameraUsageDescription:
+            'Open MobileUI menggunakan kamera agar Anda dapat mengambil foto dan langsung membagikannya dalam obrolan.',
+          NSMicrophoneUsageDescription:
+            'Open MobileUI menggunakan mikrofon agar Anda dapat merekam dan mengirim pesan suara dalam obrolan.',
+          NSPhotoLibraryAddUsageDescription:
+            'Open MobileUI menyimpan gambar yang Anda unduh dari obrolan ke perpustakaan foto.',
+          NSPhotoLibraryUsageDescription:
+            'Open MobileUI mengakses perpustakaan foto agar Anda dapat memilih foto untuk dibagikan dalam obrolan atau dijadikan foto profil.',
+        },
+      },
+      ko: {
+        ios: {
+          NSCameraUsageDescription: 'Open MobileUI에서 사진을 찍어 채팅에 바로 공유할 수 있도록 카메라를 사용합니다.',
+          NSMicrophoneUsageDescription:
+            'Open MobileUI에서 음성 메시지를 녹음해 채팅에 보낼 수 있도록 마이크를 사용합니다.',
+          NSPhotoLibraryAddUsageDescription:
+            'Open MobileUI에서 채팅으로 공유된 이미지를 다운로드할 때 사진 보관함에 저장합니다.',
+          NSPhotoLibraryUsageDescription:
+            'Open MobileUI에서 사진을 골라 채팅에 공유하거나 프로필 사진으로 설정할 수 있도록 사진 보관함에 접근합니다.',
+        },
+      },
+    },
     ios: {
       bundleIdentifier: appId,
       appStoreUrl: `https://apps.apple.com/app/id${iosAppStoreId}`,
       supportsTablet: false,
       buildNumber: appEnv.select({
         default: '18',
-        production: '63',
+        production: '64',
       }),
       config: {
         usesNonExemptEncryption: false,
@@ -67,7 +92,7 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
       playStoreUrl: `https://play.google.com/store/apps/details?id=${playStoreAppId}`,
       versionCode: appEnv.select({
         default: 15,
-        production: 63,
+        production: 64,
       }),
       adaptiveIcon: {
         foregroundImage: './assets/adaptive-icon.png',
@@ -80,11 +105,53 @@ const createConfig = (): Omit<ExpoConfig, 'extra'> & { extra: { eas: EASConfig }
     plugins: compact([
       'expo-router',
       './plugins/with-font-scale-config-change',
+      './plugins/with-share-intent-once',
+      [
+        'expo-dev-client',
+        {
+          launchMode: 'launcher',
+        },
+      ],
       [
         'expo-localization',
         {
           supportedLocales: {
-            ios: ['en', 'de', 'es', 'fr', 'pt-BR', 'ru', 'zh-Hans', 'ja', 'ro', 'it'],
+            ios: [
+              'en',
+              'de',
+              'es',
+              'fr',
+              'pt-BR',
+              'ru',
+              'zh-Hans',
+              'ja',
+              'ro',
+              'it',
+              'ar',
+              'hi',
+              'tr',
+              'pl',
+              'uk',
+              'nl',
+              'ko',
+              'id',
+            ],
+          },
+        },
+      ],
+      [
+        'expo-sharing',
+        {
+          ios: {
+            enabled: true,
+            activationRule: {
+              supportsImageWithMaxCount: 10,
+            },
+          },
+          android: {
+            enabled: true,
+            singleShareMimeTypes: ['image/*'],
+            multipleShareMimeTypes: ['image/*'],
           },
         },
       ],

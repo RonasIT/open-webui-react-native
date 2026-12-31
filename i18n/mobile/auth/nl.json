@@ -1,0 +1,158 @@
+{
+  "AUTH": {
+    "SIGN_IN_TO_API": {
+      "TEXT_TITLE": "Inloggen",
+      "TEXT_DESCRIPTION": "Voer de URL van je API-server in om in te loggen bij",
+      "TEXT_API_URL": "API-URL",
+      "BUTTON_CONTINUE": "Doorgaan",
+      "TEXT_SERVER_UNREACHABLE": "Kan de server niet bereiken. Controleer het adres en je verbinding. Begin het adres van een lokale HTTP-server met http://.",
+      "TEXT_NOT_OPEN_WEBUI_SERVER": "De server heeft geantwoord, maar het is geen Open WebUI-server. Controleer het adres.",
+      "TEXT_SERVER_TOO_OLD": "Deze server draait Open WebUI {{version}}. De app heeft {{minVersion}} of nieuwer nodig. Vraag je beheerder om de server bij te werken.",
+      "TEXT_CUSTOM_HEADERS_REJECTED": "De server heeft de aangepaste request-headers geweigerd. Controleer de namen en waarden.",
+      "TEXT_SSO_MISCONFIGURED": "Inloggen is niet geconfigureerd op deze server. Neem contact op met je beheerder.",
+      "TEXT_SSO_PROVIDER_NOT_SUPPORTED": "Deze inlogmethode wordt nog niet ondersteund door de app. Probeer een andere inlogoptie.",
+      "TEXT_PROTECTED_BY_CLOUDFLARE_ACCESS": "Deze server is beveiligd met Cloudflare Access",
+      "TEXT_SIGNED_IN_TO_CLOUDFLARE_ACCESS": "Ingelogd bij Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "Je bent nu ingelogd.",
+      "CLOUDFLARE_ACCESS_SHEET": {
+        "TEXT_TITLE": "Inloggen met Cloudflare",
+        "TEXT_DESCRIPTION": "De API-server lijkt beveiligd te zijn met Cloudflare Access. Log in met Cloudflare om verder te gaan met inloggen.",
+        "BUTTON_SIGN_IN_WITH_CLOUDFLARE": "Inloggen met Cloudflare"
+      },
+      "CUSTOM_HEADERS_ROW": {
+        "TEXT_ADDITIONAL_CONNECTION_SETTINGS": "Extra verbindingsinstellingen",
+        "TEXT_CUSTOM_REQUEST_HEADERS": "Aangepaste request-headers",
+        "TEXT_CUSTOM_REQUEST_HEADERS_DESCRIPTION": "Instellen om te verbinden met een server achter Cloudflare Access of een proxy die aangepaste HTTP-headers vereist"
+      }
+    },
+    "CUSTOM_HEADERS": {
+      "TEXT_TITLE": "Aangepaste request-headers",
+      "TEXT_DESCRIPTION": "Stel HTTP-headers in als je achter een proxy of gateway zit die verzoeken alleen met bepaalde headers doorlaat.",
+      "TEXT_HEADERS_IN_USE": "Gebruikte headers",
+      "TEXT_NO_HEADERS": "Nog geen aangepaste request-headers toegevoegd",
+      "CLOUDFLARE_ACCESS_HINT": {
+        "TEXT_ADD_HEADERS_FOR_CLOUDFLARE_ACCESS": "Voeg headers toe voor Cloudflare Access:"
+      },
+      "HEADER_ROW": {
+        "BUTTON_EDIT": "Bewerken",
+        "BUTTON_DELETE": "Verwijderen"
+      },
+      "HEADER_SHEET": {
+        "TEXT_ADD_TITLE": "Aangepaste header toevoegen",
+        "TEXT_EDIT_TITLE": "Aangepaste header bewerken",
+        "LABEL_NAME": "Naam",
+        "PLACEHOLDER_NAME": "Voer de headernaam in",
+        "LABEL_VALUE": "Waarde",
+        "PLACEHOLDER_VALUE": "Waarde",
+        "VALIDATION": {
+          "TEXT_NAME_REQUIRED": "Voer een headernaam in",
+          "TEXT_NAME_RESERVED": "Deze header wordt door de app ingesteld en kan niet worden gewijzigd",
+          "TEXT_NAME_TAKEN": "Er bestaat al een header met deze naam",
+          "TEXT_NAME_INVALID": "Gebruik Latijnse letters, cijfers en tekens zoals - of _, zonder spaties",
+          "TEXT_VALUE_REQUIRED": "Voer een headerwaarde in",
+          "TEXT_VALUE_INVALID": "Gebruik alleen Latijnse letters, cijfers en standaardtekens"
+        }
+      }
+    },
+    "SIGN_IN": {
+      "TEXT_TITLE_EXTERNAL": "Inloggen",
+      "TEXT_TITLE_LDAP": "Inloggen met LDAP",
+      "TEXT_SERVER_VIA_CLOUDFLARE_ACCESS": "{{server}} · via Cloudflare Access",
+      "TEXT_YOU_LOGGED_IN": "Je bent nu ingelogd.",
+      "EMAIL_FORM": {
+        "TEXT_EMAIL_ADDRESS": "E-mailadres",
+        "TEXT_USERNAME": "Gebruikersnaam",
+        "TEXT_PASSWORD": "Wachtwoord",
+        "TEXT_ENTER_YOUR_PASSWORD": "Voer je wachtwoord in",
+        "BUTTON_SIGN_IN": "Inloggen",
+        "BUTTON_CONTINUE_WITH_EMAIL": "Doorgaan met e-mail",
+        "BUTTON_CONTINUE_WITH_LDAP": "Doorgaan met LDAP",
+        "TEXT_ACCOUNT_PENDING_APPROVAL": "Je account wacht op goedkeuring van een beheerder."
+      },
+      "OAUTH_SIGN_IN": {
+        "BUTTON_CONTINUE_WITH": "Doorgaan met {{provider}}",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Deze inlogmethode is niet beschikbaar. Kies een andere optie om door te gaan."
+      },
+      "OAUTH_WEB_VIEW_MODAL": {
+        "BUTTON_CLOSE": "Sluiten",
+        "TEXT_THIS_SIGN_IN_METHOD_IS_UNAVAILABLE": "Deze inlogmethode is niet beschikbaar. Kies een andere optie om door te gaan."
+      },
+      "CLOUDFLARE_ACCESS_WEB_VIEW": {
+        "TEXT_TITLE": "Inloggen bij Cloudflare Access",
+        "BUTTON_CLOSE": "Sluiten",
+        "TEXT_ACCESS_PASS_NOT_RECEIVED": "Inloggen bij Cloudflare Access is mislukt. Probeer het opnieuw."
+      }
+    },
+    "SUPPORT_LINK": {
+      "TEXT_NEED_HELP_OR_FEEDBACK": "Hulp nodig of feedback?",
+      "TEXT_EMAIL_RONAS_IT": "Ronas IT mailen",
+      "TEXT_NO_EMAIL_APP_FOUND": "Geen e-mailapp gevonden. Schrijf naar {{email}}."
+    },
+    "MFA_VERIFICATION": {
+      "TEXT_TITLE": "Bevestig je aanmelding",
+      "TEXT_DESCRIPTION": "Voer de zescijferige code uit je authenticator-app in.",
+      "TEXT_RECOVERY_CODE_DESCRIPTION": "Gebruik een van je opgeslagen herstelcodes.",
+      "TEXT_AUTHENTICATOR_CODE": "Authenticatorcode",
+      "TEXT_RECOVERY_CODE": "Herstelcode",
+      "BUTTON_USE_RECOVERY_CODE": "Herstelcode gebruiken",
+      "BUTTON_USE_AUTHENTICATOR_CODE": "Authenticatorcode gebruiken",
+      "BUTTON_CONTINUE": "Doorgaan",
+      "BUTTON_BACK_TO_SIGN_IN": "Terug naar inloggen",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "Voer de code in"
+      }
+    },
+    "MFA_AUTHENTICATOR_SETUP": {
+      "TEXT_TITLE": "Stel je authenticator in",
+      "TEXT_DESCRIPTION": "Scan de QR-code of voer de sleutel in je authenticator-app in en voer daarna een zescijferige code in.",
+      "TEXT_TAP_TO_COPY_KEY": "Tik om de sleutel te kopiëren",
+      "TEXT_FAILED_TO_LOAD_KEY": "De authenticatorsleutel kon niet worden geladen. Probeer het opnieuw.",
+      "BUTTON_TRY_AGAIN": "Opnieuw proberen",
+      "TEXT_AUTHENTICATOR_CODE": "Authenticatorcode",
+      "BUTTON_CONTINUE": "Doorgaan",
+      "BUTTON_BACK_TO_SIGN_IN": "Terug naar inloggen",
+      "VALIDATION": {
+        "TEXT_REQUIRED_CODE": "Voer de code in"
+      }
+    },
+    "MFA_RECOVERY_CODES": {
+      "TEXT_TITLE": "Bewaar je herstelcodes",
+      "TEXT_DESCRIPTION": "Bewaar de herstelcodes op een veilige plek. Ze worden niet opnieuw getoond.\nElke code werkt één keer.",
+      "TEXT_RECOVERY_CODES": "Herstelcodes",
+      "TEXT_TAP_TO_COPY_CODES": "Tik om de codes te kopiëren",
+      "TEXT_I_HAVE_SAVED_CODES": "Ik heb mijn herstelcodes bewaard",
+      "BUTTON_CONTINUE": "Doorgaan",
+      "BUTTON_BACK_TO_SIGN_IN": "Terug naar inloggen",
+      "TEXT_LEAVE_CONFIRM_TITLE": "Verlaten zonder de codes te bewaren?",
+      "TEXT_LEAVE_CONFIRM_MESSAGE": "Herstelcodes worden niet opnieuw getoond.",
+      "BUTTON_LEAVE": "Verlaten"
+    },
+    "MFA_RECOVERY": {
+      "TEXT_TITLE": "Herstel je authenticator",
+      "TEXT_DESCRIPTION": "Voer het hersteltoken in dat je van je beheerder hebt gekregen.",
+      "TEXT_RECOVERY_TOKEN": "Hersteltoken",
+      "BUTTON_CONTINUE": "Doorgaan",
+      "BUTTON_BACK_TO_SIGN_IN": "Terug naar inloggen",
+      "VALIDATION": {
+        "TEXT_REQUIRED_RECOVERY_TOKEN": "Voer het hersteltoken in"
+      }
+    },
+    "ACCESS_PASS_EXPIRED_SHEET": {
+      "TEXT_TITLE": "Cloudflare Access-sessie verlopen",
+      "TEXT_DESCRIPTION": "Log opnieuw in bij Cloudflare Access om verder te gaan. Je blijft ingelogd bij Open WebUI.",
+      "BUTTON_SIGN_IN": "Inloggen",
+      "BUTTON_SIGN_OUT": "Uitloggen"
+    },
+    "CUSTOM_HEADERS_REJECTED_SHEET": {
+      "TEXT_TITLE": "De server heeft het verzoek geweigerd",
+      "TEXT_DESCRIPTION": "Controleer je headers en probeer het opnieuw. Je blijft ingelogd bij Open WebUI.",
+      "BUTTON_EDIT_HEADERS": "Headers bewerken",
+      "BUTTON_SIGN_OUT": "Uitloggen"
+    },
+    "SERVER_UPDATE_NEEDED_SHEET": {
+      "TEXT_TITLE": "Serverupdate nodig",
+      "TEXT_DESCRIPTION": "Deze server draait Open WebUI {{version}}. De app heeft {{minVersion}} of nieuwer nodig. Vraag je beheerder om de server bij te werken.",
+      "BUTTON_SIGN_OUT": "Uitloggen"
+    }
+  }
+}

@@ -91,7 +91,7 @@ export function VoiceModeModal({ onChatCreated, renderOverlay, ref, ...props }: 
   });
   const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat });
   const { startChatCreation, isLoading: isCreating } = useCreateNewChat({ onSuccess: handleChatCreated });
-  const { mutate: stopChatTasks } = tasksApi.useStopChatTasks();
+  const { mutate: stopChatTasks } = tasksApi.useStopChatTasks(chat?.id);
 
   const sendMessageRef = useRef(sendMessage);
   const startChatCreationRef = useRef(startChatCreation);

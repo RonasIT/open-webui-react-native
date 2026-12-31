@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Löschen",
       "TEXT_KEEP": "Behalten",
       "TEXT_DELETE_FOLDER": "Ordner löschen?",
-      "TEXT_THIS_WILL_DELETE": "Dadurch wird {{name}} gelöscht"
+      "TEXT_THIS_WILL_DELETE": "Dadurch wird {{name}} mit allen Chats und Unterordnern gelöscht"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Ordner teilen",
@@ -27,7 +27,9 @@
       "TEXT_GROUPS": "Gruppen",
       "TEXT_USERS": "Benutzer",
       "TEXT_NOBODY_TO_SHARE_WITH": "Es gibt niemanden mehr, mit dem dieser Ordner geteilt werden kann.",
-      "TEXT_SELECTED_COUNT": "{{groupsCount}} Gruppen, {{usersCount}} Benutzer",
+      "TEXT_SELECTED_COUNT": "{{groups}}, {{users}}",
+      "TEXT_SELECTED_GROUPS": "{{count}} Gruppen",
+      "TEXT_SELECTED_USERS": "{{count}} Benutzer",
       "BUTTON_ADD_SELECTED": "Ausgewählte hinzufügen"
     },
     "UPSERT_FOLDER_SHEET": {

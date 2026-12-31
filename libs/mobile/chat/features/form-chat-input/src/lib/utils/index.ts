@@ -1,1 +1,2 @@
-export * from './prepare-pasted-image';
+export * from './copy-and-compress-image';
+export * from './insert-text-at-selection';

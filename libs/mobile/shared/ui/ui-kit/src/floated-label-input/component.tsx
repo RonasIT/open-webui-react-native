@@ -1,5 +1,5 @@
 import { ReactElement, Ref, useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, TextInput, TextInputInstance, TextInputProps } from 'react-native';
+import { I18nManager, Platform, Pressable, TextInput, TextInputInstance, TextInputProps } from 'react-native';
 import { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
 import { IconButton } from '../icon-button';
@@ -42,9 +42,10 @@ export const FloatedLabelInput = ({
 }: FloatedLabelInputProps): ReactElement => {
   const isIos = Platform.OS === 'ios';
   const inputRef = useRef<TextInputInstance>(null);
+  const isRtl = I18nManager.isRTL;
 
   const labelTop = useSharedValue(16);
-  const labelLeft = useSharedValue(0);
+  const labelOffset = useSharedValue(0);
   const labelScale = useSharedValue(1);
 
   const [secured, setSecured] = useState(true);
@@ -54,7 +55,7 @@ export const FloatedLabelInput = ({
 
   const labelAnimatedStyle = useAnimatedStyle(() => ({
     top: labelTop.value,
-    left: labelLeft.value,
+    left: labelOffset.value,
     transform: [{ scale: labelScale.value }],
   }));
 
@@ -94,7 +95,7 @@ export const FloatedLabelInput = ({
 
   useEffect(() => {
     labelTop.value = withTiming(isLabelFloated ? 4 : 16, { duration: 180 });
-    labelLeft.value = withTiming(isLabelFloated ? 4 : 0, { duration: 180 });
+    labelOffset.value = withTiming(isLabelFloated ? 4 : 0, { duration: 180 });
     labelScale.value = withTiming(isLabelFloated ? 0.8 : 1, { duration: 180 });
   }, [isLabelFloated]);
 
@@ -102,8 +103,8 @@ export const FloatedLabelInput = ({
     <View className='gap-4'>
       {label && (
         <AnimatedView
-          className={cn('absolute z-10 pl-12')}
-          style={[labelAnimatedStyle, { transformOrigin: 'left' }]}
+          className={cn('absolute z-10 ps-12')}
+          style={[labelAnimatedStyle, { transformOrigin: isRtl ? 'right' : 'left' }]}
           pointerEvents='none'>
           <AppText
             pointerEvents='none'

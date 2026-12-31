@@ -6,7 +6,7 @@ import {
 } from '@open-webui-react-native/mobile/shared/features/chat-actions-menu-sheet';
 import { useSetSelectedModel } from '@open-webui-react-native/mobile/shared/features/use-set-selected-model';
 import { NoConnectionBanner } from '@open-webui-react-native/mobile/shared/ui/no-connection-banner';
-import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
+import { cn, ltrTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppScreen,
   AppHeader,
@@ -56,7 +56,7 @@ export default function ChatScreen(): ReactElement {
   } = modelsApi.useGetModels();
   // NOTE: Temporary chats are never persisted, so there's nothing to fetch — read the client-seeded cache only.
   const { data: chat, isLoading: isChatLoading } = chatApi.useGet(id, { enabled: !isTemporaryChat });
-  const { modelId, modelName, onSelectModel } = useSetSelectedModel(id);
+  const { modelId, pickedModelId, modelName, onSelectModel } = useSetSelectedModel(id);
 
   const selectableModels = useMemo(() => getSelectableModels(models), [models]);
 
@@ -72,7 +72,10 @@ export default function ChatScreen(): ReactElement {
 
   const renderTrigger = ({ onPress }: { onPress: () => void }): ReactElement => (
     <AppPressable className='flex-row items-center max-w-full' onPress={onPress}>
-      <AppText numberOfLines={1} className='text-md-sm sm:text-md font-medium shrink'>
+      <AppText
+        numberOfLines={1}
+        style={modelName ? ltrTextStyle : undefined}
+        className='text-md-sm sm:text-md font-medium shrink'>
         {modelName || translate('TEXT_SELECT_A_MODEL')}
       </AppText>
       <Icon name='chevronDown' />
@@ -100,6 +103,7 @@ export default function ChatScreen(): ReactElement {
                 )}
                 <FullScreenSearchModal
                   data={selectableModels}
+                  itemTextStyle={ltrTextStyle}
                   renderTrigger={renderTrigger}
                   selectedItemId={modelId}
                   onSelectItem={onSelectModel}
@@ -139,6 +143,7 @@ export default function ChatScreen(): ReactElement {
         chatId={id}
         isNewChat={!!isNewChat}
         selectedModelId={modelId}
+        pickedModelId={pickedModelId}
         resetToChatsList={handleResetToChatsList} />
       <ChatActionsMenuSheet
         ref={chatActionsSheetRef}

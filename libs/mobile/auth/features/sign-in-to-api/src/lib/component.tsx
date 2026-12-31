@@ -7,6 +7,7 @@ import { isEqual } from 'lodash-es';
 import { ReactElement, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { SupportLink } from '@open-webui-react-native/mobile/auth/ui/support-link';
+import { ltrLayoutTextStyle } from '@open-webui-react-native/mobile/shared/ui/styles';
 import {
   AppButton,
   AppSafeAreaView,
@@ -31,7 +32,7 @@ import { useNavigateOnce } from '@open-webui-react-native/shared/utils/navigatio
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { CloudflareAccessSheet, CustomHeadersRow } from './components';
 import { SignInToApiFormSchema } from './forms';
-import { hasSupportedSignIn, usesEmptyCredentialSignIn } from './utils';
+import { hasSupportedSignIn, isOpenWebUiConfig, usesEmptyCredentialSignIn } from './utils';
 
 const apiUrlPlaceholder = 'https://yoururl.com/api';
 
@@ -107,12 +108,7 @@ export function SignInToApi(): ReactElement {
       return;
     }
 
-    if (
-      result.isError ||
-      !result.data?.name ||
-      !result.data.version ||
-      !isServerVersionSupported(result.data.version)
-    ) {
+    if (result.isError || !isOpenWebUiConfig(result.data) || !isServerVersionSupported(result.data.version)) {
       return;
     }
 
@@ -177,7 +173,7 @@ export function SignInToApi(): ReactElement {
       return;
     }
 
-    if (!config.name || !config.version) {
+    if (!isOpenWebUiConfig(config)) {
       return translate('TEXT_NOT_OPEN_WEBUI_SERVER');
     }
 
@@ -217,6 +213,7 @@ export function SignInToApi(): ReactElement {
           keyboardType='url'
           placeholder={apiUrlPlaceholder}
           label={translate('TEXT_API_URL')}
+          style={ltrLayoutTextStyle}
           onSubmitEditing={() => handleContinue()}
           enablesReturnKeyAutomatically={true}
           error={getErrorText()}

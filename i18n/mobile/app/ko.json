@@ -1,0 +1,116 @@
+{
+  "APP": {
+    "CHAT_LIST_SCREEN": {
+      "TEXT_CHATS": "채팅"
+    },
+    "SETTINGS_SCREEN": {
+      "BUTTON_CANCEL": "취소",
+      "BUTTON_DELETE_ACCOUNT": "예, 계정을 삭제합니다",
+      "BUTTON_DONT_DELETE": "삭제 안 함",
+      "BUTTON_LOGOUT": "로그아웃",
+      "CHANGE_PASSWORD_SHEET": {
+        "TEXT_CONFIRM_NEW_PASSWORD": "새 비밀번호 확인",
+        "TEXT_CURRENT_PASSWORD": "현재 비밀번호",
+        "TEXT_ENTER_CONFIRM_NEW_PASSWORD": "새 비밀번호를 다시 입력해 주세요",
+        "TEXT_ENTER_CURRENT_PASSWORD": "현재 비밀번호를 입력해 주세요",
+        "TEXT_ENTER_NEW_PASSWORD": "새 비밀번호를 입력해 주세요",
+        "TEXT_NEW_PASSWORD": "새 비밀번호",
+        "TEXT_PASSWORD_CHANGED": "비밀번호가 업데이트되었습니다. 다시 로그인하세요.",
+        "TEXT_TITLE": "비밀번호 변경"
+      },
+      "CONTACT_SUPPORT_SHEET": {
+        "BUTTON_ATTACH_SCREENSHOTS_OR_VIDEO": "스크린샷 또는 동영상 첨부",
+        "TEXT_ATTACHMENTS_LIMIT_REACHED": "파일은 최대 {{count}}개까지 첨부할 수 있습니다",
+        "TEXT_MESSAGE_SENT": "의견을 보내 주셔서 감사합니다! 메시지가 전송되었습니다.",
+        "TEXT_REPORT_BUG": "버그 신고",
+        "TEXT_YOUR_EMAIL": "이메일 주소",
+        "TEXT_YOUR_MESSAGE": "메시지"
+      },
+      "DEFAULT_MODEL_MODAL": {
+        "TEXT_SEARCH_MODEL": "모델 검색"
+      },
+      "DEFAULT_SYSTEM_PROMPT_SHEET": {
+        "TEXT_LABEL": "기본 시스템 프롬프트",
+        "TEXT_TITLE": "기본 시스템 프롬프트"
+      },
+      "LANGUAGE_SHEET": {
+        "TEXT_TITLE": "언어"
+      },
+      "MARKDOWN_RENDERER_SHEET": {
+        "TEXT_TITLE": "마크다운 렌더러"
+      },
+      "PROFILE_AVATAR_SHEET": {
+        "BUTTON_RESTORE_DEFAULT_AVATAR": "기본 아바타로 복원",
+        "BUTTON_UPLOAD_PROFILE_IMAGE": "프로필 이미지 업로드",
+        "TEXT_IMAGE_TOO_LARGE": "이미지가 너무 큽니다. 더 작은 이미지를 선택해 주세요.",
+        "TEXT_TITLE": "프로필 아바타",
+        "TEXT_UPLOAD_FAILED": "이미지를 처리하지 못했습니다. 다른 이미지로 다시 시도해 주세요."
+      },
+      "PROFILE_NAME_SHEET": {
+        "TEXT_PROFILE_NAME": "프로필 이름",
+        "TEXT_TITLE": "프로필 이름"
+      },
+      "SUPPORT_PROJECT_SHEET": {
+        "BUTTON_NOT_THIS_TIME": "다음에 하기",
+        "BUTTON_TRY_AGAIN": "다시 시도하기",
+        "TEXT_LOAD_ERROR": "후원 옵션을 불러오지 못했습니다. 나중에 다시 시도해 주세요.",
+        "TEXT_PAYMENT_PENDING": "결제 확인을 기다리고 있습니다.",
+        "TEXT_SELECT_TIP": "원하는 후원 금액을 선택해 주세요",
+        "TEXT_THANK_YOU": "Open MobileUI 후원에 관심을 가져 주셔서 감사합니다. 작은 후원도 큰 힘이 됩니다.",
+        "TEXT_THANK_YOU_FOR_SUPPORT": "후원해 주셔서 감사합니다!",
+        "TEXT_TIP_LARGE": "고액 후원",
+        "TEXT_TIP_LARGE_DESCRIPTION": "팀 모두가 진심으로 감사드립니다.",
+        "TEXT_TIP_MEDIUM": "중간 금액 후원",
+        "TEXT_TIP_MEDIUM_DESCRIPTION": "팀에 점심 한 끼를 선물해 주셔서 감사합니다!",
+        "TEXT_TIP_RECOVERY_FAILED": "이전 후원 내역을 복원하지 못했습니다. 나중에 다시 시도해 주세요.",
+        "TEXT_TIP_RESTORED": "이전 후원 내역을 복원했습니다.",
+        "TEXT_TIP_SMALL": "소액 후원",
+        "TEXT_TIP_SMALL_DESCRIPTION": "팀에 커피 한 잔을 선물해 주셔서 감사합니다!",
+        "TEXT_TITLE": "프로젝트 후원"
+      },
+      "TEXT_ACCOUNT_DELETION_REQUEST": "계정 삭제 요청이 접수되었습니다.",
+      "TEXT_ALWAYS_ON_WEB_SEARCH": "웹 검색 항상 사용",
+      "TEXT_APP_AUTHOR": "개발사 Ronas IT",
+      "TEXT_APP_VERSION": "Open MobileUI 버전 {{version}}",
+      "TEXT_ARCHIVED_CHATS": "보관된 채팅",
+      "TEXT_ARCHIVE_ALL": "모두 보관",
+      "TEXT_ARCHIVE_ALL_CHATS_MESSAGE": "정말 모든 채팅을 보관하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+      "TEXT_ARCHIVE_ALL_CHATS_TITLE": "모든 채팅 보관",
+      "TEXT_AVATAR": "아바타",
+      "TEXT_CHANGE_PASSWORD": "비밀번호 변경",
+      "TEXT_CHAT_BUBBLE_UI": "버블형 채팅 UI",
+      "TEXT_DEFAULT_MODEL": "기본 모델",
+      "TEXT_DEFAULT_SYSTEM_PROMPT": "기본 시스템 프롬프트",
+      "TEXT_DELETE_ACCOUNT": "계정 삭제",
+      "TEXT_DELETE_ACCOUNT_MESSAGE": "앞으로 30일 이내에 별도로 연락해 주시지 않으면 데이터가 영구적으로 삭제됩니다.",
+      "TEXT_DELETE_ACCOUNT_TITLE": "정말 계정을 삭제하시겠습니까?",
+      "TEXT_DELETE_ALL": "모두 삭제",
+      "TEXT_DELETE_ALL_CHATS_MESSAGE": "정말 모든 채팅을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+      "TEXT_DELETE_ALL_CHATS_TITLE": "모든 채팅 삭제",
+      "TEXT_ENABLE_MESSAGE_QUEUE": "메시지 큐 활성화",
+      "TEXT_EXPORT_ALL_CHATS": "모든 채팅 내보내기",
+      "TEXT_HAPTIC_FEEDBACK": "햅틱 피드백",
+      "TEXT_LANGUAGE": "언어",
+      "TEXT_LOAD_ERROR": "불러오지 못했습니다",
+      "TEXT_LOGOUT": "로그아웃",
+      "TEXT_LOGOUT_MESSAGE": "정말 로그아웃하시겠습니까?",
+      "TEXT_LOGOUT_TITLE": "로그아웃하시겠습니까?",
+      "TEXT_MARKDOWN_RENDERER": "마크다운 렌더러",
+      "TEXT_MARKDOWN_RENDERER_DEFAULT": "기본값",
+      "TEXT_MARKDOWN_RENDERER_NITRO": "실험적",
+      "TEXT_NOT_SET": "설정 안 함",
+      "TEXT_PRIVACY_POLICY": "개인정보 처리방침",
+      "TEXT_PROFILE_NAME": "프로필 이름",
+      "TEXT_RATE_APP": "앱 평가",
+      "TEXT_RENDER_MARKDOWN_IN_USER_MESSAGE": "사용자 메시지에 마크다운 렌더링",
+      "TEXT_REPORT_A_BUG": "버그 신고",
+      "TEXT_SECTION_CHATS": "채팅",
+      "TEXT_SECTION_FEEDBACK": "피드백",
+      "TEXT_SECTION_GENERAL": "일반",
+      "TEXT_SECTION_PROFILE": "프로필",
+      "TEXT_SETTINGS": "프로필 및 설정",
+      "TEXT_SUPPORT_THE_PROJECT": "프로젝트 후원",
+      "TEXT_TEMPORARY_CHAT_BY_DEFAULT": "임시 채팅을 기본값으로"
+    }
+  }
+}

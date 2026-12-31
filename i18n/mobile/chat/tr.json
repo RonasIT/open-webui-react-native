@@ -1,0 +1,315 @@
+{
+  "CHAT": {
+    "CHAT_SCREEN": {
+      "TEXT_LOADING": "Yükleniyor...",
+      "TEXT_SELECT_A_MODEL": "Bir model seçin",
+      "TEXT_TEMPORARY_CHAT": "Geçici Sohbet"
+    },
+    "CHAT": {
+      "TEXT_INPUT_PLACEHOLDER": "Mesaj gönderin",
+      "TEXT_READ_ONLY": "Salt okunur",
+      "TEXT_MODEL_NOT_SELECTED": "Model seçilmedi",
+      "TEXT_MESSAGE_QUEUED": "Mesaj kuyruğa alındı",
+      "TEXT_NOT_AVAILABLE_OFFLINE": "Bu sohbet henüz çevrimdışı kullanılamıyor"
+    },
+    "CHAT_MENU_LIST": {
+      "PINNED_CHAT_LIST": {
+        "TEXT_PINNED": "Sabitlenmiş"
+      },
+      "TEXT_SHARED_WITH_ME": "Benimle paylaşılanlar",
+      "TEXT_MY_FOLDERS": "Klasörlerim",
+      "TEXT_NEW_CHAT": "Yeni sohbet",
+      "TEXT_SEARCH": "Ara",
+      "TEXT_THERE_ARE_NO_CHATS": "Hiç sohbet yok"
+    },
+    "SEARCH_CHATS_LIST": {
+      "TEXT_THERE_ARE_NO_CHATS": "Hiç sohbet yok"
+    },
+    "FORM_CHAT_INPUT": {
+      "TEXT_MODEL_NOT_SELECTED": "Model seçilmedi",
+      "TEXT_TERMINAL": "Terminal",
+      "TEXT_MACHINE": "Makine",
+      "ATTACHMENTS_ACTIONS_POPUP": {
+        "TEXT_CAPTURE": "Çek",
+        "TEXT_CHOOSE_FROM_GALLERY": "Galeriden seç",
+        "TEXT_UPLOAD_FILES": "Dosya yükle",
+        "TEXT_YOU_CANNOT_UPLOAD_EMPTY_FILE": "Boş bir dosya yükleyemezsiniz.",
+        "TEXT_ATTACH_WEBPAGE": "Web Sayfası Ekle",
+        "TEXT_ATTACH_KNOWLEDGE": "Bilgi Tabanı Ekle",
+        "TEXT_REFERENCE_CHATS": "Referans Sohbetler"
+      },
+      "ATTACH_WEBPAGE_SHEET": {
+        "TEXT_TITLE": "Web Sayfası Ekle",
+        "TEXT_WEBPAGE_URLS": "Web sayfası URL’leri",
+        "TEXT_INVALID_URL": "Lütfen geçerli bir URL girin, örn. https://example.com"
+      },
+      "CHAT_SETTINGS_SHEET": {
+        "TEXT_SYSTEM_PROMPT": "Sistem promptu",
+        "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Ayarlanmadı",
+        "TEXT_MODEL_CONTROLS": "Model kontrolleri",
+        "TEXT_TOOLS": "Araçlar",
+        "TEXT_FULL_ACCESS_FOR_TOOLS": "Araçlar için tam erişim",
+        "TEXT_CURRENT_TERMINAL": "Mevcut terminal",
+        "TEXT_CHANGE_TERMINAL": "Terminali değiştir",
+        "TEXT_CURRENT_MACHINE": "Mevcut makine",
+        "TEXT_CHANGE_MACHINE": "Makineyi değiştir",
+        "TEXT_TERMINAL_NOT_SET": "Ayarlanmadı",
+        "BUTTON_CLOSE": "Kapat"
+      },
+      "TOOLS_SHEET": {
+        "TEXT_TITLE": "Araçlar",
+        "TEXT_SEARCH_TOOLS": "Araçlarda ara",
+        "TEXT_NO_TOOLS_AVAILABLE": "Kullanılabilir araç yok",
+        "TEXT_NOTHING_FOUND": "Hiçbir şey bulunamadı",
+        "TEXT_SIGN_IN_REQUIRED": "{{name}} — web üzerinden oturum açın"
+      },
+      "TERMINAL_SHEET": {
+        "TEXT_TITLE_TERMINAL": "Terminal seçin",
+        "TEXT_TITLE_MACHINE": "Makine seçin",
+        "TEXT_SEARCH_TERMINALS": "Terminallerde ara",
+        "TEXT_SEARCH_MACHINES": "Makinelerde ara",
+        "TEXT_TERMINALS": "Terminaller",
+        "TEXT_MACHINES": "Makineler",
+        "TEXT_YOUR_DEVICES": "Cihazlarınız",
+        "TEXT_NOTHING_FOUND": "Hiçbir şey bulunamadı"
+      },
+      "SYSTEM_PROMPT_SHEET": {
+        "TEXT_TITLE": "Sistem Promptu",
+        "TEXT_PLACEHOLDER": "Bu sohbet için bir sistem promptu girin"
+      }
+    },
+    "SHARE_CHAT_MODAL": {
+      "TEXT_SHARE_CHAT": "Sohbeti paylaş",
+      "TEXT_DESCRIPTION_NOT_SHARED": "Bağlantıyı oluşturduktan sonra gönderdiğiniz mesajlar paylaşılmaz. URL’ye sahip kullanıcılar paylaşılan sohbeti görüntüleyebilir.",
+      "TEXT_DESCRIPTION_SHARED_1": "Bu sohbeti",
+      "TEXT_BEFORE_LINK": "daha önce paylaştınız",
+      "TEXT_DESCRIPTION_SHARED_2": "İsterseniz",
+      "TEXT_DELETE_LINK": "bu bağlantıyı silip",
+      "TEXT_DESCRIPTION_SHARED_3": "yeni bir paylaşım bağlantısı oluşturabilirsiniz.",
+      "BUTTON_COPY_LINK": "Bağlantıyı Kopyala",
+      "BUTTON_UPDATE_AND_COPY_LINK": "Güncelle ve Kopyala",
+      "TEXT_LINK_COPIED": "Bağlantı panoya kopyalandı"
+    },
+    "CREATE_CHAT": {
+      "TEXT_NEW_CHAT": "Yeni sohbet",
+      "TEXT_PLACEHOLDER": "Bugün size nasıl yardımcı olabilirim?",
+      "TEXT_MODEL_NOT_SELECTED": "Model seçilmedi",
+      "TEXT_SELECT_A_MODEL": "Bir model seçin",
+      "SEARCH_MODEL_VIEW": {
+        "TEXT_SELECT_A_MODEL": "Bir model seçin",
+        "TEXT_SEARCH_MODEL": "Model ara"
+      },
+      "SEARCH_FOLDER_VIEW": {
+        "TEXT_SEARCH_FOLDER": "Klasör ara",
+        "TEXT_NO_FOLDER": "Klasör yok",
+        "TEXT_CREATE_NEW_FOLDER": "Yeni klasör oluştur"
+      },
+      "SUGGESTIONS_LIST": {
+        "TEXT_SUGGESTED": "Önerilen"
+      }
+    },
+    "ATTACHED_FILE_ITEM": {
+      "FILE_INFO_MODAL": {
+        "TEXT_FORMATTING_DISCLAIMER": "Biçimlendirme kaynaktakinden farklı olabilir.",
+        "TEXT_NO_PREVIEW_AVAILABLE": "Önizleme yok",
+        "TEXT_EXTRACTED_LINES": {
+          "one": "{{count}} satır çıkarıldı",
+          "other": "{{count}} satır çıkarıldı"
+        }
+      }
+    },
+    "SOURCE_CITATION_MODAL": {
+      "TEXT_CITATION": "Alıntı",
+      "TEXT_SOURCE": "Kaynak",
+      "TEXT_RELEVANCE": "İlgi düzeyi",
+      "TEXT_CONTENT": "İçerik",
+      "TEXT_NO_PREVIEW_AVAILABLE": "Önizleme yok"
+    },
+    "ARCHIVED_CHATS_LIST": {
+      "TEXT_ARCHIVED_CHATS": "Arşivlenmiş Sohbetler",
+      "TEXT_NO_CHATS": "Arşivlenmiş sohbet yok.",
+      "CHAT_ITEM": {
+        "TEXT_DELETE_CHAT": "Sohbet silinsin mi?",
+        "TEXT_THIS_WILL_DELETE": "Bu işlem şunu silecek: {{name}}",
+        "TEXT_RESTORE": "Geri yükle",
+        "TEXT_EXPORT": "Dışa aktar",
+        "TEXT_DELETE": "Sil",
+        "TEXT_KEEP": "Sakla"
+      },
+      "ARCHIVED_CHATS_ACTIONS_SHEET": {
+        "TEXT_UNARCHIVE_CHATS": "Tüm sohbetler arşivden çıkarılsın mı?",
+        "TEXT_ARE_YOU_SURE": "Arşivlenmiş tüm sohbetleri arşivden çıkarmak istediğinizden emin misiniz?",
+        "BUTTON_RESTORE_ALL_CHATS": "Tüm sohbetleri geri yükle",
+        "BUTTON_EXPORT_ALL_CHATS": "Tüm sohbetleri dışa aktar"
+      }
+    },
+    "USER_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "Düzenle",
+      "TEXT_COPY": "Kopyala",
+      "TEXT_DELETE": "Sil"
+    },
+    "AI_MESSAGE_ACTIONS": {
+      "TEXT_EDIT": "Düzenle",
+      "TEXT_COPY": "Kopyala",
+      "TEXT_READ_ALOUD": "Sesli oku",
+      "TEXT_STOP_READING_ALOUD": "Durdur",
+      "TEXT_CONTINUE_RESPONSE": "Yanıta devam et",
+      "TEXT_REGENERATE": "Tekrar oluştur",
+      "TEXT_DELETE": "Sil",
+      "REGENERATE_MESSAGE_ACTION_SHEET": {
+        "TEXT_SUGGEST_A_CHANGE": "Bir değişiklik öner",
+        "TEXT_TRY_AGAIN": "Tekrar dene",
+        "TEXT_ADD_DETAILS": "Ayrıntı ekle",
+        "TEXT_MORE_CONCISE": "Daha kısa"
+      }
+    },
+    "USE_DELETE_MESSAGE": {
+      "TEXT_DELETE_MESSAGE": "Mesaj silinsin mi?",
+      "TEXT_CANNOT_BE_UNDONE": "Bu işlem geri alınamaz. Devam etmek istiyor musunuz?",
+      "BUTTON_DELETE": "Sil"
+    },
+    "EDIT_MESSAGE_INPUT": {
+      "TEXT_EDIT_MESSAGE": "Mesajı düzenle",
+      "BUTTON_SAVE": "Kaydet",
+      "BUTTON_SAVE_AS_COPY": "Kopya olarak kaydet",
+      "BUTTON_SEND": "Gönder",
+      "BUTTON_CANCEL": "İptal"
+    },
+    "SUGGEST_CHANGE_INPUT": {
+      "TEXT_SUGGEST_A_CHANGE": "Bir değişiklik öner",
+      "BUTTON_CANCEL": "İptal"
+    },
+    "ARCHIVED_CHATS_FILTERS_SHEET": {
+      "USE_SEARCH_FILTERS": {
+        "TEXT_MOST_RECENT": "En yeni",
+        "TEXT_OLDEST": "En eski",
+        "TEXT_A-Z": "A-Z",
+        "TEXT_Z-A": "Z-A"
+      }
+    },
+    "VOICE_MODE_MODAL": {
+      "TEXT_LISTENING": "Dinleniyor...",
+      "TEXT_THINKING": "Düşünüyor...",
+      "TEXT_TAP_TO_INTERRUPT": "Durdurmak için dokunun",
+      "IMAGE_SOURCE_SHEET": {
+        "TEXT_TAKE_PHOTO": "Fotoğraf çek",
+        "TEXT_CHOOSE_FROM_GALLERY": "Galeriden seç"
+      }
+    },
+    "MESSAGE_FOLLOW_UPS": {
+      "TEXT_FOLLOW_UP": "Takip"
+    },
+    "AI_MESSAGE": {
+      "TOOL_OUTPUT_SHEET": {
+        "TEXT_INPUT": "Giriş",
+        "TEXT_OUTPUT": "Çıktı"
+      },
+      "TOOL_CALL_CARD": {
+        "TEXT_PREPARING_PREFIX": "Hazırlanıyor:",
+        "TEXT_EXECUTING_PREFIX": "Çalışıyor:",
+        "TEXT_VIEW_RESULT_PREFIX": "Sonucu gör:",
+        "TEXT_FAILED_PREFIX": "Başarısız:",
+        "TEXT_REJECTED_PREFIX": "Reddedildi:",
+        "TEXT_SAVE_FAILED": "Dosya kaydedilemedi"
+      },
+      "REASONING_CARD": {
+        "TEXT_THINKING": "Düşünüyor…",
+        "TEXT_THOUGHT": "Düşündü",
+        "TEXT_THOUGHT_FOR_LESS_THAN_SECOND": "Bir saniyeden kısa süre düşündü",
+        "TEXT_THOUGHT_FOR_SECONDS": {
+          "one": "{{count}} saniye düşündü",
+          "other": "{{count}} saniye düşündü"
+        },
+        "TEXT_THOUGHT_FOR_MINUTES": {
+          "one": "{{count}} dakika düşündü",
+          "other": "{{count}} dakika düşündü"
+        },
+        "TEXT_THOUGHT_FOR_HOURS": {
+          "one": "{{count}} saat düşündü",
+          "other": "{{count}} saat düşündü"
+        }
+      },
+      "TOOL_APPROVAL_CARD": {
+        "TEXT_ALLOW_PREFIX": "İzin verilsin mi:",
+        "BUTTON_ALLOW": "İzin ver",
+        "BUTTON_DENY": "Reddet"
+      },
+      "ASK_USER_CARD": {
+        "TEXT_OTHER": "Diğer",
+        "TEXT_OTHER_PLACEHOLDER": "Yanıtınızı yazın",
+        "BUTTON_NEXT": "İleri",
+        "BUTTON_SUBMIT": "Gönder",
+        "BUTTON_DENY": "Atla"
+      }
+    },
+    "MODEL_CONTROLS_SHEET": {
+      "TEXT_TITLE": "Model kontrolleri",
+      "TEXT_SAVE_FAILED": "Model kontrolleri kaydedilemedi. Lütfen tekrar deneyin.",
+      "MODEL_CONTROL_ROW": {
+        "TEXT_DEFAULT": "Varsayılan",
+        "TEXT_RESET_TO_DEFAULT": "Varsayılana sıfırla",
+        "TEXT_RESET_TO_DEFAULT_WITH_OPTION": "Varsayılana sıfırla ({{option}})"
+      },
+      "MODEL_CONTROL_MENU_SHEET": {
+        "TEXT_DEFAULT": "Varsayılan",
+        "TEXT_DEFAULT_WITH_OPTION": "Varsayılan · {{option}}"
+      }
+    },
+    "ATTACH_KNOWLEDGE_SHEET": {
+      "TEXT_TITLE": "Bilgi",
+      "TEXT_SEARCH_KNOWLEDGE": "Bilgi ara",
+      "TEXT_NO_KNOWLEDGE": "Hiç bilgi yok.",
+      "TEXT_SEARCH_FILES": "Dosya ara",
+      "TEXT_NO_FILES": "Bu bilgi tabanında dosya yok."
+    },
+    "REFERENCE_CHATS_SHEET": {
+      "TEXT_TITLE": "Sohbetler",
+      "TEXT_SEARCH_CHATS": "Sohbet ara",
+      "TEXT_NO_CHATS": "Sohbet bulunamadı"
+    },
+    "ATTACHED_CHAT_ITEMS": {
+      "TEXT_FILE": "Dosya",
+      "TEXT_ATTACH_FAILED": "Eklenemedi",
+      "ATTACHED_CONTEXT_ITEM": {
+        "TEXT_COLLECTION": "Koleksiyon",
+        "TEXT_WEBPAGE": "Web sayfası",
+        "TEXT_WEBPAGE_ERROR": "Eklenemedi",
+        "TEXT_CHAT": "Sohbet"
+      }
+    },
+    "ATTACHED_IMAGE_ITEM": {
+      "TEXT_UPLOAD_FAILED": "Yükleme başarısız"
+    },
+    "ELICITATION_SHEET": {
+      "TEXT_TITLE": "Girdi isteniyor",
+      "TEXT_REQUIRED": "zorunlu",
+      "TEXT_UNSUPPORTED_INPUT_FORMAT": "Desteklenmeyen girdi biçimi",
+      "BUTTON_SUBMIT": "Gönder",
+      "BUTTON_DECLINE": "Reddet",
+      "BUTTON_CANCEL": "İptal",
+      "TEXT_OPEN_LINK": "Devam etmek için bu bağlantıyı açın:"
+    },
+    "ELICITATION_FIELD_ERROR": {
+      "ERROR_REQUIRED": "Bu alan zorunludur",
+      "ERROR_TOO_SHORT": {
+        "one": "En az {{count}} karakter",
+        "other": "En az {{count}} karakter"
+      },
+      "ERROR_INVALID_EMAIL": "Bir e-posta adresi girin",
+      "ERROR_INVALID_DATE": "Tarihi YYYY-MM-DD biçiminde girin",
+      "ERROR_BELOW_MINIMUM": "En az {{value}} olmalı",
+      "ERROR_ABOVE_MAXIMUM": "En fazla {{value}} olmalı",
+      "ERROR_NOT_A_NUMBER": "Bir sayı girin",
+      "ERROR_NOT_A_WHOLE_NUMBER": "Bir tam sayı girin",
+      "ERROR_TOO_FEW_CHOICES": "En az {{count}} seçenek seçin",
+      "ERROR_TOO_MANY_CHOICES": "En fazla {{count}} seçenek seçin"
+    },
+    "FEEDBACK_ALERT": {
+      "TEXT_TITLE": "Geri bildiriminiz önemli",
+      "TEXT_MESSAGE": "Open MobileUI’ı beğendiniz mi? Geri bildirim bırakabilir veya bağış yapabilirsiniz.",
+      "BUTTON_RATE_APP": "Uygulamayı puanla",
+      "BUTTON_SUPPORT_US": "Bizi destekleyin",
+      "BUTTON_MAYBE_LATER": "Belki sonra"
+    }
+  }
+}

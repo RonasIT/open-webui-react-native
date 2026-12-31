@@ -23,10 +23,10 @@ import { ToastService } from '@open-webui-react-native/shared/utils/toast-servic
 import { SpeechStreamingServiceEvent } from './enums';
 import { getServerSpeechParts } from './get-server-speech-parts';
 import { prepareSpeakableText } from './prepare-speakable-text';
-import { hasEnoughLettersForSpeechLanguage, resolveSpeechLanguage } from './resolve-speech-language';
+import { canResolveStreamedSpeechLanguage, resolveSpeechLanguage } from './resolve-speech-language';
 import { splitSpeechText } from './split-speech-text';
 
-const textBreakpoints = ['.', '!', '?', ',', ';', ':', '-'];
+const textBreakpoints = ['.', '।', '!', '?', ',', ';', ':', '-'];
 const fallbackLanguage = 'en-US';
 
 type SpeechQueueItem = {
@@ -132,7 +132,7 @@ class SpeechStreamingService {
 
     if (this.shouldDetectLanguage) {
       // NOTE: Streamed replies start with short segments, so the voice waits for enough text to pick its language
-      if (!isDone && !hasEnoughLettersForSpeechLanguage(speakableText)) {
+      if (!isDone && !canResolveStreamedSpeechLanguage(speakableText, this.language)) {
         return;
       }
 
