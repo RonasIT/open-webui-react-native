@@ -102,6 +102,14 @@ export class SocketService {
       this.scheduleReconnect();
     });
 
+    // NOTE: A language change mounts the app again, and the chat list subscribes before `init` creates the socket.
+    // Without this loop its subscription never reaches the socket and no reply arrives.
+    for (const [event, listeners] of Object.entries(this._listeners)) {
+      for (const { callback } of listeners) {
+        this._socket.on(event, callback);
+      }
+    }
+
     void this.connect();
   }
 
