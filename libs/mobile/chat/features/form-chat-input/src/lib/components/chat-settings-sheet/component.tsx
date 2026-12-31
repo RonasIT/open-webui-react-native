@@ -1,5 +1,4 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { useSelector } from '@legendapp/state/react';
 import { useTranslation } from '@ronas-it/react-native-common-modules/i18n';
 import { Fragment, ReactElement, useRef } from 'react';
 import {
@@ -7,27 +6,19 @@ import {
   ModelControlsSheetMethods,
 } from '@open-webui-react-native/mobile/chat/features/model-controls-sheet';
 import { cn } from '@open-webui-react-native/mobile/shared/ui/styles';
-import {
-  ActionSheetItem,
-  AppBottomSheet,
-  AppSwitch,
-  AppText,
-  Icon,
-  View,
-} from '@open-webui-react-native/mobile/shared/ui/ui-kit';
+import { ActionSheetItem, AppBottomSheet, AppText, View } from '@open-webui-react-native/mobile/shared/ui/ui-kit';
 import {
   AIModel,
   ChatResponse,
   isModelControlsAvailable,
   Terminal,
   Tool,
-  ToolApprovalMode,
-  toolApprovalState$,
 } from '@open-webui-react-native/shared/data-access/api';
-import { useChatSystemPrompt, useTerminalLabels } from '../../hooks';
+import { useChatSystemPrompt, useTerminalLabels, useToolApprovalMode, useToolApprovalModeLabels } from '../../hooks';
 import { SelectOptionIcon } from '../select-option-icon';
 import { SystemPromptSheet, SystemPromptSheetMethods } from '../system-prompt-sheet';
 import { TerminalSheet, TerminalSheetMethods } from '../terminal-sheet';
+import { ToolPermissionsSheet, ToolPermissionsSheetMethods } from '../tool-permissions-sheet';
 import { ToolsSheet, ToolsSheetMethods } from '../tools-sheet';
 
 export interface ChatSettingsSheetProps {
@@ -42,6 +33,7 @@ export interface ChatSettingsSheetProps {
   model?: AIModel;
   disabled?: boolean;
   isToolPermissionsEnabled?: boolean;
+  isAutoToolPermissionsEnabled?: boolean;
 }
 
 export function ChatSettingsSheet({
@@ -56,13 +48,16 @@ export function ChatSettingsSheet({
   model,
   disabled,
   isToolPermissionsEnabled,
+  isAutoToolPermissionsEnabled = false,
 }: ChatSettingsSheetProps): ReactElement {
   const translate = useTranslation('CHAT.FORM_CHAT_INPUT.CHAT_SETTINGS_SHEET');
   const terminalLabels = useTerminalLabels();
+  const toolApprovalModeLabels = useToolApprovalModeLabels();
   const modalRef = useRef<BottomSheetModal>(null);
   const systemPromptSheetRef = useRef<SystemPromptSheetMethods>(null);
   const modelControlsSheetRef = useRef<ModelControlsSheetMethods>(null);
   const toolsSheetRef = useRef<ToolsSheetMethods>(null);
+  const toolPermissionsSheetRef = useRef<ToolPermissionsSheetMethods>(null);
   const terminalSheetRef = useRef<TerminalSheetMethods>(null);
 
   const isModelControlsRowVisible = isModelControlsAvailable(model);
@@ -70,8 +65,11 @@ export function ChatSettingsSheet({
   const { systemPrompt, saveSystemPrompt, isSavedOnServer } = useChatSystemPrompt({ chat });
   const hasSystemPrompt = !!systemPrompt;
 
-  const approvalMode = useSelector(toolApprovalState$.mode);
-  const isFullAccess = approvalMode === ToolApprovalMode.FULL;
+  const {
+    mode: approvalMode,
+    isChanged: isApprovalModeChanged,
+    selectMode: selectApprovalMode,
+  } = useToolApprovalMode({ chat, isAutoEnabled: isAutoToolPermissionsEnabled });
 
   const closeMenu = (): void => modalRef.current?.close();
 
@@ -94,15 +92,18 @@ export function ChatSettingsSheet({
     terminalSheetRef.current?.present();
   };
 
-  const handleFullAccessChange = (value: boolean): void => {
-    toolApprovalState$.mode.set(value ? ToolApprovalMode.FULL : ToolApprovalMode.ASK);
+  const handleToolPermissionsRowPress = (): void => {
+    closeMenu();
+    toolPermissionsSheetRef.current?.present();
   };
 
   const renderTrigger = ({ onPress }: { onPress: () => void }): ReactElement => (
     <SelectOptionIcon
       iconName='moreDotsInCircle'
       onPress={onPress}
-      isSelected={selectedToolIds.length > 0 || hasSystemPrompt || (!!isToolPermissionsEnabled && !isFullAccess)}
+      isSelected={
+        selectedToolIds.length > 0 || hasSystemPrompt || (!!isToolPermissionsEnabled && isApprovalModeChanged)
+      }
       disabled={disabled}
     />
   );
@@ -140,15 +141,13 @@ export function ChatSettingsSheet({
                 onPress={handleToolsRowPress}
               />
               {isToolPermissionsEnabled && (
-                <View className='bg-background-primary px-24 py-20 gap-12 flex-row items-center justify-between'>
-                  <View className='flex-row items-center gap-12'>
-                    <View className='h-24 w-24'>
-                      <Icon name='shieldTick' />
-                    </View>
-                    <AppText className='text-md-sm sm:text-md'>{translate('TEXT_FULL_ACCESS_FOR_TOOLS')}</AppText>
-                  </View>
-                  <AppSwitch value={isFullAccess} onValueChange={handleFullAccessChange} />
-                </View>
+                <ActionSheetItem
+                  title={translate('TEXT_TOOL_PERMISSIONS')}
+                  value={toolApprovalModeLabels[approvalMode].title}
+                  iconName='shieldTick'
+                  hasSubActions
+                  onPress={handleToolPermissionsRowPress}
+                />
               )}
               {terminals.length > 0 && (
                 <Fragment>
@@ -198,6 +197,13 @@ export function ChatSettingsSheet({
         tools={tools}
         selectedToolIds={selectedToolIds}
         onApplyToolIds={onApplyToolIds}
+        onDismiss={() => modalRef.current?.present()}
+      />
+      <ToolPermissionsSheet
+        ref={toolPermissionsSheetRef}
+        selectedMode={approvalMode}
+        isAutoEnabled={isAutoToolPermissionsEnabled}
+        onSelectMode={selectApprovalMode}
         onDismiss={() => modalRef.current?.present()}
       />
       <TerminalSheet

@@ -20,6 +20,7 @@ import { refetchOnMountWithStaleCheck } from '@open-webui-react-native/shared/da
 import { queryClient } from '@open-webui-react-native/shared/data-access/query-client';
 import { useSubscribeToEvent, WebSocketEventName } from '@open-webui-react-native/shared/data-access/websocket';
 import { modelsApiConfig } from '../ai-models/config';
+import { isServerVersionAtLeast } from '../app-configuration/utils/is-server-version-at-least';
 import { authApiConfig } from '../auth/config';
 import { SignInResponse } from '../auth/models/sign-in-response';
 import { foldersApiConfig } from '../folders';
@@ -49,6 +50,7 @@ import {
   patchChatQueryData,
   resetChatStreamBuffer,
   resolveUnfinishedReply,
+  setChatParamsQueryData,
 } from './utils';
 
 function useGetChatList(): UseInfiniteQueryResult<Array<ChatListItem>, AxiosError<ApiErrorData>> {
@@ -880,6 +882,34 @@ export function useResolveToolCall(
   });
 }
 
+// NOTE: A temporary chat and one on a server without the endpoint (before 0.12.4) keep the params in the cache only.
+export function useUpdateParams(): UseMutationResult<
+  void,
+  AxiosError<ApiErrorData>,
+  { chatId: string; params: Record<string, unknown> },
+  { previousParams?: Record<string, unknown> }
+> {
+  return useMutation({
+    mutationFn: async ({ chatId, params }) => {
+      if (!isTemporaryChatId(chatId) && isServerVersionAtLeast('0.12.4')) {
+        await chatService.updateParams(chatId, params);
+      }
+    },
+    onMutate: ({ chatId, params }) => {
+      const previousParams = queryClient.getQueryData<ChatResponse>(chatQueriesKeys.get(chatId).queryKey)?.chat.params;
+      setChatParamsQueryData(chatId, { ...previousParams, ...params });
+
+      return { previousParams };
+    },
+    onError: (_error, { chatId }, onMutateResult) => {
+      // NOTE: No onMutateResult means onMutate never ran (e.g. blocked offline), so there is nothing to roll back.
+      if (onMutateResult) {
+        setChatParamsQueryData(chatId, onMutateResult.previousParams);
+      }
+    },
+  });
+}
+
 export const chatApi = {
   useGet,
   useUpdate,
@@ -902,4 +932,5 @@ export const chatApi = {
   useUnarchiveAllChats,
   useDeleteAllChats,
   useResolveToolCall,
+  useUpdateParams,
 };

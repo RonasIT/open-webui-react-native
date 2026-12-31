@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Ayarlanmadı",
         "TEXT_MODEL_CONTROLS": "Model kontrolleri",
         "TEXT_TOOLS": "Araçlar",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "Araçlar için tam erişim",
+        "TEXT_TOOL_PERMISSIONS": "Araç İzinleri",
         "TEXT_CURRENT_TERMINAL": "Mevcut terminal",
         "TEXT_CHANGE_TERMINAL": "Terminali değiştir",
         "TEXT_CURRENT_MACHINE": "Mevcut makine",
         "TEXT_CHANGE_MACHINE": "Makineyi değiştir",
         "TEXT_TERMINAL_NOT_SET": "Ayarlanmadı",
         "BUTTON_CLOSE": "Kapat"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "Araç İzinleri",
+        "TEXT_FULL": "Tam erişim",
+        "TEXT_FULL_DESCRIPTION": "Onay istemeden araçları çalıştır.",
+        "TEXT_ASK": "Onay iste",
+        "TEXT_ASK_DESCRIPTION": "İzin verene veya reddedene kadar her araç çağrısından önce dur.",
+        "TEXT_AUTO": "Otomatik",
+        "TEXT_AUTO_DESCRIPTION": "Düşük riskli araçları otomatik olarak çalıştır. Riskli veya belirsiz işlemlerden önce onay iste."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "Araçlar",

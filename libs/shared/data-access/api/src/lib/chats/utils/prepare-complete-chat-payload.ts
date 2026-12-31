@@ -17,7 +17,7 @@ import { Tool } from '../../tools/models';
 import { usersApiConfig } from '../../users/config';
 import { UserSettings } from '../../users/models';
 import { chatQueriesKeys } from '../chat-queries-keys';
-import { ChatGenerationOption, ToolApprovalMode } from '../enums';
+import { ChatGenerationOption } from '../enums';
 import {
   BackgroundTasks,
   ChatMessage,
@@ -34,6 +34,7 @@ import { getCompletionFiles } from './get-completion-files';
 import { removeStaleModelControlChoices } from './remove-stale-model-control-choices';
 import { resolveDefaultGenerationOptions } from './resolve-default-generation-options';
 import { resolveDefaultToolIds } from './resolve-default-tool-ids';
+import { getPickedToolApprovalMode, resolveToolApprovalMode } from './resolve-tool-approval-mode';
 
 export interface PrepareCompleteChatPayloadArgs {
   chatId: string;
@@ -94,12 +95,19 @@ export function prepareCompleteChatPayload({
 
   // NOTE: A backend that does not recognise `tool_approval_mode` forwards the whole `params` object to
   // the model provider, which rejects the request with "Unknown parameter: 'tool_approval_mode'" — so
-  // the param is sent only when the server advertises the feature, and only when it actually changes
-  // behaviour (`ask`).
+  // the param is sent only when the server advertises the feature, and only once the user has picked a
+  // mode. The server does not read the one saved with the chat, so it is sent from here. A picked `full` is sent too: without the param the server applies Auto wherever it is enabled.
   const configuration = queryClient.getQueryData<Configuration>(appConfigurationApiConfig.getConfigQueryKey);
-  const toolApprovalMode = toolApprovalState$.mode.peek();
+  const pickedToolApprovalMode = getPickedToolApprovalMode({
+    chat: chatResponse,
+    sessionMode: toolApprovalState$.mode.peek(),
+    userSettings,
+  });
   const isToolApprovalSupported = configuration?.features?.enableToolPermissions === true;
-  const shouldSendToolApprovalMode = isToolApprovalSupported && toolApprovalMode === ToolApprovalMode.ASK;
+  const toolApprovalMode =
+    isToolApprovalSupported && pickedToolApprovalMode
+      ? resolveToolApprovalMode(pickedToolApprovalMode, configuration?.features?.enableToolPermissionsAuto === true)
+      : undefined;
 
   const cachedModel = queryClient
     .getQueryData<Array<AIModel>>(modelsApiConfig.getModelsQueryKey)
@@ -121,9 +129,9 @@ export function prepareCompleteChatPayload({
   }
 
   const params =
-    shouldSendToolApprovalMode || completionModelControls
+    toolApprovalMode || completionModelControls
       ? new CompleteChatParams({
-          toolApprovalMode: shouldSendToolApprovalMode ? toolApprovalMode : undefined,
+          toolApprovalMode,
           modelControls: completionModelControls,
         })
       : undefined;

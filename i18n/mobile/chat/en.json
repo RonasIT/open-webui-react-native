@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Not set",
         "TEXT_MODEL_CONTROLS": "Model controls",
         "TEXT_TOOLS": "Tools",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "Full access for tools",
+        "TEXT_TOOL_PERMISSIONS": "Tool permissions",
         "TEXT_CURRENT_TERMINAL": "Current terminal",
         "TEXT_CHANGE_TERMINAL": "Change terminal",
         "TEXT_CURRENT_MACHINE": "Current machine",
         "TEXT_CHANGE_MACHINE": "Change machine",
         "TEXT_TERMINAL_NOT_SET": "Not set",
         "BUTTON_CLOSE": "Close"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "Tool permissions",
+        "TEXT_FULL": "Full access",
+        "TEXT_FULL_DESCRIPTION": "Run tools without asking for approval.",
+        "TEXT_ASK": "Ask for approval",
+        "TEXT_ASK_DESCRIPTION": "Stop before each tool call until you allow or deny it.",
+        "TEXT_AUTO": "Auto",
+        "TEXT_AUTO_DESCRIPTION": "Run low-risk tools automatically. Ask before risky or unclear actions."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "Tools",

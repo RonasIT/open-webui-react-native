@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Non impostato",
         "TEXT_MODEL_CONTROLS": "Controlli modello",
         "TEXT_TOOLS": "Strumenti",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "Accesso completo agli strumenti",
+        "TEXT_TOOL_PERMISSIONS": "Permessi dello strumento",
         "TEXT_CURRENT_TERMINAL": "Terminale attuale",
         "TEXT_CHANGE_TERMINAL": "Cambia terminale",
         "TEXT_CURRENT_MACHINE": "Macchina attuale",
         "TEXT_CHANGE_MACHINE": "Cambia macchina",
         "TEXT_TERMINAL_NOT_SET": "Non impostato",
         "BUTTON_CLOSE": "Chiudi"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "Permessi dello strumento",
+        "TEXT_FULL": "Accesso completo",
+        "TEXT_FULL_DESCRIPTION": "Esegui gli strumenti senza chiedere approvazione.",
+        "TEXT_ASK": "Chiedi approvazione",
+        "TEXT_ASK_DESCRIPTION": "Fermati prima di ogni chiamata a uno strumento finché non la consenti o la neghi.",
+        "TEXT_AUTO": "Automatico",
+        "TEXT_AUTO_DESCRIPTION": "Esegue automaticamente gli strumenti a basso rischio. Chiede conferma prima di azioni rischiose o poco chiare."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "Strumenti",

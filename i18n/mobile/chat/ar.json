@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "غير محدد",
         "TEXT_MODEL_CONTROLS": "عناصر التحكم في النموذج",
         "TEXT_TOOLS": "الأدوات",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "وصول كامل إلى الأدوات",
+        "TEXT_TOOL_PERMISSIONS": "أذونات الأدوات",
         "TEXT_CURRENT_TERMINAL": "الطرفية الحالية",
         "TEXT_CHANGE_TERMINAL": "تغيير الطرفية",
         "TEXT_CURRENT_MACHINE": "الجهاز الحالي",
         "TEXT_CHANGE_MACHINE": "تغيير الجهاز",
         "TEXT_TERMINAL_NOT_SET": "غير محدد",
         "BUTTON_CLOSE": "إغلاق"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "أذونات الأدوات",
+        "TEXT_FULL": "وصول كامل",
+        "TEXT_FULL_DESCRIPTION": "تشغيل الأدوات دون طلب الموافقة.",
+        "TEXT_ASK": "طلب الموافقة",
+        "TEXT_ASK_DESCRIPTION": "التوقف قبل كل استدعاء أداة حتى تسمح به أو ترفضه.",
+        "TEXT_AUTO": "تلقائي",
+        "TEXT_AUTO_DESCRIPTION": "تشغيل الأدوات منخفضة المخاطر تلقائيًا. طلب التأكيد قبل الإجراءات الخطرة أو غير الواضحة."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "الأدوات",

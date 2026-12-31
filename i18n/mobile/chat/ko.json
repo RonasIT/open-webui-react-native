@@ -208,7 +208,7 @@
         "TEXT_CHANGE_TERMINAL": "터미널 변경",
         "TEXT_CURRENT_MACHINE": "현재 컴퓨터",
         "TEXT_CURRENT_TERMINAL": "현재 터미널",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "도구에 전체 접근 권한 부여",
+        "TEXT_TOOL_PERMISSIONS": "도구 사용 권한",
         "TEXT_MODEL_CONTROLS": "모델 제어",
         "TEXT_SYSTEM_PROMPT": "시스템 프롬프트",
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "설정 안 함",
@@ -232,6 +232,15 @@
       "TEXT_MACHINE": "컴퓨터",
       "TEXT_MODEL_NOT_SELECTED": "모델이 선택되지 않았습니다.",
       "TEXT_TERMINAL": "터미널",
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "도구 사용 권한",
+        "TEXT_FULL": "전체 접근",
+        "TEXT_FULL_DESCRIPTION": "승인을 요청하지 않고 도구를 실행합니다.",
+        "TEXT_ASK": "승인 요청",
+        "TEXT_ASK_DESCRIPTION": "각 도구 호출 전에 멈추고 허용하거나 거부할 때까지 기다립니다.",
+        "TEXT_AUTO": "자동",
+        "TEXT_AUTO_DESCRIPTION": "위험도가 낮은 도구를 자동으로 실행합니다. 위험하거나 불명확한 작업은 실행 전에 승인을 요청합니다."
+      },
       "TOOLS_SHEET": {
         "TEXT_NOTHING_FOUND": "검색 결과가 없습니다",
         "TEXT_NO_TOOLS_AVAILABLE": "사용 가능한 도구가 없습니다",

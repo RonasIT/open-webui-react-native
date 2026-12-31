@@ -278,6 +278,12 @@ export class ChatService extends EntityPromiseService<ChatResponse> {
     return plainToInstance(CompleteChatResponse, response);
   }
 
+  // NOTE: Merges the given keys into the chat's saved params and leaves its messages alone, unlike `update`, so it is
+  // safe while a reply streams.
+  public async updateParams(chatId: string, params: Record<string, unknown>): Promise<void> {
+    await getApiService().patch<void>(`${chatServiceConfig.versionedRoute}/${chatId}/params`, params);
+  }
+
   public async resolveToolCall(chatId: string, messageId: string, params: ResolveToolCallRequest): Promise<void> {
     const request = instanceToPlain<ResolveToolCallRequest>(params);
 

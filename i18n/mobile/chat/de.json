@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Nicht festgelegt",
         "TEXT_MODEL_CONTROLS": "Modellsteuerung",
         "TEXT_TOOLS": "Tools",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "Vollzugriff",
+        "TEXT_TOOL_PERMISSIONS": "Werkzeug-Berechtigungen",
         "TEXT_CURRENT_TERMINAL": "Aktuelles Terminal",
         "TEXT_CHANGE_TERMINAL": "Terminal wechseln",
         "TEXT_CURRENT_MACHINE": "Aktueller Rechner",
         "TEXT_CHANGE_MACHINE": "Rechner wechseln",
         "TEXT_TERMINAL_NOT_SET": "Nicht festgelegt",
         "BUTTON_CLOSE": "Schließen"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "Werkzeug-Berechtigungen",
+        "TEXT_FULL": "Vollzugriff",
+        "TEXT_FULL_DESCRIPTION": "Werkzeuge ohne Bestätigung ausführen.",
+        "TEXT_ASK": "Um Bestätigung bitten",
+        "TEXT_ASK_DESCRIPTION": "Vor jedem Werkzeugaufruf anhalten, bis Sie ihn erlauben oder ablehnen.",
+        "TEXT_AUTO": "Automatisch",
+        "TEXT_AUTO_DESCRIPTION": "Führt Werkzeuge mit geringem Risiko automatisch aus. Bittet vor riskanten oder unklaren Aktionen um Bestätigung."
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "Tools",

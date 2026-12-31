@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "未設定",
         "TEXT_MODEL_CONTROLS": "モデルコントロール",
         "TEXT_TOOLS": "ツール",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "フルアクセス",
+        "TEXT_TOOL_PERMISSIONS": "ツールの権限",
         "TEXT_CURRENT_TERMINAL": "現在のターミナル",
         "TEXT_CHANGE_TERMINAL": "ターミナルを変更",
         "TEXT_CURRENT_MACHINE": "現在のマシン",
         "TEXT_CHANGE_MACHINE": "マシンを変更",
         "TEXT_TERMINAL_NOT_SET": "未設定",
         "BUTTON_CLOSE": "閉じる"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "ツールの権限",
+        "TEXT_FULL": "承認なしで実行",
+        "TEXT_FULL_DESCRIPTION": "承認を求めずにツールを実行します。",
+        "TEXT_ASK": "実行前に確認",
+        "TEXT_ASK_DESCRIPTION": "ツールを実行するたびに、許可または拒否を確認します。",
+        "TEXT_AUTO": "自動",
+        "TEXT_AUTO_DESCRIPTION": "リスクの低いツールを自動的に実行します。リスクの高い操作や不明確な操作の前に確認します。"
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "ツール",

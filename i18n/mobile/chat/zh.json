@@ -48,13 +48,22 @@
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "未设置",
         "TEXT_MODEL_CONTROLS": "模型控制",
         "TEXT_TOOLS": "工具",
-        "TEXT_FULL_ACCESS_FOR_TOOLS": "完全访问",
+        "TEXT_TOOL_PERMISSIONS": "工具权限",
         "TEXT_CURRENT_TERMINAL": "当前终端",
         "TEXT_CHANGE_TERMINAL": "更换终端",
         "TEXT_CURRENT_MACHINE": "当前机器",
         "TEXT_CHANGE_MACHINE": "更换机器",
         "TEXT_TERMINAL_NOT_SET": "未设置",
         "BUTTON_CLOSE": "关闭"
+      },
+      "TOOL_PERMISSIONS_SHEET": {
+        "TEXT_TITLE": "工具权限",
+        "TEXT_FULL": "完全访问",
+        "TEXT_FULL_DESCRIPTION": "无需请求批准即可运行工具。",
+        "TEXT_ASK": "请求批准",
+        "TEXT_ASK_DESCRIPTION": "每次调用工具前暂停，直到您允许或拒绝。",
+        "TEXT_AUTO": "自动",
+        "TEXT_AUTO_DESCRIPTION": "自动运行低风险工具。执行有风险或不明确的操作前先询问。"
       },
       "TOOLS_SHEET": {
         "TEXT_TITLE": "工具",
