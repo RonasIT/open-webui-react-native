@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Bieżąca maszyna",
         "TEXT_CHANGE_MACHINE": "Zmień maszynę",
         "TEXT_TERMINAL_NOT_SET": "Nie ustawiono",
+        "TEXT_OPEN_SHELL": "Otwórz powłokę",
         "BUTTON_CLOSE": "Zamknij"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Prompt systemowy",
         "TEXT_PLACEHOLDER": "Wprowadź prompt systemowy dla tego czatu"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "Powłoka się nie uruchomiła",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Sprawdź, czy terminal działa, i spróbuj ponownie.",
+        "BUTTON_TRY_AGAIN": "Spróbuj ponownie"
       }
     },
     "SHARE_CHAT_MODAL": {

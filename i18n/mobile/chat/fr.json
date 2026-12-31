@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Machine actuelle",
         "TEXT_CHANGE_MACHINE": "Changer de machine",
         "TEXT_TERMINAL_NOT_SET": "Non défini",
+        "TEXT_OPEN_SHELL": "Ouvrir le shell",
         "BUTTON_CLOSE": "Fermer"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Invite système",
         "TEXT_PLACEHOLDER": "Saisissez une invite système pour ce chat"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "Le shell n'a pas démarré",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Vérifiez que le terminal est en cours d'exécution et réessayez.",
+        "BUTTON_TRY_AGAIN": "Réessayer"
       }
     },
     "SHARE_CHAT_MODAL": {

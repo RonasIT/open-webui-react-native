@@ -210,10 +210,16 @@
         "TEXT_CURRENT_TERMINAL": "Terminal saat ini",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "Akses penuh untuk alat",
         "TEXT_MODEL_CONTROLS": "Kontrol model",
+        "TEXT_OPEN_SHELL": "Buka shell",
         "TEXT_SYSTEM_PROMPT": "Prompt sistem",
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "Belum diatur",
         "TEXT_TERMINAL_NOT_SET": "Belum diatur",
         "TEXT_TOOLS": "Alat"
+      },
+      "SHELL_SHEET": {
+        "BUTTON_TRY_AGAIN": "Coba lagi",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Pastikan terminal sedang berjalan dan coba lagi.",
+        "TEXT_SHELL_DID_NOT_START": "Gagal memulai shell"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_PLACEHOLDER": "Masukkan prompt sistem untuk obrolan ini",

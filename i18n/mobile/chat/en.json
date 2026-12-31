@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Current machine",
         "TEXT_CHANGE_MACHINE": "Change machine",
         "TEXT_TERMINAL_NOT_SET": "Not set",
+        "TEXT_OPEN_SHELL": "Open shell",
         "BUTTON_CLOSE": "Close"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "System Prompt",
         "TEXT_PLACEHOLDER": "Enter a system prompt for this chat"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "Shell did not start",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Check that the Terminal is running and try again.",
+        "BUTTON_TRY_AGAIN": "Try again"
       }
     },
     "SHARE_CHAT_MODAL": {

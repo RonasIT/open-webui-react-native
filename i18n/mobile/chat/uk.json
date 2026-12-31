@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Поточна машина",
         "TEXT_CHANGE_MACHINE": "Змінити машину",
         "TEXT_TERMINAL_NOT_SET": "Не задано",
+        "TEXT_OPEN_SHELL": "Відкрити оболонку",
         "BUTTON_CLOSE": "Закрити"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Системний промт",
         "TEXT_PLACEHOLDER": "Введіть системний промт для цього чату"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "Оболонка не запустилася",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Перевірте, що термінал запущено, і спробуйте ще раз.",
+        "BUTTON_TRY_AGAIN": "Спробувати ще раз"
       }
     },
     "SHARE_CHAT_MODAL": {

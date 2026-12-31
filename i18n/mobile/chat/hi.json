@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "मौजूदा मशीन",
         "TEXT_CHANGE_MACHINE": "मशीन बदलें",
         "TEXT_TERMINAL_NOT_SET": "सेट नहीं है",
+        "TEXT_OPEN_SHELL": "शेल खोलें",
         "BUTTON_CLOSE": "बंद करें"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "सिस्टम प्रॉम्प्ट",
         "TEXT_PLACEHOLDER": "इस चैट के लिए सिस्टम प्रॉम्प्ट दर्ज करें"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "शेल शुरू नहीं हुआ",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "जाँचें कि टर्मिनल चल रहा है और फिर से कोशिश करें.",
+        "BUTTON_TRY_AGAIN": "फिर प्रयास करें"
       }
     },
     "SHARE_CHAT_MODAL": {

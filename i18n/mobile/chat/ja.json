@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "現在のマシン",
         "TEXT_CHANGE_MACHINE": "マシンを変更",
         "TEXT_TERMINAL_NOT_SET": "未設定",
+        "TEXT_OPEN_SHELL": "シェルを開く",
         "BUTTON_CLOSE": "閉じる"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "システムプロンプト",
         "TEXT_PLACEHOLDER": "このチャットのシステムプロンプトを入力してください"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "シェルを起動できませんでした",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "ターミナルが実行中か確認して、もう一度お試しください。",
+        "BUTTON_TRY_AGAIN": "再試行"
       }
     },
     "SHARE_CHAT_MODAL": {

@@ -26,6 +26,7 @@ import {
 } from '@open-webui-react-native/shared/data-access/api';
 import { useChatSystemPrompt, useTerminalLabels } from '../../hooks';
 import { SelectOptionIcon } from '../select-option-icon';
+import { ShellSheet, ShellSheetMethods } from '../shell-sheet';
 import { SystemPromptSheet, SystemPromptSheetMethods } from '../system-prompt-sheet';
 import { TerminalSheet, TerminalSheetMethods } from '../terminal-sheet';
 import { ToolsSheet, ToolsSheetMethods } from '../tools-sheet';
@@ -64,6 +65,7 @@ export function ChatSettingsSheet({
   const modelControlsSheetRef = useRef<ModelControlsSheetMethods>(null);
   const toolsSheetRef = useRef<ToolsSheetMethods>(null);
   const terminalSheetRef = useRef<TerminalSheetMethods>(null);
+  const shellSheetRef = useRef<ShellSheetMethods>(null);
 
   const isModelControlsRowVisible = isModelControlsAvailable(model);
 
@@ -92,6 +94,11 @@ export function ChatSettingsSheet({
   const handleTerminalRowPress = (): void => {
     closeMenu();
     terminalSheetRef.current?.present();
+  };
+
+  const handleOpenShellRowPress = (terminal: Terminal): void => {
+    closeMenu();
+    shellSheetRef.current?.present(terminal, chat?.id);
   };
 
   const handleFullAccessChange = (value: boolean): void => {
@@ -171,6 +178,14 @@ export function ChatSettingsSheet({
                     disabled={isTerminalLocked}
                     onPress={handleTerminalRowPress}
                   />
+                  {selectedTerminal && (
+                    <ActionSheetItem
+                      title={translate('TEXT_OPEN_SHELL')}
+                      iconName='console'
+                      hasSubActions
+                      onPress={() => handleOpenShellRowPress(selectedTerminal)}
+                    />
+                  )}
                 </Fragment>
               )}
             </View>
@@ -207,6 +222,7 @@ export function ChatSettingsSheet({
         onSelectTerminal={onSelectTerminal}
         onDismiss={() => modalRef.current?.present()}
       />
+      <ShellSheet ref={shellSheetRef} />
     </Fragment>
   );
 }

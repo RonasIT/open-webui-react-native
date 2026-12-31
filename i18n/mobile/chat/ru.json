@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Текущая машина",
         "TEXT_CHANGE_MACHINE": "Сменить машину",
         "TEXT_TERMINAL_NOT_SET": "Не задано",
+        "TEXT_OPEN_SHELL": "Открыть оболочку",
         "BUTTON_CLOSE": "Закрыть"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Системный промпт",
         "TEXT_PLACEHOLDER": "Введите системный промпт для этого чата"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "Оболочка не запустилась",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Проверьте, что терминал запущен, и попробуйте снова.",
+        "BUTTON_TRY_AGAIN": "Повторить"
       }
     },
     "SHARE_CHAT_MODAL": {

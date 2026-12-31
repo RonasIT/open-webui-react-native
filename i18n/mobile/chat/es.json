@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Máquina actual",
         "TEXT_CHANGE_MACHINE": "Cambiar máquina",
         "TEXT_TERMINAL_NOT_SET": "No establecido",
+        "TEXT_OPEN_SHELL": "Abrir shell",
         "BUTTON_CLOSE": "Cerrar"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Aviso del sistema",
         "TEXT_PLACEHOLDER": "Introduce un aviso del sistema para este chat"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "El shell no se inició",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Comprueba que el terminal esté en ejecución e inténtalo de nuevo.",
+        "BUTTON_TRY_AGAIN": "Reintentar"
       }
     },
     "SHARE_CHAT_MODAL": {
