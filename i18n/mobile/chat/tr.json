@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Mevcut makine",
         "TEXT_CHANGE_MACHINE": "Makineyi değiştir",
         "TEXT_TERMINAL_NOT_SET": "Ayarlanmadı",
+        "TEXT_OPEN_SHELL": "Kabuğu aç",
         "BUTTON_CLOSE": "Kapat"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Sistem Promptu",
         "TEXT_PLACEHOLDER": "Bu sohbet için bir sistem promptu girin"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "Kabuk başlatılamadı",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Terminalin çalıştığını kontrol edin ve tekrar deneyin.",
+        "BUTTON_TRY_AGAIN": "Tekrar dene"
       }
     },
     "SHARE_CHAT_MODAL": {

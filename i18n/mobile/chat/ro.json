@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Calculator curent",
         "TEXT_CHANGE_MACHINE": "Schimbă calculatorul",
         "TEXT_TERMINAL_NOT_SET": "Nesetat",
+        "TEXT_OPEN_SHELL": "Deschide shell-ul",
         "BUTTON_CLOSE": "Închide"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Prompt de sistem",
         "TEXT_PLACEHOLDER": "Introduceți un prompt de sistem pentru acest chat"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "Shell-ul nu a pornit",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Verificați dacă terminalul rulează și încercați din nou.",
+        "BUTTON_TRY_AGAIN": "Încercați din nou"
       }
     },
     "SHARE_CHAT_MODAL": {

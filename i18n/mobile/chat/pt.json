@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Máquina atual",
         "TEXT_CHANGE_MACHINE": "Alterar máquina",
         "TEXT_TERMINAL_NOT_SET": "Não definido",
+        "TEXT_OPEN_SHELL": "Abrir shell",
         "BUTTON_CLOSE": "Fechar"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Prompt do sistema",
         "TEXT_PLACEHOLDER": "Digite um prompt do sistema para esta conversa"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "O shell não foi iniciado",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Verifique se o terminal está em execução e tente novamente.",
+        "BUTTON_TRY_AGAIN": "Tentar novamente"
       }
     },
     "SHARE_CHAT_MODAL": {

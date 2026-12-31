@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "当前机器",
         "TEXT_CHANGE_MACHINE": "更换机器",
         "TEXT_TERMINAL_NOT_SET": "未设置",
+        "TEXT_OPEN_SHELL": "打开 Shell",
         "BUTTON_CLOSE": "关闭"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "系统提示词",
         "TEXT_PLACEHOLDER": "为此聊天输入系统提示词"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "Shell 未能启动",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "请检查终端是否正在运行，然后重试。",
+        "BUTTON_TRY_AGAIN": "重试"
       }
     },
     "SHARE_CHAT_MODAL": {

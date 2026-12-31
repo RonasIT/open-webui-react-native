@@ -210,10 +210,16 @@
         "TEXT_CURRENT_TERMINAL": "현재 터미널",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "도구에 전체 접근 권한 부여",
         "TEXT_MODEL_CONTROLS": "모델 제어",
+        "TEXT_OPEN_SHELL": "셸 열기",
         "TEXT_SYSTEM_PROMPT": "시스템 프롬프트",
         "TEXT_SYSTEM_PROMPT_PLACEHOLDER": "설정 안 함",
         "TEXT_TERMINAL_NOT_SET": "설정 안 함",
         "TEXT_TOOLS": "도구"
+      },
+      "SHELL_SHEET": {
+        "BUTTON_TRY_AGAIN": "다시 시도하기",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "터미널이 실행 중인지 확인한 후 다시 시도해 주세요.",
+        "TEXT_SHELL_DID_NOT_START": "셸을 시작하지 못했습니다"
       },
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_PLACEHOLDER": "이 채팅에 사용할 시스템 프롬프트를 입력하세요",

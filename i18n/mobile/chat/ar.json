@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "الجهاز الحالي",
         "TEXT_CHANGE_MACHINE": "تغيير الجهاز",
         "TEXT_TERMINAL_NOT_SET": "غير محدد",
+        "TEXT_OPEN_SHELL": "فتح الصدفة",
         "BUTTON_CLOSE": "إغلاق"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "مطالبة النظام",
         "TEXT_PLACEHOLDER": "أدخل مطالبة نظام لهذه المحادثة"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "لم تبدأ الصدفة",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "تحقق من أن الطرفية قيد التشغيل وحاول مرة أخرى.",
+        "BUTTON_TRY_AGAIN": "إعادة المحاولة"
       }
     },
     "SHARE_CHAT_MODAL": {

@@ -76,3 +76,6 @@ claude.local.md
 
 # Generated diagram WebView HTML (npm run diagrams:build)
 libs/mobile/shared/features/markdown-view/src/lib/components/diagram-renderer/renderer.html
+
+# Generated Shell WebView HTML (npm run shell:build)
+libs/mobile/chat/features/form-chat-input/src/lib/components/shell-sheet/components/shell-terminal/renderer.html

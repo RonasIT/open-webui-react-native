@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Aktueller Rechner",
         "TEXT_CHANGE_MACHINE": "Rechner wechseln",
         "TEXT_TERMINAL_NOT_SET": "Nicht festgelegt",
+        "TEXT_OPEN_SHELL": "Shell öffnen",
         "BUTTON_CLOSE": "Schließen"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,11 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Systemaufforderung",
         "TEXT_PLACEHOLDER": "Systemprompt für diesen Chat eingeben"
+      },
+      "SHELL_SHEET": {
+        "TEXT_SHELL_DID_NOT_START": "Shell konnte nicht gestartet werden",
+        "TEXT_CHECK_TERMINAL_IS_RUNNING": "Prüfen Sie, ob das Terminal läuft, und versuchen Sie es erneut.",
+        "BUTTON_TRY_AGAIN": "Erneut versuchen"
       }
     },
     "SHARE_CHAT_MODAL": {
