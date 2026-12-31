@@ -10,8 +10,6 @@ import { Configuration } from './models';
 import { appConfigurationService } from './service';
 import { getConfigPath } from './utils';
 
-const configStaleTime = 5 * 60 * 1000;
-
 export function useGetAppConfiguration(
   options?: Omit<UseQueryOptions<Configuration, AxiosError>, 'queryKey' | 'queryFn'>,
   requestOptions?: RequestOptions,
@@ -19,7 +17,7 @@ export function useGetAppConfiguration(
   const result = useQuery<Configuration, AxiosError>({
     queryFn: () => appConfigurationService.get(requestOptions),
     queryKey: appConfigurationApiConfig.getConfigQueryKey,
-    staleTime: configStaleTime,
+    staleTime: appConfigurationApiConfig.configStaleTime,
     // NOTE: The cache is persisted to MMKV, so without this a launch within `staleTime` of the last
     // fetch would run entirely on the restored config — an admin flipping a feature flag would not
     // reach the app for up to five minutes. `refetchedQueries` lives in memory only, so this
@@ -56,7 +54,7 @@ export function useGetServerConfiguration(
         timeout: appConfigurationApiConfig.urlConfigRequestTimeout,
       }),
     queryKey: appConfigurationApiConfig.getUrlConfigQueryKey(configUrl),
-    staleTime: configStaleTime,
+    staleTime: appConfigurationApiConfig.configStaleTime,
     // NOTE: A wrong address is not transient: retries would only delay its error.
     retry: false,
     meta: { persist: false },
