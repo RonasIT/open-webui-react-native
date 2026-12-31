@@ -27,6 +27,7 @@ import {
 import { useChatSystemPrompt, useTerminalLabels } from '../../hooks';
 import { SelectOptionIcon } from '../select-option-icon';
 import { SystemPromptSheet, SystemPromptSheetMethods } from '../system-prompt-sheet';
+import { TerminalFilesSheet, TerminalFilesSheetMethods } from '../terminal-files-sheet';
 import { TerminalSheet, TerminalSheetMethods } from '../terminal-sheet';
 import { ToolsSheet, ToolsSheetMethods } from '../tools-sheet';
 
@@ -64,6 +65,7 @@ export function ChatSettingsSheet({
   const modelControlsSheetRef = useRef<ModelControlsSheetMethods>(null);
   const toolsSheetRef = useRef<ToolsSheetMethods>(null);
   const terminalSheetRef = useRef<TerminalSheetMethods>(null);
+  const terminalFilesSheetRef = useRef<TerminalFilesSheetMethods>(null);
 
   const isModelControlsRowVisible = isModelControlsAvailable(model);
 
@@ -92,6 +94,11 @@ export function ChatSettingsSheet({
   const handleTerminalRowPress = (): void => {
     closeMenu();
     terminalSheetRef.current?.present();
+  };
+
+  const handleTerminalFilesRowPress = (terminalId: string): void => {
+    closeMenu();
+    terminalFilesSheetRef.current?.present({ terminalId, chatId: chat?.id });
   };
 
   const handleFullAccessChange = (value: boolean): void => {
@@ -171,6 +178,13 @@ export function ChatSettingsSheet({
                     disabled={isTerminalLocked}
                     onPress={handleTerminalRowPress}
                   />
+                  {selectedTerminal && (
+                    <ActionSheetItem
+                      title={translate('TEXT_FILES')}
+                      iconName='folder'
+                      onPress={() => handleTerminalFilesRowPress(selectedTerminal.id)}
+                    />
+                  )}
                 </Fragment>
               )}
             </View>
@@ -207,6 +221,7 @@ export function ChatSettingsSheet({
         onSelectTerminal={onSelectTerminal}
         onDismiss={() => modalRef.current?.present()}
       />
+      <TerminalFilesSheet ref={terminalFilesSheetRef} onDismiss={() => modalRef.current?.present()} />
     </Fragment>
   );
 }

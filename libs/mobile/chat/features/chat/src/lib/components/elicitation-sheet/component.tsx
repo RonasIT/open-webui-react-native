@@ -44,8 +44,9 @@ export function ElicitationSheet({ chatId }: ElicitationSheetProps): ReactElemen
       setIsDismissing(true);
       sheetRef.current?.dismiss();
     }
-    // NOTE: Only a new question opens the sheet; the same question re-rendered with new data must not reopen it.
-  }, [interactionId, isDismissing]);
+    // NOTE: A new question opens the sheet, and so does an unanswered one whose sheet another sheet has closed; the
+    // same question re-rendered with new data must not reopen it.
+  }, [interactionId, isDismissing, !shownElicitation]);
 
   const handleDismiss = (): void => {
     setShownElicitation(undefined);
@@ -62,6 +63,7 @@ export function ElicitationSheet({ chatId }: ElicitationSheetProps): ReactElemen
       isScrollable={true}
       snapPoints={['90%']}
       isDismissible={false}
+      stackBehavior='push'
       // NOTE: The sheet itself never follows a drag, so the title stays put; only the form below it scrolls.
       enableOverDrag={false}
       enableHandlePanningGesture={false}

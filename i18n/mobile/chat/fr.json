@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Machine actuelle",
         "TEXT_CHANGE_MACHINE": "Changer de machine",
         "TEXT_TERMINAL_NOT_SET": "Non défini",
+        "TEXT_FILES": "Fichiers",
         "BUTTON_CLOSE": "Fermer"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Invite système",
         "TEXT_PLACEHOLDER": "Saisissez une invite système pour ce chat"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Ce dossier est vide",
+          "TEXT_LOAD_ERROR": "Impossible d'ouvrir le dossier",
+          "TEXT_SHARE_ERROR": "Impossible de partager le fichier"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Impossible d'ouvrir le fichier"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

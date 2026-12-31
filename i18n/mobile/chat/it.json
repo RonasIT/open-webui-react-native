@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Macchina attuale",
         "TEXT_CHANGE_MACHINE": "Cambia macchina",
         "TEXT_TERMINAL_NOT_SET": "Non impostato",
+        "TEXT_FILES": "File",
         "BUTTON_CLOSE": "Chiudi"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "Prompt di sistema",
         "TEXT_PLACEHOLDER": "Inserisci un prompt di sistema per questa chat"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "Questa cartella è vuota",
+          "TEXT_LOAD_ERROR": "Impossibile aprire la cartella",
+          "TEXT_SHARE_ERROR": "Impossibile condividere il file"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "Impossibile aprire il file"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {

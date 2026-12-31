@@ -208,6 +208,7 @@
         "TEXT_CHANGE_TERMINAL": "터미널 변경",
         "TEXT_CURRENT_MACHINE": "현재 컴퓨터",
         "TEXT_CURRENT_TERMINAL": "현재 터미널",
+        "TEXT_FILES": "파일",
         "TEXT_FULL_ACCESS_FOR_TOOLS": "도구에 전체 접근 권한 부여",
         "TEXT_MODEL_CONTROLS": "모델 제어",
         "TEXT_SYSTEM_PROMPT": "시스템 프롬프트",
@@ -218,6 +219,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_PLACEHOLDER": "이 채팅에 사용할 시스템 프롬프트를 입력하세요",
         "TEXT_TITLE": "시스템 프롬프트"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "이 폴더는 비어 있습니다",
+          "TEXT_LOAD_ERROR": "폴더를 열지 못했습니다",
+          "TEXT_SHARE_ERROR": "파일을 공유하지 못했습니다"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "파일을 열지 못했습니다"
+        }
       },
       "TERMINAL_SHEET": {
         "TEXT_MACHINES": "컴퓨터",

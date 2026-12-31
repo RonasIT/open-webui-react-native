@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "現在のマシン",
         "TEXT_CHANGE_MACHINE": "マシンを変更",
         "TEXT_TERMINAL_NOT_SET": "未設定",
+        "TEXT_FILES": "ファイル",
         "BUTTON_CLOSE": "閉じる"
       },
       "TOOLS_SHEET": {
@@ -76,6 +77,16 @@
       "SYSTEM_PROMPT_SHEET": {
         "TEXT_TITLE": "システムプロンプト",
         "TEXT_PLACEHOLDER": "このチャットのシステムプロンプトを入力してください"
+      },
+      "TERMINAL_FILES_SHEET": {
+        "FOLDER_VIEW": {
+          "TEXT_EMPTY_FOLDER": "このフォルダは空です",
+          "TEXT_LOAD_ERROR": "フォルダを開けませんでした",
+          "TEXT_SHARE_ERROR": "ファイルを共有できませんでした"
+        },
+        "TEXT_FILE_VIEW": {
+          "TEXT_LOAD_ERROR": "ファイルを開けませんでした"
+        }
       }
     },
     "SHARE_CHAT_MODAL": {
