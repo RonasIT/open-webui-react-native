@@ -83,13 +83,13 @@ export function CreateChat({
     setFolderId(id === MockFolderItemIds.NO_FOLDER_ID ? undefined : id);
   };
 
-  const onSubmit = (options: Array<ChatGenerationOption>): Promise<void> =>
+  const onSubmit = (options: Array<ChatGenerationOption>, terminalId?: string): Promise<void> =>
     handleSubmit(({ inputValue }: FormValues<FormChatInputSchema>): void => {
       if (!modelId) {
         return ToastService.showError(translate('TEXT_MODEL_NOT_SELECTED'));
       }
 
-      startChatCreation(inputValue, modelId, options, attachedItems.get(), attachedImages.get(), folderId);
+      startChatCreation(inputValue, modelId, options, attachedItems.get(), attachedImages.get(), folderId, terminalId);
     })();
 
   // NOTE: As in the web interface, a new chat starts from the model defaults: a selection left by

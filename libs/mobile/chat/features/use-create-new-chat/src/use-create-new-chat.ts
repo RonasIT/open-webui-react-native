@@ -44,6 +44,8 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
     attachedItems?: Array<AttachedListItem>,
     attachedImages?: Array<ImageData>,
     folderId?: string,
+    // NOTE: Voice mode does not know the chat input's selection, so its chat takes the Terminal waiting for a new chat.
+    terminalId = chatTerminalState$[NEW_CHAT_SELECTION_KEY].peek(),
   ): void => {
     const payload = prepareCreateChatPayload({
       prompt,
@@ -64,12 +66,11 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
         chatSelectionState$[NEW_CHAT_SELECTION_KEY].delete();
       }
 
-      const pendingTerminalId = chatTerminalState$[NEW_CHAT_SELECTION_KEY].peek();
-
-      if (pendingTerminalId) {
-        chatTerminalState$[chatId].set(pendingTerminalId);
-        chatTerminalState$[NEW_CHAT_SELECTION_KEY].delete();
+      if (terminalId) {
+        chatTerminalState$[chatId].set(terminalId);
       }
+
+      chatTerminalState$[NEW_CHAT_SELECTION_KEY].delete();
 
       // NOTE: The reply's questions can arrive before the chat screen takes focus and marks itself open.
       setElicitationChatOnScreen(chatId);

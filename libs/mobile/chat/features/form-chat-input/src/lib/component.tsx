@@ -67,7 +67,7 @@ import { copyAndCompressImage, insertTextAtSelection, TextSelection } from './ut
 interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   name: Path<T>;
   control: Control<T>;
-  onSubmit: (options: Array<ChatGenerationOption>) => void;
+  onSubmit: (options: Array<ChatGenerationOption>, terminalId?: string) => void;
   attachedItems: Observable<Array<AttachedListItem>>;
   onItemAttached: (item: AttachedListItem) => void;
   onDeleteItemPress: (id: string) => void;
@@ -266,7 +266,7 @@ export function FormChatInput<T extends FieldValues>({
     }
   });
 
-  const handleSubmitPress = withOfflineGuard(() => onSubmit(selectedGenerationOptions));
+  const handleSubmitPress = withOfflineGuard(() => onSubmit(selectedGenerationOptions, selectedTerminalId));
 
   const handleSuggestionPress = (suggestion: string): void => {
     // NOTE: iOS doesn't fire onSelectionChange for a programmatic value, so the old cursor would land inside it.

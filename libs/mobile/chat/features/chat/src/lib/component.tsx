@@ -268,7 +268,7 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
     handleQuickSuggestion(messageId, translateRegeneratePrompt('TEXT_MORE_CONCISE'));
   };
 
-  const onSubmit = (options: Array<ChatGenerationOption>): Promise<void> =>
+  const onSubmit = (options: Array<ChatGenerationOption>, terminalId?: string): Promise<void> =>
     handleSubmit(({ inputValue }: FormValues<FormChatInputSchema>): void => {
       if (!selectedModelId) {
         return ToastService.showError(translate('TEXT_MODEL_NOT_SELECTED'));
@@ -285,7 +285,7 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
             inputValue,
             modelId: selectedModelId,
             toolIds: selection.toolIds,
-            terminalId: chatTerminalState$[chatId].peek(),
+            terminalId,
             options,
             attachedItems: attachedItems.get(),
             attachedImages: attachedImages.get(),
