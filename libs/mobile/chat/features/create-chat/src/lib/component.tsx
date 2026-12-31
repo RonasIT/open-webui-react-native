@@ -141,6 +141,8 @@ export function CreateChat({
         onDeleteImagePress={handleDeleteImage}
         onChatCreated={onChatCreated}
         modelId={modelId}
+        // NOTE: A temporary chat is not created in the folder, so the folder's Terminal does not apply to it.
+        folderId={isTemporaryChat ? undefined : folderId}
       />
     </View>
   );

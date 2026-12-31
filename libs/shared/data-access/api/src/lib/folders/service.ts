@@ -1,3 +1,4 @@
+import { createEntityInstance } from '@ronas-it/rtkq-entity-api';
 import { onlineManager } from '@tanstack/react-query';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
 import { getApiService } from '@open-webui-react-native/shared/data-access/api-client';
@@ -38,6 +39,16 @@ class FoldersService extends EntityPromiseService<FolderResponse> {
     const response = await getApiService().post<FolderListItem>(`${foldersApiConfig.route}/`, request);
 
     return plainToInstance(FolderListItem, response);
+  }
+
+  // NOTE: No toast, no report: without the folder (disabled, no access) its chat only loses the folder's Terminal.
+  public async getChatFolder(id: string): Promise<FolderResponse> {
+    const response = await getApiService().get<FolderResponse>(`${foldersApiConfig.route}/${id}`, {
+      skipToast: true,
+      skipSentryReport: true,
+    });
+
+    return createEntityInstance(FolderResponse, response);
   }
 
   public async updateFolder(params: UpdateFolderRequest): Promise<FolderResponse> {

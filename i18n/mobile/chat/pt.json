@@ -54,6 +54,7 @@
         "TEXT_CURRENT_MACHINE": "Máquina atual",
         "TEXT_CHANGE_MACHINE": "Alterar máquina",
         "TEXT_TERMINAL_NOT_SET": "Não definido",
+        "TEXT_SET_BY_FOLDER": "Definido pela pasta",
         "BUTTON_CLOSE": "Fechar"
       },
       "TOOLS_SHEET": {

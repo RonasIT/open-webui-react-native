@@ -24,6 +24,7 @@ import {
   ChatResponse,
   chatTerminalState$,
   filesApi,
+  foldersApi,
   ProcessStatusResponse,
   getAvailableGenerationOptions,
   getChatSelectionForModel,
@@ -80,6 +81,8 @@ interface FormChatInputProps<T extends FieldValues> extends AppInputProps {
   chat?: ChatResponse;
   modelId?: string;
   pickedModelId?: string;
+  // NOTE: The folder selected for a chat that does not exist yet; an existing chat brings its own.
+  folderId?: string;
   onChatCreated?: (id: string) => void;
   isLoading?: boolean;
   // NOTE: Blocks only the send button: typing and the other buttons stay available.
@@ -108,6 +111,7 @@ export function FormChatInput<T extends FieldValues>({
   chat,
   modelId,
   pickedModelId,
+  folderId,
   onChatCreated,
   isLoading,
   isSubmitLoading,
@@ -131,6 +135,8 @@ export function FormChatInput<T extends FieldValues>({
   } = terminalsApi.useGetTerminals({
     enabled: isTerminalEnabled,
   });
+  const chatFolderId = chat ? chat.folderId : folderId;
+  const { folderTerminal, isLoading: isFolderLoading } = foldersApi.useGetFolderTerminal(chatFolderId);
   const { mutate: saveChatTerminal } = chatApi.useSaveChatTerminal(chat?.id);
   const { data: models } = modelsApi.useGetModels();
   const { data: userSettings } = usersApi.useGetUserSettings();
@@ -185,6 +191,8 @@ export function FormChatInput<T extends FieldValues>({
   const terminalModelIdRef = useRef(chat ? pickedModelId : undefined);
   const [isMicrophonePreparing, setIsMicrophonePreparing] = useState<boolean>(false);
   const [isDictateMode, setIsDictateMode] = useState<boolean>(false);
+  // NOTE: The folder in which the person replaced the Terminal it suggests to a new chat.
+  const [folderIdWithOwnTerminal, setFolderIdWithOwnTerminal] = useState<string | null>();
   // NOTE: Open WebUI answers 403 to transcription without `chat.stt`; Voice mode also needs `chat.call`, as in the web.
   const isDictationPermitted = isFeaturePermitted('chat', 'stt', true);
   const isVoiceModePermitted =
@@ -196,7 +204,6 @@ export function FormChatInput<T extends FieldValues>({
   const storedSelection = useSelector(chatSelectionState$[selectionKey]);
   const selection = getChatSelectionForModel(storedSelection, modelId);
   const pickedTerminalId = useSelector(chatTerminalState$[selectionKey]);
-  const selectedTerminalId = resolveChatTerminalId({ chat, pickedTerminalId });
 
   const model = models?.find(({ id }) => id === modelId);
 
@@ -204,9 +211,22 @@ export function FormChatInput<T extends FieldValues>({
   const availableTerminals = getSelectableTerminals(terminals, isTerminalListFailed).map(
     (terminal) => new Terminal({ ...terminal, name: terminal.name || terminalLabels.defaultName }),
   );
+  const isTerminalSetByFolder = Boolean(folderTerminal?.isFixed);
+  // NOTE: As on the web, the folder's Terminal goes before the model's default in a new chat; a suggested one gives way
+  // to the person's own pick.
+  const newChatTerminalId =
+    folderTerminal && (isTerminalSetByFolder || folderIdWithOwnTerminal !== chatFolderId)
+      ? folderTerminal.id
+      : pickedTerminalId;
+  const selectedTerminalId = chat
+    ? resolveChatTerminalId({ chat, pickedTerminalId, folderTerminal, terminals: availableTerminals })
+    : newChatTerminalId;
   const selectedTerminal = availableTerminals.find(({ id }) => id === selectedTerminalId);
   const defaultTerminalId = availableTerminals.find(({ id }) => id === model?.info?.meta?.terminalId)?.id;
   const isTerminalListSettled = !isTerminalListFetching && (Boolean(terminals) || isTerminalListFailed);
+  // NOTE: Until it is known, neither a message nor a pick may go: the server refuses a chat on another Terminal.
+  const isFolderTerminalLoading = isFolderLoading || (Boolean(folderTerminal) && isTerminalListFetching);
+  const isTerminalChoiceLocked = isTerminalLocked || isTerminalSetByFolder || isFolderTerminalLoading;
   // NOTE: The model whose default Terminal the input takes: a new chat's model; in an opened chat only one the person
   // picks, so opening a chat changes nothing, a model the screen falls back to included.
   const terminalModelId = chat ? pickedModelId : modelId;
@@ -307,6 +327,7 @@ export function FormChatInput<T extends FieldValues>({
   // replace the pick.
   const handleSelectTerminal = (id?: string): void => {
     terminalModelIdRef.current = terminalModelId;
+    setFolderIdWithOwnTerminal(chatFolderId);
     selectTerminal(id);
   };
 
@@ -370,19 +391,31 @@ export function FormChatInput<T extends FieldValues>({
   // NOTE: As on the web, the model of terminalModelId brings its default Terminal. The Terminal list can arrive after
   // the model, and a list kept from before can lack the model's Terminal, so the default waits for the request to end.
   useEffect(() => {
-    if (!isTerminalListSettled || isDefaultTerminalWaiting || terminalModelId === terminalModelIdRef.current) {
+    if (
+      !isTerminalListSettled ||
+      isFolderTerminalLoading ||
+      isDefaultTerminalWaiting ||
+      terminalModelId === terminalModelIdRef.current
+    ) {
       return;
     }
 
     terminalModelIdRef.current = terminalModelId;
 
-    // NOTE: The Terminal the chat already has needs no save.
-    const shouldKeepTerminal = Boolean(chat) && selectedTerminalId === defaultTerminalId;
+    // NOTE: The server refuses to save another Terminal in a chat whose folder has set one; the same one needs no save.
+    const shouldKeepTerminal = Boolean(chat) && (isTerminalSetByFolder || selectedTerminalId === defaultTerminalId);
 
     if (defaultTerminalId && !shouldKeepTerminal) {
       selectTerminal(defaultTerminalId);
     }
-  }, [terminalModelId, isTerminalListSettled, isDefaultTerminalWaiting, defaultTerminalId, selectionKey]);
+  }, [
+    terminalModelId,
+    isTerminalListSettled,
+    isFolderTerminalLoading,
+    isDefaultTerminalWaiting,
+    defaultTerminalId,
+    selectionKey,
+  ]);
 
   return (
     <View>
@@ -427,7 +460,7 @@ export function FormChatInput<T extends FieldValues>({
                 isResponseGenerating={isResponseGenerating}
                 isMessageQueueEnabled={isMessageQueueEnabled}
                 isSubmitInactive={isOfflineMode}
-                isLoading={isLoading || isSubmitLoading || isMicrophonePreparing}>
+                isLoading={isLoading || isSubmitLoading || isMicrophonePreparing || isFolderTerminalLoading}>
                 <View className='flex-row flex-1 justify-between'>
                   <View className='gap-16 flex-row shrink'>
                     <AttachmentsMenuSheet
@@ -457,7 +490,7 @@ export function FormChatInput<T extends FieldValues>({
                     )}
                     {availableTerminals.length > 0 && (
                       <TerminalButton
-                        disabled={isLoading || isTerminalLocked}
+                        disabled={isLoading || isTerminalChoiceLocked}
                         terminals={availableTerminals}
                         selectedTerminal={selectedTerminal}
                         onSelectTerminal={handleSelectTerminal}
@@ -471,7 +504,8 @@ export function FormChatInput<T extends FieldValues>({
                       terminals={availableTerminals}
                       selectedTerminal={selectedTerminal}
                       onSelectTerminal={handleSelectTerminal}
-                      isTerminalLocked={isTerminalLocked}
+                      isTerminalLocked={isTerminalChoiceLocked}
+                      isTerminalSetByFolder={isTerminalSetByFolder}
                       chat={chat}
                       model={model}
                       isToolPermissionsEnabled={config?.features.enableToolPermissions}

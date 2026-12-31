@@ -32,6 +32,7 @@ import {
   chatQueueState$,
   chatSelectionState$,
   chatTerminalState$,
+  foldersApi,
   leaveElicitationChat,
   createMessagesList,
   getChatSelectionForModel,
@@ -107,6 +108,7 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
     isSuccess,
     fetchStatus,
   } = chatApi.useGet(chatId, { enabled: !isTemporaryChat });
+  const { folderTerminal, isLoading: isFolderTerminalLoading } = foldersApi.useGetFolderTerminal(chat?.folderId);
   const { isFetching: isTerminalListFetching, isFetchedAfterMount: isTerminalListFetchedAfterMount } =
     terminalsApi.useGetTerminals({ enabled: isFeatureEnabled(FeatureID.TERMINAL) });
   const { data: profile } = authApi.useGetProfile();
@@ -161,10 +163,11 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
 
   const firstMessageGeneratedRef = useRef(false);
 
-  // NOTE: The first message already carries the chat's Terminal, so a chat with a Terminal opens once the Terminal list
-  // is read.
-  const hasTerminal = Boolean(chat?.chat.terminalId);
-  const isChatTerminalLoading = hasTerminal && isTerminalListFetching && !isTerminalListFetchedAfterMount;
+  // NOTE: The first message already carries the chat's Terminal, so the chat opens once its folder and, for a chat with
+  // a Terminal, the Terminal list are read.
+  const hasTerminal = Boolean(chat?.chat.terminalId || folderTerminal);
+  const isChatTerminalLoading =
+    isFolderTerminalLoading || (hasTerminal && isTerminalListFetching && !isTerminalListFetchedAfterMount);
   // NOTE: Only the first fetch after mount hides the chat; foreground refetches update it in place.
   const shouldHideContent =
     isLoading || (isRefetching && !isFetchedAfterMount) || isChatTerminalLoading || !isMessagesListLoaded;

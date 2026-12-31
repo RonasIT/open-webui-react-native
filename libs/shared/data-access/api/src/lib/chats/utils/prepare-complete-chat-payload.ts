@@ -9,6 +9,9 @@ import { splitStaleModelControlChoices } from '../../ai-models/utils/split-stale
 import { appConfigurationApiConfig } from '../../app-configuration/config';
 import { Configuration } from '../../app-configuration/models';
 import { isServerVersionAtLeast } from '../../app-configuration/utils/is-server-version-at-least';
+import { foldersApiConfig } from '../../folders/config';
+import { FolderResponse } from '../../folders/models/folder-response';
+import { getFolderTerminal } from '../../folders/utils/get-folder-terminal';
 import { getCachedSelectableTerminals } from '../../terminals/utils/get-cached-selectable-terminals';
 import { getVersionedTerminalId } from '../../terminals/utils/get-versioned-terminal-id';
 import { toolsApiConfig } from '../../tools/config';
@@ -217,12 +220,21 @@ export function prepareCompleteChatPayload({
   const historyMessagesCount = Object.keys(chatResponse?.chat.history.messages ?? {}).length;
   const isFirstExchange = historyMessagesCount > 0 && historyMessagesCount <= 2;
 
+  const terminals = getCachedSelectableTerminals();
+  const folder = chatResponse?.folderId
+    ? queryClient.getQueryData<FolderResponse>(foldersApiConfig.getChatFolderQueryKey(chatResponse.folderId))
+    : undefined;
   // NOTE: Read from the cache and the chat's state, so that no completion entry point can leave the Terminal out.
   const selectedTerminalId =
     isGenerationOptionsSnapshot && !isTerminalSavedWithChat(chatId)
       ? terminalId
-      : resolveChatTerminalId({ chat: chatResponse, pickedTerminalId: chatTerminalState$[chatId].peek() });
-  const chatTerminalId = getCachedSelectableTerminals().find(({ id }) => id === selectedTerminalId)?.id;
+      : resolveChatTerminalId({
+          chat: chatResponse,
+          pickedTerminalId: chatTerminalState$[chatId].peek(),
+          folderTerminal: getFolderTerminal(folder, terminals),
+          terminals,
+        });
+  const chatTerminalId = terminals.find(({ id }) => id === selectedTerminalId)?.id;
 
   const request = new CompleteChatRequest({
     backgroundTasks: new BackgroundTasks({
