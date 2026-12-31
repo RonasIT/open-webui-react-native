@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Șterge",
       "TEXT_KEEP": "Păstrează",
       "TEXT_DELETE_FOLDER": "Ștergi folderul?",
-      "TEXT_THIS_WILL_DELETE": "Aceasta va șterge {{name}}"
+      "TEXT_THIS_WILL_DELETE": "Aceasta va șterge {{name}} cu toate conversațiile și subdosarele"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Partajează folderul",

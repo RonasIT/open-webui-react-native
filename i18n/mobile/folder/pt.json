@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Excluir",
       "TEXT_KEEP": "Manter",
       "TEXT_DELETE_FOLDER": "Excluir pasta?",
-      "TEXT_THIS_WILL_DELETE": "Isso excluirá {{name}}"
+      "TEXT_THIS_WILL_DELETE": "Isso excluirá {{name}} com todas as suas conversas e subpastas"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Compartilhar pasta",

@@ -10,7 +10,7 @@
       "TEXT_DELETE": "删除",
       "TEXT_KEEP": "保留",
       "TEXT_DELETE_FOLDER": "删除文件夹？",
-      "TEXT_THIS_WILL_DELETE": "这将删除 {{name}}"
+      "TEXT_THIS_WILL_DELETE": "这将删除 {{name}} 及其中的所有对话和子文件夹"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "共享文件夹",

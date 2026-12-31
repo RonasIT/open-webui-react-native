@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Eliminar",
       "TEXT_KEEP": "Conservar",
       "TEXT_DELETE_FOLDER": "¿Eliminar carpeta?",
-      "TEXT_THIS_WILL_DELETE": "Se eliminará {{name}}"
+      "TEXT_THIS_WILL_DELETE": "Se eliminará {{name}} con todos sus chats y subcarpetas"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Compartir carpeta",

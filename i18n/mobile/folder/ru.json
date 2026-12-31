@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Удалить",
       "TEXT_KEEP": "Оставить",
       "TEXT_DELETE_FOLDER": "Удалить папку?",
-      "TEXT_THIS_WILL_DELETE": "Будет удалено: {{name}}"
+      "TEXT_THIS_WILL_DELETE": "Будет удалено: {{name}}, вместе со всеми чатами и подпапками"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Поделиться папкой",

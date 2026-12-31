@@ -10,7 +10,7 @@
       "TEXT_DELETE": "Verwijderen",
       "TEXT_KEEP": "Behouden",
       "TEXT_DELETE_FOLDER": "Map verwijderen?",
-      "TEXT_THIS_WILL_DELETE": "Hiermee wordt {{name}} verwijderd"
+      "TEXT_THIS_WILL_DELETE": "Hiermee wordt {{name}} verwijderd, met alle chats en submappen"
     },
     "SHARE_FOLDER_SHEET": {
       "TEXT_SHARE_FOLDER": "Map delen",
