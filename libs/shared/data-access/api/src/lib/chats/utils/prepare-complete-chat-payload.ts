@@ -9,9 +9,8 @@ import { splitStaleModelControlChoices } from '../../ai-models/utils/split-stale
 import { appConfigurationApiConfig } from '../../app-configuration/config';
 import { Configuration } from '../../app-configuration/models';
 import { isServerVersionAtLeast } from '../../app-configuration/utils/is-server-version-at-least';
-import { terminalsApiConfig } from '../../terminals/config';
-import { Terminal } from '../../terminals/models';
-import { getSelectableTerminals } from '../../terminals/utils/get-selectable-terminals';
+import { getCachedSelectableTerminals } from '../../terminals/utils/get-cached-selectable-terminals';
+import { getVersionedTerminalId } from '../../terminals/utils/get-versioned-terminal-id';
 import { toolsApiConfig } from '../../tools/config';
 import { Tool } from '../../tools/models';
 import { usersApiConfig } from '../../users/config';
@@ -218,18 +217,7 @@ export function prepareCompleteChatPayload({
 
   // NOTE: Read from the chat's state like the tools, so that no completion entry point can leave the Terminal out.
   const selectedTerminalId = isGenerationOptionsSnapshot ? terminalId : chatTerminalState$[chatId].peek();
-  const terminalsState = queryClient.getQueryState<Array<Terminal>>(
-    terminalsApiConfig.getTerminalsQueryKey(configuration?.version),
-  );
-  // NOTE: Only the Terminal the chat input shows: one dropped from the list or a failed list would be sent unseen,
-  // and the server answers 503 to a Terminal the person lost access to.
-  const isTerminalSelectable = getSelectableTerminals(terminalsState?.data, terminalsState?.status === 'error').some(
-    ({ id }) => id === selectedTerminalId,
-  );
-  const chatTerminalId = isTerminalSelectable ? selectedTerminalId : undefined;
-  // NOTE: Open WebUI 0.12.0–0.13.4 reads `terminal_id`, 0.13.5+ `machine_id` (the old name is only a fallback there);
-  // remove with 0.13.4 support.
-  const isMachineServer = isServerVersionAtLeast('0.13.5');
+  const chatTerminalId = getCachedSelectableTerminals().find(({ id }) => id === selectedTerminalId)?.id;
 
   const request = new CompleteChatRequest({
     backgroundTasks: new BackgroundTasks({
@@ -249,8 +237,7 @@ export function prepareCompleteChatPayload({
     }),
     params,
     toolIds: resolvedToolIds.length > 0 ? resolvedToolIds : undefined,
-    terminalId: isMachineServer ? undefined : chatTerminalId,
-    machineId: isMachineServer ? chatTerminalId : undefined,
+    ...getVersionedTerminalId(chatTerminalId),
     stream: true,
     model,
     messages: prepareChatMessages(),
