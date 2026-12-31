@@ -1,9 +1,12 @@
 import { i18n } from '@ronas-it/react-native-common-modules/i18n';
 import { AttachedListItem, ImageData } from '@open-webui-react-native/shared/data-access/common';
+import { getCachedSelectableTerminals } from '../../terminals/utils/get-cached-selectable-terminals';
+import { getVersionedTerminalId } from '../../terminals/utils/get-versioned-terminal-id';
 import { Chat, CreateNewChatRequest } from '../models';
 import { buildMessagesHistory } from './build-messages-history';
 import { createMessagePair } from './create-message-pair';
 import { getCompletionFiles } from './get-completion-files';
+import { isTerminalSavedWithChat } from './is-terminal-saved-with-chat';
 
 export interface PrepareCreateChatPayloadArgs {
   prompt: string;
@@ -12,6 +15,7 @@ export interface PrepareCreateChatPayloadArgs {
   attachedImages?: Array<ImageData>;
   folderId?: string;
   systemPrompt?: string;
+  terminalId?: string;
 }
 
 export function prepareCreateChatPayload({
@@ -21,6 +25,7 @@ export function prepareCreateChatPayload({
   attachedImages,
   folderId,
   systemPrompt,
+  terminalId,
 }: PrepareCreateChatPayloadArgs): CreateNewChatRequest {
   const { userMessage, assistantMessage, assistantMessageId, timestampMs } = createMessagePair({
     prompt,
@@ -30,6 +35,9 @@ export function prepareCreateChatPayload({
   });
 
   const history = buildMessagesHistory({}, userMessage, assistantMessage, assistantMessageId);
+  const savedTerminalId = isTerminalSavedWithChat()
+    ? getCachedSelectableTerminals().find(({ id }) => id === terminalId)?.id
+    : undefined;
 
   return new CreateNewChatRequest({
     chat: new Chat({
@@ -41,6 +49,7 @@ export function prepareCreateChatPayload({
       tags: [],
       models: [model],
       files: getCompletionFiles([userMessage, assistantMessage]),
+      ...getVersionedTerminalId(savedTerminalId),
     }),
     folderId,
   });

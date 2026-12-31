@@ -19,6 +19,7 @@ import { AppTextInput, AppInputProps, View, IconButton } from '@open-webui-react
 import {
   appConfigurationApi,
   ChatGenerationOption,
+  chatApi,
   chatSelectionState$,
   ChatResponse,
   chatTerminalState$,
@@ -28,8 +29,10 @@ import {
   getChatSelectionForModel,
   getSelectableTerminals,
   isFeaturePermitted,
+  isTerminalSavedWithChat,
   modelsApi,
   NEW_CHAT_SELECTION_KEY,
+  resolveChatTerminalId,
   resolveDefaultGenerationOptions,
   resolveDefaultToolIds,
   tasksApi,
@@ -128,6 +131,7 @@ export function FormChatInput<T extends FieldValues>({
   } = terminalsApi.useGetTerminals({
     enabled: isTerminalEnabled,
   });
+  const { mutate: saveChatTerminal } = chatApi.useSaveChatTerminal(chat?.id);
   const { data: models } = modelsApi.useGetModels();
   const { data: userSettings } = usersApi.useGetUserSettings();
   const stopChatTasksMutation = tasksApi.useStopChatTasks(chat?.id);
@@ -191,7 +195,8 @@ export function FormChatInput<T extends FieldValues>({
   const selectionKey = chat?.id ?? NEW_CHAT_SELECTION_KEY;
   const storedSelection = useSelector(chatSelectionState$[selectionKey]);
   const selection = getChatSelectionForModel(storedSelection, modelId);
-  const selectedTerminalId = useSelector(chatTerminalState$[selectionKey]);
+  const pickedTerminalId = useSelector(chatTerminalState$[selectionKey]);
+  const selectedTerminalId = resolveChatTerminalId({ chat, pickedTerminalId });
 
   const model = models?.find(({ id }) => id === modelId);
 
@@ -205,6 +210,8 @@ export function FormChatInput<T extends FieldValues>({
   // NOTE: The model whose default Terminal the input takes: a new chat's model; in an opened chat only one the person
   // picks, so opening a chat changes nothing, a model the screen falls back to included.
   const terminalModelId = chat ? pickedModelId : modelId;
+  // NOTE: The model's default is saved with the chat like a pick by hand, so it waits for the reply to end too.
+  const isDefaultTerminalWaiting = Boolean(isTerminalLocked) && isTerminalSavedWithChat(chat?.id);
 
   const defaultToolIds = useMemo(
     () => resolveDefaultToolIds({ model, tools, uiSettings: userSettings?.ui }),
@@ -282,16 +289,25 @@ export function FormChatInput<T extends FieldValues>({
     updateChatSelection(selectionKey, modelId, { toolIds });
   };
 
-  // NOTE: A Terminal picked by hand settles the model: its default, arriving with a fresh Terminal list, must not
-  // replace the pick.
-  const handleSelectTerminal = (id?: string): void => {
-    terminalModelIdRef.current = terminalModelId;
+  const saveTerminal = withOfflineGuard((chatId: string, id?: string) =>
+    saveChatTerminal({ chatId, terminalId: id ?? null }),
+  );
 
-    if (id) {
+  const selectTerminal = (id?: string): void => {
+    if (chat && isTerminalSavedWithChat(chat.id)) {
+      saveTerminal(chat.id, id);
+    } else if (id) {
       chatTerminalState$[selectionKey].set(id);
     } else {
       chatTerminalState$[selectionKey].delete();
     }
+  };
+
+  // NOTE: A Terminal picked by hand settles the model: its default, arriving with a fresh Terminal list, must not
+  // replace the pick.
+  const handleSelectTerminal = (id?: string): void => {
+    terminalModelIdRef.current = terminalModelId;
+    selectTerminal(id);
   };
 
   const handleDictateModePress = withOfflineGuard(() => {
@@ -354,16 +370,19 @@ export function FormChatInput<T extends FieldValues>({
   // NOTE: As on the web, the model of terminalModelId brings its default Terminal. The Terminal list can arrive after
   // the model, and a list kept from before can lack the model's Terminal, so the default waits for the request to end.
   useEffect(() => {
-    if (!isTerminalListSettled || terminalModelId === terminalModelIdRef.current) {
+    if (!isTerminalListSettled || isDefaultTerminalWaiting || terminalModelId === terminalModelIdRef.current) {
       return;
     }
 
     terminalModelIdRef.current = terminalModelId;
 
-    if (defaultTerminalId) {
-      chatTerminalState$[selectionKey].set(defaultTerminalId);
+    // NOTE: The Terminal the chat already has needs no save.
+    const shouldKeepTerminal = Boolean(chat) && selectedTerminalId === defaultTerminalId;
+
+    if (defaultTerminalId && !shouldKeepTerminal) {
+      selectTerminal(defaultTerminalId);
     }
-  }, [terminalModelId, isTerminalListSettled, defaultTerminalId, selectionKey]);
+  }, [terminalModelId, isTerminalListSettled, isDefaultTerminalWaiting, defaultTerminalId, selectionKey]);
 
   return (
     <View>

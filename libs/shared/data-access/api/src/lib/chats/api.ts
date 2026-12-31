@@ -27,6 +27,7 @@ import { archivedChatListQueryKey } from './archived-chat-list-query-keys';
 import { chatQueriesKeys, isChatByIdQuery } from './chat-queries-keys';
 import { chatServiceConfig } from './configs';
 import {
+  Chat,
   ChatListItem,
   ChatResponse,
   CompleteChatRequest,
@@ -37,7 +38,8 @@ import {
   ResolveToolCallRequest,
   ShareChatResponse,
 } from './models';
-import { chatService } from './service';
+import { chatService, SaveChatTerminalArgs } from './service';
+import { chatTerminalState$ } from './state';
 import {
   getChatReplySnapshot,
   getSearchChatsQueryKey,
@@ -262,6 +264,37 @@ export function useUpdate(
       }
     },
     ...options,
+  });
+}
+
+// NOTE: Not `useUpdate`, which moves the chat to the top of the list. The pick lives in `chatTerminalState$` only while
+// it is being saved, so after a failure the chat shows the Terminal the server has.
+function useSaveChatTerminal(
+  chatId?: string,
+): UseMutationResult<ChatResponse, AxiosError<ApiErrorData>, SaveChatTerminalArgs> {
+  const mutationKey = chatServiceConfig.getSaveTerminalMutationKey(chatId);
+
+  return useMutation({
+    mutationKey,
+    mutationFn: (params) => chatService.saveChatTerminal(params),
+    // NOTE: A chat's saves go one at a time, so that on a slow network the last pick is also the last one saved.
+    scope: { id: mutationKey.join('-') },
+    onMutate: ({ chatId, terminalId }) => {
+      chatTerminalState$[chatId].set(terminalId ?? '');
+    },
+    onSuccess: ({ chat }, { chatId }) => {
+      patchChatQueryData(chatId, { chat: { terminalId: chat.terminalId ?? null } as Chat });
+      // NOTE: A chat request sent before the save can still bring the previous Terminal, so it starts over. Only
+      // cancelled, it would also lose the new messages it was sent for.
+      void queryClient.refetchQueries({ queryKey: chatQueriesKeys.get(chatId).queryKey, fetchStatus: 'fetching' });
+    },
+    onSettled: (_data, _error, { chatId }) => {
+      const isLastSave = queryClient.isMutating({ mutationKey }) === 1;
+
+      if (isLastSave) {
+        chatTerminalState$[chatId].delete();
+      }
+    },
   });
 }
 
@@ -898,6 +931,7 @@ export const chatApi = {
   useUnarchiveChat,
   useGetArchivedChatList,
   useUpdateChatFolder,
+  useSaveChatTerminal,
   useArchiveAllChats,
   useUnarchiveAllChats,
   useDeleteAllChats,

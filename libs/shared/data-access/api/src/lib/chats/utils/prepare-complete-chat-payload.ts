@@ -30,7 +30,9 @@ import {
 import { chatSelectionState$, chatTerminalState$, getChatSelectionForModel, toolApprovalState$ } from '../state';
 import { getAvailableGenerationOptions } from './get-available-generation-options';
 import { getCompletionFiles } from './get-completion-files';
+import { isTerminalSavedWithChat } from './is-terminal-saved-with-chat';
 import { removeStaleModelControlChoices } from './remove-stale-model-control-choices';
+import { resolveChatTerminalId } from './resolve-chat-terminal-id';
 import { resolveDefaultGenerationOptions } from './resolve-default-generation-options';
 import { resolveDefaultToolIds } from './resolve-default-tool-ids';
 
@@ -49,8 +51,8 @@ export interface PrepareCompleteChatPayloadArgs {
   // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the tools picked
   // when it was queued; absent means the captured model's defaults.
   toolIds?: Array<string>;
-  // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the Terminal picked when it was
-  // queued, or none. A model picked while the message waits brings its own default Terminal to the chat.
+  // NOTE: Set only for a queued message together with `isGenerationOptionsSnapshot`: the Terminal selected when it was
+  // queued, or none. Ignored where the server keeps the Terminal with the chat: as on the web, the current one is sent.
   terminalId?: string;
   // The parent user message of the assistant turn being generated. The backend uses it to
   // link the assistant's parentId; omitting it orphans the user message (drops from the branch).
@@ -215,8 +217,11 @@ export function prepareCompleteChatPayload({
   const historyMessagesCount = Object.keys(chatResponse?.chat.history.messages ?? {}).length;
   const isFirstExchange = historyMessagesCount > 0 && historyMessagesCount <= 2;
 
-  // NOTE: Read from the chat's state like the tools, so that no completion entry point can leave the Terminal out.
-  const selectedTerminalId = isGenerationOptionsSnapshot ? terminalId : chatTerminalState$[chatId].peek();
+  // NOTE: Read from the cache and the chat's state, so that no completion entry point can leave the Terminal out.
+  const selectedTerminalId =
+    isGenerationOptionsSnapshot && !isTerminalSavedWithChat(chatId)
+      ? terminalId
+      : resolveChatTerminalId({ chat: chatResponse, pickedTerminalId: chatTerminalState$[chatId].peek() });
   const chatTerminalId = getCachedSelectableTerminals().find(({ id }) => id === selectedTerminalId)?.id;
 
   const request = new CompleteChatRequest({

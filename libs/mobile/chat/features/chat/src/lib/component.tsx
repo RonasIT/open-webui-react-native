@@ -38,13 +38,16 @@ import {
   getPendingToolCall,
   isFeaturePermitted,
   isTemporaryChatId,
+  isTerminalSavedWithChat,
   setElicitationChatOnScreen,
+  terminalsApi,
   usersApi,
 } from '@open-webui-react-native/shared/data-access/api';
 import { appState$ } from '@open-webui-react-native/shared/data-access/app-state';
 import { Role } from '@open-webui-react-native/shared/data-access/common';
 import { useSubscribeToQueryCache } from '@open-webui-react-native/shared/data-access/query-client';
 import { webSocketConfig, webSocketState$ } from '@open-webui-react-native/shared/data-access/websocket';
+import { FeatureID, isFeatureEnabled } from '@open-webui-react-native/shared/utils/feature-flag';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { useAppStateChange } from '@open-webui-react-native/shared/utils/use-app-state-change';
 import { ElicitationSheet } from './components/elicitation-sheet';
@@ -104,6 +107,8 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
     isSuccess,
     fetchStatus,
   } = chatApi.useGet(chatId, { enabled: !isTemporaryChat });
+  const { isFetching: isTerminalListFetching, isFetchedAfterMount: isTerminalListFetchedAfterMount } =
+    terminalsApi.useGetTerminals({ enabled: isFeatureEnabled(FeatureID.TERMINAL) });
   const { data: profile } = authApi.useGetProfile();
   const { sendMessage, isLoading: isSending } = useSendMessage({ chatData: chat });
 
@@ -156,8 +161,13 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
 
   const firstMessageGeneratedRef = useRef(false);
 
+  // NOTE: The first message already carries the chat's Terminal, so a chat with a Terminal opens once the Terminal list
+  // is read.
+  const hasTerminal = Boolean(chat?.chat.terminalId);
+  const isChatTerminalLoading = hasTerminal && isTerminalListFetching && !isTerminalListFetchedAfterMount;
   // NOTE: Only the first fetch after mount hides the chat; foreground refetches update it in place.
-  const shouldHideContent = isLoading || (isRefetching && !isFetchedAfterMount) || !isMessagesListLoaded;
+  const shouldHideContent =
+    isLoading || (isRefetching && !isFetchedAfterMount) || isChatTerminalLoading || !isMessagesListLoaded;
   // NOTE: A paused query has missed the local database and waits for the network.
   const isUnavailableOffline = isOfflineMode && !chat && fetchStatus === 'paused';
 
@@ -201,11 +211,13 @@ export function Chat({ chatId, selectedModelId, pickedModelId, isNewChat, resetT
   // NOTE: Pushed screens keep the chat mounted, so reading aloud stops on blur too
   useFocusEffect(useCallback(() => () => void speechStreamingService.stopContentSpeaking(), [chatId]));
 
-  // NOTE: The server does not keep the Terminal with the chat, so a reopened chat starts without one. On unmount, not
-  // on blur: a pushed screen keeps the chat open.
+  // NOTE: A Terminal the server does not keep with the chat lasts while the chat is open (unmount, not blur: a pushed
+  // screen keeps it open). A pick being saved stays for a quick return, `useSaveChatTerminal` clears it.
   useEffect(
     () => () => {
-      chatTerminalState$[chatId].delete();
+      if (!isTerminalSavedWithChat(chatId)) {
+        chatTerminalState$[chatId].delete();
+      }
     },
     [chatId],
   );

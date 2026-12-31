@@ -12,6 +12,7 @@ import {
   createMessagesList,
   createTemporaryChatId,
   isTemporaryChatEnforced,
+  isTerminalSavedWithChat,
   NEW_CHAT_SELECTION_KEY,
   NEW_CHAT_SYSTEM_PROMPT_KEY,
   setElicitationChatOnScreen,
@@ -54,6 +55,7 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
       attachedImages,
       folderId,
       systemPrompt: chatSystemPromptState$[NEW_CHAT_SYSTEM_PROMPT_KEY].peek(),
+      terminalId,
     });
 
     // NOTE: The tools, generation options and Terminal picked before the chat existed wait under a placeholder key.
@@ -66,7 +68,7 @@ export function useCreateNewChat({ onSuccess }: UseCreateNewChatArgs): typeof re
         chatSelectionState$[NEW_CHAT_SELECTION_KEY].delete();
       }
 
-      if (terminalId) {
+      if (terminalId && !isTerminalSavedWithChat(chatId)) {
         chatTerminalState$[chatId].set(terminalId);
       }
 
