@@ -21,7 +21,7 @@ import {
 } from '@open-webui-react-native/shared/data-access/api-client';
 import { authState$, getServerCustomHeaders, toRequestHeaders } from '@open-webui-react-native/shared/data-access/auth';
 import { appStorageService } from '@open-webui-react-native/shared/data-access/storage';
-import { getApiUrl, getHost } from '@open-webui-react-native/shared/utils/config';
+import { getApiUrl, getHost, isSameServer } from '@open-webui-react-native/shared/utils/config';
 import { ToastService } from '@open-webui-react-native/shared/utils/toast-service';
 import { WebViewMessageType } from './enums';
 import { useOauthNativeJar } from './hooks';
@@ -75,7 +75,7 @@ export function OauthWebView({
   const apiHost = getHost(apiUrl);
   const customHeaders = useSelector(() => getServerCustomHeaders(apiUrl));
   const accessPass = useSelector(authState$.accessPass);
-  const accessPassValue = accessPass?.serverUrl === apiUrl ? accessPass.value : undefined;
+  const accessPassValue = accessPass && isSameServer(accessPass.serverUrl, apiUrl) ? accessPass.value : undefined;
   const serverHeaders = customHeaders.length ? toRequestHeaders(customHeaders) : undefined;
   const { mutateAsync: exchangeSsoSignInCode } = authApi.useExchangeSsoSignInCode();
   const { isWebViewReady, isAndroidPassSet, writeAndroidPass } = useOauthNativeJar({

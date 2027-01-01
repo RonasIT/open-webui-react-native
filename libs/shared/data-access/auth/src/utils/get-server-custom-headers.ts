@@ -1,9 +1,11 @@
+import { isSameServer } from '@open-webui-react-native/shared/utils/config';
 import { authState$, CustomHeader } from '../state';
 
-// NOTE: The headers of this server: its bound ones and the ones entered while connecting. A set bound to another server
-// is not its own, so it is neither shown nor sent to this one.
+// NOTE: The empty list is shared so a selector or effect dependency does not change on every read.
+const noCustomHeaders: Array<CustomHeader> = [];
+
 export const getServerCustomHeaders = (serverUrl: string): Array<CustomHeader> => {
   const { serverUrl: boundServerUrl, headers } = authState$.customHeaders.get();
 
-  return !boundServerUrl || boundServerUrl === serverUrl ? headers : [];
+  return isSameServer(boundServerUrl, serverUrl) ? headers : noCustomHeaders;
 };
