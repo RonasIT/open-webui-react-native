@@ -1,2 +1,2 @@
-ab3a52f447111b9b9eba9b911268053bdf96197f
+7c5bac83739fb19e64f070ac1f0b9fc3a99b7820
 The connect screen rejects every upgraded server with "not an Open WebUI server", so nobody can add a server or sign in. | e4a1d2bf5d | `backend/open_webui/main.py`, `get_app_config` (hunk `@@ -2510,7 +2515,7 @@`): `'version': VERSION` became `**({'version': VERSION} if user is not None else {})`. `/api/config` now sends `version` only when the request carries a valid session. I can't tell which of the 22 commits did this; the list 
